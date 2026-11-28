@@ -206,4 +206,9 @@ KNOWN_UNSLOTTED_REAL = {
     "tinker_shrink_ray": "Aghanim's Scepter 7.28 (Liquipedia: Version 7.28, Scepter Rework: Shrink Ray)",
     "treant_super_bloom": "Aghanim's Scepter 7.40 (Liquipedia: Treant Protector, Super Bloom buff)",
     "undying_tombstone_unit_grab": "Tombstone's Grab Ally 7.33–7.33d (Liquipedia: {{A|Undying|Grab Ally (7.33-7.33d)}})",
+    # 7.42 (2026-11-28): granted in code / shown inside another ability's tooltip, not in a hero slot
+    "chen_anoint": "Anoint Zealot: every creep Chen dominates gets it (7.42 patch notes, Chen rework)",
+    "brewmaster_primal_split_earth_brewling": "Primal Split's tooltip sub-ability: the Earth Brewling's stats (7.42)",
+    "brewmaster_primal_split_storm_brewling": "Primal Split's tooltip sub-ability: the Storm Brewling's stats (7.42)",
+    "brewmaster_primal_split_fire_brewling": "Primal Split's tooltip sub-ability: the Fire Brewling's stats (7.42)",
 }

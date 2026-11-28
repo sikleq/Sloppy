@@ -15,7 +15,7 @@
    "flags": {},
    "hero": "abyssal_underlord",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "ancient_apparition_ice_age": {
@@ -25,7 +25,7 @@
    },
    "hero": "ancient_apparition",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Ice Age",
    "patch_notes": null
@@ -37,7 +37,7 @@
    },
    "hero": "antimage",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "arc_warden_tempest_recall": {
@@ -45,7 +45,7 @@
    "flags": {},
    "hero": "arc_warden",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Tempest Recall",
    "patch_notes": null
@@ -65,7 +65,7 @@
    "flags": {},
    "hero": "beastmaster",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "beastmaster_summon_raptor_attack": {
@@ -73,7 +73,7 @@
    "flags": {},
    "hero": "beastmaster",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "bounty_hunter_lookout": {
@@ -83,7 +83,7 @@
    },
    "hero": "bounty_hunter",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "brewmaster_drunken_brawler_brew_up": {
@@ -91,16 +91,35 @@
    "flags": {},
    "hero": "brewmaster",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Drunken Brawler - Brew Up"
   },
-  "brewmaster_fire_pull": {
-   "first": "7.40",
+  "brewmaster_primal_split_earth_brewling": {
+   "evidence": "Primal Split's tooltip sub-ability: the Earth Brewling's stats (7.42)",
+   "first": "7.42",
    "flags": {},
    "hero": "brewmaster",
-   "kind": "helper",
-   "last": "7.41f",
-   "name": null
+   "kind": "code",
+   "last": "7.42a",
+   "name": "Earth Brewling"
+  },
+  "brewmaster_primal_split_fire_brewling": {
+   "evidence": "Primal Split's tooltip sub-ability: the Fire Brewling's stats (7.42)",
+   "first": "7.42",
+   "flags": {},
+   "hero": "brewmaster",
+   "kind": "code",
+   "last": "7.42a",
+   "name": "Fire Brewling"
+  },
+  "brewmaster_primal_split_storm_brewling": {
+   "evidence": "Primal Split's tooltip sub-ability: the Storm Brewling's stats (7.42)",
+   "first": "7.42",
+   "flags": {},
+   "hero": "brewmaster",
+   "kind": "code",
+   "last": "7.42a",
+   "name": "Storm Brewling"
   },
   "bristleback_brawlers_grit": {
    "first": "7.41",
@@ -109,7 +128,7 @@
    },
    "hero": "bristleback",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Brawler's Grit",
    "patch_notes": null
@@ -119,9 +138,21 @@
    "flags": {},
    "hero": "centaur",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Overrun",
+   "patch_notes": null
+  },
+  "chaos_knight_armageddons_flank": {
+   "first": "7.42",
+   "flags": {
+    "Innate": "1"
+   },
+   "hero": "chaos_knight",
+   "kind": "never",
+   "last": "7.42a",
+   "liquipedia": null,
+   "name": "Armageddon's Flank",
    "patch_notes": null
   },
   "chaos_knight_innate_spell_refund": {
@@ -132,12 +163,21 @@
    "last": "7.36c",
    "name": null
   },
+  "chen_anoint": {
+   "evidence": "Anoint Zealot: every creep Chen dominates gets it (7.42 patch notes, Chen rework)",
+   "first": "7.42",
+   "flags": {},
+   "hero": "chen",
+   "kind": "code",
+   "last": "7.42a",
+   "name": "Anoint Zealot"
+  },
   "chen_innate_check_for_team_change": {
    "first": "7.36",
    "flags": {},
    "hero": "chen",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "chen_test_of_faith_teleport": {
@@ -145,7 +185,7 @@
    "flags": {},
    "hero": "chen",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "clinkz_empty1": {
@@ -153,7 +193,7 @@
    "flags": {},
    "hero": "clinkz",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Creep Ability"
   },
   "clinkz_scepter": {
@@ -163,7 +203,7 @@
    },
    "hero": "clinkz",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "crystal_maiden_ice_rink": {
@@ -179,7 +219,7 @@
    "flags": {},
    "hero": "crystal_maiden",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Let It Go",
    "patch_notes": null
@@ -189,7 +229,7 @@
    "flags": {},
    "hero": "dawnbreaker",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Unbreakable",
    "patch_notes": null
@@ -201,7 +241,7 @@
    },
    "hero": "dazzle",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "death_prophet_innate_healing_mastery": {
@@ -209,7 +249,7 @@
    "flags": {},
    "hero": "death_prophet",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "disruptor_innate_kinetic_circle": {
@@ -217,7 +257,7 @@
    "flags": {},
    "hero": "disruptor",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "dragon_knight_frost_breath": {
@@ -234,7 +274,7 @@
    "flags": {},
    "hero": "drow_ranger",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Creep Rally",
    "patch_notes": null
@@ -244,7 +284,7 @@
    "flags": {},
    "hero": "drow_ranger",
    "kind": "old",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": "Drow Ranger.txt.gz: *** Drow Ranger's old ability, {{A|Drow Ranger|Silence}}, was identical to the Dark Rangers' {{wc3|Dark Ranger|Silence}}.",
    "name": "Silence",
    "patch_notes": null
@@ -254,7 +294,7 @@
    "flags": {},
    "hero": "elder_titan",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "elder_titan_fundamental_fury_spirit": {
@@ -262,7 +302,7 @@
    "flags": {},
    "hero": "elder_titan",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "faceless_void_backtrack": {
@@ -270,7 +310,7 @@
    "flags": {},
    "hero": "faceless_void",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "furion_arboreal_might": {
@@ -278,7 +318,7 @@
    "flags": {},
    "hero": "furion",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Arboreal Might",
    "patch_notes": null
@@ -288,7 +328,7 @@
    "flags": {},
    "hero": "furion",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "furion_greater_sprout": {
@@ -298,7 +338,7 @@
    },
    "hero": "furion",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Greater Sprout",
    "patch_notes": null
@@ -308,7 +348,7 @@
    "flags": {},
    "hero": "furion",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Hedgerow",
    "patch_notes": null
@@ -320,7 +360,7 @@
    },
    "hero": "furion",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "gyrocopter_lock_on": {
@@ -328,7 +368,7 @@
    "flags": {},
    "hero": "gyrocopter",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "hoodwink_forager": {
@@ -338,7 +378,7 @@
    },
    "hero": "hoodwink",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "hoodwink_tomokan_tracker": {
@@ -348,7 +388,7 @@
    },
    "hero": "hoodwink",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Tomo'kan Tracker",
    "patch_notes": null
@@ -358,7 +398,7 @@
    "flags": {},
    "hero": "invoker",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Alacrity (AD)"
   },
   "invoker_attribute_bonus": {
@@ -366,7 +406,7 @@
    "flags": {},
    "hero": "invoker",
    "kind": "old",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": "Abilities_Changelogs.txt.gz: * {{cf|Added}} {{A|Attributes|Attribute Bonus}} to every hero except {{H|Invoker}}.",
    "name": "Attribute Bonus",
    "patch_notes": null
@@ -376,7 +416,7 @@
    "flags": {},
    "hero": "invoker",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Chaos Meteor (AD)"
   },
   "invoker_cold_snap_ad": {
@@ -384,7 +424,7 @@
    "flags": {},
    "hero": "invoker",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Cold Snap (AD)"
   },
   "invoker_deafening_blast_ad": {
@@ -392,7 +432,7 @@
    "flags": {},
    "hero": "invoker",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Deafening Blast"
   },
   "invoker_emp_ad": {
@@ -400,7 +440,7 @@
    "flags": {},
    "hero": "invoker",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "E.M.P. (AD)"
   },
   "invoker_forge_spirit_ad": {
@@ -408,7 +448,7 @@
    "flags": {},
    "hero": "invoker",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Forge Spirit (AD)"
   },
   "invoker_ghost_walk_ad": {
@@ -416,7 +456,7 @@
    "flags": {},
    "hero": "invoker",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Ghost Walk (AD)"
   },
   "invoker_ice_wall_ad": {
@@ -424,7 +464,7 @@
    "flags": {},
    "hero": "invoker",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Ice Wall (AD)"
   },
   "invoker_sun_strike_ad": {
@@ -432,7 +472,7 @@
    "flags": {},
    "hero": "invoker",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Sun Strike (AD)"
   },
   "invoker_tornado_ad": {
@@ -440,7 +480,7 @@
    "flags": {},
    "hero": "invoker",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Tornado (AD)"
   },
   "juggernaut_innate_mask_crit_lifesteal": {
@@ -448,7 +488,7 @@
    "flags": {},
    "hero": "juggernaut",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "juggernaut_innate_mask_spin_crit": {
@@ -456,7 +496,7 @@
    "flags": {},
    "hero": "juggernaut",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "juggernaut_trinity": {
@@ -466,7 +506,7 @@
    },
    "hero": "juggernaut",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "juggernaut_vaulted_strike": {
@@ -476,7 +516,7 @@
    },
    "hero": "juggernaut",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "keeper_of_the_light_empty1": {
@@ -484,7 +524,7 @@
    "flags": {},
    "hero": "keeper_of_the_light",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Empty"
   },
   "keeper_of_the_light_empty2": {
@@ -492,7 +532,7 @@
    "flags": {},
    "hero": "keeper_of_the_light",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Empty"
   },
   "kez_falcon_rush_ad": {
@@ -500,7 +540,7 @@
    "flags": {},
    "hero": "kez",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "kez_ravens_veil_ad": {
@@ -508,7 +548,7 @@
    "flags": {},
    "hero": "kez",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "kez_shodo_sai_ad": {
@@ -516,7 +556,7 @@
    "flags": {},
    "hero": "kez",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "kez_talon_toss_ad": {
@@ -524,7 +564,7 @@
    "flags": {},
    "hero": "kez",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "kunkka_ghost_ship_fire_cannons": {
@@ -558,7 +598,7 @@
    },
    "hero": "legion_commander",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "lich_dark_sorcery": {
@@ -566,7 +606,7 @@
    "flags": {},
    "hero": "lich",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Unholy Pact",
    "patch_notes": null
@@ -576,7 +616,7 @@
    "flags": {},
    "hero": "lich",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Frost Aura",
    "patch_notes": null
@@ -610,7 +650,7 @@
    "flags": {},
    "hero": "life_stealer",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "life_stealer_empty_2": {
@@ -618,7 +658,7 @@
    "flags": {},
    "hero": "life_stealer",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "life_stealer_empty_3": {
@@ -626,7 +666,7 @@
    "flags": {},
    "hero": "life_stealer",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "life_stealer_empty_4": {
@@ -634,7 +674,7 @@
    "flags": {},
    "hero": "life_stealer",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "lone_druid_entangling_claws": {
@@ -651,7 +691,7 @@
    "flags": {},
    "hero": "luna",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Lunar Blessing",
    "patch_notes": "patchnotes_english.txt: \"DOTA_Patch_7_20_luna_talent\"\t\t\"Level 15 Talent changed from +24 Lunar Blessing Damage to +14 Lunar Blessing Attributes\""
@@ -661,19 +701,10 @@
    "flags": {},
    "hero": "lycan",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Ferocious Bite",
    "patch_notes": null
-  },
-  "lycan_summon_wolves_hightail": {
-   "evidence": "the wolves' ability (Liquipedia: Lycan, Lycan Wolf Hightail)",
-   "first": "7.37",
-   "flags": {},
-   "hero": "lycan",
-   "kind": "code",
-   "last": "7.41f",
-   "name": "Hightail"
   },
   "magnataur_greater_shockwave": {
    "first": "7.28",
@@ -682,7 +713,7 @@
    },
    "hero": "magnataur",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Rolling Shockwave",
    "patch_notes": null
@@ -694,7 +725,7 @@
    },
    "hero": "mars",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Immovable",
    "patch_notes": null
@@ -708,14 +739,6 @@
    "last": "7.41f",
    "name": "Fling"
   },
-  "meepo_fling_release": {
-   "first": "7.41",
-   "flags": {},
-   "hero": "meepo",
-   "kind": "helper",
-   "last": "7.41f",
-   "name": "Fling Release"
-  },
   "mirana_nightveil": {
    "first": "7.41",
    "flags": {
@@ -723,7 +746,7 @@
    },
    "hero": "mirana",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "morphling_hybrid": {
@@ -732,7 +755,7 @@
    "flags": {},
    "hero": "morphling",
    "kind": "code",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Hybrid"
   },
   "morphling_syntropy": {
@@ -740,7 +763,7 @@
    "flags": {},
    "hero": "morphling",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Syntropy",
    "patch_notes": null
@@ -750,7 +773,7 @@
    "flags": {},
    "hero": "muerta",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "muerta_grave_visitation": {
@@ -760,7 +783,7 @@
    },
    "hero": "muerta",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "naga_siren_crit": {
@@ -770,7 +793,7 @@
    },
    "hero": "naga_siren",
    "kind": "old",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": "Naga Siren.txt.gz: ** Naga Siren's old ability, {{A|Naga Siren|Critical Strike}}, was identical to the Blademaster's {{wc3|Blademaster|Critical Strike}}.",
    "name": "Critical Strike",
    "patch_notes": null
@@ -780,7 +803,7 @@
    "flags": {},
    "hero": "naga_siren",
    "kind": "draft",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "naga_siren_slithereen_cutlass": {
@@ -790,7 +813,7 @@
    },
    "hero": "naga_siren",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Slithereen Cutlass",
    "patch_notes": null
@@ -800,7 +823,7 @@
    "flags": {},
    "hero": "necrolyte",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "obsidian_destroyer_mind_over_matter": {
@@ -816,7 +839,7 @@
    "flags": {},
    "hero": "ogre_magi",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "omniknight_angelic_flight": {
@@ -826,7 +849,7 @@
    },
    "hero": "omniknight",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Angelic Flight",
    "patch_notes": null
@@ -836,7 +859,7 @@
    "flags": {},
    "hero": "omniknight",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Divine Sanction",
    "patch_notes": null
@@ -846,7 +869,7 @@
    "flags": {},
    "hero": "primal_beast",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "primal_beast_innate_status_resistance_per_time": {
@@ -854,7 +877,7 @@
    "flags": {},
    "hero": "primal_beast",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "shadow_shaman_innate_piglet_pole": {
@@ -862,7 +885,7 @@
    "flags": {},
    "hero": "shadow_shaman",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "shadow_shaman_innate_snake_jar": {
@@ -880,7 +903,7 @@
    },
    "hero": "shadow_shaman",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Serpentine",
    "patch_notes": null
@@ -892,7 +915,7 @@
    },
    "hero": "slardar",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "sniper_take_aim_stop": {
@@ -900,7 +923,7 @@
    "flags": {},
    "hero": "sniper",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Stop Take Aim"
   },
   "spirit_breaker_knockback_amp": {
@@ -908,7 +931,7 @@
    "flags": {},
    "hero": "spirit_breaker",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "techies_snare_trap": {
@@ -918,7 +941,7 @@
    },
    "hero": "techies",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Snare Trap",
    "patch_notes": null
@@ -930,7 +953,7 @@
    },
    "hero": "templar_assassin",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Hidden Gates",
    "patch_notes": null
@@ -940,7 +963,7 @@
    "flags": {},
    "hero": "templar_assassin",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "End Meditation"
   },
   "tinker_innate_keen_teleport_gold_on_death": {
@@ -948,7 +971,7 @@
    "flags": {},
    "hero": "tinker",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "tinker_innate_keen_teleport_xp_on_death": {
@@ -956,7 +979,7 @@
    "flags": {},
    "hero": "tinker",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "tinker_shrink_ray": {
@@ -967,7 +990,7 @@
    },
    "hero": "tinker",
    "kind": "code",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Shrink Ray"
   },
   "tiny_rocksteady": {
@@ -977,7 +1000,7 @@
    },
    "hero": "tiny",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Rocksteady",
    "patch_notes": null
@@ -990,7 +1013,7 @@
    },
    "hero": "treant",
    "kind": "code",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Super Bloom"
   },
   "troll_warlord_innate_masterful": {
@@ -998,7 +1021,7 @@
    "flags": {},
    "hero": "troll_warlord",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "troll_warlord_innate_unflinching": {
@@ -1016,7 +1039,7 @@
    },
    "hero": "troll_warlord",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "tusk_ice_shards_stop": {
@@ -1024,7 +1047,7 @@
    "flags": {},
    "hero": "tusk",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Ice Shards Stop"
   },
   "undying_tombstone_unit_grab": {
@@ -1033,7 +1056,7 @@
    "flags": {},
    "hero": "undying",
    "kind": "code",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": "Grab Ally"
   },
   "undying_tombstone_zombie_aura": {
@@ -1041,7 +1064,7 @@
    "flags": {},
    "hero": "undying",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   },
   "undying_zombie_master": {
@@ -1057,7 +1080,7 @@
    "flags": {},
    "hero": "venomancer",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Venomancer Scepter",
    "patch_notes": null
@@ -1085,7 +1108,7 @@
    },
    "hero": "winter_wyvern",
    "kind": "never",
-   "last": "7.41f",
+   "last": "7.42a",
    "liquipedia": null,
    "name": "Eldwurm Studies",
    "patch_notes": null
@@ -1095,7 +1118,7 @@
    "flags": {},
    "hero": "witch_doctor",
    "kind": "helper",
-   "last": "7.41f",
+   "last": "7.42a",
    "name": null
   }
  },
