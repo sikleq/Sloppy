@@ -237,7 +237,8 @@ def _dmg_qhint(text: str, tip: str) -> str:
 # files of this patch. tests/test_roster_guards.py compares the KV blocks of
 # every neutral-creep ability between this patch and the latest one and fails
 # with the changed keys — re-check those cells, then set this to the latest.
-ABIL_MANUAL_CHECKED = "7.42a"   # 7.42a: only Radigull's fuse_duration changed, no hand-written cell reads it
+ABIL_MANUAL_CHECKED = "7.42a"   # 7.42a: Radigull's fuse_duration (no hand-written cell reads it); build 6997: Slam
+                                # 3 s heroes / 4 s creeps -> 2 s all, its hand-written "3 or 4" cell removed
 
 ABIL_MANUAL = {
     'enraged_wildkin_tornado': {
@@ -502,9 +503,6 @@ ABIL_MANUAL = {
     'granite_golem_hp_aura': {
         'effect': '+16/17/18/19% max HP increase'},
     'big_thunder_lizard_slam': {
-        'duration': _val_qhint(
-            '3 or 4',
-            'On heroes 3 (7.42). Lasts longer on creeps (4)'),
         'as_effect': '-50%',
         'effect': 'AoE damage', 'effect2': 'AoE slow'},
     'big_thunder_lizard_frenzy': {
