@@ -37,7 +37,8 @@ def test_item_picker_has_two_categories_per_row_like_item_changes():
 def test_pickers_fit_a_phone():
     """2026-12-01 check: on a 375px phone the hero picker stuck out 8px (card 100vw - 20px inside the overlay's 28px
     padding) and the shop kept both panels side by side (26px item tiles)."""
-    card = CSS[CSS.index(".hl-picker-card {"):]
+    stats_css = (ROOT / "src" / "css" / "hero-lab-stats.css").read_text(encoding="utf-8")   # not glob order: CI's differs
+    card = stats_css[stats_css.index("\n.hl-picker-card {"):]
     assert "max-width: 100%" in card[:card.index("}")]
     assert re.search(r"\.hl-overlay\.is-open\s*\{\s*padding:\s*10px", CSS)
     assert not re.search(r"^\.ec-shop\[data-panels=\"2\"\]\s*\{\s*grid-template-columns:\s*1fr 1fr", CSS, re.M)
