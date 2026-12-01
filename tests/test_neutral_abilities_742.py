@@ -40,3 +40,12 @@ def test_every_neutral_ability_of_the_patch_says_what_it_does():
         assert abil_props(slug, cur)["effect"], slug
         assert "effect" not in ABIL_MANUAL.get(slug, {}), slug          # from the files, not typed by hand
     assert abil_props("mud_golem_hurl_big_boulder", cur)["duration"] == "2"     # the stun, not av_duration 1.0
+
+
+def test_thunderhide_slam_is_2s_for_all_in_742a():
+    """7.42a notes: Slam 4 s (3 s for heroes) -> 2 s. The neutral's files got it only in build 6997 (the store's 7.42a
+    is that build since 2026-11-29); the hand-written "3 or 4" cell hid it (owner 2026-11-29)."""
+    cur = json.loads((ROOT / "data" / "stats" / "7.42a" / "npc_abilities.json").read_text(encoding="utf-8"))
+    assert cur["big_thunder_lizard_slam"].get("av_duration") == "2.0"
+    assert "duration" not in ABIL_MANUAL.get("big_thunder_lizard_slam", {})
+    assert abil_props("big_thunder_lizard_slam", cur)["duration"] == "2"
