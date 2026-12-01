@@ -292,6 +292,10 @@ For `HP/sec` and `MP/sec` columns in both `heroes_stats.html` and `units_stats.h
 - If an innate changes in a later patch (numbers changed, formula changed, reworked, or removed), Hero Stats must respect the patch-gated version of that innate for the selected patch history / latest snapshot logic. Do not assume innate formulas are timeless.
 - The main `Damage` column in Hero Stats shows average damage only. `Dmg min` / `Dmg max` belong to `Expanded` as separate columns.
 - If a hero has a stat-affecting innate that is actually modeled in Hero Stats, show the mini innate icon next to the hero name. The icon must disappear when the `Innates` toggle is off, and stay on the same line as the hero name.
+- An innate that changes the hero's damage but has no column (Clockwerk Armor Power: outgoing damage +X% per armor,
+  target `dmgAmp`, formula `armor_pct`) still gets the icon in Hero Stats and the innate chip in Hero Lab; Hero Lab
+  counts it in Dummy DPS and shows an "Outgoing Damage" row (owner 2026-12-01: «в hero lab не вижу innate у
+  clockwerk», chose «значок и урон в DPS»). Chainmails Clockwerk ate are not modelled.
 
 ## Sticky divider overlays
 

@@ -31,7 +31,7 @@
     ['hp', 'HP'], ['mp', 'MP'], ['hpr', 'HP/sec'], ['mpr', 'MP/sec'],
     ['str', 'Strength'], ['agi', 'Agility'], ['int', 'Intelligence'],
     ['armor', 'Armor'], ['armorPct', 'Armor %'], ['mr', 'Mag. resist'],
-    ['statusRes', 'Status resist'], ['slowRes', 'Slow resist'], ['spellAmp', 'Spell amp'],
+    ['statusRes', 'Status resist'], ['slowRes', 'Slow resist'], ['spellAmp', 'Spell amp'], ['dmgAmp', 'Outgoing dmg'],
     ['evasion', 'Evasion'], ['dmg', 'Damage'], ['aspd', 'Attack speed'], ['tHit', 'Attack Interval'],
     ['lifesteal', 'Lifesteal'], ['spellLifesteal', 'Spell Lifesteal'],
     ['ms', 'Movespeed'], ['range', 'Attack range'],
@@ -42,7 +42,7 @@
   ];
   // Percent stats that most heroes have at 0%: a row is hidden when both
   // compared heroes sit at 0. Armor, both resists and regens always show.
-  const HIDE_WHEN_BOTH_ZERO = new Set(['statusRes', 'slowRes', 'spellAmp', 'evasion', 'lifesteal', 'spellLifesteal', 'healthRestoration', 'cooldownReduction', 'itemCdr']);
+  const HIDE_WHEN_BOTH_ZERO = new Set(['statusRes', 'slowRes', 'spellAmp', 'dmgAmp','evasion', 'lifesteal', 'spellLifesteal', 'healthRestoration', 'cooldownReduction', 'itemCdr']);
   function heroLabStatIsZero(key, ...sets) {
     return sets.every(v => !v || Math.abs(Number(v[key]) || 0) < 0.0001);
   }
@@ -116,7 +116,7 @@
     if (key === 'hpr' || key === 'mpr' || key === 'tHit') return Number(v || 0).toFixed(2);
     if (key === 'dps') return Number(v || 0).toFixed(1);
     if (key === 'armor') return fmt(v, 1);
-    if (key === 'mr' || key === 'evasion' || key === 'armorPct' || key === 'statusRes' || key === 'slowRes' || key === 'spellAmp' || key === 'lifesteal' || key === 'spellLifesteal' || key === 'itemCdr') return fmt(v, 1) + '%';
+    if (key === 'mr' || key === 'evasion' || key === 'armorPct' || key === 'statusRes' || key === 'slowRes' || key === 'spellAmp' || key === 'dmgAmp' || key === 'lifesteal' || key === 'spellLifesteal' || key === 'itemCdr') return fmt(v, 1) + '%';
     return fmt(v);
   };
   const fmtDiffMetric = (key, v) => {
@@ -127,7 +127,7 @@
     if (key === 'tHit') return sign + abs.toFixed(2) + 's';
     if (key === 'dps') return sign + abs.toFixed(1);
     if (key === 'armor') return sign + fmt(abs, 1);
-    if (key === 'mr' || key === 'evasion' || key === 'armorPct' || key === 'statusRes' || key === 'slowRes' || key === 'spellAmp' || key === 'lifesteal' || key === 'spellLifesteal' || key === 'itemCdr') return sign + fmt(abs, 1) + '%';
+    if (key === 'mr' || key === 'evasion' || key === 'armorPct' || key === 'statusRes' || key === 'slowRes' || key === 'spellAmp' || key === 'dmgAmp' || key === 'lifesteal' || key === 'spellLifesteal' || key === 'itemCdr') return sign + fmt(abs, 1) + '%';
     return sign + fmt(abs);
   };
   const armorFactor = a => (0.06 * a) / (1 + 0.06 * Math.abs(a));
@@ -805,9 +805,12 @@
     const itemCdr = innateItemCdr > 0
       ? Math.min(Math.round((1 - (1 - innateItemCdr / 100) * (1 - itemsCdr / 100)) * 1000) / 10, 99.9)
       : 0;
-    const dps = tHit > 0 ? dmg / tHit : 0;
+    // Clockwerk's Armor Power (rules: dmgAmp / armor_pct): every damage he deals +armor * factor %
+    const armorPower = includeInnates ? innateEntry(s.slug, 'dmgAmp', 'armor_pct') : null;
+    const dmgAmp = armorPower ? armor * armorPower.factor : 0;
+    const dps = tHit > 0 ? dmg / tHit * (1 + dmgAmp / 100) : 0;
     const healthRestoration = itemsTotal.healthRestoration;
-    return { hp, mp, hpr, mpr, str, agi, int, armor, armorPct, mr, evasion, statusRes, slowRes, spellAmp, dmg, dmin, dmax, whiteDmin, whiteDmax, aspd, tHit, ms, range, proj, dvision, nvision, ehpPhys, ehpMag, lifesteal, spellLifesteal, castRange, cooldownReduction, itemCdr, healthRestoration, dps, cost: itemsTotal.cost };
+    return { hp, mp, hpr, mpr, str, agi, int, armor, armorPct, mr, evasion, statusRes, slowRes, spellAmp, dmgAmp, dmg, dmin, dmax, whiteDmin, whiteDmax, aspd, tHit, ms, range, proj, dvision, nvision, ehpPhys, ehpMag, lifesteal, spellLifesteal, castRange, cooldownReduction, itemCdr, healthRestoration, dps, cost: itemsTotal.cost };
   }
 
   function renderHeroHud(panel, st, vals) {
@@ -968,6 +971,7 @@
     const msBonus = bonusInt(vals.ms - base.ms);
     const mprBonus = bonusDec2(vals.mpr - base.mpr);
     const spellAmpBonus = bonusPct1(vals.spellAmp - base.spellAmp);
+    const dmgAmpBonus = bonusPct1(vals.dmgAmp - base.dmgAmp);
 
     const lifestealBonus = bonusPct1(vals.lifesteal - base.lifesteal);
     const spellLifestealBonus = bonusPct1(vals.spellLifesteal - base.spellLifesteal);
@@ -980,6 +984,7 @@
       statRow('Cast Range', mergeDisplay(base.castRange || 0, vals.castRange || 0, (vals.castRange || 0) - (base.castRange || 0), fmt), mergePositive && ((vals.castRange || 0) - (base.castRange || 0)) > 0 ? '' : bonusInt(vals.castRange - base.castRange)),
       statRow('Move Speed', mergeDisplay(base.ms, vals.ms, vals.ms - base.ms, fmt), mergePositive && (vals.ms - base.ms) > 0 ? '' : msBonus),
       statRow('Spell Amp', mergeDisplay(base.spellAmp, vals.spellAmp, vals.spellAmp - base.spellAmp, fmtPct), mergePositive && (vals.spellAmp - base.spellAmp) > 0 ? '' : spellAmpBonus, 'spellAmp'),
+      statRow('Outgoing Damage', mergeDisplay(base.dmgAmp, vals.dmgAmp, vals.dmgAmp - base.dmgAmp, fmtPct), mergePositive && (vals.dmgAmp - base.dmgAmp) > 0 ? '' : dmgAmpBonus, 'dmgAmp'),
       statRow('Lifesteal', mergeDisplay(base.lifesteal, vals.lifesteal, vals.lifesteal - base.lifesteal, fmtPct), mergePositive && (vals.lifesteal - base.lifesteal) > 0 ? '' : lifestealBonus, 'lifesteal'),
       statRow('Spell Lifesteal', mergeDisplay(base.spellLifesteal, vals.spellLifesteal, vals.spellLifesteal - base.spellLifesteal, fmtPct), mergePositive && (vals.spellLifesteal - base.spellLifesteal) > 0 ? '' : spellLifestealBonus, 'spellLifesteal'),
       statRow('Mana Regen', mergeDisplay(base.mpr, vals.mpr, vals.mpr - base.mpr, v => Number(v || 0).toFixed(2)), mergePositive && (vals.mpr - base.mpr) > 0 ? '' : mprBonus),
