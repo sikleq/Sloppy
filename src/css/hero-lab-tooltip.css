@@ -193,6 +193,7 @@
   .hl-inventory {
     justify-content: start;
   }
+  .hl-overlay.is-open { padding: 10px; }   /* the card is 100vw - 20px: the overlay's 28px padding pushed it off screen */
   .hl-picker-card {
     width: min(100vw - 20px, 1180px);
     max-height: calc(100vh - 20px);
@@ -223,10 +224,6 @@
   .hl-inv-slot {
     width: 100%;
   }
-  .hl-hero-grid {
-    grid-template-columns: repeat(auto-fill, minmax(48px, 48px));
-  }
-  .hl-hero-tile,
   .hl-item-tile {
     width: 48px;
     height: 36px;

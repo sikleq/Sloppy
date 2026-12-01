@@ -1112,21 +1112,18 @@
         <div class="hl-picker-searchbar">
           <input type="text" class="hl-picker-search" data-hero-search placeholder="Search hero..." aria-label="Search hero" autocomplete="off">
         </div>
-        <div class="hl-hero-grid-wrap">
+        <div class="hl-hero-grid-wrap"><div class="ec-hgrid">
           ${['str', 'agi', 'int', 'uni'].map(key => `
-            <section class="hl-hero-group hl-hero-group-${key}">
-              <header>
-                ${iconHtml(ATTR_META[key].icon, ATTR_META[key].label, 'hl-hero-group-icon')}
-                <span>${ATTR_META[key].label}</span>
-              </header>
-              <div class="hl-hero-grid">
+            <section class="ec-hcol ec-hcol-${ATTR_META[key].label.toLowerCase()} hl-hero-group">
+              <h3 class="ec-group-title"><img class="ec-group-icon" src="${ATTR_META[key].icon}" alt="">${ATTR_META[key].label}</h3>
+              <div class="ec-hcards">
                 ${heroGroups[key].map(hero => `
-                  <button type="button" class="hl-hero-tile${hero.id === selectedId ? ' is-selected' : ''}" data-hero-id="${hero.id}" aria-label="${hero.name}">
+                  <button type="button" class="ec-card ec-card-hero hl-hero-tile${hero.id === selectedId ? ' is-selected' : ''}" data-hero-id="${hero.id}" aria-label="${hero.name}">
                     <img src="${hero.icon}" alt="${hero.name}" loading="lazy">
                   </button>`).join('')}
               </div>
             </section>`).join('')}
-        </div>
+        </div></div>
       </div>
     `;
   }
