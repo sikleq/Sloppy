@@ -62,6 +62,8 @@
 - Новые стили не писать с нуля: брать классы Hero Stats / `.mr-table`. Шапку и ячейку имени новой таблицы строить
   общей деталью `builders/mr_table.py` (`th`, `group_th`, `thead`, `name_cell`, `icon`) — на ней Hero Stats, Mana Items (`grid=True`), Item Potency,
   Dormant Curio, AoE Increase.
+- Окна выбора героя и предмета в Hero Lab — сетки Hero Changes / Item Changes (те же классы `.ec-hgrid`,
+  `.ec-card-hero`, `ecShopMarkup` по 2 категории в ряд), своих стилей сетки нет (владелец 2026-12-01).
 
 ## Карта правил агента (`docs/agent-rules/`)
 

@@ -101,13 +101,14 @@ KNOWN_FORMULAS = {
     "flat_per_level_interval",
     "hp_threshold",
     "regen_amp_pct",
+    "armor_pct",
 }
 
 EXPECTED_HEROES = {
     "axe", "beastmaster", "centaur", "dark_seer", "dark_willow", "death_prophet",
     "dragon_knight", "elder_titan", "drow_ranger", "keeper_of_the_light", "life_stealer",
     "luna", "magnataur", "medusa", "morphling", "naga_siren", "ogre_magi", "primal_beast",
-    "razor", "rubick", "skeleton_king", "sven", "techies", "tidehunter", "tinker", "tiny",
+    "rattletrap", "razor", "rubick", "skeleton_king", "sven", "techies", "tidehunter", "tinker", "tiny",
     "ursa", "void_spirit",
 }
 
@@ -651,7 +652,7 @@ class TestHeroStatsBuilder:
         assert derived == {
             "axe", "beastmaster", "centaur", "dark_seer", "dark_willow",
             "death_prophet", "dragon_knight", "drow_ranger", "keeper_of_the_light",
-            "life_stealer", "luna", "medusa", "morphling", "ogre_magi", "razor",
+            "life_stealer", "luna", "medusa", "morphling", "ogre_magi", "rattletrap", "razor",
             "rubick", "sven", "techies", "tidehunter", "ursa", "void_spirit",
         }
 

@@ -576,15 +576,17 @@ _HS_INNATE_TARGETS = frozenset({
     "str", "agi", "int", "hp", "mp", "hpr", "mpr", "armor", "mr", "dmg",
     "aspd", "ms", "range", "nvision", "ehp",
 })
+_HS_MARKER_ONLY_TARGETS = frozenset({"dmgAmp"})   # no column, the innate marker only
 
 
 def _has_stat_innate(slug: str, version: str) -> bool:
     """True when the hero's innate (per hero_stat_innates.json) changes at
     least one Hero Stats column at *version*. bonus_ms_factor (Elder Titan
     Momentum) is skipped: it reads move speed above base, which the item-less
-    Hero Stats table never has, so it is always 0 there."""
+    Hero Stats table never has, so it is always 0 there. An outgoing-damage innate (dmgAmp: Clockwerk's
+    Armor Power) has no column but still shows the marker (owner 2026-12-01)."""
     for eff in _INNATE_RULES.get(slug, {}).get("effects", []):
-        if eff.get("target") not in _HS_INNATE_TARGETS:
+        if eff.get("target") not in _HS_INNATE_TARGETS | _HS_MARKER_ONLY_TARGETS:
             continue
         if eff.get("formula") == "bonus_ms_factor":
             continue

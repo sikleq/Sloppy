@@ -943,6 +943,8 @@ def _innate_summary(rule: dict, version: str) -> str:
             per = _display_value(active.get("per_threshold", 0))
             thr = _display_value(active.get("threshold", 0))
             parts.append(f"+{base}{unit} {target.lower()} and +{per}{unit} per {thr} max HP")
+        elif formula == "armor_pct":
+            parts.append(f"+{_display_value(active.get('factor', 0))}% outgoing damage per point of Armor")
         elif formula == "regen_amp_pct":
             parts.append(f"+{_display_value(active.get('factor', 0))}% {target} amplification")
         elif formula == "self_attr_pct_per_level":

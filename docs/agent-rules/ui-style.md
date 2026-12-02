@@ -27,6 +27,13 @@
 Terrain, Structures (владелец 2026-11-16; `MATERIALS_GROUPS` / `NAV_TABS` в `patch/site_common.py`, тест
 `tests/test_materials_nav.py`).
 
+Окна выбора в Hero Lab — это сетки страниц Changes (владелец 2026-12-01: «сделай сетку выбора героев в hero_lab как
+в hero_changes по дизайну, с предметами то же самое из item_changes»): герои — та же разметка `.ec-hgrid` /
+`.ec-hcol` / `.ec-group-title` / `.ec-card-hero` (`heroPickerMarkup` в `hero-lab.js`), предметы — `ecShopMarkup`
+по 2 категории в ряд и ширина окна, при которой плитки как на Item Changes. Классы `.hl-hero-tile` /
+`.hl-item-tile` остаются только для поиска и клавиш. Своих стилей сетки окнам не писать; тест
+`tests/test_hero_lab_pickers.py`.
+
 В таблице Min / Max под колонками Hero Changes герой — только портрет, без имени (2026-11-16). Колонки Unit Changes
 растянуты на всю ширину (`ec-ugrid-fill`, auto-fit); Structures оставлен на auto-fill, иначе три колонки раздувают
 карточки.
@@ -285,6 +292,10 @@ For `HP/sec` and `MP/sec` columns in both `heroes_stats.html` and `units_stats.h
 - If an innate changes in a later patch (numbers changed, formula changed, reworked, or removed), Hero Stats must respect the patch-gated version of that innate for the selected patch history / latest snapshot logic. Do not assume innate formulas are timeless.
 - The main `Damage` column in Hero Stats shows average damage only. `Dmg min` / `Dmg max` belong to `Expanded` as separate columns.
 - If a hero has a stat-affecting innate that is actually modeled in Hero Stats, show the mini innate icon next to the hero name. The icon must disappear when the `Innates` toggle is off, and stay on the same line as the hero name.
+- An innate that changes the hero's damage but has no column (Clockwerk Armor Power: outgoing damage +X% per armor,
+  target `dmgAmp`, formula `armor_pct`) still gets the icon in Hero Stats and the innate chip in Hero Lab; Hero Lab
+  counts it in Dummy DPS and shows an "Outgoing Damage" row (owner 2026-12-01: «в hero lab не вижу innate у
+  clockwerk», chose «значок и урон в DPS»). Chainmails Clockwerk ate are not modelled.
 
 ## Sticky divider overlays
 
