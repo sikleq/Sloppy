@@ -514,14 +514,14 @@ def test_an_innate_with_nothing_to_cast_is_passive():
 
 
 def test_removed_innate_without_an_icon_gets_the_fallback_directly():
-    """14 removed innates (Aggrandize, Gift Bearer, Sight Seer…) had a 404 src that onerror swapped later."""
+    """14 removed innates (Brain Drain, Gift Bearer, Sight Seer…) had a 404 src that onerror swapped later."""
     from patch.elements import INNATE_ICON_URL
     from patch.cards_ability_change import ability_change
     from patch.images import _LOCAL_ABIL_ICONS
-    assert "dark_seer_aggrandize" not in _LOCAL_ABIL_ICONS
-    html = ability_change(old=dict(name="Aggrandize", slug="dark_seer_aggrandize", innate=True, desc=["Passive."]),
+    assert "silencer_brain_drain" not in _LOCAL_ABIL_ICONS
+    html = ability_change(old=dict(name="Brain Drain", slug="silencer_brain_drain", innate=True, desc=["Passive."]),
                           new=dict(name="Normal Punch", slug="dark_seer_normal_punch", innate=True, desc=["Passive."]))
-    assert "dark_seer_aggrandize.png" not in html
+    assert "silencer_brain_drain.png" not in html
     assert INNATE_ICON_URL in html
 
 

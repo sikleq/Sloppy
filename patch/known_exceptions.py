@@ -158,8 +158,6 @@ KNOWN_INNATE_NO_CDN_ICON = {
     "queenofpain_succubus",       # Succubus innate
     "terrorblade_dark_unity",     # Dark Unity innate
     "wisp_essence_conduction",    # Io innate — no CDN art
-    "ursa_maul",                  # Maul innate — Valve CDN 404 (checked 7.41f)
-    "dark_seer_aggrandize",         # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "dawnbreaker_break_of_dawn",    # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "earthshaker_slugger",          # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "ember_spirit_immolation",      # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial

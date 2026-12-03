@@ -1,4 +1,4 @@
-"""fetch_icons.py never fetches back an icon the owner took out (7.42: it brought back 9, axe_one_man_army among them)."""
+"""fetch_icons.py never fetches back an icon the owner took out (7.42: it brought back 9)."""
 import json
 import os
 import types
@@ -23,9 +23,18 @@ def _skip_set():
 
 def test_removed_icons_are_skipped():
     skip = _skip_set()
-    assert "axe_one_man_army" in skip          # data/rules/icons_removed.json (taken out in the 7.41 rework, unofficial)
-    assert "dark_seer_aggrandize" in skip      # KNOWN_INNATE_NO_CDN_ICON
+    assert "juggernaut_bladeform" in skip      # data/rules/icons_removed.json
+    assert "silencer_brain_drain" in skip      # KNOWN_INNATE_NO_CDN_ICON
     assert "chaos_knight_armageddon" not in skip
+
+
+def test_innates_the_game_draws_with_their_own_picture_since_build_7001():
+    """2026-12-02: DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI and a picture in the client VPK (owner 2026-12-03: add them)."""
+    skip = _skip_set()
+    for slug in ("ursa_maul", "dark_seer_aggrandize", "axe_one_man_army", "largo_encore"):
+        assert slug not in skip, slug
+        with open(os.path.join(ROOT, "icons", "abilities", f"{slug}.png"), "rb") as f:
+            assert f.read(8) == b"\x89PNG\r\n\x1a\n", slug
 
 
 def test_the_skip_is_applied_to_the_fetch_list():
