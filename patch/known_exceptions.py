@@ -158,6 +158,8 @@ KNOWN_INNATE_NO_CDN_ICON = {
     "queenofpain_succubus",       # Succubus innate
     "terrorblade_dark_unity",     # Dark Unity innate
     "wisp_essence_conduction",    # Io innate — no CDN art
+    "skeleton_king_vampiric_spirit",  # Bone Guard's picture on the CDN, never in the client under this name; out by the owner 2026-12-03
+    "vengefulspirit_retribution",  # a Vengeance Aura alt on the CDN, never in the client under this name; out by the owner 2026-12-03
     "dawnbreaker_break_of_dawn",    # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "earthshaker_slugger",          # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "ember_spirit_immolation",      # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial

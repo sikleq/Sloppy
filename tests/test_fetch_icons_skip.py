@@ -25,6 +25,7 @@ def test_removed_icons_are_skipped():
     skip = _skip_set()
     assert "juggernaut_bladeform" in skip      # data/rules/icons_removed.json
     assert "silencer_brain_drain" in skip      # KNOWN_INNATE_NO_CDN_ICON
+    assert {"skeleton_king_vampiric_spirit", "vengefulspirit_retribution"} <= skip   # on the CDN, not the game's
     assert "chaos_knight_armageddon" not in skip
 
 

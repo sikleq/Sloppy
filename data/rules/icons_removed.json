@@ -1,5 +1,5 @@
 {
- "_about": "Ability icons the owner took out on purpose (unofficial art, no CDN / VPK picture): scripts/fetch/fetch_icons.py never fetches them back (7.42: it brought back 9). Listed from the icons git history deleted (2026-11-18); a file, because CI checks out without history.",
+ "_about": "Ability icons the owner took out on purpose (unofficial art, no CDN / VPK picture, or another ability's art the client never shows for it): scripts/fetch/fetch_icons.py never fetches them back (7.42: it brought back 9). Listed from the icons git history deleted (2026-11-18); a file, because CI checks out without history.",
  "icons": [
   "abyssal_underlord_raid_boss",
   "antimage_persectur",
@@ -37,11 +37,13 @@
   "queenofpain_succubus",
   "rattletrap_armor_power",
   "silencer_brain_drain",
+  "skeleton_king_vampiric_spirit",
   "slardar_seaborn_sentinel",
   "slark_barracuda",
   "snapfire_buckshot",
   "storm_spirit_galvanized",
   "terrorblade_dark_unity",
+  "vengefulspirit_retribution",
   "venomancer_septic_shock",
   "viper_predator",
   "weaver_threads_of_fate",
