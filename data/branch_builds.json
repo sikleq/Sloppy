@@ -7,15 +7,15 @@
  "checks": {
   "247040": {
    "version": 7531,
-   "checked": "2026-12-01T21:57:28Z"
+   "checked": "2026-12-03T03:06:56Z"
   },
   "2305270": {
-   "version": 3386,
-   "checked": "2026-12-01T21:57:28Z"
+   "version": 3391,
+   "checked": "2026-12-03T03:06:56Z"
   },
   "570": {
-   "version": 6999,
-   "checked": "2026-12-01T21:57:28Z"
+   "version": 7003,
+   "checked": "2026-12-03T03:06:56Z"
   }
  },
  "builds": [
@@ -2637,6 +2637,10 @@
   {"branch": "staging", "from": 3370, "version": 3384, "time": "2026-12-01T11:54:22Z", "after": "2026-11-30T23:13:35Z", "source": "valve-api", "timed": false},
   {"branch": "staging", "from": 3384, "version": 3385, "time": "2026-12-01T18:06:11Z", "source": "muk-as/DOTA2_WEB", "timed": true},
   {"branch": "staging", "from": 3385, "version": 3386, "time": "2026-12-01T20:26:30Z", "source": "muk-as/DOTA2_WEB", "timed": true},
-  {"branch": "staging", "from": 3384, "version": 3386, "time": "2026-12-01T21:57:28Z", "after": "2026-12-01T11:54:22Z", "source": "valve-api", "timed": false}
+  {"branch": "staging", "from": 3384, "version": 3386, "time": "2026-12-01T21:57:28Z", "after": "2026-12-01T11:54:22Z", "source": "valve-api", "timed": false},
+  {"branch": "staging", "from": 3386, "version": 3391, "time": "2026-12-02T23:17:25Z", "source": "muk-as/DOTA2_WEB", "timed": true},
+  {"branch": "public", "from": 6999, "version": 7001, "time": "2026-12-03T00:25:26Z", "source": "muk-as/DOTA2_WEB", "timed": true},
+  {"branch": "public", "from": 7001, "version": 7003, "time": "2026-12-03T01:54:32Z", "source": "muk-as/DOTA2_WEB", "timed": true},
+  {"branch": "public", "from": 6999, "version": 7003, "time": "2026-12-03T03:06:56Z", "after": "2026-12-02T10:10:28Z", "source": "valve-api", "timed": false}
  ]
 }
