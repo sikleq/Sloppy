@@ -1426,7 +1426,7 @@ def build():
             ],
         ),
         new=dict(
-            name="One Man Army",        innate=True,
+            name="One Man Army", slug="axe_one_man_army", innate=True,
             desc=[
                 "Passive.",
                 "Increases Axe's Strength by 50% of his armor, as long as there are no allied heroes within a 700 unit radius of him.",
@@ -3194,7 +3194,7 @@ def build():
             ],
         ),
         new=dict(
-            name="Slow Burn",
+            name="Slow Burn", slug="lina_slow_burn",
             innate=True,
             desc=[
                 "Passive.",
@@ -4672,7 +4672,7 @@ def build():
             ],
         ),
         new=dict(
-            name="Boomstick",
+            name="Boomstick", slug="snapfire_boomstick",
             innate=True,
             desc=[
                 "Passive.",
