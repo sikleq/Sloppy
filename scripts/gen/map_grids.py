@@ -16,7 +16,9 @@ before 7.33 260 x 260 from (-8320, -8320), since 7.33 320 x 328 from (-10240, -1
 maps/<sha1>.vpk, ents/<sha8>.json.gz). gzip without a name or time, so a re-run that finds the same cells writes the
 same bytes.
 
-    python scripts/gen/map_grids.py [--store ~/Oldgrowth/store] [--og ~/Oldgrowth] [patch ...]
+Before anything is written the levels are checked against the game's own (height_check.py).
+
+    python scripts/gen/map_grids.py [--store ~/Oldgrowth/store] [--og ~/Oldgrowth] [--accept-gaps] [patch ...]
 """
 import argparse
 import gzip
@@ -28,6 +30,9 @@ import sys
 import tempfile
 
 import numpy as np
+
+import height_check
+import heightmap
 
 EDGE = 64.0
 STEP, NODATA = 128.0, 255
@@ -189,15 +194,31 @@ def _write_gz(path, data):
     os.replace(path + ".part", path)
 
 
-def publish(store, og, ver, info):
+def check_levels(ver, elev, cells, grid, z_river, vhcg, ents, accept_gaps=False):
+    """Stop unless the walkable cells' levels are the game's, known gaps aside (accept_gaps lists this map's as known)."""
+    height_check.require_borders(height_check.game_borders(), BORDER, STEP, ents)
+    walkable = (np.frombuffer(cells, np.uint8).reshape(elev.shape) & 1) == 1
+    found = height_check.gaps(elev, walkable, grid, z_river, vhcg, BORDER, STEP)
+    if accept_gaps:
+        height_check.save_known(height_check.with_map(height_check.load_known(), ver, found))
+    else:
+        height_check.require_known(ver, found, height_check.load_known())
+    return len(found)
+
+
+def publish(store, og, ver, info, accept_gaps=False):
     sha = info["map_sha1"]
     vpk = os.path.join(store, "maps", f"{sha}.vpk")
     vdir = os.path.join(og, "versions", ver)
     with tempfile.TemporaryDirectory() as tmp:
         cells, grid = gridnav(vpk, tmp)
         elev, z_river = levels(rasterize_max_z(*physics_mesh(vpk, tmp), grid))
+        heightmap.extract(vpk, os.path.join(tmp, "dota.vhcg"))
+        vhcg = heightmap.load(os.path.join(tmp, "dota.vhcg"))
     with gzip.open(os.path.join(store, "ents", f"{sha[:8]}.json.gz"), "rt", encoding="utf-8") as f:
-        fow = fow_grid(json.load(f), grid)
+        ents = json.load(f)
+    fow = fow_grid(ents, grid)
+    known = check_levels(ver, elev, cells, grid, z_river, vhcg, ents, accept_gaps)
     _write_gz(os.path.join(vdir, "gridnav.bin.gz"), cells)
     _write_gz(os.path.join(vdir, "elev.bin.gz"), elev.tobytes())
     _write_gz(os.path.join(vdir, "fow.bin.gz"), fow.tobytes())
@@ -207,7 +228,7 @@ def publish(store, og, ver, info):
         json.dump(info, f, ensure_ascii=False, indent=1)
         f.write("\n")
     return f"{ver}: {grid['w']}x{grid['h']}, z_river {z_river:g}, {int(fow.sum())} blocker cells, " \
-           f"{int((elev != NODATA).sum())} ground cells"
+           f"{int((elev != NODATA).sum())} ground cells, {known} known gaps to the game's levels"
 
 
 def main():
@@ -216,14 +237,18 @@ def main():
     og = os.environ.get("OLDGROWTH_DIR", os.path.join(os.path.expanduser("~"), "Oldgrowth"))
     ap.add_argument("--store", default=os.path.join(og, "store"))
     ap.add_argument("--og", default=og)
+    ap.add_argument("--accept-gaps", action="store_true",
+                    help="list the named patches' cells that differ from the game as known (after looking at them)")
     args = ap.parse_args()
+    if args.accept_gaps and not args.patches:
+        ap.error("--accept-gaps needs the patches whose cells you looked at")
     vdir = os.path.join(args.og, "versions")
     for ver in sorted(os.listdir(vdir)):
         with open(os.path.join(vdir, ver, "info.json"), encoding="utf-8") as f:
             info = json.load(f)
         if info.get("same_as") or (args.patches and ver not in args.patches):
             continue
-        print(publish(args.store, args.og, ver, info), flush=True)
+        print(publish(args.store, args.og, ver, info, args.accept_gaps), flush=True)
 
 
 if __name__ == "__main__":

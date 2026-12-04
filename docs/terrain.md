@@ -130,12 +130,17 @@ A layer button's tooltip is the layer's short name only, like Roshan or Outposts
   they are; elev = highest z of `world_physics`' "physics_group" mesh (glTF export; legacy maps `.vphys_c`) over each
   cell centre, levels from z_river (the lowest 128-step layer with >= 1 % of the covered cells), 255 = no
   ground. A level starts where the game starts it: 96, 224, 352, 480, ... above z_river (0.75 of a step, server.dll and
-  `scripts/height_levels.txt`, the same since 2015), not at the nearest 128. `TOL` = 0.01 units forgives the map compiler's noise (vertices move by ~0.001 between files):
-  without it 29 cells "changed" in 7.42a-v2 on ground nobody touched (2026-12-04). Before calling a level change real,
-  compare `dota.vhcg` (`heightmap.py`) of both files; fow = the cells of default_ents' `ent_fow_blocker_node`s. gzip with no name and time 0 (same cells = same
-  bytes). Raw data only — the Terrain pages still draw no vision. Source2Viewer gotcha: exporting ONE model writes
-  `<-o>.gltf` next to the -o path, several go inside it — search the whole temp folder. Tests: `tests/test_map_grids.py`
-  (skip without numpy, i.e. in CI). Trees in mapdata = `ent_dota_tree` of default_ents and the `*_base` world layers,
+  `scripts/height_levels.txt`, the same since 2015), not at the nearest 128.
+  `TOL` = 0.01 units forgives the map compiler's noise (vertices move by ~0.001 between files): without it 29 cells
+  "changed" in 7.42a-v2 on ground nobody touched (2026-12-04). Before calling a level change real, compare `dota.vhcg`
+  (`heightmap.py`) of both files. **Checked when made** (`height_check.py`, the owner 2026-12-04): every walkable cell
+  against `dota.vhcg` and the borders of the installed game's `height_levels.txt` (`DOTA_PATH`); a missing or changed
+  borders file, or a difference not in `data/map/elev_known_gaps.json` (raised platforms that are holes in the physics
+  surface), stops the run before anything is written. A new map's cells: look at them on the map, then
+  `map_grids.py --accept-gaps <patch>`; hundreds of cells mean the rule is wrong, not platforms. fow = the cells of
+  default_ents' `ent_fow_blocker_node`s. gzip with no name and time 0 (same cells = same bytes). Raw data only — the Terrain pages still draw no vision. Source2Viewer gotcha: exporting ONE model writes
+  `<-o>.gltf` next to the -o path, several go inside it — search the whole temp folder. Tests: `tests/test_map_grids.py`,
+  `tests/test_height_check.py` (skip without numpy, i.e. in CI). Trees in mapdata = `ent_dota_tree` of default_ents and the `*_base` world layers,
   never `*_destruction` (7.41f: 2475).
 - The store's `ents/<sha8>.json.gz` is written only when missing (`--refresh-ents` to redo) and atomically (`.part`
   renamed over it): other tools read those files while extraction runs.
