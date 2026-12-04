@@ -5,8 +5,8 @@ the walkable, height and vision-blocker grids of all 65 map files as raw data):
   elev.bin.gz     the height level of each cell: the highest z of the map's physics surface (the "physics_group" mesh
                   of maps/dota/world_physics.vmdl_c, legacy maps world_physics.vphys_c) above the cell's centre, in
                   steps of 128 from the river: z_river = the lowest 128-step layer holding >= 1 % of the covered cells,
-                  level = clip(round((z - z_river) / 128), 0, 254), a half up; 255 = no ground.
-                  TOL forgives the map compiler's noise
+                  level = how many of the game's borders 96, 224, 352, ... above z_river the ground reaches (BORDER), 0..254;
+                  255 = no ground. TOL forgives the map compiler's noise
   fow.bin.gz      1 in the cell of every ent_fow_blocker_node of the default_ents lump, else 0 (raw data only: the
                   Terrain pages never draw vision)
 
@@ -31,10 +31,17 @@ import numpy as np
 
 EDGE = 64.0
 STEP, NODATA = 128.0, 255
-# The map compiler moves vertices by ~0.001 units from file to file on ground nobody touched. A cell's centre on the
-# edge of a wall, or a height on a rounding border (64, 192, ...), then got another level: 29 cells of 7.42a-v2 differed
-# from 7.42-v3 though the game's own dota.vhcg had not moved (2026-12-04). Within TOL of an edge a point belongs to the
-# triangle (so the top of a wall always wins); within TOL below a half the level is the upper one, as in dota.vhcg.
+# The game lifts a cell to the next vision level at 0.75 of a step: 96, 224, 352, 480, ... — not at the nearest 128 (until
+# 2026-12-04 this file rounded, so slopes stood a level too high). server.dll: minheight + 0.75 * stepheight + k *
+# stepheight of the map's worldspawn (_dotatilegrid_*; step 128 from 0 in all 70 map files), level = the borders not above
+# the ground. Older servers read scripts/height_levels.txt: the same 96 / 224 / 352 / 480 since 2015. Maps before 7.27 lie
+# a whole step higher (river at 128), so the borders above z_river are the same. The game stops counting at the map's
+# maxheight; this grid does not.
+BORDER = 0.75 * STEP
+# The map compiler moves vertices by ~0.001 units from file to file on ground nobody touched. A cell's centre on the edge
+# of a wall, or a height on a border, then got another level: 29 cells of 7.42a-v2 differed from 7.42-v3 though the game's
+# own dota.vhcg had not moved (2026-12-04). Within TOL of an edge a point belongs to the triangle (so the top of a wall
+# always wins); within TOL below a border the level is the upper one.
 TOL = 0.01
 _PHYSICS = ("maps/dota/world_physics.vmdl_c", "maps/dota/world_physics.vphys_c")
 
@@ -137,8 +144,8 @@ def rasterize_max_z(verts, tris, grid):
 
 
 def _steps(z):
-    """The nearest 128-step, a half (or up to TOL below it) up; np.round would take halves to the even step."""
-    return np.floor((z + TOL) / STEP + 0.5)
+    """How many borders (BORDER, then one per STEP) are not above z; up to TOL below a border counts as on it."""
+    return np.floor((z + TOL - BORDER) / STEP) + 1
 
 
 def levels(zmax):

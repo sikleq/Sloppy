@@ -128,8 +128,9 @@ A layer button's tooltip is the layer's short name only, like Roshan or Outposts
   map files as raw data: `scripts/gen/map_grids.py` writes `versions/<patch>/{gridnav,elev,fow}.bin.gz` (uint8, row 0
   = min_y, the map's own gnv grid; `info.json` "grid": w, h, min_x, min_y, edge, z_river). gridnav = the gnv cells as
   they are; elev = highest z of `world_physics`' "physics_group" mesh (glTF export; legacy maps `.vphys_c`) over each
-  cell centre, levels of 128 from z_river (the lowest 128-step layer with >= 1 % of the covered cells), 255 = no
-  ground. A half rounds up and `TOL` = 0.01 units forgives the map compiler's noise (vertices move by ~0.001 between files):
+  cell centre, levels from z_river (the lowest 128-step layer with >= 1 % of the covered cells), 255 = no
+  ground. A level starts where the game starts it: 96, 224, 352, 480, ... above z_river (0.75 of a step, server.dll and
+  `scripts/height_levels.txt`, the same since 2015), not at the nearest 128. `TOL` = 0.01 units forgives the map compiler's noise (vertices move by ~0.001 between files):
   without it 29 cells "changed" in 7.42a-v2 on ground nobody touched (2026-12-04). Before calling a level change real,
   compare `dota.vhcg` (`heightmap.py`) of both files; fow = the cells of default_ents' `ent_fow_blocker_node`s. gzip with no name and time 0 (same cells = same
   bytes). Raw data only — the Terrain pages still draw no vision. Source2Viewer gotcha: exporting ONE model writes
