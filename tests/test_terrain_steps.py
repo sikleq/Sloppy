@@ -194,6 +194,15 @@ def test_map_file_updates_are_a_sub_list_under_their_patch():
     assert re.findall(r'<span class="vi-name">([^<]+)</span>', menu) == ["7.42", "7.42a-v2", "v3", "v2", "7.41e"]
     assert 'class="version-item version-subitem current" href="terrain_742a-v2.html"' in menu
     assert '<span class="vi-sub-chev">▸</span>3</button>' in menu
+    # whatever the list, an update is never a row of its own: the site's real pages, and patches without a page
+    for pages in (terrain_index.page_patches()[0], ["7.43a-v3", "7.43a-v2", "7.42"], ["7.43-v2", "7.42"],
+                  ["7.43b-v2", "7.43a-v2", "7.43a", "7.42"]):
+        menu = terrain._picker_html(pages, pages[0])
+        top = re.sub(r'<div class="version-subitems">.*?</div>', "", menu)
+        assert not re.search(r'vi-name">[^<]*-v\d', top), pages
+        assert sorted(re.findall(r'data-label="([^"]+)"', menu)) == sorted(pages)          # every page once
+    menu = terrain._picker_html(["7.43a-v2", "7.42"], "7.42")
+    assert '<span class="version-item"><span class="vi-name">7.43</span></span>' in menu
     diff = terrain_index._load_diff("7.42-v3")
     assert (diff["oldVer"], diff["newVer"]) == ("7.42-v2", "7.42-v3") and len(diff["treesNew"]) == 2394
 

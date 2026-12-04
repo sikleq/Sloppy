@@ -1423,7 +1423,8 @@ def _picker_html(patches, current):
     per page = per patch, newest first. A map file Valve shipped inside a patch in a client update ('7.42-v2',
     '7.42-v3') is no row of its own but a sub-row under its patch, "v2", "v3" (the owner 2026-11-19: "a sub-list,
     or too many rows pile up"). An update inside a letter patch that has no page ('7.42a-v2': 7.42a shipped 7.42-v3's
-    file) goes under the letter's major patch, 7.42, with its full name (the owner 2026-12-04). data-rank keeps the pages' own order (newest first) for terrain.js's subpatch
+    file) goes under the letter's major patch, 7.42, with its full name (the owner 2026-12-04); a major patch without
+    a page is then a plain heading of the group. An update is NEVER a row of its own. data-rank keeps the pages' own order (newest first) for terrain.js's subpatch
     arrows, which step through them by rank, not by their place in the menu."""
     rank = {v: i for i, v in enumerate(patches)}
     subs, parent = {}, {}
@@ -1431,20 +1432,21 @@ def _picker_html(patches, current):
         base, n = _map_update(ver)
         if n is None:
             continue
-        up = next((p for p in (base, base.rstrip("abcdefghijklmnopqrstuvwxyz")) if p in rank), None)
-        if up:
-            parent[ver] = up
-            subs.setdefault(up, []).append(ver)
+        parent[ver] = base if base in rank else base.rstrip("abcdefghijklmnopqrstuvwxyz")
+        subs.setdefault(parent[ver], []).append(ver)
 
     def item(ver, sub=False):
         cls = "version-item" + (" version-subitem" if sub else "") + (" current" if ver == current else "")
+        if ver not in rank:                           # a patch whose own map file never changed: its updates' heading
+            return f'<span class="{cls}"><span class="vi-name">{_esc(ver)}</span></span>'
         base, n = _map_update(ver)
         label = f"v{n}" if sub and parent[ver] == base else ver
         return (f'<a class="{cls}" href="{_terrain_filename(ver, patches)}" role="menuitem" data-rank="{rank[ver]}"'
                 f' data-label="{_esc(ver)}"><span class="vi-name">{_esc(label)}</span></a>')
 
     items = []
-    for ver in patches:
+    # one row per patch; a group whose patch has no page stands where its newest update would
+    for ver in dict.fromkeys(parent[v] if v in parent and parent[v] not in rank else v for v in patches):
         if ver in parent:
             continue                                  # listed under its patch
         kids = sorted(subs.get(ver, []), key=lambda v: rank[v])
