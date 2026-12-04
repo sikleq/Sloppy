@@ -1422,25 +1422,30 @@ def _picker_html(patches, current):
     matching the aesthetic of non-patch pages while using href links. One item
     per page = per patch, newest first. A map file Valve shipped inside a patch in a client update ('7.42-v2',
     '7.42-v3') is no row of its own but a sub-row under its patch, "v2", "v3" (the owner 2026-11-19: "a sub-list,
-    or too many rows pile up"). data-rank keeps the pages' own order (newest first) for terrain.js's subpatch
+    or too many rows pile up"). An update inside a letter patch that has no page ('7.42a-v2': 7.42a shipped 7.42-v3's
+    file) goes under the letter's major patch, 7.42, with its full name (the owner 2026-12-04). data-rank keeps the pages' own order (newest first) for terrain.js's subpatch
     arrows, which step through them by rank, not by their place in the menu."""
     rank = {v: i for i, v in enumerate(patches)}
-    subs = {}
+    subs, parent = {}, {}
     for ver in patches:
         base, n = _map_update(ver)
-        if n is not None and base in rank:
-            subs.setdefault(base, []).append(ver)
+        if n is None:
+            continue
+        up = next((p for p in (base, base.rstrip("abcdefghijklmnopqrstuvwxyz")) if p in rank), None)
+        if up:
+            parent[ver] = up
+            subs.setdefault(up, []).append(ver)
 
     def item(ver, sub=False):
         cls = "version-item" + (" version-subitem" if sub else "") + (" current" if ver == current else "")
-        label = f"v{_map_update(ver)[1]}" if sub else ver
+        base, n = _map_update(ver)
+        label = f"v{n}" if sub and parent[ver] == base else ver
         return (f'<a class="{cls}" href="{_terrain_filename(ver, patches)}" role="menuitem" data-rank="{rank[ver]}"'
                 f' data-label="{_esc(ver)}"><span class="vi-name">{_esc(label)}</span></a>')
 
     items = []
     for ver in patches:
-        base, n = _map_update(ver)
-        if n is not None and base in rank:
+        if ver in parent:
             continue                                  # listed under its patch
         kids = sorted(subs.get(ver, []), key=lambda v: rank[v])
         if not kids:

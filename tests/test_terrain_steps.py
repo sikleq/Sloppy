@@ -165,6 +165,13 @@ def test_a_patch_that_changed_nothing_gets_no_page_but_the_newest_does():
     assert '<div class="tf-none">Nothing</div>' not in html and "NEW &nbsp;7.42 →" in html
 
 
+def test_a_zoom_tile_that_fails_leaves_no_broken_image():
+    """The owner 2026-12-04: an unpublished map's tiles showed broken-image icons in the fullscreen zoom."""
+    with open(os.path.join(_ROOT, "src", "js", "terrain.js"), encoding="utf-8") as f:
+        js = f.read()
+    assert "im.onerror = tileFailed;" in js and "im.remove();" in js[js.index("function tileFailed"):]
+
+
 def test_map_file_updates_are_a_sub_list_under_their_patch():
     """The owner 2026-11-19: 7.42's client-update map files (v2: one tree, v3: the lane corners) are picked on the
     Terrain page "as a sub-list", not as rows of their own; the Terrain tab still opens on 7.42."""
@@ -181,6 +188,12 @@ def test_map_file_updates_are_a_sub_list_under_their_patch():
     closed = terrain._picker_html(pages, "7.42")
     assert '<div class="version-group">' in closed and '<span class="vi-sub-chev">▸</span>2</button>' in closed
     assert terrain_index.latest_page_file() == "terrain_742.html"
+    # 7.42a has no page of its own: its update folds under 7.42 too, by its full name (the owner 2026-12-04: "не под
+    # выпадашкой")
+    menu = terrain._picker_html(["7.42a-v2"] + pages, "7.42a-v2")
+    assert re.findall(r'<span class="vi-name">([^<]+)</span>', menu) == ["7.42", "7.42a-v2", "v3", "v2", "7.41e"]
+    assert 'class="version-item version-subitem current" href="terrain_742a-v2.html"' in menu
+    assert '<span class="vi-sub-chev">▸</span>3</button>' in menu
     diff = terrain_index._load_diff("7.42-v3")
     assert (diff["oldVer"], diff["newVer"]) == ("7.42-v2", "7.42-v3") and len(diff["treesNew"]) == 2394
 

@@ -305,6 +305,16 @@
       host.insertBefore(box, img ? img.nextSibling : host.firstChild);
       tileSets.push({ base: base, box: box, have: {} });
     });
+    // A tile that does not load (a new map not published yet, no network) goes away: the 4096 picture under it shows,
+    // not a broken-image icon (the owner 2026-12-04). The local server has the unpublished tiles of Oldgrowth itself.
+    function tileFailed() {
+      var im = this, at = im.src.indexOf('/tiles/');
+      if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && im.src.indexOf(location.origin) !== 0 && at > 0) {
+        im.src = '/oldgrowth' + im.src.slice(at);
+      } else {
+        im.remove();
+      }
+    }
     function updateTiles() {
       var w = parseFloat(stage.style.width) || 0;
       if (fsActive && w) fitBase(w);
@@ -330,6 +340,7 @@
             im.decoding = 'async';
             im.style.left = (c * 100 / TILE_GRID) + '%';
             im.style.top = (r * 100 / TILE_GRID) + '%';
+            im.onerror = tileFailed;
             im.src = t.base + k + '.webp';
             t.box.appendChild(im);
             t.have[k] = true;

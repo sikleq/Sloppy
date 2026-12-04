@@ -231,6 +231,7 @@
 .version-item.version-subitem .vi-name {
   font-weight: 600;
   color: var(--text-dim);
+  white-space: nowrap;
 }
 .version-item.version-subitem.current .vi-name {
   color: var(--gold);

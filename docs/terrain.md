@@ -780,7 +780,9 @@ Tools → Source Filmmaker, `tools/sfm.dll`) renders the clean look:
   in `mend_riverbed.FIXES`, `ONLY=<sha8> publish_nofol.py apply`, `icons/maps/map_<ver>.webp` + `map_small.py`;
   `renders.json`; `build_terrain_diff.py <old PICTURE>:<ver>` (7.42-v3:7.42a-v2 — 7.42a shipped 7.42-v3's file and has
   no mapdata of its own); `build_index.py`, `map_history_table.py`, `map_thumbs.py`. Needs Source2Viewer 21 (`s2v21`).
-  Its patch has no Terrain page, so in the version menu it is a row of its own, not a sub-row.
+  Its patch (7.42a) has no Terrain page, so in the version menu it folds under 7.42 by its full name (the owner
+  2026-12-04). The zoom tiles load from the published Oldgrowth; before that the local server gives them from the local
+  one (`dist/serve.py` `/oldgrowth/tiles/`, not in git), and a tile that fails anywhere is removed (`tileFailed`).
 - **terrain.js inits ALL sliders** — `initTerrainCompare` does
   `querySelectorAll('.terrain-compare').forEach(initOneTerrainCompare)`; the
   default-hidden second pane (7.40) still gets a working handle/lens/toggles so the
