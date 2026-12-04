@@ -114,8 +114,16 @@
   font-size: 15px; font-weight: 700; color: var(--text-bright); line-height: 1.15;
 }
 .tf-num img, .tf-chip img { width: 16px; height: 16px; flex: none; }
-.tf-name { margin-top: 2px; font-size: 11.5px; color: var(--text-dim); white-space: nowrap; }
-.tf-name .tm-add-text, .tf-name .tm-rem-text { font-size: 11px; }
+.tf-name { margin-top: 2px; font-size: 11.5px; line-height: 1.2; color: var(--text-dim); }
+.tf-name .tm-add-text, .tf-name .tm-rem-text { font-size: 11px; white-space: nowrap; }
+/* a phone: the tiles stay five a row, a long name ("wisdom shrines") takes two lines instead of running into the next
+   tile (the owner 2026-12-04), and the longest single word ("Tormentors") fits its tile */
+@media (max-width: 480px) {
+  .tf-tiles { gap: 4px; }
+  .tf-tile { padding: 5px 0 4px; }
+  .tf-num { gap: 3px; font-size: 14px; }
+  .tf-name { font-size: 10px; }
+}
 /* "Changed in the map file": one chip per kind of object — "icon: change" (the name is the icon's alt text) */
 .tf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .tf-chip {
