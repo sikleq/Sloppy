@@ -7,15 +7,15 @@
  "checks": {
   "247040": {
    "version": 7531,
-   "checked": "2026-12-04T04:48:44Z"
+   "checked": "2026-12-04T17:00:18Z"
   },
   "2305270": {
-   "version": 3391,
-   "checked": "2026-12-04T04:48:44Z"
+   "version": 3395,
+   "checked": "2026-12-04T17:00:18Z"
   },
   "570": {
    "version": 7007,
-   "checked": "2026-12-04T04:48:44Z"
+   "checked": "2026-12-04T17:00:18Z"
   }
  },
  "builds": [
@@ -2557,7 +2557,7 @@
   {"branch": "public", "from": 6972, "version": 6973, "time": "2026-11-09T22:30:10Z", "source": "muk-as/DOTA2_WEB", "timed": true},
   {"branch": "experimental", "from": 7504, "version": 7505, "time": "2026-11-10T00:10:11Z", "source": "muk-as/DOTA2_WEB", "timed": true},
   {"branch": "staging", "from": 3332, "version": 3338, "time": "2026-11-10T01:55:35Z", "source": "muk-as/DOTA2_WEB", "timed": true},
-  {"branch": "staging", "from": 3338, "version": 3341, "time": "2026-11-10T18:06:59Z", "source": "muk-as/DOTA2_WEB", "timed": true},
+  {"branch": "staging", "from": 3338, "version": 3341, "time": "2026-11-10T19:23:55Z", "after": "2026-11-10T17:50:32Z", "source": "valve-api", "timed": true},
   {"branch": "staging", "from": 3341, "version": 3344, "time": "2026-11-10T22:56:11Z", "source": "muk-as/DOTA2_WEB", "timed": true},
   {"branch": "staging", "from": 3344, "version": 3346, "time": "2026-11-11T01:47:36Z", "source": "muk-as/DOTA2_WEB", "timed": true},
   {"branch": "staging", "from": 3346, "version": 3348, "time": "2026-11-11T18:32:25Z", "source": "muk-as/DOTA2_WEB", "timed": true},
@@ -2646,6 +2646,7 @@
   {"branch": "public", "from": 7004, "version": 7005, "time": "2026-12-03T20:42:51Z", "source": "muk-as/DOTA2_WEB", "timed": true},
   {"branch": "public", "from": 7005, "version": 7006, "time": "2026-12-04T01:42:26Z", "source": "muk-as/DOTA2_WEB", "timed": true},
   {"branch": "public", "from": 7006, "version": 7007, "time": "2026-12-04T03:13:44Z", "source": "muk-as/DOTA2_WEB", "timed": true},
-  {"branch": "public", "from": 7004, "version": 7007, "time": "2026-12-04T04:48:44Z", "after": "2026-12-03T12:37:04Z", "source": "valve-api", "timed": false}
+  {"branch": "public", "from": 7004, "version": 7007, "time": "2026-12-04T04:48:44Z", "after": "2026-12-03T12:37:04Z", "source": "valve-api", "timed": false},
+  {"branch": "staging", "from": 3391, "version": 3395, "time": "2026-12-04T17:00:18Z", "after": "2026-12-04T08:11:02Z", "source": "valve-api", "timed": false}
  ]
 }
