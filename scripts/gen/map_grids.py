@@ -5,7 +5,8 @@ the walkable, height and vision-blocker grids of all 65 map files as raw data):
   elev.bin.gz     the height level of each cell: the highest z of the map's physics surface (the "physics_group" mesh
                   of maps/dota/world_physics.vmdl_c, legacy maps world_physics.vphys_c) above the cell's centre, in
                   steps of 128 from the river: z_river = the lowest 128-step layer holding >= 1 % of the covered cells,
-                  level = clip(round((z - z_river) / 128), 0, 254); 255 = no ground
+                  level = clip(round((z - z_river) / 128), 0, 254), a half up; 255 = no ground.
+                  TOL forgives the map compiler's noise
   fow.bin.gz      1 in the cell of every ent_fow_blocker_node of the default_ents lump, else 0 (raw data only: the
                   Terrain pages never draw vision)
 
@@ -30,6 +31,11 @@ import numpy as np
 
 EDGE = 64.0
 STEP, NODATA = 128.0, 255
+# The map compiler moves vertices by ~0.001 units from file to file on ground nobody touched. A cell's centre on the
+# edge of a wall, or a height on a rounding border (64, 192, ...), then got another level: 29 cells of 7.42a-v2 differed
+# from 7.42-v3 though the game's own dota.vhcg had not moved (2026-12-04). Within TOL of an edge a point belongs to the
+# triangle (so the top of a wall always wins); within TOL below a half the level is the upper one, as in dota.vhcg.
+TOL = 0.01
 _PHYSICS = ("maps/dota/world_physics.vmdl_c", "maps/dota/world_physics.vphys_c")
 
 
@@ -97,41 +103,52 @@ def physics_mesh(vpk, tmp):
 
 
 def rasterize_max_z(verts, tris, grid):
-    """The highest z of the surface over the centre of every cell (-inf where none)."""
+    """The highest z of the surface over the centre of every cell (-inf where none). A centre within TOL of a triangle
+    counts as on it, at a height of the triangle itself (no extrapolation past its edges)."""
     W, H, X0, Y0 = grid["w"], grid["h"], grid["min_x"], grid["min_y"]
     zmax = np.full((H, W), -np.inf)
     a, b, c = verts[tris[:, 0]], verts[tris[:, 1]], verts[tris[:, 2]]
     xs, ys = np.stack([a[:, 0], b[:, 0], c[:, 0]]), np.stack([a[:, 1], b[:, 1], c[:, 1]])
-    gx0 = np.clip(np.floor((xs.min(0) - X0 - EDGE / 2) / EDGE + 1e-9), 0, W - 1).astype(int)
-    gx1 = np.clip(np.floor((xs.max(0) - X0 - EDGE / 2) / EDGE), 0, W - 1).astype(int)
-    gy0 = np.clip(np.floor((ys.min(0) - Y0 - EDGE / 2) / EDGE + 1e-9), 0, H - 1).astype(int)
-    gy1 = np.clip(np.floor((ys.max(0) - Y0 - EDGE / 2) / EDGE), 0, H - 1).astype(int)
+    gx0 = np.clip(np.floor((xs.min(0) - X0 - EDGE / 2 - TOL) / EDGE), 0, W - 1).astype(int)
+    gx1 = np.clip(np.floor((xs.max(0) - X0 - EDGE / 2 + TOL) / EDGE), 0, W - 1).astype(int)
+    gy0 = np.clip(np.floor((ys.min(0) - Y0 - EDGE / 2 - TOL) / EDGE), 0, H - 1).astype(int)
+    gy1 = np.clip(np.floor((ys.max(0) - Y0 - EDGE / 2 + TOL) / EDGE), 0, H - 1).astype(int)
     for t in range(len(tris)):
         if gx1[t] < gx0[t] or gy1[t] < gy0[t]:
             continue
         (ax, ay, az), (bx, by, bz), (cx, cy, cz) = a[t], b[t], c[t]
         det = (by - ay) * (cx - ax) - (bx - ax) * (cy - ay)
-        if abs(det) < 1e-12:
+        # the edges facing a, b, c; |det| / edge = the triangle's width across it
+        la, lb, lc = np.hypot(cx - bx, cy - by), np.hypot(cx - ax, cy - ay), np.hypot(bx - ax, by - ay)
+        if abs(det) <= TOL * max(la, lb, lc):    # a wall seen from above: the ground at its top and foot has the cell
             continue
         px, py = np.meshgrid(X0 + (np.arange(gx0[t], gx1[t] + 1) + 0.5) * EDGE,
                              Y0 + (np.arange(gy0[t], gy1[t] + 1) + 0.5) * EDGE)
-        w0 = ((by - ay) * (px - ax) - (bx - ax) * (py - ay)) / det
-        w1 = -((cy - ay) * (px - ax) - (cx - ax) * (py - ay)) / det
-        inside = (w0 >= -1e-9) & (w1 >= -1e-9) & (w0 + w1 <= 1 + 1e-9)
+        wc = ((by - ay) * (px - ax) - (bx - ax) * (py - ay)) / det
+        wb = -((cy - ay) * (px - ax) - (cx - ax) * (py - ay)) / det
+        wa, tol = 1 - wb - wc, TOL / abs(det)
+        inside = (wa >= -tol * la) & (wb >= -tol * lb) & (wc >= -tol * lc)
         if inside.any():
             sub = zmax[gy0[t]:gy1[t] + 1, gx0[t]:gx1[t] + 1]
-            np.maximum(sub, np.where(inside, az + w1 * (bz - az) + w0 * (cz - az), -np.inf), out=sub)
+            wa, wb, wc = np.maximum(wa, 0), np.maximum(wb, 0), np.maximum(wc, 0)
+            z = (wa * az + wb * bz + wc * cz) / (wa + wb + wc)
+            np.maximum(sub, np.where(inside, z, -np.inf), out=sub)
     return zmax
+
+
+def _steps(z):
+    """The nearest 128-step, a half (or up to TOL below it) up; np.round would take halves to the even step."""
+    return np.floor((z + TOL) / STEP + 0.5)
 
 
 def levels(zmax):
     """(uint8 levels, z_river): 0 = the river (the lowest 128-step layer holding >= 1 % of the covered cells), then
     one per 128 up; 255 = no ground."""
     covered = np.isfinite(zmax)
-    q = np.round(zmax[covered] / STEP).astype(int)
+    q = _steps(zmax[covered]).astype(int)
     uq, cnt = np.unique(q, return_counts=True)
     z_river = uq[cnt >= 0.01 * covered.sum()].min() * STEP
-    lv = np.clip(np.round((zmax - z_river) / STEP), 0, 254)
+    lv = np.clip(_steps(zmax - z_river), 0, 254)
     return np.where(covered, lv, NODATA).astype(np.uint8), float(z_river)
 
 

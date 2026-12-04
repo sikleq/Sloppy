@@ -129,7 +129,9 @@ A layer button's tooltip is the layer's short name only, like Roshan or Outposts
   = min_y, the map's own gnv grid; `info.json` "grid": w, h, min_x, min_y, edge, z_river). gridnav = the gnv cells as
   they are; elev = highest z of `world_physics`' "physics_group" mesh (glTF export; legacy maps `.vphys_c`) over each
   cell centre, levels of 128 from z_river (the lowest 128-step layer with >= 1 % of the covered cells), 255 = no
-  ground; fow = the cells of default_ents' `ent_fow_blocker_node`s. gzip with no name and time 0 (same cells = same
+  ground. A half rounds up and `TOL` = 0.01 units forgives the map compiler's noise (vertices move by ~0.001 between files):
+  without it 29 cells "changed" in 7.42a-v2 on ground nobody touched (2026-12-04). Before calling a level change real,
+  compare `dota.vhcg` (`heightmap.py`) of both files; fow = the cells of default_ents' `ent_fow_blocker_node`s. gzip with no name and time 0 (same cells = same
   bytes). Raw data only — the Terrain pages still draw no vision. Source2Viewer gotcha: exporting ONE model writes
   `<-o>.gltf` next to the -o path, several go inside it — search the whole temp folder. Tests: `tests/test_map_grids.py`
   (skip without numpy, i.e. in CI). Trees in mapdata = `ent_dota_tree` of default_ents and the `*_base` world layers,

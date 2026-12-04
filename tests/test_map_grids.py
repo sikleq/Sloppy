@@ -31,6 +31,32 @@ def test_levels_count_128_steps_from_the_river():
     assert z_river == 128 and lv[5, 5] == 0 and lv[0, 0] == 2 and lv[1, 0] == mg.NODATA
 
 
+@pytest.mark.parametrize("noise", [-0.0003, -1e-9, 0.0, 1e-9, 0.0001])
+def test_a_height_on_a_rounding_border_takes_the_upper_level_whatever_the_noise(noise):
+    # 7.42-v3 -> 7.42a-v2: 64.000061 -> 64.0 gave 1 -> 0 and 191.9997 -> 192.0 gave 1 -> 2 on ground nobody moved
+    z = np.zeros((10, 10))
+    z[0, 0], z[0, 1], z[0, 2], z[0, 3] = 64 + noise, 192 + noise, 63.9, 191.9
+    lv, z_river = mg.levels(z)
+    assert z_river == 0 and lv[0, :4].tolist() == [1, 2, 0, 1]
+
+
+@pytest.mark.parametrize("shift", [-0.001, 0.0, 0.001])
+def test_a_cell_centre_on_a_wall_takes_the_top_whatever_the_noise(shift):
+    # the wall runs through the centre column x = 96: ground at 136 to its left, at 320 to its right
+    x = 96 + shift
+    verts = np.array([[0, 0, 136], [x, 0, 136], [x, 192, 136], [0, 192, 136],
+                      [x, 0, 320], [256, 0, 320], [256, 192, 320], [x, 192, 320]], dtype=float)
+    tris = np.array([[0, 1, 2], [0, 2, 3], [4, 5, 6], [4, 6, 7], [1, 4, 7], [1, 7, 2]])
+    assert np.allclose(mg.rasterize_max_z(verts, tris, GRID), [[136, 320, 320, 320]] * 3)
+
+
+def test_a_steep_triangle_is_not_extrapolated_past_its_edge():
+    # 0.02 wide and 300 high, its top edge 0.005 short of the centre x = 96: the height stays the triangle's own
+    verts = np.array([[95.975, 0, 0], [95.995, 0, 300], [95.995, 192, 300], [95.975, 192, 0]], dtype=float)
+    z = mg.rasterize_max_z(verts, np.array([[0, 1, 2], [0, 2, 3]]), GRID)
+    assert z[:, 1].max() == pytest.approx(300) and not np.isfinite(z[:, [0, 2, 3]]).any()
+
+
 def test_a_blocker_node_marks_its_cell_only_from_default_ents():
     ents = [{"classname": "ent_fow_blocker_node", "_lump": "default_ents", "origin": [70.0, 130.0, 0.0]},
             {"classname": "ent_fow_blocker_node", "_lump": "world_layer_x", "origin": [10.0, 10.0, 0.0]},
