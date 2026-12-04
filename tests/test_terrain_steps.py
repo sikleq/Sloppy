@@ -4,6 +4,7 @@ from patch.css_bundle import read_css
 from patch.js_bundle import read_js
 import json
 import os
+import re
 import sys
 
 import pytest
@@ -119,7 +120,7 @@ def test_a_patch_without_terrain_notes_says_nothing_and_shows_what_moved():
     # the result, not both halves (the owner 2026-10-04: "not +734 −548 — write the result"): 7.38b trees +2 −11
     assert 'alt="Trees" width="16" height="16"><span class="tm-rem-text">−9</span></button>' in html
     assert 'src="icons/maps/map_7.38_2k.webp' in html and 'src="icons/maps/map_7.38b_2k.webp' in html
-    assert "← 7.38&nbsp; OLD" in html and "NEW &nbsp;7.38b →" in html
+    assert '<span class="tm-rem-text">OLD</span> 7.38<' in html and '<span class="tm-add-text">NEW</span> 7.38b<' in html
 
 
 def test_the_page_opens_on_the_small_pictures_and_keeps_the_full_ones_for_zoom():
@@ -162,7 +163,7 @@ def test_a_patch_that_changed_nothing_gets_no_page_but_the_newest_does():
     assert pages == ["7.42a-v2", "7.42-v3", "7.42-v2", "7.42", "7.41e", "7.41d", "7.41c", "7.41a", "7.41", "7.40", "7.39d",
                      "7.39c", "7.39b", "7.39", "7.38c", "7.38b", "7.38"]
     html = terrain._build_terrain_page("7.42", pages, notes, steps["7.42"], terrain_index._load_diff("7.42"), "")
-    assert '<div class="tf-none">Nothing</div>' not in html and "NEW &nbsp;7.42 →" in html
+    assert '<div class="tf-none">Nothing</div>' not in html and '<span class="tm-add-text">NEW</span> 7.42<' in html
 
 
 def test_a_zoom_tile_that_fails_leaves_no_broken_image():
@@ -348,7 +349,15 @@ def test_no_ward_cells_added_are_green_and_removed_red_filled():
 
 def test_the_old_map_is_left_of_the_handle_under_its_chip():
     """The owner 2026-10-03 read a change outlined on 7.41c as "drawn on 7.41d": the new map was revealed from the
-    left while the corner chips said "← OLD" left, "NEW →" right. Now the sides match the chips."""
+    left while the corner chips said "← OLD" left, "NEW →" right. Now the sides match the chips. 2026-12-04: the chips
+    stand at the slider's line and move with it, without arrows ("смахнул влево, а указатель говорит о новой версии")."""
+    html = _page("7.38b")
+    chips = re.findall(r'<span class="tc-ver [^"]*">(.*?)</span>\n', html)
+    assert len(chips) == 2 and not any(a in c for c in chips for a in "←→")
+    with open(os.path.join(_ROOT, "src", "js", "terrain.js"), encoding="utf-8") as f:
+        js = f.read()
+    assert "placeSides();" in js[js.index("function apply(p)"):js.index("apply(pos);")]
+    assert "addEventListener('scroll', sidesSoon, { passive: true, capture: true })" in js   # .creeps-scroll scrolls, not the window
     css = read_css()
     assert ".tm-old { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }" in css
     assert ".tm-new { clip-path: inset(0 0 0 var(--pos)); }" in css

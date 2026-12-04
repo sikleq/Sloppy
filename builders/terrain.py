@@ -1188,8 +1188,6 @@ def _compare_html(old_ver, new_ver, markers_svg="", old_pic=None, new_pic=None, 
         f'draggable="false" loading="eager">\n'
         '      </div>\n'
         f'      {markers_svg}\n'
-        f'      <span class="tc-ver tc-ver-new">NEW &nbsp;{new_ver} →</span>\n'
-        f'      <span class="tc-ver tc-ver-old">← {old_ver}&nbsp; OLD</span>\n'
         '      <div class="tc-handle" role="slider" tabindex="0" '
         f'aria-label="Reveal {old_ver} versus {new_ver} terrain" '
         'aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">\n'
@@ -1204,6 +1202,9 @@ def _compare_html(old_ver, new_ver, markers_svg="", old_pic=None, new_pic=None, 
         '        <span class="tc-lens-rim" aria-hidden="true"></span>\n'
         '      </div>\n'
         '    </div>\n'
+        # on both sides of the slider's line, moving with it (terrain.js placeSides)
+        f'    <span class="tc-ver tc-ver-old"><span class="tm-rem-text">OLD</span> {old_ver}</span>\n'
+        f'    <span class="tc-ver tc-ver-new"><span class="tm-add-text">NEW</span> {new_ver}</span>\n'
         '  </div>\n'
         f'{fs_bar}'
         '</div>\n'

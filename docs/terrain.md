@@ -10,8 +10,8 @@ slider, plus that patch's *Terrain Changes* list. Built by `builders/terrain.py`
   keys). Handle uses the pixel-arrow nav design.
 - ✅ **Control bar** (`.tc-controls-bar`) now sits ABOVE the map (not overlaid —
   the map is edge-to-edge after the tight crop): **Zoom** mode button + **Trees**
-  / **Camps** + 8 point-entity layer toggles. Version labels (7.40 bottom-left /
-  7.41 top-right) stay as map-corner chips.
+  / **Camps** + 8 point-entity layer toggles. The version chips stand at the slider's line
+  (below, "Which side is which").
 - ✅ **Loupe is a MODE** — the top-bar button toggles `.loupe-on`. Only then
   does hovering the MAP (not the handle / top-bar — those keep normal/resize
   cursor, no lens) show the gold magnifier following the cursor; **click pins**
@@ -714,8 +714,11 @@ Tools → Source Filmmaker, `tools/sfm.dll`) renders the clean look:
   write anything if there were no changes"; before that it was a list row, whose `li.li-notext::before` tag box
   drew "a red rectangular stub"); patches that changed nothing on the map are not mentioned at all (the owner:
   "remove 'Unchanged in 7.41f'").
-- **Which side is which (2026-10-03)** — the OLD map is LEFT of the handle, the NEW one RIGHT, under their corner
-  chips "← 7.41c OLD" / "NEW 7.41d →". Until then the new map was revealed from the left while the chips said the
+- **Which side is which (2026-10-03)** — the OLD map is LEFT of the handle, the NEW one RIGHT. The chips
+  "OLD 7.41c" / "NEW 7.41d" stand on both sides of the slider's line and move with it, no arrows, at the top of the
+  visible part of the map (also in fullscreen zoom; the line out of sight = one chip) — `terrain.js` `placeSides`, the
+  owner 2026-12-04: in the corners with arrows they misled, "NEW →" reads as "drag right" and the new map opens when the
+  slider goes left. Until 2026-10-03 the new map was revealed from the left while the chips said the
   opposite, so the owner read a change outlined on 7.41c as "drawn on 7.41d". Every side rule flips together in
   styles.css: `.tc-new-layer` / `.tm-new` / `.tc-trees-new` / `.tc-camps-new` / `.tc-lens-new` clip
   `inset(0 0 0 var(--pos))`, `.tm-old` / `.tc-trees-old` / `.tc-camps-old` clip `inset(0 calc(100% - var(--pos))

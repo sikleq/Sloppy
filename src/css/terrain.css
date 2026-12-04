@@ -52,8 +52,8 @@
   user-select: none;
   -webkit-user-drag: none;
 }
-/* NEW map + its change markers revealed from the handle to the right edge — the OLD map left of the handle, under
-   the "← OLD" chip, the new one right of it, under "NEW →" (the owner 2026-10-03: the sides were the other way
+/* NEW map + its change markers revealed from the handle to the right edge — the OLD map left of the handle, by
+   the "OLD" chip, the new one right of it, by "NEW" (the owner 2026-10-03: the sides were the other way
    round, so a change outlined on the old map read as drawn on the new one).
    clip-path is compositor-friendly so the wipe stays smooth while dragging.
    Clipping the whole layer (not just the img) means the markers reveal together
@@ -343,7 +343,7 @@ button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
 .tc-sb-old.tc-sb-changed { fill: none; stroke: #ff5555; stroke-width: 3px; stroke-dasharray: 7 4; }
 
 /* ---- Fullscreen (native browser API — requestFullscreen) ---- */
-.tc-fs-canvas { width: 100%; }
+.tc-fs-canvas { width: 100%; position: relative; }
 .tc-fs-bar { display: none; }
 
 /* JS adds .tc-fs-active on the pane when entering fullscreen */
@@ -359,7 +359,6 @@ button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
 .tc-fs-active .tc-fs-canvas {
   flex: 1 1 0%;
   min-height: 0;
-  position: relative;
   overflow: hidden;
   cursor: default;
 }
