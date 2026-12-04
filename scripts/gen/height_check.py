@@ -5,11 +5,10 @@ a level too high until a ward's vision came out wrong. So every walkable cell is
 it: the ground height of the same map file's maps/dota.vhcg against the borders of scripts/height_levels.txt of the
 installed game (DOTA_PATH). A missing or changed borders file is an error, never a default.
 
-A few walkable cells differ for a known reason: raised platforms that are a hole in the physics surface the grid is made of.
-They are listed cell by cell in data/map/elev_known_gaps.json; any other difference, and a listed one that is gone, stops
-the run. After looking at a new map's cells: `python scripts/gen/map_grids.py --accept-gaps <patch>`.
+The levels are also compared with the map's physics surface, which the grid does not use where dota.vhcg has a height: a
+second, independent source. They differ on a few raised platforms (0 to 49 walkable cells in the 70 map files); more than
+PHYSICS_LIMIT means one of the two was read wrong.
 """
-import json
 import os
 import re
 
@@ -17,8 +16,7 @@ import numpy as np
 
 import heightmap
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-KNOWN = os.path.join(ROOT, "data", "map", "elev_known_gaps.json")
+PHYSICS_LIMIT = 100
 DOTA = r"C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\dota"
 BORDERS_FILE = "scripts/height_levels.txt"
 
@@ -81,42 +79,19 @@ def gaps(elev, walkable, grid, z_river, vhcg, first, step):
     return out
 
 
-def load_known(path=KNOWN):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)["groups"]
-
-
-def require_known(ver, found, groups):
-    """Raise when a map's differing cells are not the ones on the list. A map not on it may have none, or exactly a
-    listed map's (a new file of the same terrain)."""
-    own = next((g["cells"] for g in groups if ver in g["maps"]), None)
-    if (found == own) if own is not None else (not found or any(found == g["cells"] for g in groups)):
-        return
-    listed = {tuple(c) for c in own or []}
-    new = [c for c in found if tuple(c) not in listed]
-    gone = len(listed - {tuple(c) for c in found})
-    raise ValueError(f"{ver}: {len(new)} walkable cells have another height level than in the game, {gone} listed ones no "
-                     f"longer do. [x, y, ours, game]: {new[:8]}. Nothing written. Look at them on the map; a real platform "
-                     f"is accepted with: python scripts/gen/map_grids.py --accept-gaps {ver}")
-
-
-def with_map(groups, ver, found):
-    """The groups with this map's cells listed (maps with the same cells share a group)."""
-    out = [{"maps": [m for m in g["maps"] if m != ver], "cells": g["cells"]} for g in groups]
+def require_game_levels(ver, elev, walkable, grid, z_river, vhcg, first, step):
+    """Raise when a walkable cell has another level than the game gives it."""
+    found = gaps(elev, walkable, grid, z_river, vhcg, first, step)
     if found:
-        same = next((g for g in out if g["cells"] == found), None)
-        if same:
-            same["maps"] = sorted(same["maps"] + [ver])
-        else:
-            out.append({"maps": [ver], "cells": found})
-    return [g for g in out if g["maps"]]
+        raise ValueError(f"{ver}: {len(found)} walkable cells have another height level than in the game. [x, y, ours, game]: "
+                         f"{found[:8]}. Nothing written")
 
 
-def save_known(groups, path=KNOWN):
-    rows = ",\n".join(json.dumps(g) for g in sorted(groups, key=lambda g: g["maps"][0]))
-    about = ("Walkable cells whose level in Oldgrowth's elev.bin.gz is known to differ from the game's (dota.vhcg): raised "
-             "platforms missing from the physics surface. [x, y, ours, game]. Written by map_grids.py --accept-gaps, read "
-             "by scripts/gen/height_check.py.")
-    with open(path + ".part", "w", encoding="utf-8", newline="\n") as f:
-        f.write('{"about": ' + json.dumps(about) + ',\n"groups": [\n' + rows + "\n]}\n")
-    os.replace(path + ".part", path)
+def require_like_physics(ver, elev, walkable, physics_z, z_river, first, step, limit=PHYSICS_LIMIT):
+    """How many walkable cells have another level on the physics surface; raise when they are more than the limit."""
+    other = [(int(r), int(c)) for r, c in np.argwhere(walkable)
+             if game_level(physics_z[r, c], z_river, first, step) != elev[r, c]]
+    if len(other) > limit:
+        raise ValueError(f"{ver}: {len(other)} walkable cells have another level on the physics surface than in dota.vhcg (at "
+                         f"most {limit} expected): one of them is read wrong. [row, col]: {other[:8]}. Nothing written")
+    return len(other)
