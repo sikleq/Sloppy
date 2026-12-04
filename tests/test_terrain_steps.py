@@ -179,7 +179,7 @@ def test_map_file_updates_are_a_sub_list_under_their_patch():
     pages = ["7.42-v3", "7.42-v2", "7.42", "7.41e"]
     menu = terrain._picker_html(pages, "7.42-v2")
     names = re.findall(r'<span class="vi-name">([^<]+)</span>', menu)
-    assert names == ["7.42", "v3", "v2", "7.41e"]                          # under 7.42, newest first
+    assert names == ["7.42", "7.42-v3", "7.42-v2", "7.41e"]                        # under 7.42, newest first
     assert len(re.findall(r"version-subitem\b(?!s)", menu)) == 2 and 'data-rank="1"' in menu   # the arrows keep the time order
     assert 'class="version-item version-subitem current" href="terrain_742-v2.html"' in menu
     # folded under 7.42 behind a "▸ 2" button; open only when the page is one of them (the owner: "picked, not
@@ -188,10 +188,10 @@ def test_map_file_updates_are_a_sub_list_under_their_patch():
     closed = terrain._picker_html(pages, "7.42")
     assert '<div class="version-group">' in closed and '<span class="vi-sub-chev">▸</span>2</button>' in closed
     assert terrain_index.latest_page_file() == "terrain_742.html"
-    # 7.42a has no page of its own: its update folds under 7.42 too, by its full name (the owner 2026-12-04: "не под
-    # выпадашкой")
+    # 7.42a has no page of its own: its update folds under 7.42 too (the owner 2026-12-04: "не под выпадашкой"); every
+    # row says its full name ("у v2/v3 непонятно, 7.42 или 7.42a это") in one size
     menu = terrain._picker_html(["7.42a-v2"] + pages, "7.42a-v2")
-    assert re.findall(r'<span class="vi-name">([^<]+)</span>', menu) == ["7.42", "7.42a-v2", "v3", "v2", "7.41e"]
+    assert re.findall(r'<span class="vi-name">([^<]+)</span>', menu) == ["7.42", "7.42a-v2", "7.42-v3", "7.42-v2", "7.41e"]
     assert 'class="version-item version-subitem current" href="terrain_742a-v2.html"' in menu
     assert '<span class="vi-sub-chev">▸</span>3</button>' in menu
     # whatever the list, an update is never a row of its own: the site's real pages, and patches without a page
@@ -203,6 +203,8 @@ def test_map_file_updates_are_a_sub_list_under_their_patch():
         assert sorted(re.findall(r'data-label="([^"]+)"', menu)) == sorted(pages)          # every page once
     menu = terrain._picker_html(["7.43a-v2", "7.42"], "7.42")
     assert '<span class="version-item"><span class="vi-name">7.43</span></span>' in menu
+    with open(os.path.join(_ROOT, "src", "css", "version-nav.css"), encoding="utf-8") as f:
+        assert not re.search(r"version-subitem\b[^{]*\{[^}]*(font-size|font-weight|padding)", f.read())
     diff = terrain_index._load_diff("7.42-v3")
     assert (diff["oldVer"], diff["newVer"]) == ("7.42-v2", "7.42-v3") and len(diff["treesNew"]) == 2394
 
