@@ -2694,6 +2694,40 @@
 "tormentors": 2
 },
 "moves": {}
+},
+{
+"patch": "7.42a",
+"date": "2026-11-24",
+"sha8": "51dc118a",
+"same_as": "7.42-v3"
+},
+{
+"patch": "7.42a-v2",
+"date": "2026-12-04",
+"sha8": "ee80b3d6",
+"changes": "client update of 2026-12-04 inside 7.42a (build 7006, 01:34 UTC; no patch notes): 2 trees added in the bottom-left row (x -2240 and -1792, y -7168); 12 vision blocker nodes left over the pit by the Radiant bottom lane since the map edge moved in 7.33 (x -2272 ... -1696, y -7136 ... -6880) moved out beyond the edge; decorations: a red light and fireflies near the top edge (x -2412, y 6616) and, since the file of 2026-12-03, gift boxes and candles at two spots of the river (x -2306, y 1210 and x 1650, y -1950); walkability unchanged; the physics mesh was recompiled (already in the file of 2026-12-03), so 29 cells got another height level; nothing else moved",
+"n": {
+"trees": 2396,
+"camps": 28,
+"camp_tiers": [
+6,
+14,
+6,
+2
+],
+"towers": 22,
+"outposts": 2,
+"watchers": 10,
+"lotus": 2,
+"wisdom": 2,
+"gates": 2,
+"bounty": 2,
+"power": 2,
+"shrines": 0,
+"roshan": 2,
+"tormentors": 2
+},
+"moves": {}
 }
 ]
 }

@@ -772,6 +772,15 @@ Tools → Source Filmmaker, `tools/sfm.dll`) renders the clean look:
   `info.json`, then `python scripts/gen/oldgrowth_mapdata.py <patch>` — mapdata.json (every layer), entities.json.gz
   AND the three grids (gridnav / elev / fow + info.json "grid", `map_grids.py`) in one go — then `build_index.py` (a script of the Oldgrowth repository, not of this one)
   there, commit, push. Never skip the grids: another tool waits for them in Oldgrowth and extracts nothing itself.
+  **A client update's map file (`7.42a-v2`, build 7006 of 2026-12-04: 2 trees more at the Radiant bottom lane), the
+  order that worked:** the file into Oldgrowth's `store/maps/<sha1>.vpk`; the key into `data/map/patch_maps.json` AND
+  `maprender/oldbuilds/patch_maps.json`; `extract_map_entities.py 742a-v2 --store …` (a copy of the mapdata to
+  `oldbuilds/mapdata/mapdata_<sha8>.json`); `oldgrowth_mapdata.py`; `gridnav.py extract` + `overlay`; the heights;
+  `rerender_nofol.py <ver>` (never with PYTHONUTF8=1: `tasklist` answers in the console's code page), the riverbed box
+  in `mend_riverbed.FIXES`, `ONLY=<sha8> publish_nofol.py apply`, `icons/maps/map_<ver>.webp` + `map_small.py`;
+  `renders.json`; `build_terrain_diff.py <old PICTURE>:<ver>` (7.42-v3:7.42a-v2 — 7.42a shipped 7.42-v3's file and has
+  no mapdata of its own); `build_index.py`, `map_history_table.py`, `map_thumbs.py`. Needs Source2Viewer 21 (`s2v21`).
+  Its patch has no Terrain page, so in the version menu it is a row of its own, not a sub-row.
 - **terrain.js inits ALL sliders** — `initTerrainCompare` does
   `querySelectorAll('.terrain-compare').forEach(initOneTerrainCompare)`; the
   default-hidden second pane (7.40) still gets a working handle/lens/toggles so the
