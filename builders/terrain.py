@@ -1188,8 +1188,6 @@ def _compare_html(old_ver, new_ver, markers_svg="", old_pic=None, new_pic=None, 
         f'draggable="false" loading="eager">\n'
         '      </div>\n'
         f'      {markers_svg}\n'
-        f'      <span class="tc-ver tc-ver-new">NEW &nbsp;{new_ver} →</span>\n'
-        f'      <span class="tc-ver tc-ver-old">← {old_ver}&nbsp; OLD</span>\n'
         '      <div class="tc-handle" role="slider" tabindex="0" '
         f'aria-label="Reveal {old_ver} versus {new_ver} terrain" '
         'aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">\n'
@@ -1204,6 +1202,9 @@ def _compare_html(old_ver, new_ver, markers_svg="", old_pic=None, new_pic=None, 
         '        <span class="tc-lens-rim" aria-hidden="true"></span>\n'
         '      </div>\n'
         '    </div>\n'
+        # on both sides of the slider's line, moving with it (terrain.js placeSides)
+        f'    <span class="tc-ver tc-ver-old"><span class="tm-rem-text">OLD</span> {old_ver}</span>\n'
+        f'    <span class="tc-ver tc-ver-new"><span class="tm-add-text">NEW</span> {new_ver}</span>\n'
         '  </div>\n'
         f'{fs_bar}'
         '</div>\n'
@@ -1421,26 +1422,31 @@ def _picker_html(patches, current):
     """Version-picker dropdown styled as nav-context-flat nav-context-materials,
     matching the aesthetic of non-patch pages while using href links. One item
     per page = per patch, newest first. A map file Valve shipped inside a patch in a client update ('7.42-v2',
-    '7.42-v3') is no row of its own but a sub-row under its patch, "v2", "v3" (the owner 2026-11-19: "a sub-list,
-    or too many rows pile up"). data-rank keeps the pages' own order (newest first) for terrain.js's subpatch
+    '7.42-v3') is no row of its own but a sub-row under its patch (the owner 2026-11-19: "a sub-list, or too many
+    rows pile up"), by its full name (2026-12-04: "v2 / v3 — unclear if it is 7.42 or 7.42a"). An update inside a letter patch that has no page ('7.42a-v2': 7.42a shipped 7.42-v3's
+    file) goes under the letter's major patch, 7.42 (the owner 2026-12-04); a major patch without
+    a page is then a plain heading of the group. An update is NEVER a row of its own. data-rank keeps the pages' own order (newest first) for terrain.js's subpatch
     arrows, which step through them by rank, not by their place in the menu."""
     rank = {v: i for i, v in enumerate(patches)}
-    subs = {}
+    subs, parent = {}, {}
     for ver in patches:
         base, n = _map_update(ver)
-        if n is not None and base in rank:
-            subs.setdefault(base, []).append(ver)
+        if n is None:
+            continue
+        parent[ver] = base if base in rank else base.rstrip("abcdefghijklmnopqrstuvwxyz")
+        subs.setdefault(parent[ver], []).append(ver)
 
     def item(ver, sub=False):
         cls = "version-item" + (" version-subitem" if sub else "") + (" current" if ver == current else "")
-        label = f"v{_map_update(ver)[1]}" if sub else ver
+        if ver not in rank:                           # a patch whose own map file never changed: its updates' heading
+            return f'<span class="{cls}"><span class="vi-name">{_esc(ver)}</span></span>'
         return (f'<a class="{cls}" href="{_terrain_filename(ver, patches)}" role="menuitem" data-rank="{rank[ver]}"'
-                f' data-label="{_esc(ver)}"><span class="vi-name">{_esc(label)}</span></a>')
+                f' data-label="{_esc(ver)}"><span class="vi-name">{_esc(ver)}</span></a>')
 
     items = []
-    for ver in patches:
-        base, n = _map_update(ver)
-        if n is not None and base in rank:
+    # one row per patch; a group whose patch has no page stands where its newest update would
+    for ver in dict.fromkeys(parent[v] if v in parent and parent[v] not in rank else v for v in patches):
+        if ver in parent:
             continue                                  # listed under its patch
         kids = sorted(subs.get(ver, []), key=lambda v: rank[v])
         if not kids:

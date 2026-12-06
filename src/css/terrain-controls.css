@@ -55,9 +55,15 @@
 }
 .tc-btn[aria-pressed="false"] img { filter: grayscale(0.85) brightness(0.85); }
 
-/* version chips → map corners (OLD bottom-left, NEW top-right) */
+/* Which side is which: a chip on each side of the slider's line, moving with it, no arrows (the owner 2026-12-04: the
+   chips stood in the corners as "← OLD" / "NEW →", and the new map opens when the slider goes LEFT). terrain.js
+   placeSides puts them at the line, at the top of what is visible of the map; a side too narrow for its chip has none. */
 .tc-ver {
   position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  visibility: hidden;
   z-index: 7;
   padding: 1px 9px;
   border-radius: 4px;
@@ -70,8 +76,7 @@
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
   pointer-events: none;
 }
-.tc-ver-new { right: 8px; top: 8px; }
-.tc-ver-old { left: 8px; top: 8px; }
+.tc-ver.is-shown { visibility: visible; }
 
 /* ---- tree tally + camp note under the change list ---- */
 /* Facts under the change list (builders/terrain.py _facts_html), in the list's own look (the owner: the tables
@@ -109,8 +114,16 @@
   font-size: 15px; font-weight: 700; color: var(--text-bright); line-height: 1.15;
 }
 .tf-num img, .tf-chip img { width: 16px; height: 16px; flex: none; }
-.tf-name { margin-top: 2px; font-size: 11.5px; color: var(--text-dim); white-space: nowrap; }
-.tf-name .tm-add-text, .tf-name .tm-rem-text { font-size: 11px; }
+.tf-name { margin-top: 2px; font-size: 11.5px; line-height: 1.2; color: var(--text-dim); }
+.tf-name .tm-add-text, .tf-name .tm-rem-text { font-size: 11px; white-space: nowrap; }
+/* a phone: the tiles stay five a row, a long name ("wisdom shrines") takes two lines instead of running into the next
+   tile (the owner 2026-12-04), and the longest single word ("Tormentors") fits its tile */
+@media (max-width: 480px) {
+  .tf-tiles { gap: 4px; }
+  .tf-tile { padding: 5px 0 4px; }
+  .tf-num { gap: 3px; font-size: 14px; }
+  .tf-name { font-size: 10px; }
+}
 /* "Changed in the map file": one chip per kind of object — "icon: change" (the name is the icon's alt text) */
 .tf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .tf-chip {

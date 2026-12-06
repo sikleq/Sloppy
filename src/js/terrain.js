@@ -45,6 +45,48 @@
     fitBase(stage.getBoundingClientRect().width);
     window.addEventListener('resize', function() { fitBase(stage.getBoundingClientRect().width); });
 
+    // The OLD / NEW chips: one on each side of the slider's line, moving with it, at the top of the part of the map
+    // that is visible (page scroll, fullscreen zoom). The line out of sight = one chip at the edge: all you see is
+    // that side (the owner 2026-12-04: chips in the corners with arrows misled). Rects are measured on scroll / resize /
+    // zoom / pan, not on every move of the slider.
+    const canvas = root.querySelector('.tc-fs-canvas');
+    const chipOld = root.querySelector('.tc-ver-old');
+    const chipNew = root.querySelector('.tc-ver-new');
+    const topNav = document.querySelector('.top-nav');
+    const CHIP_GAP = 8;
+    let geo = null;
+    function measureSides() {
+      if (!canvas || !chipOld || !chipNew) return;
+      const c = canvas.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      const fs = !!root.closest('.tc-fs-active');
+      const seenTop = fs ? c.top : Math.max(c.top, topNav ? topNav.getBoundingClientRect().bottom : 0);
+      geo = {
+        w: c.width, left: s.left - c.left, stageW: s.width,
+        top: Math.min(Math.max(s.top, seenTop) - c.top + CHIP_GAP, s.bottom - c.top - 40),
+        oldW: chipOld.offsetWidth, newW: chipNew.offsetWidth
+      };
+      placeSides();
+    }
+    function placeSides() {
+      if (!geo) return;
+      const x = geo.left + geo.stageW * pos / 100;
+      const lo = Math.max(geo.left, 0), hi = Math.min(geo.left + geo.stageW, geo.w);       // the map's visible part
+      const oldX = Math.min(x, hi) - CHIP_GAP - geo.oldW, newX = Math.max(x, lo) + CHIP_GAP;
+      chipOld.style.transform = 'translate(' + oldX + 'px,' + geo.top + 'px)';
+      chipNew.style.transform = 'translate(' + newX + 'px,' + geo.top + 'px)';
+      chipOld.classList.toggle('is-shown', oldX >= lo);
+      chipNew.classList.toggle('is-shown', newX + geo.newW <= hi);
+    }
+    let sidesRaf = null;
+    function sidesSoon() {
+      if (sidesRaf !== null) return;
+      sidesRaf = requestAnimationFrame(function() { sidesRaf = null; measureSides(); });
+    }
+    // capture: the page scrolls inside .creeps-scroll, and a block's scroll event does not bubble to the window
+    window.addEventListener('scroll', sidesSoon, { passive: true, capture: true });
+    window.addEventListener('resize', sidesSoon);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sidesSoon);
+
     let pos = parseFloat(root.dataset.pos);
     if (!isFinite(pos)) pos = 50;
 
@@ -62,8 +104,10 @@
       root.querySelectorAll(SPLIT_OLD).forEach(function(el) { el.style.clipPath = clipOld; });
       handle.style.left = pos + '%';
       handle.setAttribute('aria-valuenow', Math.round(pos));
+      placeSides();
     }
     apply(pos);
+    measureSides();
 
     // ---- divider drag: HANDLE ONLY (pointer capture isolates it) ----
     let dragging = false;
@@ -305,7 +349,18 @@
       host.insertBefore(box, img ? img.nextSibling : host.firstChild);
       tileSets.push({ base: base, box: box, have: {} });
     });
+    // A tile that does not load (a new map not published yet, no network) goes away: the 4096 picture under it shows,
+    // not a broken-image icon (the owner 2026-12-04). The local server has the unpublished tiles of Oldgrowth itself.
+    function tileFailed() {
+      var im = this, at = im.src.indexOf('/tiles/');
+      if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && im.src.indexOf(location.origin) !== 0 && at > 0) {
+        im.src = '/oldgrowth' + im.src.slice(at);
+      } else {
+        im.remove();
+      }
+    }
     function updateTiles() {
+      measureSides();
       var w = parseFloat(stage.style.width) || 0;
       if (fsActive && w) fitBase(w);
       if (!tileSets.length) return;
@@ -330,6 +385,7 @@
             im.decoding = 'async';
             im.style.left = (c * 100 / TILE_GRID) + '%';
             im.style.top = (r * 100 / TILE_GRID) + '%';
+            im.onerror = tileFailed;
             im.src = t.base + k + '.webp';
             t.box.appendChild(im);
             t.have[k] = true;

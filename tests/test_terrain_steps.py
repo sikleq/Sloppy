@@ -4,6 +4,7 @@ from patch.css_bundle import read_css
 from patch.js_bundle import read_js
 import json
 import os
+import re
 import sys
 
 import pytest
@@ -30,7 +31,7 @@ def test_the_site_has_every_map_file_from_737c_to_741f():
     # and 7.37b ran 7.36's map file (2026-10-29)
     got = [s.patch for s in mv.steps()]
     assert got == ["7.37c", "7.37d", "7.37e", "7.38", "7.38b", "7.38c", "7.39", "7.39b", "7.39c", "7.39d", "7.39e", "7.40", "7.40c",
-                   "7.41", "7.41a", "7.41c", "7.41d", "7.41e", "7.41f", "7.42", "7.42-v2", "7.42-v3"]
+                   "7.41", "7.41a", "7.41c", "7.41d", "7.41e", "7.41f", "7.42", "7.42-v2", "7.42-v3", "7.42a-v2"]
     same = mv.same_file_as()
     assert same["7.40b"] == "7.40" and same["7.41b"] == "7.41a"
 
@@ -119,7 +120,7 @@ def test_a_patch_without_terrain_notes_says_nothing_and_shows_what_moved():
     # the result, not both halves (the owner 2026-10-04: "not +734 −548 — write the result"): 7.38b trees +2 −11
     assert 'alt="Trees" width="16" height="16"><span class="tm-rem-text">−9</span></button>' in html
     assert 'src="icons/maps/map_7.38_2k.webp' in html and 'src="icons/maps/map_7.38b_2k.webp' in html
-    assert "← 7.38&nbsp; OLD" in html and "NEW &nbsp;7.38b →" in html
+    assert '<span class="tm-rem-text">OLD</span> 7.38<' in html and '<span class="tm-add-text">NEW</span> 7.38b<' in html
 
 
 def test_the_page_opens_on_the_small_pictures_and_keeps_the_full_ones_for_zoom():
@@ -159,10 +160,17 @@ def test_a_patch_that_changed_nothing_gets_no_page_but_the_newest_does():
     # 7.41c-e changed where wards can stand; 7.41f changed nothing and lost its page once 7.42 became the newest
     assert quiet == {"7.37c", "7.37d", "7.37e", "7.39e", "7.40c", "7.41f"}
     pages = terrain_index._pages([p for p in steps if p not in quiet], notes)
-    assert pages == ["7.42-v3", "7.42-v2", "7.42", "7.41e", "7.41d", "7.41c", "7.41a", "7.41", "7.40", "7.39d",
+    assert pages == ["7.42a-v2", "7.42-v3", "7.42-v2", "7.42", "7.41e", "7.41d", "7.41c", "7.41a", "7.41", "7.40", "7.39d",
                      "7.39c", "7.39b", "7.39", "7.38c", "7.38b", "7.38"]
     html = terrain._build_terrain_page("7.42", pages, notes, steps["7.42"], terrain_index._load_diff("7.42"), "")
-    assert '<div class="tf-none">Nothing</div>' not in html and "NEW &nbsp;7.42 →" in html
+    assert '<div class="tf-none">Nothing</div>' not in html and '<span class="tm-add-text">NEW</span> 7.42<' in html
+
+
+def test_a_zoom_tile_that_fails_leaves_no_broken_image():
+    """The owner 2026-12-04: an unpublished map's tiles showed broken-image icons in the fullscreen zoom."""
+    with open(os.path.join(_ROOT, "src", "js", "terrain.js"), encoding="utf-8") as f:
+        js = f.read()
+    assert "im.onerror = tileFailed;" in js and "im.remove();" in js[js.index("function tileFailed"):]
 
 
 def test_map_file_updates_are_a_sub_list_under_their_patch():
@@ -172,7 +180,7 @@ def test_map_file_updates_are_a_sub_list_under_their_patch():
     pages = ["7.42-v3", "7.42-v2", "7.42", "7.41e"]
     menu = terrain._picker_html(pages, "7.42-v2")
     names = re.findall(r'<span class="vi-name">([^<]+)</span>', menu)
-    assert names == ["7.42", "v3", "v2", "7.41e"]                          # under 7.42, newest first
+    assert names == ["7.42", "7.42-v3", "7.42-v2", "7.41e"]                        # under 7.42, newest first
     assert len(re.findall(r"version-subitem\b(?!s)", menu)) == 2 and 'data-rank="1"' in menu   # the arrows keep the time order
     assert 'class="version-item version-subitem current" href="terrain_742-v2.html"' in menu
     # folded under 7.42 behind a "▸ 2" button; open only when the page is one of them (the owner: "picked, not
@@ -181,6 +189,23 @@ def test_map_file_updates_are_a_sub_list_under_their_patch():
     closed = terrain._picker_html(pages, "7.42")
     assert '<div class="version-group">' in closed and '<span class="vi-sub-chev">▸</span>2</button>' in closed
     assert terrain_index.latest_page_file() == "terrain_742.html"
+    # 7.42a has no page of its own: its update folds under 7.42 too (the owner 2026-12-04: "не под выпадашкой"); every
+    # row says its full name ("у v2/v3 непонятно, 7.42 или 7.42a это") in one size
+    menu = terrain._picker_html(["7.42a-v2"] + pages, "7.42a-v2")
+    assert re.findall(r'<span class="vi-name">([^<]+)</span>', menu) == ["7.42", "7.42a-v2", "7.42-v3", "7.42-v2", "7.41e"]
+    assert 'class="version-item version-subitem current" href="terrain_742a-v2.html"' in menu
+    assert '<span class="vi-sub-chev">▸</span>3</button>' in menu
+    # whatever the list, an update is never a row of its own: the site's real pages, and patches without a page
+    for pages in (terrain_index.page_patches()[0], ["7.43a-v3", "7.43a-v2", "7.42"], ["7.43-v2", "7.42"],
+                  ["7.43b-v2", "7.43a-v2", "7.43a", "7.42"]):
+        menu = terrain._picker_html(pages, pages[0])
+        top = re.sub(r'<div class="version-subitems">.*?</div>', "", menu)
+        assert not re.search(r'vi-name">[^<]*-v\d', top), pages
+        assert sorted(re.findall(r'data-label="([^"]+)"', menu)) == sorted(pages)          # every page once
+    menu = terrain._picker_html(["7.43a-v2", "7.42"], "7.42")
+    assert '<span class="version-item"><span class="vi-name">7.43</span></span>' in menu
+    with open(os.path.join(_ROOT, "src", "css", "version-nav.css"), encoding="utf-8") as f:
+        assert not re.search(r"version-subitem\b[^{]*\{[^}]*(font-size|font-weight|padding)", f.read())
     diff = terrain_index._load_diff("7.42-v3")
     assert (diff["oldVer"], diff["newVer"]) == ("7.42-v2", "7.42-v3") and len(diff["treesNew"]) == 2394
 
@@ -324,7 +349,15 @@ def test_no_ward_cells_added_are_green_and_removed_red_filled():
 
 def test_the_old_map_is_left_of_the_handle_under_its_chip():
     """The owner 2026-10-03 read a change outlined on 7.41c as "drawn on 7.41d": the new map was revealed from the
-    left while the corner chips said "← OLD" left, "NEW →" right. Now the sides match the chips."""
+    left while the corner chips said "← OLD" left, "NEW →" right. Now the sides match the chips. 2026-12-04: the chips
+    stand at the slider's line and move with it, without arrows ("смахнул влево, а указатель говорит о новой версии")."""
+    html = _page("7.38b")
+    chips = re.findall(r'<span class="tc-ver [^"]*">(.*?)</span>\n', html)
+    assert len(chips) == 2 and not any(a in c for c in chips for a in "←→")
+    with open(os.path.join(_ROOT, "src", "js", "terrain.js"), encoding="utf-8") as f:
+        js = f.read()
+    assert "placeSides();" in js[js.index("function apply(p)"):js.index("apply(pos);")]
+    assert "addEventListener('scroll', sidesSoon, { passive: true, capture: true })" in js   # .creeps-scroll scrolls, not the window
     css = read_css()
     assert ".tm-old { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }" in css
     assert ".tm-new { clip-path: inset(0 0 0 var(--pos)); }" in css

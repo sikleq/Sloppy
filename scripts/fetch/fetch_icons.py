@@ -76,8 +76,7 @@ def _is_png(path):
 
 
 def removed_on_purpose():
-    """Icons the owner took out on purpose — never fetched back (7.42: this script brought back 9 of them, e.g. the
-    unofficial axe_one_man_army.png out since 7.41): KNOWN_INNATE_NO_CDN_ICON and data/rules/icons_removed.json
+    """Icons the owner took out on purpose — never fetched back (7.42: this script brought back 9 of them): KNOWN_INNATE_NO_CDN_ICON and data/rules/icons_removed.json
     (a file, not git history: CI checks out without history). Taking an icon out: delete it and list it there."""
     import json
     if str(ROOT) not in sys.path:

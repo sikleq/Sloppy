@@ -60,6 +60,9 @@ def test_layout_fixes_of_the_audit():
     css = lambda n: (ROOT / "src" / "css" / f"{n}.css").read_text(encoding="utf-8")
     assert ".terrain-stats-page .ts-table-wrap { overflow-x: visible; }" in css("terrain-controls")
     assert ".terrain-stats-page .tf-tiles.ts-tiles { grid-template-columns: repeat(3," in css("terrain-controls")
+    # the Terrain page's tiles: a long name wraps, it doesn't run into the next tile on a phone (owner 2026-12-04)
+    name = css("terrain-controls").split("\n.tf-name {", 1)[1].split("}", 1)[0]
+    assert "nowrap" not in name
     # Min / Max heroes are portraits alone (owner 2026-11-16): the face never hides, no name span
     assert ".ec-hs-face { display: none; }" not in css("overrides")
     assert "a.ec-hstat-who span" not in css("overrides")

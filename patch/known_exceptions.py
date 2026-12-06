@@ -158,20 +158,18 @@ KNOWN_INNATE_NO_CDN_ICON = {
     "queenofpain_succubus",       # Succubus innate
     "terrorblade_dark_unity",     # Dark Unity innate
     "wisp_essence_conduction",    # Io innate — no CDN art
-    "ursa_maul",                  # Maul innate — Valve CDN 404 (checked 7.41f)
-    "dark_seer_aggrandize",         # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
+    "skeleton_king_vampiric_spirit",  # Bone Guard's picture on the CDN, never in the client under this name; out by the owner 2026-12-03
+    "vengefulspirit_retribution",  # a Vengeance Aura alt on the CDN, never in the client under this name; out by the owner 2026-12-03
     "dawnbreaker_break_of_dawn",    # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "earthshaker_slugger",          # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "ember_spirit_immolation",      # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "enigma_event_horizon",         # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "faceless_void_distortion_field", # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
-    "hoodwink_mistwoods_wayfarer",  # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "mars_dauntless",               # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "naga_siren_eelskin",           # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "primal_beast_colossal",        # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "silencer_brain_drain",         # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "storm_spirit_galvanized",      # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
-    "void_spirit_intrinsic_edge",   # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "dark_seer_mental_fortitude",   # old innate on an old -> new card; no art in the VPK nor the CDN (2026-09-26)
     "keeper_of_the_light_mana_magnifier", # old innate on an old -> new card; no art in the VPK nor the CDN (2026-09-26)
     "keeper_of_the_light_special_reserve", # old innate on an old -> new card; no art in the VPK nor the CDN (2026-09-26)
