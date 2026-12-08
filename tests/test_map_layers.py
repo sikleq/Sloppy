@@ -106,7 +106,7 @@ def test_the_site_maps_have_five_currents_and_the_creeps_paths_apart(code, creep
         assert {(c["nodes"][0]["x"], c["nodes"][0]["y"]) for c in lanes} == _CREEP_PATH_STARTS
 
 
-@pytest.mark.parametrize("page", ["7.42", "7.42-v2", "7.42-v3", "7.42a-v2"])
+@pytest.mark.parametrize("page", ["7.42", "7.42-v2", "7.42-v3", "7.42a-v2", "7.42a-v3"])
 def test_the_742_terrain_pages_draw_five_currents(page):
     with open(os.path.join(ROOT, "data", "terrain", f"terrain_diff_{page}.json"), encoding="utf-8") as f:
         d = json.load(f)

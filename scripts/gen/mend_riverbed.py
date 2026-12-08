@@ -43,7 +43,8 @@ _MID_742 = [(-326, -252, -446, -252, "rt")]        # the pale corner left of x -
 FIXES = {"118cfcea": _MID_742,                     # 7.42
          "0d7217cc": _MID_742,                     # 7.42-v2: the same riverbed
          "51dc118a": _MID_742,                     # 7.42-v3 (build 6980): the same riverbed
-         "ee80b3d6": _MID_742}                     # 7.42a-v2 (build 7006): the same riverbed
+         "ee80b3d6": _MID_742,                     # 7.42a-v2 (build 7006): the same riverbed
+         "a27d1c91": _MID_742}                     # 7.42a-v3 (build 7013): the same riverbed
 
 
 def _ramp(n, sharp_lo, sharp_hi, fade):

@@ -20,13 +20,15 @@ def test_every_map_file_is_one_row_with_the_patches_that_shipped_it():
     files = ts.load()
     # 66 since 2026-10-20: 7.41f-v2, the map file of the 2026-10-07 client update inside 7.41f; 67 with 7.42;
     # 68 with 7.42-v2, the client update of the same evening (one tree fewer at the Dire base); 69 with 7.42-v3,
-    # build 6980 of the next night (3 trees fewer in the bottom-lane corner); 70 with 7.42a-v2, build 7006 (2 trees more)
-    assert len(files) == 70 and files[0]["patch"] == "7.08" and files[-1]["patch"] == "7.42a-v2"
+    # build 6980 of the next night (3 trees fewer in the bottom-lane corner); 70 with 7.42a-v2, build 7006 (2 trees more);
+    # 71 with 7.42a-v3, build 7013 (the Dire base: 17 trees removed, 26 added)
+    assert len(files) == 71 and files[0]["patch"] == "7.08" and files[-1]["patch"] == "7.42a-v3"
     by = {f["patch"]: f for f in files}
     assert by["7.42-v2"]["n"]["trees"] == by["7.42"]["n"]["trees"] - 1 and ts.is_update("7.42-v2")
     assert by["7.42-v3"]["n"]["trees"] == by["7.42-v2"]["n"]["trees"] - 3 and ts.is_update("7.42-v3")
     assert by["7.42-v3"]["also"] == ["7.42a"]
     assert by["7.42a-v2"]["n"]["trees"] == by["7.42-v3"]["n"]["trees"] + 2 and ts.is_update("7.42a-v2")
+    assert by["7.42a-v3"]["n"]["trees"] == by["7.42a-v2"]["n"]["trees"] + 9 and ts.is_update("7.42a-v3")
     assert by["7.22"]["also"][:2] == ["7.22b", "7.22c"]
     assert by["7.41"]["n"]["watchers"] == 10 and by["7.41"]["n"]["outposts"] == 2      # lanterns, not outposts
     assert [by["7.41"]["n"][f"tier{t}"] for t in range(4)] == [6, 14, 6, 2]
@@ -38,7 +40,7 @@ def test_cells_show_added_removed_and_moved():
     files = ts.load()
     table = ts.table_html(files, {"7.41", "7.40"})
     rows = ts.group(files)                                             # identical files glued (7.41a … 7.41f)
-    assert table.count("<tr>") == len(rows) + 1 and len(rows) < 70
+    assert table.count("<tr>") == len(rows) + 1 and len(rows) < len(files)
     assert table.index(">7.41a<") < table.index(">7.08<")              # newest first
     glued = next(r for r in rows if r["patch"] == "7.41a")
     assert glued["also"] == ["7.41b", "7.41c", "7.41d", "7.41e", "7.41f", "7.41f-v2"]   # nothing counted moved

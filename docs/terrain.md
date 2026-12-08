@@ -791,7 +791,9 @@ Tools → Source Filmmaker, `tools/sfm.dll`) renders the clean look:
   `renders.json`; `build_terrain_diff.py <old PICTURE>:<ver>` (7.42-v3:7.42a-v2 — 7.42a shipped 7.42-v3's file and has
   no mapdata of its own); `build_index.py`, `map_history_table.py`, `map_thumbs.py`. Needs Source2Viewer 21 (`s2v21`).
   Its patch (7.42a) has no Terrain page, so in the version menu it folds under 7.42 by its full name (the owner
-  2026-12-04). The zoom tiles load from the published Oldgrowth; before that the local server gives them from the local
+  2026-12-04). `7.42a-v3` (build 7013 of 2026-12-07: the Dire base, 17 trees removed and 26 added, the rock by the
+  shop cut down) went the same way, `build_terrain_diff.py 7.42a-v2:7.42a-v3`; Oldgrowth's info.json carries build
+  7014's manifest (the installed game, the same map file). The zoom tiles load from the published Oldgrowth; before that the local server gives them from the local
   one (`dist/serve.py` `/oldgrowth/tiles/`, not in git), and a tile that fails anywhere is removed (`tileFailed`).
 - **terrain.js inits ALL sliders** — `initTerrainCompare` does
   `querySelectorAll('.terrain-compare').forEach(initOneTerrainCompare)`; the
