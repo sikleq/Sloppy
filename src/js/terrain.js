@@ -539,9 +539,11 @@
       var label = document.createElement('a');
       label.className = 'tsp-label';
       label.textContent = topVer;
-      var here = (window.location.pathname.match(/(terrain_[0-9a-z]+)\.html$/) || [])[1];
+      var here = (window.location.pathname.match(/(terrain_[0-9a-z-]+)\.html$/) || [])[1];
+      // a client update's map file ('7.42a-v3') has no patch page of its own: its patch's page (7.42a) — the link
+      // went to patches/7.42a-v3.html, a page that does not exist (2026-12-08)
       function linkTo(ver) {
-        label.href = 'patches/' + ver + '.html' + (here ? '?from=' + here : '') + '#terrain';
+        label.href = 'patches/' + ver.replace(/-v\d+$/, '') + '.html' + (here ? '?from=' + here : '') + '#terrain';
         label.setAttribute('aria-label', 'Patch ' + ver + ' notes');
       }
       var btnR = document.createElement('button');

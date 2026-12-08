@@ -31,7 +31,7 @@ def test_the_site_has_every_map_file_from_737c_to_741f():
     # and 7.37b ran 7.36's map file (2026-10-29)
     got = [s.patch for s in mv.steps()]
     assert got == ["7.37c", "7.37d", "7.37e", "7.38", "7.38b", "7.38c", "7.39", "7.39b", "7.39c", "7.39d", "7.39e", "7.40", "7.40c",
-                   "7.41", "7.41a", "7.41c", "7.41d", "7.41e", "7.41f", "7.42", "7.42-v2", "7.42-v3", "7.42a-v2"]
+                   "7.41", "7.41a", "7.41c", "7.41d", "7.41e", "7.41f", "7.42", "7.42-v2", "7.42-v3", "7.42a-v2", "7.42a-v3"]
     same = mv.same_file_as()
     assert same["7.40b"] == "7.40" and same["7.41b"] == "7.41a"
 
@@ -160,10 +160,22 @@ def test_a_patch_that_changed_nothing_gets_no_page_but_the_newest_does():
     # 7.41c-e changed where wards can stand; 7.41f changed nothing and lost its page once 7.42 became the newest
     assert quiet == {"7.37c", "7.37d", "7.37e", "7.39e", "7.40c", "7.41f"}
     pages = terrain_index._pages([p for p in steps if p not in quiet], notes)
-    assert pages == ["7.42a-v2", "7.42-v3", "7.42-v2", "7.42", "7.41e", "7.41d", "7.41c", "7.41a", "7.41", "7.40", "7.39d",
+    assert pages == ["7.42a-v3", "7.42a-v2", "7.42-v3", "7.42-v2", "7.42", "7.41e", "7.41d", "7.41c", "7.41a", "7.41", "7.40", "7.39d",
                      "7.39c", "7.39b", "7.39", "7.38c", "7.38b", "7.38"]
     html = terrain._build_terrain_page("7.42", pages, notes, steps["7.42"], terrain_index._load_diff("7.42"), "")
     assert '<div class="tf-none">Nothing</div>' not in html and '<span class="tm-add-text">NEW</span> 7.42<' in html
+
+
+def test_the_version_label_of_a_map_update_links_to_its_patchs_page():
+    """2026-12-08: the label "7.42a-v3" over the card linked to patches/7.42a-v3.html, a page that does not exist; an
+    update's map file goes to its patch's page (7.42a), the same link terrain.js builds."""
+    with open(os.path.join(_ROOT, "src", "js", "terrain.js"), encoding="utf-8") as f:
+        js = f.read()
+    assert "'patches/' + ver.replace(/-v\\d+$/, '') + '.html'" in js
+    patch_pages = {f[1:-3] for f in os.listdir(os.path.join(_ROOT, "content")) if re.fullmatch(r"p\d+[a-z]?\.py", f)}
+    for ver in terrain_index.page_patches()[0]:
+        base = re.sub(r"-v\d+$", "", ver)
+        assert base.replace(".", "") in patch_pages, ver
 
 
 def test_a_zoom_tile_that_fails_leaves_no_broken_image():
@@ -195,6 +207,11 @@ def test_map_file_updates_are_a_sub_list_under_their_patch():
     assert re.findall(r'<span class="vi-name">([^<]+)</span>', menu) == ["7.42", "7.42a-v2", "7.42-v3", "7.42-v2", "7.41e"]
     assert 'class="version-item version-subitem current" href="terrain_742a-v2.html"' in menu
     assert '<span class="vi-sub-chev">▸</span>3</button>' in menu
+    # 7.42a-v3 (build 7013) joins it, newest first
+    menu = terrain._picker_html(["7.42a-v3", "7.42a-v2"] + pages, "7.42a-v3")
+    assert re.findall(r'<span class="vi-name">([^<]+)</span>', menu) == ["7.42", "7.42a-v3", "7.42a-v2", "7.42-v3",
+                                                                         "7.42-v2", "7.41e"]
+    assert 'class="version-item version-subitem current" href="terrain_742a-v3.html"' in menu
     # whatever the list, an update is never a row of its own: the site's real pages, and patches without a page
     for pages in (terrain_index.page_patches()[0], ["7.43a-v3", "7.43a-v2", "7.42"], ["7.43-v2", "7.42"],
                   ["7.43b-v2", "7.43a-v2", "7.43a", "7.42"]):
@@ -633,9 +650,11 @@ def test_the_patch_label_opens_its_notes_and_the_tiles_pop_out():
     assert 'id="terrain"' not in second
     js = read_js()
     picker = js.split("function initSubpatchPicker()", 1)[1].split("function initChangeHighlights()", 1)[0]
-    assert "document.createElement('a')" in picker and "'patches/' + ver + '.html'" in picker
+    assert "document.createElement('a')" in picker and "'patches/' + ver.replace(/-v\\d+$/, '') + '.html'" in picker
+    # a map update's page (terrain_742a-v3) has a '-' in its name: it gives the patch page a back arrow too (2026-12-08)
+    assert "match(/(terrain_[0-9a-z-]+)\\.html$/)" in picker
     assert "'?from=' + here" in picker and "'#terrain'" in picker and "linkTo(groups[i].ver)" in picker
-    assert "/^terrain_[0-9a-z]+$/.test(fromParam)" in js and "back.href = '../' + fromParam + '.html'" in js
+    assert "/^terrain_[0-9a-z-]+$/.test(fromParam)" in js and "back.href = '../' + fromParam + '.html'" in js
     css = read_css()
     hover = css.split(".tf-tile:hover {", 1)[1].split("}", 1)[0]
     assert "transform: scale(1.12)" in hover and "z-index: 2" in hover
