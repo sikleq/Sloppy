@@ -72,6 +72,8 @@ function heroLabDuel(a, b, opts) {
       mr: Math.min(Math.max(Number(s.mr) || 0, 0), 100) / 100,
       evasion: Math.min(Math.max(Number(s.evasion) || 0, 0), 100) / 100, lifesteal: (Number(s.lifesteal) || 0) / 100,
       ranged: ranged, int: Number(s.int) || 0,
+      // outgoing damage amp (Clockwerk's Armor Power, hero-lab.js calc dmgAmp): every damage the hero deals
+      amp: 1 + (Number(s.dmgAmp) || 0) / 100,
     };
     x.dmax = Math.max(x.dmin, Math.round(Number(s.dmax) || 0));
     x.crits = all('crit').map(function (c) { var o = withC(c.chance / 100); o.mult = c.mult / 100; return o; });
@@ -184,6 +186,8 @@ function heroLabDuel(a, b, opts) {
       if (pierce) magic += s.pierce.dmg;
       if (s.chain && !(me.ready.chain > t) && proc(s.chain, me.prd, 'chain')) { magic += s.chain.dmg; me.ready.chain = t + s.chain.cd; }
       magic *= 1 - f.mr;
+      phys *= s.amp;
+      magic *= s.amp;
       if (log) log.push([t, u[0].hp, u[1].hp]);
       me.dealt += Math.min(phys + magic, Math.max(0, foe.hp));     // no overkill
       foe.hp -= phys + magic;
@@ -194,7 +198,7 @@ function heroLabDuel(a, b, opts) {
       s.dots.forEach(function (d, k) {
         if (!dotsReady[k]) return;
         foe.dots = foe.dots.filter(function (o) { return o.src !== i + ':' + k; });
-        foe.dots.push({ src: i + ':' + k, dps: d.dps, magic: d.magic, until: t + d.dur });
+        foe.dots.push({ src: i + ':' + k, dps: d.dps * s.amp, magic: d.magic, until: t + d.dur });
         if (d.cd) me.ready['dot' + k] = t + d.cd;
       });
       if (log) log.push([t, Math.max(0, u[0].hp), Math.max(0, u[1].hp)]);

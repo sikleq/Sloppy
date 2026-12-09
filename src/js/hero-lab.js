@@ -1271,6 +1271,7 @@
       hp: v.hp, hpr: v.hpr, mp: v.mp, mpr: v.mpr, armor: v.armor, mr: v.mr, evasion: v.evasion,
       dmin: v.dmin, dmax: v.dmax, aspd: v.aspd, tHit: v.tHit, attackPoint: st.hero.attackPoint, range: v.range,
       proj: v.proj, lifesteal: v.lifesteal, int: v.int, ranged: ranged, noBlock: st.hero.id === 'vengefulspirit',
+      dmgAmp: v.dmgAmp,
       // the items' passives on attack (builders/hero_lab.py _item_on_hit); a second copy of one item adds nothing
       onHit: [...new Set(st.itemEntries.map(e => e.id))].map(id => (byItem.get(id) || {}).onHit).filter(Boolean),
     };

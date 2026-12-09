@@ -136,6 +136,15 @@ def test_a_slow_wind_up_loses_a_race_it_would_win_on_paper():
     assert duel(quick, dict(quick, attackPoint=0.6))["sides"][0]["win"] == 1
 
 
+def test_outgoing_damage_amp_multiplies_the_hits_and_the_poisons():
+    """Clockwerk's Armor Power (hero-lab.js calc dmgAmp): +8.2% at 25 was in Hero Lab's DPS, not in the fight."""
+    target = dict(DUMMY, ranged=True)
+    assert dps(dict(HITTER, dmgAmp=8.2), target) / dps(HITTER, target) == pytest.approx(1.082, rel=0.005)
+    venom = {"dot": {"dps": 30, "dur": 3, "magic": True, "cd": 0}}
+    weak = dict(HITTER, dmin=0, dmax=0, onHit=[venom])
+    assert dps(dict(weak, dmgAmp=10), target) / dps(weak, target) == pytest.approx(1.1, rel=0.01)
+
+
 def test_the_builder_hands_the_attack_point_over():
     from builders.hero_lab import _attack_point
     raw = {"npc_dota_hero_axe": {"AttackAnimationPoint": "0.400000"}, "npc_dota_hero_base": {"AttackAnimationPoint": "0.75"},
