@@ -56,15 +56,32 @@ def rows_from_db(days):
     return [(h, a, n) for (h, a), n in counts.items()]
 
 
+OPENDOTA_TRIES = 4
+OPENDOTA_BACKOFF_S = 20
+
+
+def fetch_opendota_rows(days, opener=urllib.request.urlopen, sleep=time.sleep):
+    """Rows of the OpenDota explorer query. Retried with a growing pause: on 2026-12-01 one transient
+    HTTP 400 failed the whole monthly refresh. After the last try the error is raised, never [] ."""
+    url = "https://api.opendota.com/api/explorer?sql=" + urllib.parse.quote(SQL.format(days=min(int(days), 180)))
+    req = urllib.request.Request(url, headers={"User-Agent": "sloppy-skill-priority"})
+    for attempt in range(1, OPENDOTA_TRIES + 1):
+        try:
+            return json.load(opener(req, timeout=180))["rows"]
+        except Exception as e:  # HTTP 4xx/5xx from an overloaded explorer, timeouts
+            if attempt == OPENDOTA_TRIES:
+                raise
+            print(f"  OpenDota attempt {attempt} failed: {e}")
+            sleep(OPENDOTA_BACKOFF_S * attempt)
+
+
 def main(days=120, source="auto"):
     ver = latest_stats_version()
     ids = json.load(open(os.path.join(HERE, "data", "stats", ver, "ability_ids.json"), encoding="utf-8"))
     hl = json.load(open(os.path.join(HERE, "data", "herolist.json"), encoding="utf-8"))["result"]["data"]["heroes"]
     hero_slug = {h["id"]: h["name"] for h in hl}
     def opendota_rows():
-        url = "https://api.opendota.com/api/explorer?sql=" + urllib.parse.quote(SQL.format(days=min(int(days), 180)))
-        return json.load(urllib.request.urlopen(
-            urllib.request.Request(url, headers={"User-Agent": "sloppy-skill-priority"}), timeout=180))["rows"]
+        return fetch_opendota_rows(days)
 
     if source == "auto" and not (MATCH_DB and os.path.exists(MATCH_DB)):
         source = "opendota"
