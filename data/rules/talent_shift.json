@@ -13486,10 +13486,10 @@
    "new": "special_bonus_unique_dazzle_3",
    "sibling": "special_bonus_unique_dazzle_2",
    "share_old": 0.132,
-   "share_new": 0.268,
-   "delta": 0.136,
+   "share_new": 0.262,
+   "delta": 0.129,
    "n_before": 151,
-   "n_after": 41
+   "n_after": 42
   },
   "7.42|dragon_knight|10": {
    "old": "special_bonus_attack_damage_15",

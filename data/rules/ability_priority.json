@@ -2,7 +2,7 @@
  "_doc": "Objective \"how central is this ability\" prior from how pros actually skill it. See tools/fetch_skill_priority.py.",
  "source": "db",
  "window_days": 365,
- "fetched": "2026-12-09",
+ "fetched": "2026-12-10",
  "stats_version": "7.42a",
  "abilities": {
   "abaddon_aphotic_shield": {
@@ -75,11 +75,11 @@
   },
   "axe_battle_hunger": {
    "share": 0.36,
-   "mult": 1.04
+   "mult": 1.039
   },
   "axe_berserkers_call": {
    "share": 0.205,
-   "mult": 0.807
+   "mult": 0.808
   },
   "axe_counter_helix": {
    "share": 0.435,
@@ -382,16 +382,16 @@
    "mult": 0.787
   },
   "earthshaker_aftershock": {
-   "share": 0.389,
-   "mult": 1.083
+   "share": 0.387,
+   "mult": 1.081
   },
   "earthshaker_enchant_totem": {
    "share": 0.235,
-   "mult": 0.852
+   "mult": 0.853
   },
   "earthshaker_fissure": {
    "share": 0.377,
-   "mult": 1.065
+   "mult": 1.066
   },
   "elder_titan_ancestral_spirit": {
    "share": 0.222,
@@ -583,18 +583,18 @@
   },
   "kez_falcon_rush": {
    "share": 0.098,
-   "mult": 0.848
+   "mult": 0.847
   },
   "kez_grappling_claw": {
    "share": 0.1,
    "mult": 0.85
   },
   "kez_kazurai_katana": {
-   "share": 0.349,
+   "share": 0.35,
    "mult": 1.224
   },
   "kez_shodo_sai": {
-   "share": 0.096,
+   "share": 0.095,
    "mult": 0.843
   },
   "kunkka_tidebringer": {
@@ -742,12 +742,12 @@
    "mult": 0.776
   },
   "magnataur_empower": {
-   "share": 0.376,
-   "mult": 1.065
+   "share": 0.377,
+   "mult": 1.066
   },
   "magnataur_shockwave": {
-   "share": 0.316,
-   "mult": 0.974
+   "share": 0.315,
+   "mult": 0.972
   },
   "magnataur_skewer": {
    "share": 0.308,
@@ -1114,7 +1114,7 @@
    "mult": 1.009
   },
   "ringmaster_tame_the_beasts": {
-   "share": 0.444,
+   "share": 0.445,
    "mult": 1.167
   },
   "ringmaster_the_box": {
@@ -1230,12 +1230,12 @@
    "mult": 1.17
   },
   "slark_pounce": {
-   "share": 0.378,
-   "mult": 1.067
+   "share": 0.379,
+   "mult": 1.068
   },
   "slark_saltwater_shiv": {
    "share": 0.175,
-   "mult": 0.763
+   "mult": 0.762
   },
   "snapfire_firesnap_cookie": {
    "share": 0.438,
@@ -1391,7 +1391,7 @@
   },
   "tiny_toss": {
    "share": 0.288,
-   "mult": 1.057
+   "mult": 1.058
   },
   "tiny_toss_tree": {
    "share": 0.078,
@@ -1558,7 +1558,7 @@
    "mult": 1.163
   },
   "windrunner_shackleshot": {
-   "share": 0.213,
+   "share": 0.214,
    "mult": 0.945
   },
   "windrunner_windrun": {
