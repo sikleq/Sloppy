@@ -1,281 +1,281 @@
 {
  "_doc": "Objective \"how central is this ability\" prior from how pros actually skill it. See tools/fetch_skill_priority.py.",
- "source": "db + opendota for 30 heroes missing in the db",
+ "source": "db",
  "window_days": 365,
- "fetched": "2026-10-21",
- "stats_version": "7.41f",
+ "fetched": "2026-12-09",
+ "stats_version": "7.42a",
  "abilities": {
   "abaddon_aphotic_shield": {
-   "share": 0.502,
-   "mult": 1.004
+   "share": 0.486,
+   "mult": 1.229
+  },
+  "abaddon_death_coil": {
+   "share": 0.045,
+   "mult": 0.7
   },
   "abaddon_frostmourne": {
-   "share": 0.498,
-   "mult": 0.996
+   "share": 0.469,
+   "mult": 1.203
   },
   "abyssal_underlord_atrophy_aura": {
-   "share": 0.171,
-   "mult": 0.757
+   "share": 0.267,
+   "mult": 1.026
   },
   "abyssal_underlord_firestorm": {
-   "share": 0.452,
-   "mult": 1.178
+   "share": 0.415,
+   "mult": 1.248
   },
   "abyssal_underlord_pit_of_malice": {
-   "share": 0.377,
-   "mult": 1.065
+   "share": 0.275,
+   "mult": 1.038
+  },
+  "abyssal_underlord_raid_boss": {
+   "share": 0.042,
+   "mult": 0.7
   },
   "alchemist_acid_spray": {
-   "share": 0.445,
-   "mult": 1.292
+   "share": 0.446,
+   "mult": 1.294
   },
   "alchemist_corrosive_weaponry": {
-   "share": 0.18,
-   "mult": 0.895
+   "share": 0.186,
+   "mult": 0.904
   },
   "alchemist_unstable_concoction": {
-   "share": 0.34,
-   "mult": 1.135
+   "share": 0.334,
+   "mult": 1.126
   },
   "alchemist_unstable_concoction_throw": {
-   "share": 0.035,
+   "share": 0.034,
    "mult": 0.7
   },
   "ancient_apparition_chilling_touch": {
-   "share": 0.193,
-   "mult": 0.79
+   "share": 0.128,
+   "mult": 0.7
   },
   "ancient_apparition_cold_feet": {
-   "share": 0.362,
-   "mult": 1.043
+   "share": 0.422,
+   "mult": 1.133
   },
   "ancient_apparition_ice_vortex": {
-   "share": 0.445,
-   "mult": 1.167
+   "share": 0.45,
+   "mult": 1.175
   },
   "antimage_blink": {
-   "share": 0.44,
-   "mult": 1.159
+   "share": 0.449,
+   "mult": 1.173
   },
   "antimage_counterspell": {
-   "share": 0.207,
-   "mult": 0.811
+   "share": 0.215,
+   "mult": 0.822
   },
   "antimage_mana_break": {
-   "share": 0.353,
-   "mult": 1.03
-  },
-  "arc_warden_flux": {
-   "share": 0.349,
-   "mult": 1.023
-  },
-  "arc_warden_magnetic_field": {
-   "share": 0.197,
-   "mult": 0.795
-  },
-  "arc_warden_spark_wraith": {
-   "share": 0.454,
-   "mult": 1.181
+   "share": 0.336,
+   "mult": 1.004
   },
   "axe_battle_hunger": {
-   "share": 0.364,
-   "mult": 1.047
+   "share": 0.36,
+   "mult": 1.04
   },
   "axe_berserkers_call": {
-   "share": 0.2,
-   "mult": 0.801
+   "share": 0.205,
+   "mult": 0.807
   },
   "axe_counter_helix": {
    "share": 0.435,
    "mult": 1.153
   },
   "bane_brain_sap": {
-   "share": 0.314,
-   "mult": 0.971
+   "share": 0.315,
+   "mult": 0.972
   },
   "bane_enfeeble": {
    "share": 0.252,
-   "mult": 0.879
+   "mult": 0.878
   },
   "bane_nightmare": {
-   "share": 0.434,
-   "mult": 1.151
-  },
-  "batrider_firefly": {
    "share": 0.433,
    "mult": 1.15
   },
+  "batrider_firefly": {
+   "share": 0.436,
+   "mult": 1.154
+  },
   "batrider_flamebreak": {
-   "share": 0.114,
+   "share": 0.112,
    "mult": 0.7
   },
   "batrider_sticky_napalm": {
-   "share": 0.453,
-   "mult": 1.179
+   "share": 0.452,
+   "mult": 1.178
   },
   "beastmaster_inner_beast": {
-   "share": 0.119,
-   "mult": 0.804
+   "share": 0.084,
+   "mult": 0.75
   },
   "beastmaster_summon_raptor": {
-   "share": 0.074,
-   "mult": 0.736
+   "share": 0.08,
+   "mult": 0.745
   },
   "beastmaster_summon_razorback": {
-   "share": 0.3,
-   "mult": 1.075
+   "share": 0.336,
+   "mult": 1.129
   },
   "beastmaster_wild_axes": {
-   "share": 0.507,
+   "share": 0.501,
    "mult": 1.3
   },
   "bloodseeker_blood_bath": {
-   "share": 0.324,
-   "mult": 0.987
+   "share": 0.321,
+   "mult": 0.981
   },
   "bloodseeker_bloodrage": {
-   "share": 0.373,
-   "mult": 1.06
+   "share": 0.376,
+   "mult": 1.064
   },
   "bloodseeker_thirst": {
-   "share": 0.302,
-   "mult": 0.953
+   "share": 0.303,
+   "mult": 0.955
   },
   "bounty_hunter_jinada": {
-   "share": 0.162,
-   "mult": 0.743
+   "share": 0.146,
+   "mult": 0.719
   },
   "bounty_hunter_shuriken_toss": {
-   "share": 0.415,
-   "mult": 1.123
+   "share": 0.401,
+   "mult": 1.102
   },
   "bounty_hunter_wind_walk": {
-   "share": 0.423,
-   "mult": 1.134
+   "share": 0.453,
+   "mult": 1.179
   },
   "brewmaster_cinder_brew": {
-   "share": 0.214,
-   "mult": 0.821
+   "share": 0.194,
+   "mult": 0.791
   },
   "brewmaster_drunken_brawler": {
-   "share": 0.433,
-   "mult": 1.15
+   "share": 0.431,
+   "mult": 1.147
   },
   "brewmaster_thunder_clap": {
-   "share": 0.352,
-   "mult": 1.029
+   "share": 0.375,
+   "mult": 1.063
   },
   "bristleback_bristleback": {
-   "share": 0.407,
-   "mult": 1.11
+   "share": 0.404,
+   "mult": 1.105
   },
   "bristleback_quill_spray": {
-   "share": 0.443,
-   "mult": 1.164
+   "share": 0.444,
+   "mult": 1.165
   },
   "bristleback_viscous_nasal_goo": {
-   "share": 0.151,
-   "mult": 0.726
+   "share": 0.153,
+   "mult": 0.729
   },
   "broodmother_incapacitating_bite": {
-   "share": 0.373,
-   "mult": 1.059
+   "share": 0.365,
+   "mult": 1.048
   },
   "broodmother_insatiable_hunger": {
-   "share": 0.181,
-   "mult": 0.772
+   "share": 0.189,
+   "mult": 0.783
   },
   "broodmother_spin_web": {
    "share": 0.446,
    "mult": 1.169
   },
   "centaur_double_edge": {
-   "share": 0.154,
-   "mult": 0.73
+   "share": 0.161,
+   "mult": 0.741
   },
   "centaur_hoof_stomp": {
-   "share": 0.408,
-   "mult": 1.111
+   "share": 0.401,
+   "mult": 1.101
   },
   "centaur_return": {
    "share": 0.439,
    "mult": 1.158
   },
   "chaos_knight_chaos_bolt": {
-   "share": 0.175,
-   "mult": 0.763
+   "share": 0.134,
+   "mult": 0.701
   },
   "chaos_knight_chaos_strike": {
-   "share": 0.437,
-   "mult": 1.155
+   "share": 0.472,
+   "mult": 1.207
   },
   "chaos_knight_reality_rift": {
-   "share": 0.388,
-   "mult": 1.082
+   "share": 0.394,
+   "mult": 1.091
   },
   "chen_divine_favor": {
-   "share": 0.4,
-   "mult": 1.1
+   "share": 0.379,
+   "mult": 1.068
   },
   "chen_holy_persuasion": {
-   "share": 0.44,
-   "mult": 1.159
+   "share": 0.442,
+   "mult": 1.162
   },
   "chen_penitence": {
-   "share": 0.161,
-   "mult": 0.741
+   "share": 0.18,
+   "mult": 0.77
   },
   "clinkz_death_pact": {
-   "share": 0.335,
-   "mult": 1.003
+   "share": 0.337,
+   "mult": 1.005
   },
   "clinkz_searing_arrows": {
-   "share": 0.441,
-   "mult": 1.161
+   "share": 0.443,
+   "mult": 1.164
   },
   "clinkz_strafe": {
-   "share": 0.224,
-   "mult": 0.836
+   "share": 0.221,
+   "mult": 0.831
   },
   "crystal_maiden_brilliance_aura": {
-   "share": 0.266,
-   "mult": 0.899
+   "share": 0.192,
+   "mult": 0.912
+  },
+  "crystal_maiden_crystal_clone": {
+   "share": 0.044,
+   "mult": 0.7
   },
   "crystal_maiden_crystal_nova": {
-   "share": 0.304,
-   "mult": 0.955
+   "share": 0.332,
+   "mult": 1.123
   },
   "crystal_maiden_frostbite": {
-   "share": 0.43,
-   "mult": 1.145
+   "share": 0.432,
+   "mult": 1.273
   },
   "dark_seer_ion_shell": {
-   "share": 0.449,
-   "mult": 1.173
+   "share": 0.445,
+   "mult": 1.167
   },
   "dark_seer_surge": {
-   "share": 0.417,
-   "mult": 1.125
+   "share": 0.418,
+   "mult": 1.127
   },
   "dark_seer_vacuum": {
-   "share": 0.135,
-   "mult": 0.702
+   "share": 0.137,
+   "mult": 0.706
   },
   "dark_willow_bramble_maze": {
-   "share": 0.451,
-   "mult": 1.177
+   "share": 0.452,
+   "mult": 1.179
   },
   "dark_willow_cursed_crown": {
-   "share": 0.202,
-   "mult": 0.803
+   "share": 0.204,
+   "mult": 0.806
   },
   "dark_willow_shadow_realm": {
-   "share": 0.347,
-   "mult": 1.02
+   "share": 0.344,
+   "mult": 1.015
   },
   "dawnbreaker_celestial_hammer": {
-   "share": 0.433,
-   "mult": 1.15
+   "share": 0.434,
+   "mult": 1.151
   },
   "dawnbreaker_fire_wreath": {
    "share": 0.419,
@@ -283,30 +283,30 @@
   },
   "dawnbreaker_luminosity": {
    "share": 0.147,
-   "mult": 0.721
+   "mult": 0.72
   },
   "dazzle_innate_weave": {
-   "share": 0.049,
+   "share": 0.033,
    "mult": 0.7
   },
   "dazzle_poison_touch": {
-   "share": 0.215,
-   "mult": 0.948
+   "share": 0.235,
+   "mult": 0.978
   },
   "dazzle_shadow_wave": {
-   "share": 0.416,
-   "mult": 1.249
+   "share": 0.422,
+   "mult": 1.258
   },
   "dazzle_shallow_grave": {
-   "share": 0.32,
-   "mult": 1.105
+   "share": 0.31,
+   "mult": 1.09
   },
   "death_prophet_carrion_swarm": {
-   "share": 0.45,
-   "mult": 1.175
+   "share": 0.445,
+   "mult": 1.168
   },
   "death_prophet_silence": {
-   "share": 0.108,
+   "share": 0.113,
    "mult": 0.7
   },
   "death_prophet_spirit_siphon": {
@@ -314,263 +314,275 @@
    "mult": 1.163
   },
   "disruptor_electromagnetic_repulsion": {
-   "share": 0.066,
-   "mult": 0.724
+   "share": 0.057,
+   "mult": 0.711
   },
   "disruptor_glimpse": {
-   "share": 0.421,
-   "mult": 1.257
+   "share": 0.425,
+   "mult": 1.262
   },
   "disruptor_kinetic_field": {
-   "share": 0.165,
-   "mult": 0.872
+   "share": 0.17,
+   "mult": 0.88
   },
   "disruptor_thunder_strike": {
    "share": 0.348,
    "mult": 1.147
   },
   "doom_bringer_devour": {
-   "share": 0.416,
-   "mult": 1.124
+   "share": 0.317,
+   "mult": 1.101
   },
   "doom_bringer_infernal_blade": {
-   "share": 0.139,
-   "mult": 0.708
+   "share": 0.127,
+   "mult": 0.815
   },
   "doom_bringer_scorched_earth": {
-   "share": 0.446,
-   "mult": 1.168
+   "share": 0.523,
+   "mult": 1.3
   },
   "dragon_knight_breathe_fire": {
-   "share": 0.445,
-   "mult": 1.167
+   "share": 0.341,
+   "mult": 1.137
+  },
+  "dragon_knight_dragon_blood": {
+   "share": 0.204,
+   "mult": 0.931
   },
   "dragon_knight_dragon_tail": {
-   "share": 0.227,
-   "mult": 0.841
+   "share": 0.287,
+   "mult": 1.055
   },
   "dragon_knight_wyrms_wrath": {
-   "share": 0.328,
-   "mult": 0.992
+   "share": 0.168,
+   "mult": 0.877
   },
   "drow_ranger_frost_arrows": {
-   "share": 0.427,
-   "mult": 1.141
+   "share": 0.441,
+   "mult": 1.161
   },
   "drow_ranger_multishot": {
-   "share": 0.457,
-   "mult": 1.186
+   "share": 0.445,
+   "mult": 1.167
   },
   "drow_ranger_wave_of_silence": {
    "share": 0.115,
    "mult": 0.7
   },
   "earth_spirit_boulder_smash": {
-   "share": 0.443,
-   "mult": 1.164
+   "share": 0.427,
+   "mult": 1.141
   },
   "earth_spirit_geomagnetic_grip": {
-   "share": 0.361,
-   "mult": 1.042
+   "share": 0.381,
+   "mult": 1.072
   },
   "earth_spirit_rolling_boulder": {
-   "share": 0.196,
-   "mult": 0.794
+   "share": 0.192,
+   "mult": 0.787
   },
   "earthshaker_aftershock": {
-   "share": 0.44,
-   "mult": 1.16
+   "share": 0.389,
+   "mult": 1.083
   },
   "earthshaker_enchant_totem": {
-   "share": 0.21,
-   "mult": 0.814
+   "share": 0.235,
+   "mult": 0.852
   },
   "earthshaker_fissure": {
-   "share": 0.35,
-   "mult": 1.025
-  },
-  "elder_titan_ancestral_spirit": {
-   "share": 0.219,
-   "mult": 0.829
-  },
-  "elder_titan_echo_stomp": {
-   "share": 0.404,
-   "mult": 1.106
-  },
-  "elder_titan_natural_order": {
    "share": 0.377,
    "mult": 1.065
   },
+  "elder_titan_ancestral_spirit": {
+   "share": 0.222,
+   "mult": 0.833
+  },
+  "elder_titan_echo_stomp": {
+   "share": 0.395,
+   "mult": 1.093
+  },
+  "elder_titan_natural_order": {
+   "share": 0.382,
+   "mult": 1.074
+  },
+  "ember_spirit_activate_fire_remnant": {
+   "share": 0.1,
+   "mult": 0.775
+  },
   "ember_spirit_flame_guard": {
-   "share": 0.413,
-   "mult": 1.119
+   "share": 0.368,
+   "mult": 1.178
   },
   "ember_spirit_searing_chains": {
-   "share": 0.32,
-   "mult": 0.981
+   "share": 0.338,
+   "mult": 1.133
   },
   "ember_spirit_sleight_of_fist": {
-   "share": 0.267,
-   "mult": 0.9
+   "share": 0.193,
+   "mult": 0.914
   },
   "enchantress_enchant": {
-   "share": 0.433,
-   "mult": 1.149
+   "share": 0.437,
+   "mult": 1.155
   },
   "enchantress_impetus": {
-   "share": 0.22,
-   "mult": 0.831
+   "share": 0.227,
+   "mult": 0.84
   },
   "enchantress_natures_attendants": {
-   "share": 0.347,
-   "mult": 1.021
+   "share": 0.337,
+   "mult": 1.005
   },
   "enigma_demonic_conversion": {
-   "share": 0.445,
-   "mult": 1.167
+   "share": 0.447,
+   "mult": 1.171
   },
   "enigma_malefice": {
-   "share": 0.441,
-   "mult": 1.161
+   "share": 0.443,
+   "mult": 1.165
   },
   "enigma_midnight_pulse": {
-   "share": 0.115,
+   "share": 0.109,
    "mult": 0.7
   },
-  "faceless_void_time_dilation": {
-   "share": 0.18,
-   "mult": 0.77
-  },
-  "faceless_void_time_lock": {
-   "share": 0.377,
-   "mult": 1.066
-  },
-  "faceless_void_time_walk": {
-   "share": 0.443,
-   "mult": 1.164
-  },
-  "furion_force_of_nature": {
-   "share": 0.331,
-   "mult": 1.122
-  },
-  "furion_spirit_of_the_forest": {
+  "faceless_void_distortion_field": {
    "share": 0.044,
    "mult": 0.7
   },
+  "faceless_void_time_dilation": {
+   "share": 0.26,
+   "mult": 1.014
+  },
+  "faceless_void_time_lock": {
+   "share": 0.276,
+   "mult": 1.038
+  },
+  "faceless_void_time_walk": {
+   "share": 0.421,
+   "mult": 1.257
+  },
+  "furion_force_of_nature": {
+   "share": 0.401,
+   "mult": 1.101
+  },
   "furion_sprout": {
-   "share": 0.2,
-   "mult": 0.926
+   "share": 0.164,
+   "mult": 0.746
   },
   "furion_teleportation": {
-   "share": 0.424,
-   "mult": 1.261
+   "share": 0.435,
+   "mult": 1.153
   },
   "grimstroke_dark_artistry": {
-   "share": 0.305,
-   "mult": 0.957
+   "share": 0.303,
+   "mult": 0.954
   },
   "grimstroke_ink_creature": {
-   "share": 0.353,
-   "mult": 1.029
+   "share": 0.358,
+   "mult": 1.037
   },
   "grimstroke_spirit_walk": {
-   "share": 0.342,
-   "mult": 1.013
+   "share": 0.339,
+   "mult": 1.009
   },
   "gyrocopter_flak_cannon": {
-   "share": 0.406,
-   "mult": 1.108
-  },
-  "gyrocopter_homing_missile": {
-   "share": 0.187,
-   "mult": 0.781
-  },
-  "gyrocopter_rocket_barrage": {
-   "share": 0.407,
-   "mult": 1.111
-  },
-  "hoodwink_acorn_shot": {
-   "share": 0.366,
-   "mult": 1.049
-  },
-  "hoodwink_bushwhack": {
-   "share": 0.448,
-   "mult": 1.173
-  },
-  "hoodwink_scurry": {
-   "share": 0.185,
-   "mult": 0.778
-  },
-  "huskar_berserkers_blood": {
-   "share": 0.442,
-   "mult": 1.163
-  },
-  "huskar_burning_spear": {
-   "share": 0.409,
-   "mult": 1.113
-  },
-  "huskar_inner_fire": {
-   "share": 0.149,
-   "mult": 0.724
-  },
-  "invoker_exort": {
-   "share": 0.463,
-   "mult": 1.195
-  },
-  "invoker_quas": {
    "share": 0.395,
    "mult": 1.092
   },
+  "gyrocopter_homing_missile": {
+   "share": 0.203,
+   "mult": 0.805
+  },
+  "gyrocopter_rocket_barrage": {
+   "share": 0.402,
+   "mult": 1.103
+  },
+  "hoodwink_acorn_shot": {
+   "share": 0.384,
+   "mult": 1.076
+  },
+  "hoodwink_bushwhack": {
+   "share": 0.449,
+   "mult": 1.174
+  },
+  "hoodwink_scurry": {
+   "share": 0.167,
+   "mult": 0.75
+  },
+  "huskar_berserkers_blood": {
+   "share": 0.443,
+   "mult": 1.165
+  },
+  "huskar_burning_spear": {
+   "share": 0.414,
+   "mult": 1.12
+  },
+  "huskar_inner_fire": {
+   "share": 0.143,
+   "mult": 0.715
+  },
+  "invoker_exort": {
+   "share": 0.461,
+   "mult": 1.191
+  },
+  "invoker_quas": {
+   "share": 0.396,
+   "mult": 1.093
+  },
   "invoker_wex": {
-   "share": 0.142,
-   "mult": 0.714
+   "share": 0.143,
+   "mult": 0.715
   },
   "jakiro_double_trouble": {
-   "share": 0.085,
-   "mult": 0.752
+   "share": 0.08,
+   "mult": 0.745
   },
   "jakiro_dual_breath": {
-   "share": 0.186,
-   "mult": 0.903
+   "share": 0.192,
+   "mult": 0.913
   },
   "jakiro_ice_path": {
-   "share": 0.326,
-   "mult": 1.114
+   "share": 0.321,
+   "mult": 1.106
   },
   "jakiro_liquid_fire": {
-   "share": 0.403,
-   "mult": 1.23
+   "share": 0.408,
+   "mult": 1.237
   },
   "juggernaut_blade_dance": {
-   "share": 0.333,
-   "mult": 0.999
+   "share": 0.332,
+   "mult": 0.998
   },
   "juggernaut_blade_fury": {
-   "share": 0.439,
-   "mult": 1.159
+   "share": 0.434,
+   "mult": 1.152
   },
   "juggernaut_healing_ward": {
-   "share": 0.228,
-   "mult": 0.843
+   "share": 0.233,
+   "mult": 0.85
   },
   "keeper_of_the_light_blinding_light": {
-   "share": 0.1,
-   "mult": 0.7
+   "share": 0.106,
+   "mult": 0.783
   },
   "keeper_of_the_light_chakra_magic": {
-   "share": 0.45,
-   "mult": 1.175
+   "share": 0.417,
+   "mult": 1.251
   },
   "keeper_of_the_light_illuminate": {
-   "share": 0.45,
-   "mult": 1.175
+   "share": 0.396,
+   "mult": 1.219
+  },
+  "keeper_of_the_light_radiant_bind": {
+   "share": 0.081,
+   "mult": 0.747
   },
   "kez_echo_slash": {
-   "share": 0.35,
-   "mult": 1.224
+   "share": 0.357,
+   "mult": 1.235
   },
   "kez_falcon_rush": {
-   "share": 0.099,
+   "share": 0.098,
    "mult": 0.848
   },
   "kez_grappling_claw": {
@@ -578,280 +590,276 @@
    "mult": 0.85
   },
   "kez_kazurai_katana": {
-   "share": 0.353,
-   "mult": 1.229
+   "share": 0.349,
+   "mult": 1.224
   },
   "kez_shodo_sai": {
-   "share": 0.099,
-   "mult": 0.849
+   "share": 0.096,
+   "mult": 0.843
   },
   "kunkka_tidebringer": {
-   "share": 0.448,
-   "mult": 1.172
+   "share": 0.451,
+   "mult": 1.176
   },
   "kunkka_torrent": {
-   "share": 0.17,
-   "mult": 0.755
+   "share": 0.189,
+   "mult": 0.783
   },
   "kunkka_x_marks_the_spot": {
-   "share": 0.382,
-   "mult": 1.073
+   "share": 0.36,
+   "mult": 1.04
   },
   "largo_catchy_lick": {
-   "share": 0.368,
-   "mult": 1.051
+   "share": 0.374,
+   "mult": 1.061
   },
   "largo_croak_of_genius": {
-   "share": 0.218,
-   "mult": 0.827
+   "share": 0.206,
+   "mult": 0.808
   },
   "largo_frogstomp": {
-   "share": 0.414,
-   "mult": 1.122
+   "share": 0.42,
+   "mult": 1.13
   },
   "legion_commander_moment_of_courage": {
-   "share": 0.336,
-   "mult": 1.129
-  },
-  "legion_commander_outfight_them": {
-   "share": 0.032,
-   "mult": 0.7
+   "share": 0.348,
+   "mult": 1.021
   },
   "legion_commander_overwhelming_odds": {
-   "share": 0.432,
-   "mult": 1.273
+   "share": 0.446,
+   "mult": 1.17
   },
   "legion_commander_press_the_attack": {
-   "share": 0.2,
-   "mult": 0.925
+   "share": 0.206,
+   "mult": 0.809
   },
   "leshrac_diabolic_edict": {
-   "share": 0.409,
-   "mult": 1.114
+   "share": 0.407,
+   "mult": 1.11
   },
   "leshrac_lightning_storm": {
-   "share": 0.375,
-   "mult": 1.062
+   "share": 0.373,
+   "mult": 1.06
   },
   "leshrac_split_earth": {
-   "share": 0.216,
-   "mult": 0.824
+   "share": 0.22,
+   "mult": 0.83
   },
   "lich_frost_nova": {
    "share": 0.437,
    "mult": 1.28
   },
   "lich_frost_shield": {
-   "share": 0.222,
-   "mult": 0.958
+   "share": 0.223,
+   "mult": 0.96
   },
   "lich_ice_spire": {
-   "share": 0.034,
+   "share": 0.036,
    "mult": 0.7
   },
   "lich_sinister_gaze": {
-   "share": 0.308,
-   "mult": 1.087
+   "share": 0.304,
+   "mult": 1.081
   },
   "life_stealer_feast": {
-   "share": 0.372,
-   "mult": 1.183
+   "share": 0.387,
+   "mult": 1.206
   },
   "life_stealer_ghoul_frenzy": {
-   "share": 0.083,
-   "mult": 0.75
+   "share": 0.065,
+   "mult": 0.723
   },
   "life_stealer_open_wounds": {
-   "share": 0.116,
-   "mult": 0.799
+   "share": 0.117,
+   "mult": 0.801
   },
   "life_stealer_rage": {
-   "share": 0.428,
-   "mult": 1.268
+   "share": 0.43,
+   "mult": 1.271
   },
   "lina_dragon_slave": {
-   "share": 0.387,
-   "mult": 1.081
+   "share": 0.389,
+   "mult": 1.084
   },
   "lina_fiery_soul": {
    "share": 0.439,
    "mult": 1.159
   },
   "lina_light_strike_array": {
-   "share": 0.174,
-   "mult": 0.76
+   "share": 0.172,
+   "mult": 0.758
   },
   "lion_impale": {
-   "share": 0.445,
-   "mult": 1.168
+   "share": 0.446,
+   "mult": 1.169
   },
   "lion_mana_drain": {
-   "share": 0.294,
+   "share": 0.295,
    "mult": 0.942
   },
   "lion_voodoo": {
-   "share": 0.26,
-   "mult": 0.891
+   "share": 0.259,
+   "mult": 0.889
   },
   "lone_druid_entangle": {
-   "share": 0.447,
-   "mult": 1.171
+   "share": 0.441,
+   "mult": 1.161
   },
   "lone_druid_savage_roar": {
-   "share": 0.092,
+   "share": 0.113,
    "mult": 0.7
   },
   "lone_druid_spirit_link": {
-   "share": 0.46,
-   "mult": 1.19
+   "share": 0.446,
+   "mult": 1.169
   },
   "luna_lucent_beam": {
    "share": 0.424,
-   "mult": 1.136
+   "mult": 1.137
   },
   "luna_lunar_orbit": {
-   "share": 0.142,
-   "mult": 0.713
+   "share": 0.14,
+   "mult": 0.71
   },
   "luna_moon_glaive": {
-   "share": 0.434,
-   "mult": 1.151
+   "share": 0.435,
+   "mult": 1.153
   },
   "lycan_feral_impulse": {
-   "share": 0.384,
-   "mult": 1.201
+   "share": 0.381,
+   "mult": 1.197
   },
   "lycan_howl": {
-   "share": 0.116,
-   "mult": 0.798
+   "share": 0.114,
+   "mult": 0.797
   },
   "lycan_summon_wolves": {
-   "share": 0.4,
-   "mult": 1.225
+   "share": 0.403,
+   "mult": 1.23
   },
   "lycan_wolf_bite": {
-   "share": 0.1,
-   "mult": 0.775
+   "share": 0.101,
+   "mult": 0.776
   },
   "magnataur_empower": {
-   "share": 0.337,
-   "mult": 1.005
+   "share": 0.376,
+   "mult": 1.065
   },
   "magnataur_shockwave": {
-   "share": 0.328,
-   "mult": 0.992
+   "share": 0.316,
+   "mult": 0.974
   },
   "magnataur_skewer": {
-   "share": 0.335,
-   "mult": 1.003
+   "share": 0.308,
+   "mult": 0.962
   },
   "marci_bodyguard": {
-   "share": 0.293,
-   "mult": 0.939
+   "share": 0.272,
+   "mult": 0.908
   },
   "marci_companion_run": {
-   "share": 0.444,
-   "mult": 1.167
+   "share": 0.445,
+   "mult": 1.168
   },
   "marci_grapple": {
-   "share": 0.263,
-   "mult": 0.894
+   "share": 0.283,
+   "mult": 0.924
   },
   "mars_bulwark": {
-   "share": 0.112,
+   "share": 0.108,
    "mult": 0.7
   },
   "mars_gods_rebuke": {
-   "share": 0.443,
-   "mult": 1.165
+   "share": 0.444,
+   "mult": 1.166
   },
   "mars_spear": {
-   "share": 0.445,
-   "mult": 1.168
+   "share": 0.447,
+   "mult": 1.171
   },
   "medusa_gorgon_grasp": {
    "share": 0.115,
    "mult": 0.7
   },
   "medusa_mystic_snake": {
-   "share": 0.445,
-   "mult": 1.167
+   "share": 0.443,
+   "mult": 1.165
   },
   "medusa_split_shot": {
-   "share": 0.441,
-   "mult": 1.161
+   "share": 0.442,
+   "mult": 1.163
   },
   "meepo_earthbind": {
-   "share": 0.134,
-   "mult": 0.701
+   "share": 0.132,
+   "mult": 0.7
   },
   "meepo_poof": {
    "share": 0.5,
    "mult": 1.25
   },
   "meepo_ransack": {
-   "share": 0.366,
-   "mult": 1.049
+   "share": 0.368,
+   "mult": 1.051
   },
   "mirana_arrow": {
-   "share": 0.378,
-   "mult": 1.067
+   "share": 0.376,
+   "mult": 1.064
   },
   "mirana_leap": {
-   "share": 0.178,
-   "mult": 0.767
+   "share": 0.179,
+   "mult": 0.768
   },
   "mirana_starfall": {
-   "share": 0.444,
-   "mult": 1.166
+   "share": 0.446,
+   "mult": 1.168
   },
   "monkey_king_boundless_strike": {
-   "share": 0.327,
-   "mult": 0.99
+   "share": 0.356,
+   "mult": 1.033
   },
   "monkey_king_jingu_mastery": {
-   "share": 0.333,
-   "mult": 0.999
+   "share": 0.276,
+   "mult": 0.914
   },
   "monkey_king_tree_dance": {
-   "share": 0.34,
-   "mult": 1.011
+   "share": 0.369,
+   "mult": 1.053
   },
   "morphling_adaptive_strike_agi": {
-   "share": 0.105,
+   "share": 0.133,
    "mult": 0.7
   },
   "morphling_morph_agi": {
-   "share": 0.362,
-   "mult": 1.043
+   "share": 0.354,
+   "mult": 1.031
   },
   "morphling_waveform": {
-   "share": 0.533,
-   "mult": 1.299
+   "share": 0.513,
+   "mult": 1.269
   },
   "muerta_dead_shot": {
    "share": 0.446,
    "mult": 1.169
   },
   "muerta_gunslinger": {
-   "share": 0.321,
-   "mult": 0.982
+   "share": 0.333,
+   "mult": 0.999
   },
   "muerta_the_calling": {
-   "share": 0.233,
-   "mult": 0.85
+   "share": 0.221,
+   "mult": 0.832
   },
   "naga_siren_ensnare": {
-   "share": 0.151,
-   "mult": 0.727
+   "share": 0.135,
+   "mult": 0.703
   },
   "naga_siren_mirror_image": {
-   "share": 0.573,
-   "mult": 1.3
+   "share": 0.51,
+   "mult": 1.264
   },
   "naga_siren_rip_tide": {
-   "share": 0.276,
-   "mult": 0.914
+   "share": 0.355,
+   "mult": 1.033
   },
   "necrolyte_death_pulse": {
    "share": 0.444,
@@ -866,80 +874,84 @@
    "mult": 1.161
   },
   "nevermore_dark_lord": {
-   "share": 0.45,
-   "mult": 1.176
+   "share": 0.449,
+   "mult": 1.173
   },
   "nevermore_frenzy": {
-   "share": 0.093,
+   "share": 0.096,
    "mult": 0.7
   },
   "nevermore_shadowraze1": {
-   "share": 0.457,
-   "mult": 1.185
+   "share": 0.456,
+   "mult": 1.183
   },
   "night_stalker_crippling_fear": {
-   "share": 0.283,
-   "mult": 0.924
+   "share": 0.367,
+   "mult": 1.175
+  },
+  "night_stalker_hunter_in_the_night": {
+   "share": 0.064,
+   "mult": 0.722
   },
   "night_stalker_midnight_feast": {
-   "share": 0.28,
-   "mult": 0.919
+   "share": 0.152,
+   "mult": 0.852
   },
   "night_stalker_void": {
-   "share": 0.438,
-   "mult": 1.156
+   "share": 0.417,
+   "mult": 1.251
   },
   "nyx_assassin_impale": {
-   "share": 0.447,
-   "mult": 1.17
+   "share": 0.45,
+   "mult": 1.175
   },
   "nyx_assassin_jolt": {
-   "share": 0.122,
+   "share": 0.123,
    "mult": 0.7
   },
   "nyx_assassin_spiked_carapace": {
-   "share": 0.432,
-   "mult": 1.147
+   "share": 0.427,
+   "mult": 1.14
   },
   "obsidian_destroyer_arcane_orb": {
-   "share": 0.443,
-   "mult": 1.165
+   "share": 0.446,
+   "mult": 1.169
   },
   "obsidian_destroyer_astral_imprisonment": {
-   "share": 0.414,
-   "mult": 1.121
+   "share": 0.389,
+   "mult": 1.084
   },
   "obsidian_destroyer_objurgation": {
-   "share": 0.143,
-   "mult": 0.715
+   "share": 0.165,
+   "mult": 0.747
   },
   "ogre_magi_bloodlust": {
-   "share": 0.398,
+   "share": 0.399,
    "mult": 1.098
   },
   "ogre_magi_fireblast": {
-   "share": 0.235,
-   "mult": 0.852
+   "share": 0.237,
+   "mult": 0.856
   },
   "ogre_magi_ignite": {
-   "share": 0.367,
-   "mult": 1.05
+   "share": 0.364,
+   "mult": 1.046
   },
   "omniknight_degen_aura": {
-   "share": 0.063,
-   "mult": 0.719
+   "share": 0.052,
+   "mult": 0.703
   },
   "omniknight_hammer_of_purity": {
-   "share": 0.3,
-   "mult": 1.076
+   "share": 0.324,
+   "mult": 1.111
   },
   "omniknight_martyr": {
-   "share": 0.224,
-   "mult": 0.961
+   "share": 0.205,
+   "mult": 0.933
   },
   "omniknight_purification": {
-   "share": 0.413,
-   "mult": 1.245
+   "share": 0.419,
+   "mult": 1.253
   },
   "oracle_fates_edict": {
    "share": 0.249,
@@ -954,440 +966,440 @@
    "mult": 1.176
   },
   "pangolier_lucky_shot": {
-   "share": 0.146,
-   "mult": 0.719
+   "share": 0.143,
+   "mult": 0.715
   },
   "pangolier_shield_crash": {
-   "share": 0.409,
-   "mult": 1.114
+   "share": 0.411,
+   "mult": 1.116
   },
   "pangolier_swashbuckle": {
-   "share": 0.445,
-   "mult": 1.167
+   "share": 0.446,
+   "mult": 1.169
+  },
+  "phantom_assassin_blur": {
+   "share": 0.07,
+   "mult": 0.73
   },
   "phantom_assassin_immaterial": {
-   "share": 0.112,
-   "mult": 0.7
+   "share": 0.139,
+   "mult": 0.833
   },
   "phantom_assassin_phantom_strike": {
-   "share": 0.452,
-   "mult": 1.179
+   "share": 0.419,
+   "mult": 1.254
   },
   "phantom_assassin_stifling_dagger": {
-   "share": 0.436,
-   "mult": 1.154
+   "share": 0.372,
+   "mult": 1.183
   },
   "phantom_lancer_doppelwalk": {
-   "share": 0.143,
-   "mult": 0.714
+   "share": 0.136,
+   "mult": 0.704
   },
   "phantom_lancer_phantom_edge": {
-   "share": 0.417,
-   "mult": 1.126
+   "share": 0.424,
+   "mult": 1.136
   },
   "phantom_lancer_spirit_lance": {
    "share": 0.44,
    "mult": 1.16
   },
   "phoenix_fire_spirits": {
-   "share": 0.343,
-   "mult": 1.14
+   "share": 0.346,
+   "mult": 1.144
   },
   "phoenix_icarus_dive": {
-   "share": 0.195,
-   "mult": 0.918
+   "share": 0.201,
+   "mult": 0.927
   },
   "phoenix_launch_fire_spirit": {
    "share": 0.107,
    "mult": 0.786
   },
   "phoenix_sun_ray": {
-   "share": 0.355,
-   "mult": 1.157
+   "share": 0.345,
+   "mult": 1.143
   },
   "primal_beast_onslaught": {
-   "share": 0.45,
-   "mult": 1.175
+   "share": 0.437,
+   "mult": 1.156
   },
   "primal_beast_trample": {
-   "share": 0.463,
-   "mult": 1.195
+   "share": 0.448,
+   "mult": 1.172
   },
   "primal_beast_uproar": {
-   "share": 0.086,
+   "share": 0.114,
    "mult": 0.7
   },
   "puck_illusory_orb": {
    "share": 0.443,
-   "mult": 1.164
+   "mult": 1.165
   },
   "puck_phase_shift": {
-   "share": 0.12,
+   "share": 0.119,
    "mult": 0.7
   },
   "puck_waning_rift": {
-   "share": 0.437,
+   "share": 0.438,
    "mult": 1.156
   },
   "pudge_flesh_heap": {
-   "share": 0.287,
-   "mult": 1.056
+   "share": 0.313,
+   "mult": 1.095
   },
   "pudge_innate_graft_flesh": {
-   "share": 0.064,
-   "mult": 0.722
+   "share": 0.047,
+   "mult": 0.7
   },
   "pudge_meat_hook": {
-   "share": 0.242,
-   "mult": 0.987
+   "share": 0.224,
+   "mult": 0.961
   },
   "pudge_rot": {
-   "share": 0.407,
-   "mult": 1.235
+   "share": 0.416,
+   "mult": 1.248
   },
   "pugna_decrepify": {
-   "share": 0.207,
-   "mult": 0.811
+   "share": 0.226,
+   "mult": 0.84
   },
   "pugna_nether_blast": {
-   "share": 0.445,
-   "mult": 1.167
+   "share": 0.447,
+   "mult": 1.171
   },
   "pugna_nether_ward": {
-   "share": 0.348,
-   "mult": 1.022
+   "share": 0.326,
+   "mult": 0.989
   },
   "queenofpain_blink": {
-   "share": 0.363,
-   "mult": 1.044
+   "share": 0.364,
+   "mult": 1.046
   },
   "queenofpain_scream_of_pain": {
-   "share": 0.442,
-   "mult": 1.163
+   "share": 0.444,
+   "mult": 1.165
   },
   "queenofpain_shadow_strike": {
-   "share": 0.195,
-   "mult": 0.792
+   "share": 0.192,
+   "mult": 0.789
   },
   "rattletrap_battery_assault": {
-   "share": 0.157,
-   "mult": 0.735
+   "share": 0.152,
+   "mult": 0.728
   },
   "rattletrap_power_cogs": {
-   "share": 0.442,
-   "mult": 1.163
+   "share": 0.444,
+   "mult": 1.166
   },
   "rattletrap_rocket_flare": {
-   "share": 0.402,
-   "mult": 1.102
+   "share": 0.404,
+   "mult": 1.107
   },
   "razor_plasma_field": {
    "share": 0.442,
    "mult": 1.163
   },
   "razor_static_link": {
-   "share": 0.201,
-   "mult": 0.802
+   "share": 0.199,
+   "mult": 0.799
   },
   "razor_storm_surge": {
-   "share": 0.357,
-   "mult": 1.035
+   "share": 0.358,
+   "mult": 1.038
   },
   "ringmaster_impalement": {
-   "share": 0.343,
-   "mult": 1.015
+   "share": 0.339,
+   "mult": 1.009
   },
   "ringmaster_tame_the_beasts": {
-   "share": 0.44,
-   "mult": 1.16
+   "share": 0.444,
+   "mult": 1.167
   },
   "ringmaster_the_box": {
-   "share": 0.217,
-   "mult": 0.825
+   "share": 0.216,
+   "mult": 0.824
   },
   "rubick_arcane_supremacy": {
-   "share": 0.246,
-   "mult": 0.87
+   "share": 0.244,
+   "mult": 0.866
   },
   "rubick_fade_bolt": {
-   "share": 0.611,
+   "share": 0.613,
    "mult": 1.3
   },
   "rubick_telekinesis": {
-   "share": 0.142,
+   "share": 0.143,
    "mult": 0.714
   },
   "sandking_burrowstrike": {
-   "share": 0.415,
-   "mult": 1.122
+   "share": 0.438,
+   "mult": 1.157
   },
   "sandking_sand_storm": {
-   "share": 0.446,
+   "share": 0.447,
    "mult": 1.17
   },
   "sandking_scorpion_strike": {
-   "share": 0.139,
-   "mult": 0.708
+   "share": 0.115,
+   "mult": 0.7
+  },
+  "satyr_soulstealer_mana_burn": {
+   "share": 0.033,
+   "mult": 0.7
   },
   "shadow_demon_disruption": {
-   "share": 0.283,
-   "mult": 0.924
+   "share": 0.277,
+   "mult": 0.915
   },
   "shadow_demon_disseminate": {
-   "share": 0.433,
-   "mult": 1.15
+   "share": 0.417,
+   "mult": 1.125
   },
   "shadow_demon_shadow_poison": {
-   "share": 0.284,
-   "mult": 0.926
+   "share": 0.306,
+   "mult": 0.959
   },
   "shadow_shaman_ether_shock": {
-   "share": 0.235,
-   "mult": 0.852
+   "share": 0.223,
+   "mult": 0.835
   },
   "shadow_shaman_shackles": {
-   "share": 0.45,
-   "mult": 1.174
+   "share": 0.413,
+   "mult": 1.119
   },
   "shadow_shaman_voodoo": {
-   "share": 0.315,
-   "mult": 0.973
+   "share": 0.364,
+   "mult": 1.046
   },
   "shredder_reactive_armor": {
-   "share": 0.18,
-   "mult": 0.769
+   "share": 0.182,
+   "mult": 0.773
   },
   "shredder_timber_chain": {
-   "share": 0.381,
-   "mult": 1.072
+   "share": 0.375,
+   "mult": 1.062
   },
   "shredder_whirling_death": {
-   "share": 0.439,
-   "mult": 1.159
+   "share": 0.443,
+   "mult": 1.165
   },
   "silencer_curse_of_the_silent": {
    "share": 0.447,
    "mult": 1.171
   },
   "silencer_glaives_of_wisdom": {
-   "share": 0.128,
+   "share": 0.132,
    "mult": 0.7
   },
   "silencer_last_word": {
-   "share": 0.425,
-   "mult": 1.137
+   "share": 0.421,
+   "mult": 1.131
   },
-  "skeleton_king_bone_guard": {
-   "share": 0.445,
-   "mult": 1.167
+  "skywrath_mage_ancient_seal": {
+   "share": 0.431,
+   "mult": 1.147
   },
-  "skeleton_king_hellfire_blast": {
+  "skywrath_mage_arcane_bolt": {
+   "share": 0.417,
+   "mult": 1.126
+  },
+  "skywrath_mage_concussive_shot": {
    "share": 0.152,
    "mult": 0.728
   },
-  "skeleton_king_mortal_strike": {
-   "share": 0.403,
-   "mult": 1.105
-  },
-  "skywrath_mage_ancient_seal": {
-   "share": 0.43,
-   "mult": 1.145
-  },
-  "skywrath_mage_arcane_bolt": {
-   "share": 0.422,
-   "mult": 1.133
-  },
-  "skywrath_mage_concussive_shot": {
-   "share": 0.148,
-   "mult": 0.722
-  },
   "slardar_bash": {
-   "share": 0.207,
-   "mult": 0.936
+   "share": 0.213,
+   "mult": 0.944
   },
   "slardar_seaborn_sentinel": {
-   "share": 0.049,
+   "share": 0.04,
    "mult": 0.7
   },
   "slardar_slithereen_crush": {
-   "share": 0.423,
-   "mult": 1.259
+   "share": 0.427,
+   "mult": 1.265
   },
   "slardar_sprint": {
-   "share": 0.322,
-   "mult": 1.108
+   "share": 0.32,
+   "mult": 1.105
   },
   "slark_dark_pact": {
-   "share": 0.444,
-   "mult": 1.165
+   "share": 0.447,
+   "mult": 1.17
   },
   "slark_pounce": {
-   "share": 0.392,
-   "mult": 1.088
+   "share": 0.378,
+   "mult": 1.067
   },
   "slark_saltwater_shiv": {
-   "share": 0.165,
-   "mult": 0.747
+   "share": 0.175,
+   "mult": 0.763
   },
   "snapfire_firesnap_cookie": {
-   "share": 0.433,
-   "mult": 1.15
+   "share": 0.438,
+   "mult": 1.157
   },
   "snapfire_lil_shredder": {
-   "share": 0.122,
+   "share": 0.116,
    "mult": 0.7
   },
   "snapfire_scatterblast": {
-   "share": 0.445,
-   "mult": 1.167
+   "share": 0.446,
+   "mult": 1.169
   },
   "sniper_headshot": {
-   "share": 0.373,
-   "mult": 1.185
+   "share": 0.372,
+   "mult": 1.184
   },
   "sniper_keen_scope": {
-   "share": 0.062,
-   "mult": 0.718
+   "share": 0.053,
+   "mult": 0.704
   },
   "sniper_shrapnel": {
-   "share": 0.415,
-   "mult": 1.248
+   "share": 0.42,
+   "mult": 1.255
   },
   "sniper_take_aim": {
-   "share": 0.15,
-   "mult": 0.849
+   "share": 0.154,
+   "mult": 0.857
   },
   "spectre_dispersion": {
    "share": 0.432,
-   "mult": 1.148
+   "mult": 1.147
   },
   "spectre_shadow_step": {
-   "share": 0.125,
+   "share": 0.124,
    "mult": 0.7
   },
   "spectre_spectral_dagger": {
-   "share": 0.443,
-   "mult": 1.165
+   "share": 0.444,
+   "mult": 1.166
   },
   "spirit_breaker_bulldoze": {
-   "share": 0.134,
-   "mult": 0.701
+   "share": 0.159,
+   "mult": 0.739
   },
   "spirit_breaker_charge_of_darkness": {
-   "share": 0.428,
-   "mult": 1.142
+   "share": 0.435,
+   "mult": 1.153
   },
   "spirit_breaker_greater_bash": {
-   "share": 0.438,
-   "mult": 1.157
+   "share": 0.405,
+   "mult": 1.108
   },
   "storm_spirit_electric_vortex": {
    "share": 0.112,
    "mult": 0.7
   },
   "storm_spirit_overload": {
-   "share": 0.433,
-   "mult": 1.15
-  },
-  "storm_spirit_static_remnant": {
-   "share": 0.455,
-   "mult": 1.182
-  },
-  "sven_great_cleave": {
-   "share": 0.427,
-   "mult": 1.14
-  },
-  "sven_storm_bolt": {
-   "share": 0.388,
-   "mult": 1.083
-  },
-  "sven_warcry": {
-   "share": 0.185,
-   "mult": 0.777
-  },
-  "techies_minefield_sign": {
-   "share": 0.1,
-   "mult": 0.775
-  },
-  "techies_reactive_tazer": {
-   "share": 0.375,
-   "mult": 1.188
-  },
-  "techies_sticky_bomb": {
-   "share": 0.141,
-   "mult": 0.836
-  },
-  "techies_suicide": {
-   "share": 0.384,
-   "mult": 1.201
-  },
-  "templar_assassin_meld": {
-   "share": 0.339,
-   "mult": 1.008
-  },
-  "templar_assassin_psi_blades": {
-   "share": 0.402,
-   "mult": 1.103
-  },
-  "templar_assassin_refraction": {
-   "share": 0.259,
-   "mult": 0.889
-  },
-  "terrorblade_conjure_image": {
-   "share": 0.45,
-   "mult": 1.176
-  },
-  "terrorblade_metamorphosis": {
-   "share": 0.444,
-   "mult": 1.167
-  },
-  "terrorblade_reflection": {
-   "share": 0.105,
-   "mult": 0.7
-  },
-  "tidehunter_anchor_smash": {
    "share": 0.442,
    "mult": 1.164
   },
+  "storm_spirit_static_remnant": {
+   "share": 0.446,
+   "mult": 1.169
+  },
+  "sven_great_cleave": {
+   "share": 0.429,
+   "mult": 1.144
+  },
+  "sven_storm_bolt": {
+   "share": 0.392,
+   "mult": 1.088
+  },
+  "sven_warcry": {
+   "share": 0.179,
+   "mult": 0.768
+  },
+  "techies_minefield_sign": {
+   "share": 0.104,
+   "mult": 0.78
+  },
+  "techies_reactive_tazer": {
+   "share": 0.373,
+   "mult": 1.184
+  },
+  "techies_sticky_bomb": {
+   "share": 0.145,
+   "mult": 0.842
+  },
+  "techies_suicide": {
+   "share": 0.379,
+   "mult": 1.194
+  },
+  "templar_assassin_meld": {
+   "share": 0.219,
+   "mult": 0.953
+  },
+  "templar_assassin_psi_blades": {
+   "share": 0.375,
+   "mult": 1.187
+  },
+  "templar_assassin_refraction": {
+   "share": 0.306,
+   "mult": 1.085
+  },
+  "templar_assassin_trap": {
+   "share": 0.1,
+   "mult": 0.775
+  },
+  "terrorblade_conjure_image": {
+   "share": 0.451,
+   "mult": 1.176
+  },
+  "terrorblade_metamorphosis": {
+   "share": 0.445,
+   "mult": 1.167
+  },
+  "terrorblade_reflection": {
+   "share": 0.104,
+   "mult": 0.7
+  },
+  "tidehunter_anchor_smash": {
+   "share": 0.443,
+   "mult": 1.164
+  },
   "tidehunter_gush": {
-   "share": 0.184,
-   "mult": 0.776
+   "share": 0.187,
+   "mult": 0.78
   },
   "tidehunter_kraken_shell": {
-   "share": 0.374,
-   "mult": 1.06
+   "share": 0.37,
+   "mult": 1.056
   },
   "tinker_deploy_turrets": {
-   "share": 0.085,
-   "mult": 0.752
+   "share": 0.089,
+   "mult": 0.759
   },
   "tinker_keen_teleport": {
    "share": 0.115,
-   "mult": 0.797
+   "mult": 0.798
   },
   "tinker_laser": {
-   "share": 0.348,
-   "mult": 1.147
+   "share": 0.343,
+   "mult": 1.14
   },
   "tinker_march_of_the_machines": {
-   "share": 0.452,
+   "share": 0.453,
    "mult": 1.3
   },
   "tiny_avalanche": {
-   "share": 0.426,
-   "mult": 1.264
+   "share": 0.424,
+   "mult": 1.26
   },
   "tiny_toss": {
-   "share": 0.295,
-   "mult": 1.067
+   "share": 0.288,
+   "mult": 1.057
   },
   "tiny_toss_tree": {
-   "share": 0.074,
-   "mult": 0.736
+   "share": 0.078,
+   "mult": 0.742
   },
   "tiny_tree_grab": {
-   "share": 0.205,
-   "mult": 0.933
+   "share": 0.21,
+   "mult": 0.94
   },
   "treant_eyes_in_the_forest": {
    "share": 0.031,
@@ -1406,63 +1418,55 @@
    "mult": 1.227
   },
   "troll_warlord_berserkers_rage": {
-   "share": 0.294,
-   "mult": 1.066
+   "share": 0.213,
+   "mult": 0.819
   },
   "troll_warlord_fervor": {
-   "share": 0.375,
-   "mult": 1.188
-  },
-  "troll_warlord_whirling_axes_melee": {
-   "share": 0.096,
-   "mult": 0.77
+   "share": 0.36,
+   "mult": 1.04
   },
   "troll_warlord_whirling_axes_ranged": {
-   "share": 0.235,
-   "mult": 0.977
+   "share": 0.427,
+   "mult": 1.141
   },
   "tusk_bitter_chill": {
-   "share": 0.061,
-   "mult": 0.791
-  },
-  "tusk_drinking_buddies": {
-   "share": 0.034,
-   "mult": 0.751
+   "share": 0.054,
+   "mult": 0.706
   },
   "tusk_ice_shards": {
-   "share": 0.257,
-   "mult": 1.086
+   "share": 0.263,
+   "mult": 1.02
   },
   "tusk_snowball": {
-   "share": 0.315,
-   "mult": 1.173
+   "share": 0.334,
+   "mult": 1.127
   },
   "tusk_tag_team": {
-   "share": 0.333,
-   "mult": 1.199
+   "share": 0.348,
+   "mult": 1.148
   },
   "undying_decay": {
-   "share": 0.417,
-   "mult": 1.126
+   "share": 0.416,
+   "mult": 1.125
   },
   "undying_soul_rip": {
-   "share": 0.233,
-   "mult": 0.849
+   "share": 0.236,
+   "mult": 0.853
   },
   "undying_tombstone": {
-   "share": 0.35,
-   "mult": 1.025
+   "share": 0.348,
+   "mult": 1.022
   },
   "ursa_earthshock": {
    "share": 0.112,
    "mult": 0.7
   },
   "ursa_fury_swipes": {
-   "share": 0.444,
+   "share": 0.445,
    "mult": 1.167
   },
   "ursa_overpower": {
-   "share": 0.443,
+   "share": 0.444,
    "mult": 1.165
   },
   "vengefulspirit_command_aura": {
@@ -1478,128 +1482,128 @@
    "mult": 1.137
   },
   "venomancer_plague_ward": {
-   "share": 0.443,
-   "mult": 1.29
+   "share": 0.445,
+   "mult": 1.292
   },
   "venomancer_poison_sting": {
-   "share": 0.082,
-   "mult": 0.748
+   "share": 0.057,
+   "mult": 0.71
   },
   "venomancer_snakebite": {
-   "share": 0.133,
-   "mult": 0.824
+   "share": 0.145,
+   "mult": 0.842
   },
   "venomancer_venomous_gale": {
-   "share": 0.342,
-   "mult": 1.138
+   "share": 0.354,
+   "mult": 1.155
   },
   "viper_corrosive_skin": {
-   "share": 0.296,
-   "mult": 0.943
+   "share": 0.286,
+   "mult": 0.93
   },
   "viper_nethertoxin": {
-   "share": 0.398,
-   "mult": 1.097
+   "share": 0.4,
+   "mult": 1.1
   },
   "viper_poison_attack": {
-   "share": 0.306,
-   "mult": 0.959
+   "share": 0.314,
+   "mult": 0.971
   },
   "void_spirit_aether_remnant": {
-   "share": 0.347,
-   "mult": 1.021
+   "share": 0.339,
+   "mult": 1.009
   },
   "void_spirit_dissimilate": {
-   "share": 0.254,
-   "mult": 0.882
+   "share": 0.257,
+   "mult": 0.885
   },
   "void_spirit_resonant_pulse": {
-   "share": 0.398,
-   "mult": 1.097
+   "share": 0.404,
+   "mult": 1.106
   },
   "warlock_eldritch_summoning": {
-   "share": 0.084,
-   "mult": 0.751
+   "share": 0.074,
+   "mult": 0.736
   },
   "warlock_fatal_bonds": {
-   "share": 0.399,
-   "mult": 1.223
+   "share": 0.403,
+   "mult": 1.23
   },
   "warlock_shadow_word": {
-   "share": 0.407,
-   "mult": 1.235
+   "share": 0.418,
+   "mult": 1.252
   },
   "warlock_upheaval": {
-   "share": 0.111,
-   "mult": 0.791
+   "share": 0.104,
+   "mult": 0.782
   },
   "weaver_geminate_attack": {
-   "share": 0.418,
-   "mult": 1.127
+   "share": 0.391,
+   "mult": 1.087
   },
   "weaver_shukuchi": {
-   "share": 0.445,
-   "mult": 1.167
+   "share": 0.451,
+   "mult": 1.177
   },
   "weaver_the_swarm": {
-   "share": 0.137,
-   "mult": 0.706
+   "share": 0.157,
+   "mult": 0.736
   },
   "windrunner_focusfire_cancel": {
-   "share": 0.098,
-   "mult": 0.773
+   "share": 0.1,
+   "mult": 0.775
   },
   "windrunner_powershot": {
-   "share": 0.342,
-   "mult": 1.138
+   "share": 0.359,
+   "mult": 1.163
   },
   "windrunner_shackleshot": {
-   "share": 0.228,
-   "mult": 0.967
+   "share": 0.213,
+   "mult": 0.945
   },
   "windrunner_windrun": {
-   "share": 0.331,
-   "mult": 1.122
+   "share": 0.328,
+   "mult": 1.117
   },
   "winter_wyvern_arctic_burn": {
-   "share": 0.517,
-   "mult": 1.276
+   "share": 0.526,
+   "mult": 1.289
   },
   "winter_wyvern_cold_embrace": {
-   "share": 0.175,
-   "mult": 0.762
+   "share": 0.166,
+   "mult": 0.749
   },
   "winter_wyvern_splinter_blast": {
    "share": 0.308,
-   "mult": 0.962
+   "mult": 0.963
   },
   "wisp_overcharge": {
-   "share": 0.328,
-   "mult": 1.116
+   "share": 0.336,
+   "mult": 1.128
   },
   "wisp_spirits": {
-   "share": 0.395,
-   "mult": 1.218
+   "share": 0.408,
+   "mult": 1.237
   },
   "wisp_tether": {
-   "share": 0.153,
-   "mult": 0.855
+   "share": 0.145,
+   "mult": 0.843
   },
   "wisp_tether_break": {
-   "share": 0.124,
-   "mult": 0.811
+   "share": 0.111,
+   "mult": 0.792
   },
   "witch_doctor_maledict": {
-   "share": 0.458,
-   "mult": 1.187
+   "share": 0.467,
+   "mult": 1.2
   },
   "witch_doctor_paralyzing_cask": {
-   "share": 0.305,
-   "mult": 0.958
+   "share": 0.201,
+   "mult": 0.802
   },
   "witch_doctor_voodoo_restoration": {
-   "share": 0.237,
-   "mult": 0.855
+   "share": 0.332,
+   "mult": 0.998
   },
   "zuus_arc_lightning": {
    "share": 0.44,
