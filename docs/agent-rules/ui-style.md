@@ -27,6 +27,13 @@
 Terrain, Structures (владелец 2026-11-16; `MATERIALS_GROUPS` / `NAV_TABS` в `patch/site_common.py`, тест
 `tests/test_materials_nav.py`).
 
+Окна выбора в Hero Lab — это сетки страниц Changes (владелец 2026-12-01: «сделай сетку выбора героев в hero_lab как
+в hero_changes по дизайну, с предметами то же самое из item_changes»): герои — та же разметка `.ec-hgrid` /
+`.ec-hcol` / `.ec-group-title` / `.ec-card-hero` (`heroPickerMarkup` в `hero-lab.js`), предметы — `ecShopMarkup`
+по 2 категории в ряд и ширина окна, при которой плитки как на Item Changes. Классы `.hl-hero-tile` /
+`.hl-item-tile` остаются только для поиска и клавиш. Своих стилей сетки окнам не писать; тест
+`tests/test_hero_lab_pickers.py`.
+
 В таблице Min / Max под колонками Hero Changes герой — только портрет, без имени (2026-11-16). Колонки Unit Changes
 растянуты на всю ширину (`ec-ugrid-fill`, auto-fit); Structures оставлен на auto-fill, иначе три колонки раздувают
 карточки.
@@ -203,6 +210,31 @@ Item Potency, Dormant Curio, AoE Increase, Terrain Stats) и таблицы ме
   (`width:0; padding:0; font-size:0`), не `display:none` (строка групп его считает). Ряд карточек листается вбок.
 
 **Грабли, на которых уже спотыкались (не повторять)**
+- Плитки «On the map» на Terrain (2026-12-04): на телефоне «power runes» и «wisdom shrines» налезали на соседнюю плитку
+  из-за `white-space: nowrap`. Подпись плитки переносится на вторую строку, число с «+2» не рвётся
+  (`terrain-controls.css` `.tf-name`).
+- Terrain (2026-12-04, владелец: «неправильно версию на сайте сделал, не под выпадашкой», «артефакты в виде не
+  загруженных иконок»): `7.42a-v2` стояла отдельной строкой, потому что у 7.42a нет страницы, — теперь под 7.42
+  (`builders/terrain.py` `_picker_html`). Следом: «всё разноразмерное и у v2/v3 непонятно, 7.42 или 7.42a это» — все
+  строки меню одного размера и шрифта, подсписок отличается только отступом и линией слева, названия полные. Кусочки зума
+  неотправленной карты давали 404 и значок битой картинки — `tileFailed` в `src/js/terrain.js` берёт их на localhost из
+  `/oldgrowth/tiles/`, а не нашёл — убирает. Новую карту проверять и в зуме на весь экран.
+- Unit Stats / Unit Changes (2026-11-27, проверка Fable 5.2 + владелец): первый клик по столбцу Unit сортировал Z→A —
+  текст первым кликом идёт A→Z (`mana-items.js`, `creeps-table.js`); на 1600 px таблица была шире блока на 65 px —
+  поля ячеек 6px, заголовков 4px (`table-marks.css`); тулбар на телефоне занимал 6 строк — 4 строки, Melee / Ranged
+  одними значками (`creeps-table.css`); Type «Piercing» ставился всем дальнобойным, а в игре его даёт способность
+  `creep_piercing` (у Ice Shaman, Thunderhide, Black Dragon её нет); в Timeline у юнитов со своей аурой нужно «x (y)», как
+  в Standard. Второй столбец призывов на Unit Changes — «Wards/Objects» (Phantom, Ignis Fatuus там).
+- Пустой GENERAL (2026-11-27, 7.42 Nyx: «в General пустота»): все строки блока скрыты под карточкой (covered) —
+  блок прячется целиком (`patch/general_rows.hide_general_all_covered`), строки остаются для фильтров и весов.
+- Hero Stats Expanded (2026-11-27): «Dmg lvl» после Dmg min / max — урон за уровень от прироста атрибутов (у Universal —
+  множитель на сумму трёх приростов).
+- Unit Stats, призывы (2026-11-27, «неправильно выделяется»): одинаковая способность склеивалась в одну ячейку на 6
+  строк (Golem 1–3 и Aghanim 1–3), и рамка выбранной строки рвалась на этой ячейке. Ячейки способностей не склеиваются
+  через разные имена: у призывов склейки нет совсем (`creeps-table.js` `mergeAbilityRuns`).
+- Unit Stats, призывы с числами от героя (2026-11-27, «да, так и сделай»): эйдолоны, Zealot, Imp, Skeleton Archer —
+  числа при 1-м уровне героя, формула подсказкой при наведении на ячейку (`title`, `data-formula`, курсор help;
+  `summon_units.json` поле `formula`).
 - Фильтры страницы героя / предмета (2026-11-24): «сделай теги, как на странице патчей» — карточка `filter-pop ec-rail`
   справа, кнопка фильтров в `corner-dock`; выбран вариант «сетка значков» (у Brewmaster список с именами не влезал);
   «shard/scepter без Aghanim слова и с квадратным чекбоксом, как и везде». Карточка стоит под шапкой (`top:130px`), а не
@@ -230,7 +262,16 @@ Item Potency, Dormant Curio, AoE Increase, Terrain Stats) и таблицы ме
   правке своего патча, тихие патчи — серая линия. Варианты, из которых выбран этот (B), — `docs/research/dyn_variants/`.
 - `<input type="number">` рисует стрелки вверх-вниз и сдвигает число влево — на сайте таких нет (2026-11-23, поле
   Upgrade). Поле числа: `type="text" inputmode="numeric"`, `padding:0`, `text-align:center` — значение строго по центру;
-  ограничение диапазона — в скрипте. Время рядом — чип с часами (`.upg-time`), не голый серый текст.
+  ограничение диапазона — в скрипте. Игровое время шага — подсказкой сайта при наведении на поле
+  (`tb-tip-target` + `data-tooltip`), не отдельной плашкой рядом (2026-11-26, владелец: «подсказка игрового времени
+  пусть будет при наведении мышки, а не отдельно рядом»; чип 11-23 и квадратная рамка того же дня заменены).
+- Тулбар таблицы — в одну строку на ширине ПК: подписи у полей ввода (Nuke) не ставить, подсказка внутри поля
+  (`placeholder`), а поле, которое прячется переключателем, держит место (`visibility: hidden`), чтобы строки не
+  сползали (2026-11-26).
+- Группа в тулбаре — подпись капсом слева и поле (как VIEW / CREEPS): так же Type (выпадающий список с галочками,
+  в поле названо выбранное) и Nuke (всегда открыт, без переключателя; считает, как только в поле есть число)
+  (2026-11-26, владелец: «type надо как и creeps», «nuke пусть всегда открыто, пусть слово nuke будет написано как
+  type/creeps/view»). В Waves число юнитов — на самой иконке, не рядом («цифры с иконками не надо, лучше на иконке»).
 - Цвет линии своим hex: у пяти таблиц было пять оттенков (2026-11-22). Только `var(--tbl-col-line)` /
   `var(--tbl-row-line)` из `tokens.css`; линия может быть `border` или `box-shadow: inset 0 -1px 0` (у ячеек
   со sticky/rowspan), но цвет — переменная.
@@ -260,6 +301,10 @@ For `HP/sec` and `MP/sec` columns in both `heroes_stats.html` and `units_stats.h
 - If an innate changes in a later patch (numbers changed, formula changed, reworked, or removed), Hero Stats must respect the patch-gated version of that innate for the selected patch history / latest snapshot logic. Do not assume innate formulas are timeless.
 - The main `Damage` column in Hero Stats shows average damage only. `Dmg min` / `Dmg max` belong to `Expanded` as separate columns.
 - If a hero has a stat-affecting innate that is actually modeled in Hero Stats, show the mini innate icon next to the hero name. The icon must disappear when the `Innates` toggle is off, and stay on the same line as the hero name.
+- An innate that changes the hero's damage but has no column (Clockwerk Armor Power: outgoing damage +X% per armor,
+  target `dmgAmp`, formula `armor_pct`) still gets the icon in Hero Stats and the innate chip in Hero Lab; Hero Lab
+  counts it in Dummy DPS and shows an "Outgoing Damage" row (owner 2026-12-01: «в hero lab не вижу innate у
+  clockwerk», chose «значок и урон в DPS»). Chainmails Clockwerk ate are not modelled.
 
 ## Sticky divider overlays
 

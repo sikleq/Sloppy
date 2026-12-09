@@ -2,10 +2,12 @@
 the walkable, height and vision-blocker grids of all 65 map files as raw data):
 
   gridnav.bin.gz  maps/dota.gnv's cells as they are (bit 0 walkable, bit 4 no wards, 20 = the void beyond the map)
-  elev.bin.gz     the height level of each cell: the highest z of the map's physics surface (the "physics_group" mesh
-                  of maps/dota/world_physics.vmdl_c, legacy maps world_physics.vphys_c) above the cell's centre, in
-                  steps of 128 from the river: z_river = the lowest 128-step layer holding >= 1 % of the covered cells,
-                  level = clip(round((z - z_river) / 128), 0, 254); 255 = no ground
+  elev.bin.gz     the vision level of each cell, as the game counts it: the ground height of maps/dota.vhcg at the cell's
+                  centre; where that has none, the top of the map's physics surface (the "physics_group" mesh of
+                  maps/dota/world_physics.vmdl_c, legacy maps world_physics.vphys_c); where neither has any, level 0.
+                  level = how many of the game's borders 96, 224, 352, ... above z_river the ground reaches (BORDER);
+                  z_river = the lowest 128-step layer holding >= 1 % of the cells with ground. No "no ground" value: the
+                  game has none (until 2026-12-04 it was 255 here)
   fow.bin.gz      1 in the cell of every ent_fow_blocker_node of the default_ents lump, else 0 (raw data only: the
                   Terrain pages never draw vision)
 
@@ -14,6 +16,8 @@ before 7.33 260 x 260 from (-8320, -8320), since 7.33 320 x 328 from (-10240, -1
 "grid": {"w", "h", "min_x", "min_y", "edge": 64, "z_river"}. Sources: the map store (~/Oldgrowth/store:
 maps/<sha1>.vpk, ents/<sha8>.json.gz). gzip without a name or time, so a re-run that finds the same cells writes the
 same bytes.
+
+Before anything is written the levels are checked against the game's own (height_check.py).
 
     python scripts/gen/map_grids.py [--store ~/Oldgrowth/store] [--og ~/Oldgrowth] [patch ...]
 """
@@ -28,8 +32,23 @@ import tempfile
 
 import numpy as np
 
+import height_check
+import heightmap
+
 EDGE = 64.0
-STEP, NODATA = 128.0, 255
+STEP = 128.0
+# The game lifts a cell to the next vision level at 0.75 of a step: 96, 224, 352, 480, ... — not at the nearest 128 (until
+# 2026-12-04 this file rounded, so slopes stood a level too high). server.dll: 0.75 * stepheight + k * stepheight of the
+# map's worldspawn (_dotatilegrid_*; step 128 from 0 in all 70 map files), level = the borders not above the ground, at
+# most 31 (the map's maxheight is only used for a warning). Older servers read scripts/height_levels.txt: the same 96 /
+# 224 / 352 / 480 since 2015. Maps before 7.27 lie a whole step higher (river at 128), so the borders above z_river are
+# the same. The code was read in build 7007; the 0.75 also in 7.41 and 5711, the source of the height only in 7007.
+BORDER, MAX_LEVEL = 0.75 * STEP, 31
+# The map compiler moves the physics surface's vertices by ~0.001 units from file to file on ground nobody touched: 29
+# cells of 7.42a-v2 differed from 7.42-v3 though dota.vhcg had not moved (2026-12-04). Within TOL of an edge a point
+# belongs to the triangle (so the top of a wall always wins), and a physics height is lifted by TOL before it is compared
+# with a border. Heights of dota.vhcg are compared as they are.
+TOL = 0.01
 _PHYSICS = ("maps/dota/world_physics.vmdl_c", "maps/dota/world_physics.vphys_c")
 
 
@@ -97,42 +116,69 @@ def physics_mesh(vpk, tmp):
 
 
 def rasterize_max_z(verts, tris, grid):
-    """The highest z of the surface over the centre of every cell (-inf where none)."""
+    """The highest z of the surface over the centre of every cell (-inf where none). A centre within TOL of a triangle
+    counts as on it, at a height of the triangle itself (no extrapolation past its edges)."""
     W, H, X0, Y0 = grid["w"], grid["h"], grid["min_x"], grid["min_y"]
     zmax = np.full((H, W), -np.inf)
     a, b, c = verts[tris[:, 0]], verts[tris[:, 1]], verts[tris[:, 2]]
     xs, ys = np.stack([a[:, 0], b[:, 0], c[:, 0]]), np.stack([a[:, 1], b[:, 1], c[:, 1]])
-    gx0 = np.clip(np.floor((xs.min(0) - X0 - EDGE / 2) / EDGE + 1e-9), 0, W - 1).astype(int)
-    gx1 = np.clip(np.floor((xs.max(0) - X0 - EDGE / 2) / EDGE), 0, W - 1).astype(int)
-    gy0 = np.clip(np.floor((ys.min(0) - Y0 - EDGE / 2) / EDGE + 1e-9), 0, H - 1).astype(int)
-    gy1 = np.clip(np.floor((ys.max(0) - Y0 - EDGE / 2) / EDGE), 0, H - 1).astype(int)
+    gx0 = np.clip(np.floor((xs.min(0) - X0 - EDGE / 2 - TOL) / EDGE), 0, W - 1).astype(int)
+    gx1 = np.clip(np.floor((xs.max(0) - X0 - EDGE / 2 + TOL) / EDGE), 0, W - 1).astype(int)
+    gy0 = np.clip(np.floor((ys.min(0) - Y0 - EDGE / 2 - TOL) / EDGE), 0, H - 1).astype(int)
+    gy1 = np.clip(np.floor((ys.max(0) - Y0 - EDGE / 2 + TOL) / EDGE), 0, H - 1).astype(int)
     for t in range(len(tris)):
         if gx1[t] < gx0[t] or gy1[t] < gy0[t]:
             continue
         (ax, ay, az), (bx, by, bz), (cx, cy, cz) = a[t], b[t], c[t]
         det = (by - ay) * (cx - ax) - (bx - ax) * (cy - ay)
-        if abs(det) < 1e-12:
+        # the edges facing a, b, c; |det| / edge = the triangle's width across it
+        la, lb, lc = np.hypot(cx - bx, cy - by), np.hypot(cx - ax, cy - ay), np.hypot(bx - ax, by - ay)
+        if abs(det) <= TOL * max(la, lb, lc):    # a wall seen from above: the ground at its top and foot has the cell
             continue
         px, py = np.meshgrid(X0 + (np.arange(gx0[t], gx1[t] + 1) + 0.5) * EDGE,
                              Y0 + (np.arange(gy0[t], gy1[t] + 1) + 0.5) * EDGE)
-        w0 = ((by - ay) * (px - ax) - (bx - ax) * (py - ay)) / det
-        w1 = -((cy - ay) * (px - ax) - (cx - ax) * (py - ay)) / det
-        inside = (w0 >= -1e-9) & (w1 >= -1e-9) & (w0 + w1 <= 1 + 1e-9)
+        wc = ((by - ay) * (px - ax) - (bx - ax) * (py - ay)) / det
+        wb = -((cy - ay) * (px - ax) - (cx - ax) * (py - ay)) / det
+        wa, tol = 1 - wb - wc, TOL / abs(det)
+        inside = (wa >= -tol * la) & (wb >= -tol * lb) & (wc >= -tol * lc)
         if inside.any():
             sub = zmax[gy0[t]:gy1[t] + 1, gx0[t]:gx1[t] + 1]
-            np.maximum(sub, np.where(inside, az + w1 * (bz - az) + w0 * (cz - az), -np.inf), out=sub)
+            wa, wb, wc = np.maximum(wa, 0), np.maximum(wb, 0), np.maximum(wc, 0)
+            z = (wa * az + wb * bz + wc * cz) / (wa + wb + wc)
+            np.maximum(sub, np.where(inside, z, -np.inf), out=sub)
     return zmax
 
 
-def levels(zmax):
-    """(uint8 levels, z_river): 0 = the river (the lowest 128-step layer holding >= 1 % of the covered cells), then
-    one per 128 up; 255 = no ground."""
-    covered = np.isfinite(zmax)
-    q = np.round(zmax[covered] / STEP).astype(int)
-    uq, cnt = np.unique(q, return_counts=True)
-    z_river = uq[cnt >= 0.01 * covered.sum()].min() * STEP
-    lv = np.clip(np.round((zmax - z_river) / STEP), 0, 254)
-    return np.where(covered, lv, NODATA).astype(np.uint8), float(z_river)
+def ground_heights(vhcg, zmax, grid):
+    """The height the game takes at every cell's centre: dota.vhcg, else the physics surface (zmax), else -inf.
+    host.dll 7007, 0x180017ac0. The river's water (the second surface of dota.vhcg) is not ground."""
+    head, recs, blocks = vhcg
+    index = heightmap.block_index(recs)
+    z = np.where(np.isfinite(zmax), zmax + TOL, -np.inf)
+    for row in range(grid["h"]):
+        for col in range(grid["w"]):
+            height = heightmap.height_at(head, recs, blocks, index, grid["min_x"] + (col + 0.5) * EDGE,
+                                         grid["min_y"] + (row + 0.5) * EDGE)
+            if height is not None:
+                z[row, col] = height
+    return z
+
+
+def _steps(z):
+    """How many borders (BORDER, then one per STEP) are not above z."""
+    return np.floor((z - BORDER) / STEP) + 1
+
+
+def levels(z):
+    """(uint8 levels, z_river): 0 = the river (the lowest 128-step layer holding >= 1 % of the cells with ground), then
+    one per border up; 0 as well where there is no ground (z = -inf)."""
+    covered = np.isfinite(z)
+    if not covered.any():
+        raise ValueError("no ground height in any cell")
+    steps = np.clip(_steps(z), 0, MAX_LEVEL).astype(int)
+    uq, cnt = np.unique(steps[covered], return_counts=True)
+    river = int(uq[cnt >= 0.01 * covered.sum()].min())
+    return np.clip(steps - river, 0, None).astype(np.uint8), river * STEP
 
 
 def _xy(e):
@@ -165,15 +211,28 @@ def _write_gz(path, data):
     os.replace(path + ".part", path)
 
 
+def check_levels(ver, elev, cells, grid, z_river, vhcg, zmax, ents):
+    """Stop unless the walkable cells' levels are the game's, and the physics surface tells the same story."""
+    height_check.require_borders(height_check.game_borders(), BORDER, STEP, ents)
+    walkable = (np.frombuffer(cells, np.uint8).reshape(elev.shape) & 1) == 1
+    height_check.require_game_levels(ver, elev, walkable, grid, z_river, vhcg, BORDER, STEP)
+    return height_check.require_like_physics(ver, elev, walkable, zmax + TOL, z_river, BORDER, STEP)
+
+
 def publish(store, og, ver, info):
     sha = info["map_sha1"]
     vpk = os.path.join(store, "maps", f"{sha}.vpk")
     vdir = os.path.join(og, "versions", ver)
     with tempfile.TemporaryDirectory() as tmp:
         cells, grid = gridnav(vpk, tmp)
-        elev, z_river = levels(rasterize_max_z(*physics_mesh(vpk, tmp), grid))
+        zmax = rasterize_max_z(*physics_mesh(vpk, tmp), grid)
+        heightmap.extract(vpk, os.path.join(tmp, "dota.vhcg"))
+        vhcg = heightmap.load(os.path.join(tmp, "dota.vhcg"))
     with gzip.open(os.path.join(store, "ents", f"{sha[:8]}.json.gz"), "rt", encoding="utf-8") as f:
-        fow = fow_grid(json.load(f), grid)
+        ents = json.load(f)
+    fow = fow_grid(ents, grid)
+    elev, z_river = levels(ground_heights(vhcg, zmax, grid))
+    unlike = check_levels(ver, elev, cells, grid, z_river, vhcg, zmax, ents)
     _write_gz(os.path.join(vdir, "gridnav.bin.gz"), cells)
     _write_gz(os.path.join(vdir, "elev.bin.gz"), elev.tobytes())
     _write_gz(os.path.join(vdir, "fow.bin.gz"), fow.tobytes())
@@ -183,7 +242,7 @@ def publish(store, og, ver, info):
         json.dump(info, f, ensure_ascii=False, indent=1)
         f.write("\n")
     return f"{ver}: {grid['w']}x{grid['h']}, z_river {z_river:g}, {int(fow.sum())} blocker cells, " \
-           f"{int((elev != NODATA).sum())} ground cells"
+           f"levels 0..{int(elev.max())}, {unlike} walkable cells where the physics surface has another level"
 
 
 def main():

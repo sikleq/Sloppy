@@ -237,7 +237,8 @@ def _dmg_qhint(text: str, tip: str) -> str:
 # files of this patch. tests/test_roster_guards.py compares the KV blocks of
 # every neutral-creep ability between this patch and the latest one and fails
 # with the changed keys — re-check those cells, then set this to the latest.
-ABIL_MANUAL_CHECKED = "7.42a"   # 7.42a: only Radigull's fuse_duration changed, no hand-written cell reads it
+ABIL_MANUAL_CHECKED = "7.42a"   # 7.42a: Radigull's fuse_duration (no hand-written cell reads it); build 6997: Slam
+                                # 3 s heroes / 4 s creeps -> 2 s all, its hand-written "3 or 4" cell removed
 
 ABIL_MANUAL = {
     'enraged_wildkin_tornado': {
@@ -502,9 +503,6 @@ ABIL_MANUAL = {
     'granite_golem_hp_aura': {
         'effect': '+16/17/18/19% max HP increase'},
     'big_thunder_lizard_slam': {
-        'duration': _val_qhint(
-            '3 or 4',
-            'On heroes 3 (7.42). Lasts longer on creeps (4)'),
         'as_effect': '-50%',
         'effect': 'AoE damage', 'effect2': 'AoE slow'},
     'big_thunder_lizard_frenzy': {
@@ -647,7 +645,8 @@ KV_EFFECTS = {
     'creep_irresolute': (
         ('effect', '{hero_damage_penalty}% damage to heroes'),),
     'creep_siege': (
-        ('effect', '+{bonus_building_damage}% damage to buildings and siege creeps'),
+        # the game's own words: Reinforced units deal bonus damage to other Reinforced units and buildings
+        ('effect', '+{bonus_building_damage}% damage to buildings and other Reinforced units'),
         ('effect2', '{incoming_hero_damage_penalty}% attack damage from heroes'),
         ('effect3', '{incoming_basic_damage_penalty}% from creeps, {incoming_controlled_unit_penalty}% from '
                     'controlled units')),
@@ -1080,8 +1079,10 @@ def _unit_rows(row, cur_ab, abil_desc):
 
 
 def ua_rows(rendered, cur_ab, abil_desc):
-    """Every Neutral Abilities <tr>, in the Neutral Stats row order."""
-    return [tr for row in rendered for tr in _unit_rows(row, cur_ab, abil_desc)]
+    """Every Unit Abilities <tr>, in the Unit Stats row order. A lane creep's Super / Mega unit has the same
+    abilities as the normal one, so only the normal one is listed."""
+    return [tr for row in rendered if row['data'].get('lane_tier', 'normal') == 'normal'
+            for tr in _unit_rows(row, cur_ab, abil_desc)]
 
 
 # ---- Page ----
@@ -1112,6 +1113,7 @@ _UA_TOOLBAR = (
 # generated patch pages, bookmarks, external references) don't 404.
 UA_REDIRECT_HTML = (
     '<!DOCTYPE html><html><head><meta charset="UTF-8">'
+    '<script>location.replace("units_abilities.html" + location.search + location.hash)</script>'
     '<meta http-equiv="refresh" content="0; url=units_abilities.html">'
     '<link rel="canonical" href="units_abilities.html">'
     '<title>Sloppy - moved</title></head><body>'

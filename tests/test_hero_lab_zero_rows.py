@@ -12,7 +12,7 @@ HIDDEN = {
     "Spell Amp": "spellAmp", "Lifesteal": "lifesteal", "Spell Lifesteal": "spellLifesteal",
     "Status Resist": "statusRes", "Slow Resist": "slowRes", "Evasion": "evasion",
     "Health Restoration": "healthRestoration", "Cooldown Reduction": "cooldownReduction",
-    "Item CDR": "itemCdr",
+    "Item CDR": "itemCdr", "Outgoing Damage": "dmgAmp",
 }
 ALWAYS = ["armor", "armorPct", "mr", "hpr", "mpr"]
 

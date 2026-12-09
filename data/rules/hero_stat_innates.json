@@ -22,7 +22,8 @@
     "attr_floor_capped": "bonus = min(floor(attrs[source] / divisor), cap)",
     "flat_per_level_interval": "bonus = value * max(0, floor((level - offset) / interval))  (a fixed bonus granted every `interval` levels, e.g. every even level: interval=2, offset=0)",
     "hp_threshold": "bonus = base + per_threshold * floor(max_hp / threshold)",
-    "regen_amp_pct": "regen *= 1 + factor / 100  (amplifies the whole regen of the target type; adds to item regen amplification)"
+    "regen_amp_pct": "regen *= 1 + factor / 100  (amplifies the whole regen of the target type; adds to item regen amplification)",
+    "armor_pct": "outgoing damage % = armor * factor  (target dmgAmp: every damage the hero deals; Hero Lab multiplies Dummy DPS by 1 + it / 100; no Hero Stats column)"
   },
   "heroes": {
     "axe": {
@@ -680,6 +681,42 @@
             }
           ],
           "note": "Ogre uses STR * factor (KV mana_regen_per_str) for Mana Regen instead of INT * MANAREG_PER_INT. Dumb Luck came in 7.33 (0 Int, 6 MP and 0.03 MP regen per Str); 7.37 reduced the regen to 0.02."
+        }
+      ]
+    },
+    "rattletrap": {
+      "innate": "rattletrap_armor_power",
+      "since": "7.36",
+      "effects": [
+        {
+          "target": "dmgAmp",
+          "formula": "armor_pct",
+          "factor": 0.55845,
+          "kv": {
+            "factor": [
+              "damage_per_armor",
+              "value",
+              1
+            ]
+          },
+          "note": "Armor Power: outgoing damage +damage_per_armor% per point of armor (tooltip 'Clockwerk's outgoing damage increases by %damage_per_armor%%% per point of armor'). Store: 7.36 0.3, 7.37-7.41f 0.25, 7.42 0.55845 (notes 7.42 'Damage per armor increased from 0.25% to 0.55845%'). Chainmails consumed since 7.41 (+4 armor each) are not modelled: their count is the player's. No Hero Stats column; the marker shows (owner 2026-12-01).",
+          "since": "7.36",
+          "history": [
+            {
+              "since": "7.36",
+              "until": "7.36c",
+              "factor": 0.3
+            },
+            {
+              "since": "7.37",
+              "until": "7.41f",
+              "factor": 0.25
+            },
+            {
+              "since": "7.42",
+              "factor": 0.55845
+            }
+          ]
         }
       ]
     },

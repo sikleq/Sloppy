@@ -10,8 +10,8 @@ slider, plus that patch's *Terrain Changes* list. Built by `builders/terrain.py`
   keys). Handle uses the pixel-arrow nav design.
 - ✅ **Control bar** (`.tc-controls-bar`) now sits ABOVE the map (not overlaid —
   the map is edge-to-edge after the tight crop): **Zoom** mode button + **Trees**
-  / **Camps** + 8 point-entity layer toggles. Version labels (7.40 bottom-left /
-  7.41 top-right) stay as map-corner chips.
+  / **Camps** + 8 point-entity layer toggles. The version chips stand at the slider's line
+  (below, "Which side is which").
 - ✅ **Loupe is a MODE** — the top-bar button toggles `.loupe-on`. Only then
   does hovering the MAP (not the handle / top-bar — those keep normal/resize
   cursor, no lens) show the gold magnifier following the cursor; **click pins**
@@ -127,12 +127,19 @@ A layer button's tooltip is the layer's short name only, like Roshan or Outposts
 - **Map grids in Oldgrowth (2026-10-07)** — the owner asked for the walk, height and vision-blocker grids of all 65
   map files as raw data: `scripts/gen/map_grids.py` writes `versions/<patch>/{gridnav,elev,fow}.bin.gz` (uint8, row 0
   = min_y, the map's own gnv grid; `info.json` "grid": w, h, min_x, min_y, edge, z_river). gridnav = the gnv cells as
-  they are; elev = highest z of `world_physics`' "physics_group" mesh (glTF export; legacy maps `.vphys_c`) over each
-  cell centre, levels of 128 from z_river (the lowest 128-step layer with >= 1 % of the covered cells), 255 = no
-  ground; fow = the cells of default_ents' `ent_fow_blocker_node`s. gzip with no name and time 0 (same cells = same
-  bytes). Raw data only — the Terrain pages still draw no vision. Source2Viewer gotcha: exporting ONE model writes
-  `<-o>.gltf` next to the -o path, several go inside it — search the whole temp folder. Tests: `tests/test_map_grids.py`
-  (skip without numpy, i.e. in CI). Trees in mapdata = `ent_dota_tree` of default_ents and the `*_base` world layers,
+  they are; elev = the vision level as the game counts it: the ground height of `dota.vhcg` at the cell's centre,
+  else the top of `world_physics`' "physics_group" mesh (glTF export; legacy maps `.vphys_c`), else level 0 (host.dll 7007;
+  there is no "no ground" value, until 2026-12-04 it was 255). Levels from z_river (the lowest 128-step layer with >= 1 % of
+  the cells with ground) start where the game starts them: 96, 224, 352, 480, ... above z_river (0.75 of a step, server.dll
+  and `scripts/height_levels.txt`, the same since 2015), not at the nearest 128. `TOL` = 0.01 units forgives the physics
+  surface's noise (vertices move by ~0.001 between files). Before calling a level change real, compare `dota.vhcg`
+  (`heightmap.py`) of both files. **Checked when made** (`height_check.py`, the owner 2026-12-04): every walkable cell
+  against `dota.vhcg` and the borders of the installed game's `height_levels.txt` (`DOTA_PATH`); a missing or changed
+  borders file, any difference, or more than 100 walkable cells with another level on the physics surface stops the run
+  before anything is written. fow = the cells of
+  default_ents' `ent_fow_blocker_node`s. gzip with no name and time 0 (same cells = same bytes). Raw data only — the Terrain pages still draw no vision. Source2Viewer gotcha: exporting ONE model writes
+  `<-o>.gltf` next to the -o path, several go inside it — search the whole temp folder. Tests: `tests/test_map_grids.py`,
+  `tests/test_height_check.py` (skip without numpy, i.e. in CI). Trees in mapdata = `ent_dota_tree` of default_ents and the `*_base` world layers,
   never `*_destruction` (7.41f: 2475).
 - The store's `ents/<sha8>.json.gz` is written only when missing (`--refresh-ents` to redo) and atomically (`.part`
   renamed over it): other tools read those files while extraction runs.
@@ -714,8 +721,11 @@ Tools → Source Filmmaker, `tools/sfm.dll`) renders the clean look:
   write anything if there were no changes"; before that it was a list row, whose `li.li-notext::before` tag box
   drew "a red rectangular stub"); patches that changed nothing on the map are not mentioned at all (the owner:
   "remove 'Unchanged in 7.41f'").
-- **Which side is which (2026-10-03)** — the OLD map is LEFT of the handle, the NEW one RIGHT, under their corner
-  chips "← 7.41c OLD" / "NEW 7.41d →". Until then the new map was revealed from the left while the chips said the
+- **Which side is which (2026-10-03)** — the OLD map is LEFT of the handle, the NEW one RIGHT. The chips
+  "OLD 7.41c" / "NEW 7.41d" stand on both sides of the slider's line and move with it, no arrows, at the top of the
+  visible part of the map (also in fullscreen zoom; the line out of sight = one chip) — `terrain.js` `placeSides`, the
+  owner 2026-12-04: in the corners with arrows they misled, "NEW →" reads as "drag right" and the new map opens when the
+  slider goes left. Until 2026-10-03 the new map was revealed from the left while the chips said the
   opposite, so the owner read a change outlined on 7.41c as "drawn on 7.41d". Every side rule flips together in
   styles.css: `.tc-new-layer` / `.tm-new` / `.tc-trees-new` / `.tc-camps-new` / `.tc-lens-new` clip
   `inset(0 0 0 var(--pos))`, `.tm-old` / `.tc-trees-old` / `.tc-camps-old` clip `inset(0 calc(100% - var(--pos))
@@ -772,6 +782,19 @@ Tools → Source Filmmaker, `tools/sfm.dll`) renders the clean look:
   `info.json`, then `python scripts/gen/oldgrowth_mapdata.py <patch>` — mapdata.json (every layer), entities.json.gz
   AND the three grids (gridnav / elev / fow + info.json "grid", `map_grids.py`) in one go — then `build_index.py` (a script of the Oldgrowth repository, not of this one)
   there, commit, push. Never skip the grids: another tool waits for them in Oldgrowth and extracts nothing itself.
+  **A client update's map file (`7.42a-v2`, build 7006 of 2026-12-04: 2 trees more at the Radiant bottom lane), the
+  order that worked:** the file into Oldgrowth's `store/maps/<sha1>.vpk`; the key into `data/map/patch_maps.json` AND
+  `maprender/oldbuilds/patch_maps.json`; `extract_map_entities.py 742a-v2 --store …` (a copy of the mapdata to
+  `oldbuilds/mapdata/mapdata_<sha8>.json`); `oldgrowth_mapdata.py`; `gridnav.py extract` + `overlay`; the heights;
+  `rerender_nofol.py <ver>` (never with PYTHONUTF8=1: `tasklist` answers in the console's code page), the riverbed box
+  in `mend_riverbed.FIXES`, `ONLY=<sha8> publish_nofol.py apply`, `icons/maps/map_<ver>.webp` + `map_small.py`;
+  `renders.json`; `build_terrain_diff.py <old PICTURE>:<ver>` (7.42-v3:7.42a-v2 — 7.42a shipped 7.42-v3's file and has
+  no mapdata of its own); `build_index.py`, `map_history_table.py`, `map_thumbs.py`. Needs Source2Viewer 21 (`s2v21`).
+  Its patch (7.42a) has no Terrain page, so in the version menu it folds under 7.42 by its full name (the owner
+  2026-12-04). `7.42a-v3` (build 7013 of 2026-12-07: the Dire base, 17 trees removed and 26 added, the rock by the
+  shop cut down) went the same way, `build_terrain_diff.py 7.42a-v2:7.42a-v3`; Oldgrowth's info.json carries build
+  7014's manifest (the installed game, the same map file). The zoom tiles load from the published Oldgrowth; before that the local server gives them from the local
+  one (`dist/serve.py` `/oldgrowth/tiles/`, not in git), and a tile that fails anywhere is removed (`tileFailed`).
 - **terrain.js inits ALL sliders** — `initTerrainCompare` does
   `querySelectorAll('.terrain-compare').forEach(initOneTerrainCompare)`; the
   default-hidden second pane (7.40) still gets a working handle/lens/toggles so the

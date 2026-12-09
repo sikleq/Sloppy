@@ -28,7 +28,7 @@
     back.title = 'Back to ' + label;
     back.setAttribute('aria-label', 'Back to ' + label);
     back.classList.add('visible');
-  } else if (back && fromParam && /^terrain_[0-9a-z]+$/.test(fromParam)) {
+  } else if (back && fromParam && /^terrain_[0-9a-z-]+$/.test(fromParam)) {
     // Arrived from a Terrain page's patch label: back to that map.
     back.href = '../' + fromParam + '.html';
     back.title = 'Back to Terrain';

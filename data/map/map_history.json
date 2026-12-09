@@ -2694,6 +2694,68 @@
 "tormentors": 2
 },
 "moves": {}
+},
+{
+"patch": "7.42a",
+"date": "2026-11-24",
+"sha8": "51dc118a",
+"same_as": "7.42-v3"
+},
+{
+"patch": "7.42a-v2",
+"date": "2026-12-04",
+"sha8": "ee80b3d6",
+"changes": "client update of 2026-12-04 inside 7.42a (build 7006, 01:34 UTC; no patch notes): 2 trees added in the bottom-left row (x -2240 and -1792, y -7168); 12 vision blocker nodes left over the pit by the Radiant bottom lane since the map edge moved in 7.33 (x -2272 ... -1696, y -7136 ... -6880) moved out beyond the edge; decorations: a red light and fireflies near the top edge (x -2412, y 6616) and, since the file of 2026-12-03, gift boxes and candles at two spots of the river (x -2306, y 1210 and x 1650, y -1950); walkability unchanged; the physics mesh was recompiled (already in the file of 2026-12-03), the ground and its height levels are the same; nothing else moved",
+"n": {
+"trees": 2396,
+"camps": 28,
+"camp_tiers": [
+6,
+14,
+6,
+2
+],
+"towers": 22,
+"outposts": 2,
+"watchers": 10,
+"lotus": 2,
+"wisdom": 2,
+"gates": 2,
+"bounty": 2,
+"power": 2,
+"shrines": 0,
+"roshan": 2,
+"tormentors": 2
+},
+"moves": {}
+},
+{
+"patch": "7.42a-v3",
+"date": "2026-12-07",
+"sha8": "a27d1c91",
+"changes": "client update of 2026-12-07 inside 7.42a (build 7013, no patch notes; the manifest is build 7014's, the installed game, which ships the same map file): only the Dire base changed; west of the shop (x 5376 ... 5888, y 6272 ... 6912) and east of the Ancient (x 6656 ... 7488, y 4672 ... 5504) 17 trees removed and 26 added (2396 -> 2405); the rock by the shop cut down: 8 cells at x 5696 ... 5952, y 6720 ... 6976 became walkable and 17 cells there got another height level (the 4 walkable ones 3 -> 2); 4 cells of a dead end at the map edge (x 7424, y 5184 ... 5376) and 12 cells at x 7040 ... 7360, y 7808 ... 7872 became unwalkable; the low ledge with bushes along the map's top edge above the Dire base (y 7808 ... 7872, x 5440 ... 7488, height 210 ... 256) is gone: dota.vhcg has no ground there any more and the physics surface rose to ~250, so 119 other cells, none of them walkable now, most of them there, got another height level; vision blockers, camps, towers, runes, shops, zones, currents and lane creep paths unchanged",
+"n": {
+"trees": 2405,
+"camps": 28,
+"camp_tiers": [
+6,
+14,
+6,
+2
+],
+"towers": 22,
+"outposts": 2,
+"watchers": 10,
+"lotus": 2,
+"wisdom": 2,
+"gates": 2,
+"bounty": 2,
+"power": 2,
+"shrines": 0,
+"roshan": 2,
+"tormentors": 2
+},
+"moves": {}
 }
 ]
 }

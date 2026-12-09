@@ -66,5 +66,7 @@ def test_the_camp_table_is_read_from_server_dll_by_its_shape():
     rva, tiers = ct.find_table(ct.Image(ct.DLL))
     stored = json.loads((ROOT / "data" / "rules" / "camp_table.json").read_text(encoding="utf-8"))
     latest = [v for v in stored if not v.startswith("_")][-1]
-    if stored[latest]["table_rva"] == hex(rva):          # the installed game is the stored patch's build
-        assert tiers == stored[latest]["tiers"]
+    # 2026-12-01: the address moves every build, so comparing only at the same address skipped the check on any new
+    # build. The installed game's table must equal the latest stored one; when a game update changes it, this fails
+    # until `python scripts/gen/camp_table.py <patch>` is rerun.
+    assert tiers == stored[latest]["tiers"], f"server.dll's camp table differs from {latest}: rerun camp_table.py"
