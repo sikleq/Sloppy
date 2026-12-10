@@ -387,12 +387,13 @@ def test_overlapping_outlines_merge_into_one():
     """The owner 2026-10-03 (a slightly moved object showed "two frames"): each shape is drawn widened by half the
     stroke and cut by itself narrowed by half the stroke, so overlapping ones leave one outer contour."""
     svg = terrain._outline_union("tm-hl-mask-w", "moved", [(100, 100), (100, 108)], ("circle", 19), "#ffd23f")
-    assert '<circle cx="100" cy="100" r="20.2"/>' in svg and '<circle cx="100" cy="108" r="17.8"/>' in svg
+    assert ('<g transform="translate(100 100)"><g class="tm-pt"><circle r="20.2"/>' in svg
+            and '<g transform="translate(100 108)"><g class="tm-pt"><circle r="17.8"/>' in svg)
     assert svg.startswith('<g class="tm-hl-g tm-hl-g-moved">')
     assert svg.index("<mask") < svg.index('mask="url(#tm-hl-mask-w)"')
     sq = terrain._outline_union("m", "removed", [(10, 10)], ("rect", 5), "#ff4d4d", 2)
-    assert '<rect x="4.0" y="4.0" width="12.0" height="12.0"/>' in sq
-    assert '<rect x="6.0" y="6.0" width="8.0" height="8.0"/>' in sq
+    assert '<g transform="translate(10 10)"><g class="tm-pt"><rect x="-6.0" y="-6.0" width="12.0" height="12.0"/>' in sq
+    assert '<rect x="-4.0" y="-4.0" width="8.0" height="8.0"/>' in sq
     assert terrain._outline_union("unused", "added", [], ("circle", 19), "#5dff8a") == ""
     removed, added, moved = terrain._pair_moves([(0, 0), (500, 500)], [(10, 0), (900, 900)], 38)
     assert (removed, added, moved) == ([(500, 500)], [(900, 900)], [((0, 0), (10, 0))])
@@ -589,12 +590,6 @@ def test_everything_on_the_old_side_is_dashed():
     assert "mask=" not in old_camps and "tm-hl-dashed" not in new_camps
     trees = svg.split('tm-hl-trees tm-old"', 1)[1].split("</svg>", 1)[0]
     assert 'stroke-width="0.59" stroke-dasharray="0.88 0.63"' in trees   # trees: 0.7 line (2026-10-05), dashes 0.85x
-    # a grove is one contour: two overlapping squares leave their outer edge only, in merged straight runs
-    edges = terrain._union_edges([(0, 0, 10, 10), (5, 0, 15, 10)])
-    assert sorted(edges) == [("h", 0, 0, 15), ("h", 10, 0, 15), ("v", 0, 0, 10), ("v", 15, 0, 10)]
-    inner = terrain._union_edges([(0, 0, 10, 10), (5, 5, 15, 15)])
-    assert ("v", 10, 0, 5) in inner and ("v", 5, 10, 15) in inner and not [e for e in inner if e[:2] == ("v", 10)
-                                                                             and e[3] > 5]
     pytest.importorskip("PIL")
     from PIL import Image
     sys.path.insert(0, os.path.join(_ROOT, "scripts", "gen"))
@@ -743,3 +738,24 @@ def test_a_teaser_row_shows_the_teaser_icon_not_the_word():
     assert 'class="tnum-dia tnum-teaser"' in li and ">TEASER<" not in li and ">3<" not in li
     assert ".tnum-dia.tnum-teaser::before" in read_css()
     assert "tnum-dia" in terrain_rows_tagged(terrain._change_li("Trees moved", "REWORK", None, "7.42", num=1))
+
+
+def test_point_markers_grow_slower_than_the_map_in_zoom():
+    """The owner 2026-12-10, on a fullscreen zoom where camp and rune icons covered the ground: "иконки при зуме
+    большие". Camp icons, entity markers and their change outlines are drawn round (0, 0) inside .tm-pt, which the
+    page scales by --tm-pt-k = zoom^(0.3 - 1): zoom x4 draws them x1.5, not x4."""
+    diff = terrain_index._load_diff("7.41")
+    svg, _counts = terrain._markers_svg(diff)
+    camps = svg.split('tm-layer-camps', 1)[1].split("</svg>", 1)[0]
+    towers = svg.split('tm-layer-towers tm-new', 1)[1].split("</svg>", 1)[0]
+    for layer in (camps, towers):
+        assert '<g class="tm-pt">' in layer and 'transform="translate(' in layer
+    assert '<image href="icons/camps/' in camps and 'x="-15.0" y="-15.0"' in camps     # centred on the spot
+    assert 'cx=' not in towers                                                         # discs sit at (0, 0)
+    hl = terrain._highlights_svg(diff, lambda x, y: (x, y))
+    old_camps = hl.split('tm-hl-camps tm-old"', 1)[1].split("</svg>", 1)[0]
+    assert '<g class="tm-pt"><rect x="-18.0"' in old_camps                             # the outline scales with it
+    assert re.search(r"\.tm-pt\{[^}]*transform:scale\(var\(--tm-pt-k,1\)\)", re.sub(r"\s+", "", read_css()))
+    js = read_js()
+    assert "var PT_GROW = 0.3;" in js and "Math.pow(z, PT_GROW - 1)" in js
+    assert "root.style.setProperty('--tm-pt-k'" in js

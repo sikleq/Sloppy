@@ -117,6 +117,13 @@ _ENT_ICON = 26      # entity marker icon size, viewBox units
 _ENT_DISC = 17      # marker disc radius, viewBox units
 _MARKER_GOLD = "#e3c46a"
 
+
+def _pt(x, y, inner):
+    """A point marker (camp icon, entity disc, its change outline) drawn round (0, 0) and moved to its spot: in
+    fullscreen zoom the page shrinks .tm-pt by --tm-pt-k (terrain.js), so the marker grows slower than the map and
+    does not cover the ground (the owner 2026-12-10: at zoom the icons were "big")."""
+    return f'<g transform="translate({round(x, 1)} {round(y, 1)})"><g class="tm-pt">{inner}</g></g>'
+
 # Toggleable point-entity layers, in toolbar order. Each: (key in
 # terrain_diff_<ver>.json["entities"], full label/tooltip, icon slug, type colour). The
 # icon (icons/ui/gothic/tc_<key>.png, baked in the type colour by
@@ -182,10 +189,9 @@ def _markers_svg(diff, pair_id="default"):
         for c in camps:
             px, py = proj(c["x"], c["y"])
             icon = _CAMP_ICON.get(c.get("tier", 1), "creepcamp_mid")
-            cells.append(
-                f'<image href="icons/camps/{icon}.png" '
-                f'x="{round(px - cz / 2, 1)}" y="{round(py - cz / 2, 1)}" '
-                f'width="{cz}" height="{cz}"/>')
+            cells.append(_pt(px, py,
+                             f'<image href="icons/camps/{icon}.png" x="{-cz / 2}" y="{-cz / 2}" '
+                             f'width="{cz}" height="{cz}"/>'))
         return (f'<svg class="tc-markers tm-layer tm-layer-camps {cls}" '
                 f'viewBox="0 0 {MAP_VB} {MAP_VB}" preserveAspectRatio="none" '
                 f'aria-hidden="true">'
@@ -205,17 +211,16 @@ def _markers_svg(diff, pair_id="default"):
         cells = []
         for x, y in coords:
             px, py = proj(x, y)
-            cells.append(
+            cells.append(_pt(
+                px, py,
                 # clean dark backing (so the busy map doesn't show through and
                 # read as "muddy"), a faint colour tint over it for identity, then
                 # the gold ring + the light icon on top.
-                f'<circle cx="{px}" cy="{py}" r="{r}" fill="#0d100b" '
-                f'fill-opacity="0.66"/>'
-                f'<circle cx="{px}" cy="{py}" r="{r}" fill="{color}" '
+                f'<circle r="{r}" fill="#0d100b" fill-opacity="0.66"/>'
+                f'<circle r="{r}" fill="{color}" '
                 f'fill-opacity="0.34" stroke="{_MARKER_GOLD}" stroke-width="2"/>'
                 f'<image href="icons/ui/gothic/{icon}.png" '
-                f'x="{round(px - z / 2, 1)}" y="{round(py - z / 2, 1)}" '
-                f'width="{z}" height="{z}"/>')
+                f'x="{-z / 2}" y="{-z / 2}" width="{z}" height="{z}"/>'))
         return f'<g class="tm-ent-g">{"".join(cells)}</g>'
 
     def ent_layer(key, side, coords, icon, color):
@@ -580,11 +585,10 @@ def _outline_union(mask, kind, centres, shape, colour, stroke=2.4):
     h = stroke / 2
 
     def draw(grow):
-        if form == "rect":
-            a = round(s + grow, 2)
-            return "".join(f'<rect x="{round(x - a, 1)}" y="{round(y - a, 1)}" width="{2 * a}" height="{2 * a}"/>'
-                           for x, y in centres)
-        return "".join(f'<circle cx="{x}" cy="{y}" r="{round(s + grow, 2)}"/>' for x, y in centres)
+        a = round(s + grow, 2)
+        mark = (f'<rect x="{-a}" y="{-a}" width="{2 * a}" height="{2 * a}"/>' if form == "rect"
+                else f'<circle r="{a}"/>')
+        return "".join(_pt(x, y, mark) for x, y in centres)
     return (f'<g class="tm-hl-g tm-hl-g-{kind}"><mask id="{mask}" maskUnits="userSpaceOnUse" x="0" y="0" '
             f'width="{MAP_VB}" height="{MAP_VB}"><rect width="{MAP_VB}" height="{MAP_VB}" fill="#fff"/>'
             f'<g fill="#000">{draw(-h)}</g></mask><g fill="{colour}" mask="url(#{mask})">{draw(h)}</g></g>')
@@ -604,54 +608,6 @@ def _cells_fill(kind, cells, proj, colour):
             f'fill-opacity="{_CELL_FILL}"/></g>')
 
 
-def _union_edges(rects):
-    """The outer boundary of a union of axis-aligned squares, as merged straight runs: ("h", y, x1, x2) and
-    ("v", x, y1, y2). An edge keeps only the parts no other square covers; collinear pieces join into one run."""
-    size = max((r[2] - r[0] for r in rects), default=1) or 1
-    grid = {}
-    for i, r in enumerate(rects):
-        grid.setdefault((int(r[0] // size), int(r[1] // size)), []).append(i)
-
-    def near(r):
-        gx, gy = int(r[0] // size), int(r[1] // size)
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                yield from grid.get((gx + dx, gy + dy), ())
-
-    def uncovered(lo, hi, cover):
-        out, cur = [], lo
-        for a, b in sorted(cover):
-            if b <= cur:
-                continue
-            if a > cur:
-                out.append((cur, min(a, hi)))
-            cur = max(cur, b)
-            if cur >= hi:
-                break
-        if cur < hi:
-            out.append((cur, hi))
-        return [(a, b) for a, b in out if b - a > 0.05]
-    runs = {}
-    for i, (x1, y1, x2, y2) in enumerate(rects):
-        others = [rects[j] for j in near(rects[i]) if j != i]
-        for y in (y1, y2):                                  # top and bottom edges
-            cover = [(max(x1, o[0]), min(x2, o[2])) for o in others if o[1] < y < o[3] and o[0] < x2 and o[2] > x1]
-            runs.setdefault(("h", round(y, 1)), []).extend(uncovered(x1, x2, cover))
-        for x in (x1, x2):                                  # left and right edges
-            cover = [(max(y1, o[1]), min(y2, o[3])) for o in others if o[0] < x < o[2] and o[1] < y2 and o[3] > y1]
-            runs.setdefault(("v", round(x, 1)), []).extend(uncovered(y1, y2, cover))
-    edges = []
-    for (kind, at), spans in runs.items():
-        merged = []
-        for a, b in sorted(spans):
-            if merged and a <= merged[-1][1] + 0.05:
-                merged[-1][1] = max(merged[-1][1], b)
-            else:
-                merged.append([a, b])
-        edges += [(kind, at, round(a, 1), round(b, 1)) for a, b in merged]
-    return edges
-
-
 def _dashed_outlines(kind, centres, shape, colour, stroke, ghost=False):
     """Outlines drawn as thin, close dashes along their edges (the owner 2026-10-03: "on the old versions let
     everything be dashed"; 10-04, on the striped first try: "too thick, too few gaps — take the outline we already
@@ -661,12 +617,10 @@ def _dashed_outlines(kind, centres, shape, colour, stroke, ghost=False):
     if not centres:
         return ""
     form, s = shape
-    if form == "rect":
-        edges = _union_edges([(x - s, y - s, x + s, y + s) for x, y in centres])
-        body = "".join(f'M{a} {at}H{b}' if k == "h" else f'M{at} {a}V{b}' for k, at, a, b in edges)
-        marks = f'<path d="{body}"/>'
-    else:
-        marks = "".join(f'<circle cx="{round(x, 1)}" cy="{round(y, 1)}" r="{s}"/>' for x, y in centres)
+    # one outline per marker, scaled with it (_pt): camp squares no longer merge into a union (two camps' icons
+    # hardly ever overlap; trees have their own _square_outlines)
+    mark = f'<rect x="{-s}" y="{-s}" width="{2 * s}" height="{2 * s}"/>' if form == "rect" else f'<circle r="{s}"/>'
+    marks = "".join(_pt(x, y, mark) for x, y in centres)
     width, dash, gap = round(stroke * 0.85, 2), round(stroke * 1.25, 2), round(stroke * 0.9, 2)
     cls, faint = ("tm-hl-ghost", ' opacity="0.6"') if ghost else ("tm-hl-dashed", "")
     return (f'<g class="tm-hl-g tm-hl-g-{kind} {cls}" fill="none" stroke="{colour}" stroke-width="{width}" '

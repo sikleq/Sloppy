@@ -326,6 +326,9 @@ button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
 /* point-entity markers — recoloured GAME icons (32–40px), shown small + smooth
    so they read like the real minimap icons (not hard-pixelated). */
 .tm-ent-g image { image-rendering: auto; }
+/* camp icons, entity markers and their change outlines are drawn round (0, 0) (terrain.py _pt): in fullscreen zoom
+   terrain.js sets --tm-pt-k below 1, so they grow slower than the map (zoom x4: x1.5; the owner 2026-12-10) */
+.tm-pt { transform: scale(var(--tm-pt-k, 1)); }
 /* every old/new layer splits at the slider (old = left of handle, new = right) */
 .tc-trees-old,
 .tc-camps-old,

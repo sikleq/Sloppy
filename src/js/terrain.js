@@ -359,9 +359,17 @@
         im.remove();
       }
     }
+    // Point markers (camps, runes, towers…) grow slower than the map in fullscreen zoom: zoom^0.3, so x4 draws them
+    // x1.5 bigger, not x4 (the owner 2026-12-10: at zoom they covered the ground). Zoomed out they shrink with it.
+    var PT_GROW = 0.3;
+    function markerScale(w) {
+      var z = fsActive && w && fsBaseW ? w / fsBaseW : 1;
+      return z > 1 ? Math.pow(z, PT_GROW - 1) : 1;
+    }
     function updateTiles() {
       measureSides();
       var w = parseFloat(stage.style.width) || 0;
+      root.style.setProperty('--tm-pt-k', markerScale(w).toFixed(3));
       if (fsActive && w) fitBase(w);
       if (!tileSets.length) return;
       var on = fsActive && w * (window.devicePixelRatio || 1) > BASE_PX * 1.05;
