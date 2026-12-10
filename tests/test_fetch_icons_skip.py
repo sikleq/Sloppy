@@ -31,9 +31,10 @@ def test_removed_icons_are_skipped():
 
 def test_innates_the_game_draws_with_their_own_picture():
     """DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI and a picture in the client VPK (owner 2026-12-03: add them): four since
-    build 7001, seven since 6978."""
+    build 7001, seven since 6978, Break of Dawn and Dauntless since 7020."""
     skip = _skip_set()
     for slug in ("ursa_maul", "dark_seer_aggrandize", "axe_one_man_army", "largo_encore",
+                 "dawnbreaker_break_of_dawn", "mars_dauntless",
                  "hoodwink_mistwoods_wayfarer", "lina_slow_burn", "pugna_oblivion_savant", "shredder_exposure_therapy",
                  "snapfire_boomstick", "sniper_keen_scope", "void_spirit_intrinsic_edge"):
         assert slug not in skip, slug
