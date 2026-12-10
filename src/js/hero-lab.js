@@ -1305,7 +1305,7 @@
       const diffValue = diffPctOn ? (delta === 0 ? 0 : (delta > 0 ? pctAbs : -pctAbs)) : delta;
       const cls = delta > 0 ? 'pos' : delta < 0 ? 'neg' : 'zero';
       const side = delta > 0 ? 'left' : delta < 0 ? 'right' : 'none';
-      return `<div class="hl-diff-row ${cls}" data-adv="${side}" data-diff-key="${key}"
+      return `<div class="hl-diff-row ${cls}" data-adv="${side}" data-diff-key="${key}">
         <strong class="hl-diff-side hl-diff-left">${fmtMetric(key, leftVal)}</strong>
         <span class="hl-diff-center">
           <span class="hl-diff-label">${label}</span>

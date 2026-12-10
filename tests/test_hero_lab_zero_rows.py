@@ -46,3 +46,9 @@ def test_hero_panel_checks_the_other_hero():
 
 def test_difference_list_skips_rows_zero_on_both():
     assert "if (HIDE_WHEN_BOTH_ZERO.has(key) && heroLabStatIsZero(key, a, b)) return '';" in JS
+
+
+def test_a_difference_row_tag_is_closed():
+    # the row's <div ... data-diff-key="${key}"> lacked its ">" (2026-11-04 to 12-10), so the left number lost its
+    # <strong> (found in sikleq/Sloppy PR 21)
+    assert re.search(r'data-diff-key="\$\{key\}">\s*<strong', JS)

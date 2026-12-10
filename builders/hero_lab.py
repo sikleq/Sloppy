@@ -1074,6 +1074,10 @@ def _load_items(version: str) -> list[dict]:
             if rec.get("bonus"):
                 rec["bonus"]["damage"] = 0
                 rec["bonus"]["ms"] = 0
+        if rec.get("bonus") and _num(fields.get("tick_interval")) and _num(fields.get("poison_duration")):
+            # Orb of Venom: its bare `damage` is the poison per tick on the attacked unit, not attack damage
+            # (Hero Lab showed +12 Damage; found in sikleq/Sloppy PR 21)
+            rec["bonus"]["damage"] = max(0.0, rec["bonus"].get("damage", 0) - _num(fields.get("damage")))
         if item == "item_desolator":
             step = int(_sum(fields, "bonus_damage_per_kill") or 2)
             max_stacks = int(_sum(fields, "max_damage") or 30)

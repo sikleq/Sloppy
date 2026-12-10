@@ -153,3 +153,11 @@ def test_no_raw_percent_placeholders_reach_tooltips(items):
             if pattern.search(text):
                 unresolved.append((item["id"], "note", text))
     assert unresolved == []
+
+
+def test_orb_of_venom_poison_is_not_attack_damage(items):
+    # its bare `damage` is 12 poison per tick on the attacked unit; Hero Lab showed +12 Damage (sikleq/Sloppy PR 21)
+    orb = items.get("item_orb_of_venom")
+    if orb is None:
+        pytest.skip("Orb of Venom is not in the current shop")
+    assert orb["bonus"]["damage"] == 0
