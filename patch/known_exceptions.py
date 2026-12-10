@@ -160,10 +160,12 @@ KNOWN_INNATE_NO_CDN_ICON = {
     "wisp_essence_conduction",    # Io innate — no CDN art
     "skeleton_king_vampiric_spirit",  # Bone Guard's picture on the CDN, never in the client under this name; out by the owner 2026-12-03
     "vengefulspirit_retribution",  # a Vengeance Aura alt on the CDN, never in the client under this name; out by the owner 2026-12-03
+    "dawnbreaker_break_of_dawn",    # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "earthshaker_slugger",          # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "ember_spirit_immolation",      # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "enigma_event_horizon",         # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "faceless_void_distortion_field", # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
+    "mars_dauntless",               # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "naga_siren_eelskin",           # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "primal_beast_colossal",        # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial
     "silencer_brain_drain",         # not in the client VPK nor the CDN (2026-09-26); the old PNG was unofficial

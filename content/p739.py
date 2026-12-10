@@ -901,7 +901,6 @@ def build():
     W(ability_change(
         old=dict(
             name="Break of Dawn",
-            slug="dawnbreaker_break_of_dawn",
             innate=True,
             desc=["Whenever the sun comes out, Dawnbreaker reveals the whole map to allies for 4 seconds."],
         ),
