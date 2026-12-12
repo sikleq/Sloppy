@@ -34,7 +34,8 @@
                ultimate 1.3, basic ability/innate/scepter/base stat/item 1.0, shard 0.9,
                facet 0.8, talent 10/15/20/25 = 0.5/0.6/0.7/0.8.
   priority   — basic abilities are further scaled 0.7–1.3 by how pros skill them (share of the
-               first 10 skill points, OpenDota pro matches; data/rules/ability_priority.json).
+               first 10 skill points in the pro match database, in the 21 days before the patch when
+               there are enough games, else over the last year; data/rules/ability_priority.json).
   talents    — "Level N Talent: A replaced with B" (REWORK) gets a DIRECTION from signal K when
                known (data/rules/talent_tiers.json): measured shift of the pro pick share of the
                slot against the unchanged sibling (20 points = 1.0), else LEVEL MOVES — the new
@@ -183,10 +184,18 @@ _FROMTO_RE = _re.compile(r"from\s+(-?\d+(?:\.\d+)?)\S*\s+to\s+(-?\d+(?:\.\d+)?)"
 _BYN_RE = _re.compile(r"\bby\s+(-?\d+(?:\.\d+)?)", _re.I)
 _ULT_CACHE = {}
 try:
-    _PRIO = _json.load(open(_os.path.join(_HERE, "data", "rules", "ability_priority.json"),
-                            encoding="utf-8"))["abilities"]
+    _PRIO_FILE = _json.load(open(_os.path.join(_HERE, "data", "rules", "ability_priority.json"), encoding="utf-8"))
 except OSError:
-    _PRIO = {}
+    _PRIO_FILE = {}
+_PRIO = _PRIO_FILE.get("abilities", {})
+_PRIO_BY_PATCH = _PRIO_FILE.get("by_patch", {})
+
+
+def ability_priority(slug, version=None):
+    """Skill-priority multiplier of a basic ability: how pros skilled it in the 21 days before `version`
+    (by_patch, 7.35c+), else over the last year, else 1.0 (data/rules/ability_priority.json)."""
+    hit = (_PRIO_BY_PATCH.get(version or "") or {}).get(slug or "") or _PRIO.get(slug or "")
+    return hit["mult"] if hit else 1.0
 
 
 def ultimates():
@@ -225,9 +234,8 @@ def context_multiplier(ctx):
         return _CTX.get("ultimate", 1.0)
     # basic ability: how central it is in the hero's kit, from how pros skill it
     # (data/rules/ability_priority.json, tools/fetch_skill_priority.py): maxed-first ~1.2,
-    # value point ~0.7, unknown 1.0.
-    prio = _PRIO.get(ctx.get("ability") or "", {}).get("mult", 1.0)
-    return _CTX.get("ability", 1.0) * prio
+    # value point ~0.7, unknown 1.0; the patch's own table when the match database has one.
+    return _CTX.get("ability", 1.0) * ability_priority(ctx.get("ability"), ctx.get("version"))
 
 
 def _base_stat_magnitude(text):

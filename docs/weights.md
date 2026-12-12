@@ -489,7 +489,8 @@ the owner re-grading the blind file remains the way to check the judge.
 ### Skill priority — objective "how central is the ability" (2026-09-17)
 
 The fill-in table idea was dropped (the owner: inconvenient, should be math). Instead: how pros actually skill
-the hero. `tools/fetch_skill_priority.py` asks the OpenDota explorer for the skill points put into each
+the hero (since 2026-12-12 from the pro match database only, per patch — see below). `tools/fetch_skill_priority.py`
+then asked the OpenDota explorer for the skill points put into each
 ability within the first 10 upgrades (pro matches, last 120 days; 387 abilities, 127 heroes), and turns the
 share among basic abilities into a multiplier `clamp(1 + 1.5·(share − 1/n), 0.7, 1.3)` →
 `data/rules/ability_priority.json`. Examples: Anti-Mage Blink 1.18 / Mana Break 1.11 / Counterspell 0.72;
@@ -571,6 +572,24 @@ Skill priority from the match database vs OpenDota: r = 0.97 on common abilities
 pull, one-off), and the match database currently records builds for only 97 of 127 heroes —
 until fixed, those 30 heroes are topped up from OpenDota. Refresh: `tools/refresh_weights_data.py`
 (workflow Step 2c).
+
+**2026-12-12: only the match database (the owner: no OpenDota at all), and a skill table per patch.**
+`tools/fetch_skill_priority.py` has no OpenDota code left (the builds gap is closed: 127 heroes come from the
+match database). Besides the last-year table (`abilities`) it writes `by_patch`: how pros skilled each hero in the
+21 days BEFORE a patch (windows of `tools/fetch_item_adoption.py`; 28 patches 7.35c–7.42, 4–200 abilities each:
+a hero needs 200 skill points in the window). `weights.ability_priority(slug, version)` takes the patch's own
+table, else the last year, else 1.0 — a 7.37 change is weighed by how central the ability was in 7.37, not today.
+Effect on the built pages: 853 of 8 442 rows move, every patch total within ±1.4 % (biggest rows: 7.41 Breathe
+Fire ×1.14 → ×0.74, 7.37 Scorpion Strike ×0.70 → ×1.21). The talent history before 2024 still rests on the
+old one-off pull — keeping or dropping it is the owner's call.
+
+**2026-12-12: Valve's own build suggestions are not a patch signal.** Replays of the match database carry Valve's
+in-game suggestions for Dota Plus players (which ability to skill, with weights). Pilot, 7.37–7.42, up to 400
+matches a side of each 21-day window: Valve's share of an ability (mean weight over the decision points before
+15:00) before vs after the patch, against the row's net on 332 changed abilities. Sign agrees in 48 %, Spearman
++0.03 (95 % −0.11 … +0.11) — no signal; the big moves are kit reworks (7.41 Feast 0 → 0.41), not strength. The
+pros' own skill-share shift is no better (−0.17, n 181). Valve's level does agree with the pros' (+0.42), so its
+model is sane, it just answers "what to skill", not "how strong". Not used. Scripts kept outside the repository.
 
 ## Audit 2026-09-25 — bugs fixed
 
