@@ -83,12 +83,7 @@
    "changed": 2
   },
   "7.10|warlock|10": {
-   "changed": 1,
-   "share_delta": -0.13,
-   "n": [
-    35,
-    44
-   ]
+   "changed": 1
   },
   "7.10|warlock|15": {
    "changed": 1
@@ -112,63 +107,28 @@
    "changed": 1
   },
   "7.10|dragon_knight|10": {
-   "changed": 1,
-   "share_delta": -0.323,
-   "n": [
-    164,
-    222
-   ]
+   "changed": 1
   },
   "7.10|furion|10": {
-   "changed": 1,
-   "share_delta": 0.143,
-   "n": [
-    45,
-    119
-   ]
+   "changed": 1
   },
   "7.10|furion|15": {
-   "changed": 1,
-   "share_delta": 0.206,
-   "n": [
-    41,
-    86
-   ]
+   "changed": 1
   },
   "7.10|clinkz|15": {
    "changed": 1
   },
   "7.10|weaver|10": {
-   "changed": 1,
-   "share_delta": 0.378,
-   "n": [
-    38,
-    52
-   ]
+   "changed": 1
   },
   "7.10|jakiro|10": {
-   "changed": 1,
-   "share_delta": -0.141,
-   "n": [
-    68,
-    85
-   ]
+   "changed": 1
   },
   "7.10|jakiro|15": {
-   "changed": 1,
-   "share_delta": -0.018,
-   "n": [
-    48,
-    63
-   ]
+   "changed": 1
   },
   "7.10|doom_bringer|10": {
-   "changed": 1,
-   "share_delta": 0.436,
-   "n": [
-    34,
-    72
-   ]
+   "changed": 1
   },
   "7.10|ancient_apparition|25": {
    "changed": 1
@@ -177,12 +137,7 @@
    "changed": 1
   },
   "7.10|obsidian_destroyer|10": {
-   "changed": 1,
-   "share_delta": 0.056,
-   "n": [
-    132,
-    155
-   ]
+   "changed": 1
   },
   "7.10|shadow_demon|10": {
    "changed": 1
@@ -233,20 +188,10 @@
    "changed": 2
   },
   "7.14|nevermore|10": {
-   "changed": 1,
-   "share_delta": -0.032,
-   "n": [
-    72,
-    69
-   ]
+   "changed": 1
   },
   "7.14|nevermore|15": {
-   "changed": 1,
-   "share_delta": 0.031,
-   "n": [
-    65,
-    41
-   ]
+   "changed": 1
   },
   "7.14|storm_spirit|15": {
    "changed": 1
@@ -270,39 +215,19 @@
    "changed": 1
   },
   "7.14|pangolier|10": {
-   "changed": 1,
-   "share_delta": -0.026,
-   "n": [
-    67,
-    74
-   ]
+   "changed": 1
   },
   "7.16|bane|20": {
-   "changed": 1,
-   "share_delta": 0.127,
-   "n": [
-    37,
-    66
-   ]
+   "changed": 1
   },
   "7.16|bloodseeker|10": {
    "changed": 1
   },
   "7.16|nevermore|15": {
-   "changed": 1,
-   "share_delta": -0.038,
-   "n": [
-    41,
-    53
-   ]
+   "changed": 1
   },
   "7.16|nevermore|20": {
    "changed": 1,
-   "share_delta": 0.775,
-   "n": [
-    58,
-    45
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_nevermore_1",
@@ -317,12 +242,7 @@
    "changed": 1
   },
   "7.16|sand_king|10": {
-   "changed": 1,
-   "share_delta": -0.107,
-   "n": [
-    301,
-    188
-   ]
+   "changed": 1
   },
   "7.16|zuus|15": {
    "changed": 1
@@ -331,63 +251,28 @@
    "changed": 1
   },
   "7.16|beastmaster|10": {
-   "changed": 1,
-   "share_delta": -0.267,
-   "n": [
-    130,
-    145
-   ]
+   "changed": 1
   },
   "7.16|queenofpain|25": {
    "changed": 1
   },
   "7.16|death_prophet|10": {
-   "changed": 1,
-   "share_delta": 0.06,
-   "n": [
-    198,
-    127
-   ]
+   "changed": 1
   },
   "7.16|rattletrap|10": {
-   "changed": 1,
-   "share_delta": 0.059,
-   "n": [
-    136,
-    150
-   ]
+   "changed": 1
   },
   "7.16|leshrac|15": {
-   "changed": 1,
-   "share_delta": -0.229,
-   "n": [
-    187,
-    148
-   ]
+   "changed": 1
   },
   "7.16|furion|10": {
-   "changed": 1,
-   "share_delta": 0.025,
-   "n": [
-    80,
-    88
-   ]
+   "changed": 1
   },
   "7.16|life_stealer|15": {
-   "changed": 1,
-   "share_delta": -0.181,
-   "n": [
-    126,
-    69
-   ]
+   "changed": 1
   },
   "7.16|night_stalker|20": {
-   "changed": 1,
-   "share_delta": -0.031,
-   "n": [
-    51,
-    41
-   ]
+   "changed": 1
   },
   "7.16|bounty_hunter|10": {
    "changed": 1
@@ -420,20 +305,10 @@
    "changed": 1
   },
   "7.16|gyrocopter|10": {
-   "changed": 1,
-   "share_delta": -0.065,
-   "n": [
-    221,
-    131
-   ]
+   "changed": 1
   },
   "7.16|gyrocopter|20": {
-   "changed": 1,
-   "share_delta": -0.043,
-   "n": [
-    147,
-    48
-   ]
+   "changed": 1
   },
   "7.16|obsidian_destroyer|15": {
    "changed": 1
@@ -469,12 +344,7 @@
    "changed": 1
   },
   "7.16|pangolier|15": {
-   "changed": 1,
-   "share_delta": 0.095,
-   "n": [
-    62,
-    72
-   ]
+   "changed": 1
   },
   "7.16|dark_willow|15": {
    "changed": 1
@@ -504,28 +374,13 @@
    "changed": 1
   },
   "7.17|gyrocopter|15": {
-   "changed": 1,
-   "share_delta": -0.951,
-   "n": [
-    210,
-    58
-   ]
+   "changed": 1
   },
   "7.17|gyrocopter|20": {
-   "changed": 1,
-   "share_delta": 0.017,
-   "n": [
-    48,
-    46
-   ]
+   "changed": 1
   },
   "7.17|wisp|10": {
-   "changed": 1,
-   "share_delta": -0.205,
-   "n": [
-    73,
-    71
-   ]
+   "changed": 1
   },
   "7.17|wisp|20": {
    "changed": 1
@@ -543,28 +398,13 @@
    "changed": 1
   },
   "7.18|bloodseeker|10": {
-   "changed": 1,
-   "share_delta": -0.099,
-   "n": [
-    63,
-    182
-   ]
+   "changed": 1
   },
   "7.18|bloodseeker|15": {
-   "changed": 1,
-   "share_delta": 0.039,
-   "n": [
-    57,
-    167
-   ]
+   "changed": 1
   },
   "7.18|mirana|10": {
-   "changed": 1,
-   "share_delta": -0.475,
-   "n": [
-    91,
-    482
-   ]
+   "changed": 1
   },
   "7.18|enigma|15": {
    "changed": 1
@@ -573,84 +413,34 @@
    "changed": 1
   },
   "7.18|beastmaster|10": {
-   "changed": 1,
-   "share_delta": -0.053,
-   "n": [
-    145,
-    70
-   ]
+   "changed": 1
   },
   "7.18|beastmaster|15": {
-   "changed": 1,
-   "share_delta": -0.019,
-   "n": [
-    174,
-    64
-   ]
+   "changed": 1
   },
   "7.18|dragon_knight|15": {
-   "changed": 1,
-   "share_delta": -0.074,
-   "n": [
-    135,
-    169
-   ]
+   "changed": 1
   },
   "7.18|invoker|15": {
-   "changed": 1,
-   "share_delta": 0.511,
-   "n": [
-    32,
-    177
-   ]
+   "changed": 1
   },
   "7.18|slark|10": {
-   "changed": 1,
-   "share_delta": -0.096,
-   "n": [
-    111,
-    43
-   ]
+   "changed": 1
   },
   "7.19b|huskar|10": {
-   "changed": 1,
-   "share_delta": 0.302,
-   "n": [
-    35,
-    116
-   ]
+   "changed": 1
   },
   "7.19b|wisp|10": {
-   "changed": 1,
-   "share_delta": -0.027,
-   "n": [
-    71,
-    221
-   ]
+   "changed": 1
   },
   "7.19c|clinkz|20": {
-   "changed": 1,
-   "share_delta": -0.042,
-   "n": [
-    50,
-    80
-   ]
+   "changed": 1
   },
   "7.19c|weaver|10": {
-   "changed": 1,
-   "share_delta": -0.373,
-   "n": [
-    111,
-    615
-   ]
+   "changed": 1
   },
   "7.19c|weaver|15": {
    "changed": 1,
-   "share_delta": -0.146,
-   "n": [
-    104,
-    572
-   ],
    "moves": [
     {
      "slug": "special_bonus_mana_break_20",
@@ -662,20 +452,10 @@
    ]
   },
   "7.19c|spectre|10": {
-   "changed": 1,
-   "share_delta": -0.182,
-   "n": [
-    83,
-    236
-   ]
+   "changed": 1
   },
   "7.19c|spectre|15": {
    "changed": 1,
-   "share_delta": -0.391,
-   "n": [
-    72,
-    223
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_spectre_2",
@@ -687,39 +467,19 @@
    ]
   },
   "7.19d|necrolyte|10": {
-   "changed": 1,
-   "share_delta": -0.191,
-   "n": [
-    338,
-    365
-   ]
+   "changed": 1
   },
   "7.19d|necrolyte|20": {
-   "changed": 1,
-   "share_delta": -0.1,
-   "n": [
-    202,
-    207
-   ]
+   "changed": 1
   },
   "7.19d|terrorblade|15": {
-   "changed": 1,
-   "share_delta": -0.006,
-   "n": [
-    201,
-    387
-   ]
+   "changed": 1
   },
   "7.20|axe|15": {
    "changed": 2
   },
   "7.20|axe|20": {
-   "changed": 1,
-   "share_delta": 0.035,
-   "n": [
-    235,
-    63
-   ]
+   "changed": 1
   },
   "7.20|bane|20": {
    "changed": 1
@@ -731,12 +491,7 @@
    "changed": 2
   },
   "7.20|sand_king|10": {
-   "changed": 1,
-   "share_delta": -0.161,
-   "n": [
-    33,
-    244
-   ]
+   "changed": 1
   },
   "7.20|sand_king|25": {
    "changed": 1
@@ -748,31 +503,16 @@
    "changed": 1
   },
   "7.20|tiny|10": {
-   "changed": 1,
-   "share_delta": -0.118,
-   "n": [
-    680,
-    80
-   ]
+   "changed": 1
   },
   "7.20|windrunner|10": {
    "changed": 1
   },
   "7.20|kunkka|15": {
-   "changed": 1,
-   "share_delta": 0.14,
-   "n": [
-    228,
-    118
-   ]
+   "changed": 1
   },
   "7.20|lich|10": {
-   "changed": 1,
-   "share_delta": -0.092,
-   "n": [
-    189,
-    243
-   ]
+   "changed": 1
   },
   "7.20|lich|20": {
    "changed": 2
@@ -781,23 +521,13 @@
    "changed": 1
   },
   "7.20|tidehunter|10": {
-   "changed": 1,
-   "share_delta": -0.275,
-   "n": [
-    42,
-    50
-   ]
+   "changed": 1
   },
   "7.20|riki|10": {
    "changed": 1
   },
   "7.20|tinker|15": {
-   "changed": 1,
-   "share_delta": -0.08,
-   "n": [
-    166,
-    68
-   ]
+   "changed": 1
   },
   "7.20|venomancer|15": {
    "changed": 1,
@@ -818,39 +548,19 @@
    "changed": 1
   },
   "7.20|pugna|10": {
-   "changed": 1,
-   "share_delta": 0.077,
-   "n": [
-    453,
-    124
-   ]
+   "changed": 1
   },
   "7.20|templar_assassin|25": {
    "changed": 1
   },
   "7.20|dragon_knight|10": {
-   "changed": 1,
-   "share_delta": 0.079,
-   "n": [
-    216,
-    144
-   ]
+   "changed": 1
   },
   "7.20|dazzle|20": {
-   "changed": 1,
-   "share_delta": -0.244,
-   "n": [
-    40,
-    45
-   ]
+   "changed": 1
   },
   "7.20|furion|10": {
-   "changed": 1,
-   "share_delta": 0.06,
-   "n": [
-    178,
-    33
-   ]
+   "changed": 1
   },
   "7.20|omniknight|20": {
    "changed": 1
@@ -859,12 +569,7 @@
    "changed": 1
   },
   "7.20|huskar|15": {
-   "changed": 1,
-   "share_delta": 0.001,
-   "n": [
-    111,
-    33
-   ]
+   "changed": 1
   },
   "7.20|huskar|20": {
    "changed": 1
@@ -882,12 +587,7 @@
    "changed": 1
   },
   "7.20|spectre|10": {
-   "changed": 1,
-   "share_delta": -0.076,
-   "n": [
-    236,
-    55
-   ]
+   "changed": 1
   },
   "7.20|doom_bringer|25": {
    "changed": 1
@@ -896,12 +596,7 @@
    "changed": 1
   },
   "7.20|spirit_breaker|15": {
-   "changed": 1,
-   "share_delta": -0.118,
-   "n": [
-    39,
-    40
-   ]
+   "changed": 1
   },
   "7.20|alchemist|20": {
    "changed": 1
@@ -913,12 +608,7 @@
    "changed": 1
   },
   "7.20|shadow_demon|15": {
-   "changed": 1,
-   "share_delta": -0.08,
-   "n": [
-    107,
-    55
-   ]
+   "changed": 1
   },
   "7.20|meepo|10": {
    "changed": 1
@@ -927,20 +617,10 @@
    "changed": 1
   },
   "7.20|undying|10": {
-   "changed": 1,
-   "share_delta": 0.118,
-   "n": [
-    434,
-    147
-   ]
+   "changed": 1
   },
   "7.20|rubick|15": {
-   "changed": 1,
-   "share_delta": -0.007,
-   "n": [
-    210,
-    226
-   ]
+   "changed": 1
   },
   "7.20|nyx_assassin|15": {
    "changed": 1
@@ -952,12 +632,7 @@
    "changed": 1
   },
   "7.20|centaur|10": {
-   "changed": 1,
-   "share_delta": -0.297,
-   "n": [
-    448,
-    230
-   ]
+   "changed": 1
   },
   "7.20|centaur|15": {
    "changed": 2,
@@ -973,11 +648,6 @@
   },
   "7.20|centaur|20": {
    "changed": 1,
-   "share_delta": -0.219,
-   "n": [
-    233,
-    78
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_centaur_3",
@@ -995,12 +665,7 @@
    "changed": 1
   },
   "7.20|skywrath_mage|10": {
-   "changed": 1,
-   "share_delta": -0.053,
-   "n": [
-    53,
-    81
-   ]
+   "changed": 1
   },
   "7.20|abaddon|10": {
    "changed": 1
@@ -1045,39 +710,19 @@
    "changed": 1
   },
   "7.20c|luna|10": {
-   "changed": 1,
-   "share_delta": -0.058,
-   "n": [
-    102,
-    133
-   ]
+   "changed": 1
   },
   "7.20c|luna|15": {
-   "changed": 1,
-   "share_delta": -0.079,
-   "n": [
-    82,
-    197
-   ]
+   "changed": 1
   },
   "7.20c|luna|20": {
-   "changed": 1,
-   "share_delta": -0.044,
-   "n": [
-    61,
-    126
-   ]
+   "changed": 1
   },
   "7.20c|clinkz|20": {
    "changed": 1
   },
   "7.20c|ursa|15": {
-   "changed": 1,
-   "share_delta": -0.02,
-   "n": [
-    146,
-    79
-   ]
+   "changed": 1
   },
   "7.20c|lone_druid|10": {
    "changed": 1
@@ -1090,11 +735,6 @@
   },
   "7.20c|meepo|15": {
    "changed": 1,
-   "share_delta": -0.374,
-   "n": [
-    56,
-    61
-   ],
    "moves": [
     {
      "slug": "special_bonus_evasion_15",
@@ -1107,11 +747,6 @@
   },
   "7.20c|meepo|20": {
    "changed": 1,
-   "share_delta": -0.01,
-   "n": [
-    51,
-    46
-   ],
    "moves": [
     {
      "slug": "special_bonus_lifesteal_10",
@@ -1132,196 +767,76 @@
    "changed": 1
   },
   "7.20c|slark|10": {
-   "changed": 1,
-   "share_delta": -0.159,
-   "n": [
-    45,
-    323
-   ]
+   "changed": 1
   },
   "7.20d|axe|15": {
-   "changed": 1,
-   "share_delta": 0.038,
-   "n": [
-    79,
-    158
-   ]
+   "changed": 1
   },
   "7.20d|juggernaut|15": {
-   "changed": 1,
-   "share_delta": -0.016,
-   "n": [
-    65,
-    419
-   ]
+   "changed": 1
   },
   "7.20d|faceless_void|10": {
-   "changed": 1,
-   "share_delta": -0.152,
-   "n": [
-    79,
-    264
-   ]
+   "changed": 1
   },
   "7.20d|brewmaster|10": {
-   "changed": 1,
-   "share_delta": -0.225,
-   "n": [
-    117,
-    356
-   ]
+   "changed": 1
   },
   "7.20d|magnataur|15": {
-   "changed": 1,
-   "share_delta": -0.128,
-   "n": [
-    85,
-    292
-   ]
+   "changed": 1
   },
   "7.20d|magnataur|20": {
-   "changed": 1,
-   "share_delta": -0.175,
-   "n": [
-    37,
-    131
-   ]
+   "changed": 1
   },
   "7.20e|huskar|10": {
-   "changed": 1,
-   "share_delta": -0.196,
-   "n": [
-    36,
-    242
-   ]
+   "changed": 1
   },
   "7.20e|lone_druid|10": {
-   "changed": 1,
-   "share_delta": -0.463,
-   "n": [
-    86,
-    186
-   ]
+   "changed": 1
   },
   "7.20e|undying|10": {
-   "changed": 1,
-   "share_delta": -0.103,
-   "n": [
-    146,
-    439
-   ]
+   "changed": 1
   },
   "7.21|bane|10": {
-   "changed": 1,
-   "share_delta": -0.0,
-   "n": [
-    207,
-    749
-   ]
+   "changed": 1
   },
   "7.21|drow_ranger|15": {
-   "changed": 1,
-   "share_delta": -0.012,
-   "n": [
-    130,
-    476
-   ]
+   "changed": 1
   },
   "7.21|juggernaut|15": {
-   "changed": 1,
-   "share_delta": 0.088,
-   "n": [
-    419,
-    1122
-   ]
+   "changed": 1
   },
   "7.21|phantom_lancer|10": {
-   "changed": 1,
-   "share_delta": 0.028,
-   "n": [
-    160,
-    308
-   ]
+   "changed": 1
   },
   "7.21|razor|10": {
-   "changed": 1,
-   "share_delta": 0.021,
-   "n": [
-    195,
-    1110
-   ]
+   "changed": 1
   },
   "7.21|storm_spirit|10": {
-   "changed": 1,
-   "share_delta": 0.338,
-   "n": [
-    44,
-    321
-   ]
+   "changed": 1
   },
   "7.21|tiny|15": {
-   "changed": 1,
-   "share_delta": 0.162,
-   "n": [
-    361,
-    738
-   ]
+   "changed": 1
   },
   "7.21|windrunner|15": {
-   "changed": 1,
-   "share_delta": 0.112,
-   "n": [
-    35,
-    135
-   ]
+   "changed": 1
   },
   "7.21|kunkka|25": {
-   "changed": 1,
-   "share_delta": 0.052,
-   "n": [
-    73,
-    149
-   ]
+   "changed": 1
   },
   "7.21|lion|10": {
-   "changed": 1,
-   "share_delta": 0.151,
-   "n": [
-    284,
-    567
-   ]
+   "changed": 1
   },
   "7.21|lion|15": {
-   "changed": 1,
-   "share_delta": 0.0,
-   "n": [
-    63,
-    80
-   ]
+   "changed": 1
   },
   "7.21|witch_doctor|10": {
-   "changed": 1,
-   "share_delta": 0.0,
-   "n": [
-    37,
-    149
-   ]
+   "changed": 1
   },
   "7.21|sniper|15": {
-   "changed": 1,
-   "share_delta": -0.043,
-   "n": [
-    76,
-    165
-   ]
+   "changed": 1
   },
   "7.21|beastmaster|15": {
    "changed": 1,
-   "share_delta": -0.072,
-   "n": [
-    307,
-    311
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_beastmaster",
@@ -1334,11 +849,6 @@
   },
   "7.21|beastmaster|20": {
    "changed": 1,
-   "share_delta": 0.003,
-   "n": [
-    164,
-    168
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_beastmaster_2",
@@ -1350,20 +860,10 @@
    ]
   },
   "7.21|faceless_void|10": {
-   "changed": 1,
-   "share_delta": 0.017,
-   "n": [
-    264,
-    178
-   ]
+   "changed": 1
   },
   "7.21|faceless_void|15": {
-   "changed": 1,
-   "share_delta": -0.265,
-   "n": [
-    283,
-    149
-   ]
+   "changed": 1
   },
   "7.21|phantom_assassin|15": {
    "changed": 2
@@ -1382,11 +882,6 @@
   },
   "7.21|phantom_assassin|25": {
    "changed": 1,
-   "share_delta": 0.869,
-   "n": [
-    164,
-    178
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_phantom_assassin",
@@ -1398,44 +893,19 @@
    ]
   },
   "7.21|templar_assassin|10": {
-   "changed": 1,
-   "share_delta": -0.037,
-   "n": [
-    97,
-    320
-   ]
+   "changed": 1
   },
   "7.21|templar_assassin|15": {
-   "changed": 1,
-   "share_delta": 0.314,
-   "n": [
-    87,
-    298
-   ]
+   "changed": 1
   },
   "7.21|luna|10": {
-   "changed": 1,
-   "share_delta": 0.187,
-   "n": [
-    133,
-    149
-   ]
+   "changed": 1
   },
   "7.21|dragon_knight|20": {
-   "changed": 1,
-   "share_delta": 0.0,
-   "n": [
-    64,
-    37
-   ]
+   "changed": 1
   },
   "7.21|dragon_knight|25": {
    "changed": 1,
-   "share_delta": -0.28,
-   "n": [
-    37,
-    32
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_dragon_knight",
@@ -1462,20 +932,10 @@
    "changed": 1
   },
   "7.21|furion|20": {
-   "changed": 1,
-   "share_delta": 0.336,
-   "n": [
-    49,
-    284
-   ]
+   "changed": 1
   },
   "7.21|life_stealer|15": {
-   "changed": 1,
-   "share_delta": 0.285,
-   "n": [
-    43,
-    860
-   ]
+   "changed": 1
   },
   "7.21|clinkz|15": {
    "changed": 1
@@ -1488,11 +948,6 @@
   },
   "7.21|weaver|10": {
    "changed": 1,
-   "share_delta": -0.012,
-   "n": [
-    94,
-    337
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_weaver_1",
@@ -1504,20 +959,10 @@
    ]
   },
   "7.21|weaver|15": {
-   "changed": 1,
-   "share_delta": 0.252,
-   "n": [
-    76,
-    295
-   ]
+   "changed": 1
   },
   "7.21|jakiro|10": {
    "changed": 1,
-   "share_delta": -0.547,
-   "n": [
-    203,
-    604
-   ],
    "moves": [
     {
      "slug": "special_bonus_attack_range_300",
@@ -1529,52 +974,22 @@
    ]
   },
   "7.21|jakiro|15": {
-   "changed": 1,
-   "share_delta": 0.485,
-   "n": [
-    137,
-    386
-   ]
+   "changed": 1
   },
   "7.21|invoker|10": {
-   "changed": 1,
-   "share_delta": 0.4,
-   "n": [
-    207,
-    326
-   ]
+   "changed": 1
   },
   "7.21|silencer|10": {
-   "changed": 1,
-   "share_delta": 0.119,
-   "n": [
-    109,
-    124
-   ]
+   "changed": 1
   },
   "7.21|obsidian_destroyer|15": {
-   "changed": 1,
-   "share_delta": -0.097,
-   "n": [
-    348,
-    627
-   ]
+   "changed": 1
   },
   "7.21|brewmaster|10": {
-   "changed": 1,
-   "share_delta": -0.127,
-   "n": [
-    356,
-    742
-   ]
+   "changed": 1
   },
   "7.21|lone_druid|20": {
    "changed": 1,
-   "share_delta": 0.133,
-   "n": [
-    71,
-    113
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_lone_druid_9",
@@ -1599,11 +1014,6 @@
   },
   "7.21|undying|15": {
    "changed": 1,
-   "share_delta": -0.226,
-   "n": [
-    186,
-    203
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_undying",
@@ -1616,11 +1026,6 @@
   },
   "7.21|undying|20": {
    "changed": 1,
-   "share_delta": 0.791,
-   "n": [
-    65,
-    68
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_undying_3",
@@ -1635,76 +1040,31 @@
    "changed": 2
   },
   "7.21|keeper_of_the_light|10": {
-   "changed": 1,
-   "share_delta": 0.867,
-   "n": [
-    199,
-    423
-   ]
+   "changed": 1
   },
   "7.21|keeper_of_the_light|15": {
-   "changed": 1,
-   "share_delta": -0.017,
-   "n": [
-    139,
-    328
-   ]
+   "changed": 1
   },
   "7.21|visage|10": {
-   "changed": 1,
-   "share_delta": 0.031,
-   "n": [
-    88,
-    76
-   ]
+   "changed": 1
   },
   "7.21|medusa|10": {
-   "changed": 1,
-   "share_delta": -0.011,
-   "n": [
-    290,
-    547
-   ]
+   "changed": 1
   },
   "7.21|medusa|20": {
-   "changed": 1,
-   "share_delta": -0.348,
-   "n": [
-    200,
-    361
-   ]
+   "changed": 1
   },
   "7.21|medusa|25": {
-   "changed": 1,
-   "share_delta": 0.461,
-   "n": [
-    87,
-    152
-   ]
+   "changed": 1
   },
   "7.21|troll_warlord|20": {
-   "changed": 1,
-   "share_delta": -0.018,
-   "n": [
-    95,
-    132
-   ]
+   "changed": 1
   },
   "7.21|shredder|20": {
-   "changed": 1,
-   "share_delta": 0.155,
-   "n": [
-    174,
-    161
-   ]
+   "changed": 1
   },
   "7.21|elder_titan|10": {
-   "changed": 1,
-   "share_delta": -0.001,
-   "n": [
-    233,
-    272
-   ]
+   "changed": 1
   },
   "7.21|legion_commander|20": {
    "changed": 1
@@ -1713,28 +1073,13 @@
    "changed": 1
   },
   "7.21|arc_warden|10": {
-   "changed": 1,
-   "share_delta": -0.026,
-   "n": [
-    49,
-    106
-   ]
+   "changed": 1
   },
   "7.21|pangolier|10": {
-   "changed": 1,
-   "share_delta": 0.119,
-   "n": [
-    62,
-    813
-   ]
+   "changed": 1
   },
   "7.21b|spectre|10": {
-   "changed": 1,
-   "share_delta": 0.267,
-   "n": [
-    58,
-    321
-   ]
+   "changed": 1
   },
   "7.21b|wisp|15": {
    "changed": 1
@@ -1752,61 +1097,31 @@
    ]
   },
   "7.21c|lina|20": {
-   "changed": 1,
-   "share_delta": -0.048,
-   "n": [
-    89,
-    316
-   ]
+   "changed": 1
   },
   "7.21c|death_prophet|15": {
-   "changed": 1,
-   "share_delta": -0.052,
-   "n": [
-    82,
-    189
-   ]
+   "changed": 1
   },
   "7.21c|broodmother|15": {
    "changed": 1
   },
   "7.21c|troll_warlord|20": {
-   "changed": 1,
-   "share_delta": -0.003,
-   "n": [
-    132,
-    541
-   ]
+   "changed": 1
   },
   "7.21d|puck|10": {
    "changed": 2
   },
   "7.21d|dragon_knight|15": {
-   "changed": 1,
-   "share_delta": 0.011,
-   "n": [
-    98,
-    138
-   ]
+   "changed": 1
   },
   "7.21d|dragon_knight|20": {
-   "changed": 1,
-   "share_delta": 0.0,
-   "n": [
-    37,
-    60
-   ]
+   "changed": 1
   },
   "7.21d|gyrocopter|10": {
    "changed": 1
   },
   "7.22|windrunner|10": {
-   "changed": 1,
-   "share_delta": -0.057,
-   "n": [
-    168,
-    135
-   ]
+   "changed": 1
   },
   "7.22|windrunner|25": {
    "changed": 1
@@ -1822,11 +1137,6 @@
   },
   "7.22|beastmaster|15": {
    "changed": 1,
-   "share_delta": 0.118,
-   "n": [
-    238,
-    92
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_beastmaster_2",
@@ -1839,11 +1149,6 @@
   },
   "7.22|beastmaster|20": {
    "changed": 1,
-   "share_delta": 0.073,
-   "n": [
-    124,
-    59
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_beastmaster",
@@ -1855,12 +1160,7 @@
    ]
   },
   "7.22|faceless_void|10": {
-   "changed": 1,
-   "share_delta": 0.283,
-   "n": [
-    132,
-    40
-   ]
+   "changed": 1
   },
   "7.22|faceless_void|20": {
    "changed": 1
@@ -1879,11 +1179,6 @@
   },
   "7.22|dark_seer|25": {
    "changed": 1,
-   "share_delta": 0.167,
-   "n": [
-    39,
-    42
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_dark_seer_3",
@@ -1898,58 +1193,28 @@
    "changed": 1
   },
   "7.22|doom_bringer|25": {
-   "changed": 1,
-   "share_delta": 0.079,
-   "n": [
-    104,
-    33
-   ]
+   "changed": 1
   },
   "7.22|meepo|10": {
    "changed": 2
   },
   "7.22|meepo|15": {
-   "changed": 1,
-   "share_delta": 0.181,
-   "n": [
-    90,
-    40
-   ]
+   "changed": 1
   },
   "7.22|nyx_assassin|15": {
-   "changed": 1,
-   "share_delta": -0.041,
-   "n": [
-    498,
-    134
-   ]
+   "changed": 1
   },
   "7.22|shredder|10": {
    "changed": 2
   },
   "7.22|shredder|15": {
-   "changed": 1,
-   "share_delta": -0.039,
-   "n": [
-    168,
-    70
-   ]
+   "changed": 1
   },
   "7.22|shredder|20": {
-   "changed": 1,
-   "share_delta": 0.029,
-   "n": [
-    104,
-    53
-   ]
+   "changed": 1
   },
   "7.22|tusk|20": {
    "changed": 1,
-   "share_delta": -0.154,
-   "n": [
-    121,
-    35
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_tusk_5",
@@ -1964,31 +1229,16 @@
    "changed": 1
   },
   "7.22|oracle|20": {
-   "changed": 1,
-   "share_delta": 0.1,
-   "n": [
-    194,
-    77
-   ]
+   "changed": 1
   },
   "7.22|arc_warden|10": {
-   "changed": 1,
-   "share_delta": 0.129,
-   "n": [
-    91,
-    49
-   ]
+   "changed": 1
   },
   "7.22|dark_willow|15": {
    "changed": 1
   },
   "7.22|dark_willow|20": {
-   "changed": 1,
-   "share_delta": -0.044,
-   "n": [
-    67,
-    30
-   ]
+   "changed": 1
   },
   "7.22|mars|15": {
    "changed": 1
@@ -1997,12 +1247,7 @@
    "changed": 1
   },
   "7.22c|phantom_lancer|10": {
-   "changed": 1,
-   "share_delta": 0.216,
-   "n": [
-    200,
-    91
-   ]
+   "changed": 1
   },
   "7.22c|puck|10": {
    "changed": 2
@@ -2011,20 +1256,10 @@
    "changed": 2
   },
   "7.22c|dragon_knight|15": {
-   "changed": 1,
-   "share_delta": 0.071,
-   "n": [
-    138,
-    134
-   ]
+   "changed": 1
   },
   "7.22c|dazzle|10": {
-   "changed": 1,
-   "share_delta": 0.0,
-   "n": [
-    79,
-    125
-   ]
+   "changed": 1
   },
   "7.22c|clinkz|10": {
    "changed": 2
@@ -2033,58 +1268,28 @@
    "changed": 1
   },
   "7.22c|chen|10": {
-   "changed": 1,
-   "share_delta": 0.056,
-   "n": [
-    121,
-    247
-   ]
+   "changed": 1
   },
   "7.22c|chen|15": {
    "changed": 1
   },
   "7.22c|wisp|10": {
-   "changed": 1,
-   "share_delta": 0.006,
-   "n": [
-    56,
-    217
-   ]
+   "changed": 1
   },
   "7.22c|skywrath_mage|10": {
-   "changed": 1,
-   "share_delta": 0.238,
-   "n": [
-    47,
-    148
-   ]
+   "changed": 1
   },
   "7.22d|lich|20": {
    "changed": 1
   },
   "7.22d|slardar|10": {
-   "changed": 1,
-   "share_delta": -0.049,
-   "n": [
-    65,
-    173
-   ]
+   "changed": 1
   },
   "7.22d|slardar|15": {
-   "changed": 1,
-   "share_delta": -0.046,
-   "n": [
-    59,
-    137
-   ]
+   "changed": 1
   },
   "7.22d|phantom_assassin|10": {
-   "changed": 1,
-   "share_delta": 0.106,
-   "n": [
-    54,
-    31
-   ]
+   "changed": 1
   },
   "7.22d|luna|10": {
    "changed": 2
@@ -2093,12 +1298,7 @@
    "changed": 1
   },
   "7.22d|dazzle|15": {
-   "changed": 1,
-   "share_delta": -0.057,
-   "n": [
-    45,
-    189
-   ]
+   "changed": 1
   },
   "7.22d|ogre_magi|15": {
    "changed": 2
@@ -2113,47 +1313,22 @@
    "changed": 1
   },
   "7.22d|mars|15": {
-   "changed": 1,
-   "share_delta": 0.024,
-   "n": [
-    146,
-    331
-   ]
+   "changed": 1
   },
   "7.22e|drow_ranger|15": {
    "changed": 2
   },
   "7.22e|morphling|20": {
-   "changed": 1,
-   "share_delta": 0.161,
-   "n": [
-    155,
-    425
-   ]
+   "changed": 1
   },
   "7.22e|phantom_lancer|15": {
-   "changed": 1,
-   "share_delta": 0.088,
-   "n": [
-    34,
-    235
-   ]
+   "changed": 1
   },
   "7.22e|viper|10": {
-   "changed": 1,
-   "share_delta": 0.01,
-   "n": [
-    41,
-    354
-   ]
+   "changed": 1
   },
   "7.22e|viper|15": {
-   "changed": 1,
-   "share_delta": 0.084,
-   "n": [
-    36,
-    302
-   ]
+   "changed": 1
   },
   "7.22e|luna|20": {
    "changed": 1
@@ -2162,12 +1337,7 @@
    "changed": 1
   },
   "7.22e|obsidian_destroyer|15": {
-   "changed": 1,
-   "share_delta": -0.277,
-   "n": [
-    188,
-    857
-   ]
+   "changed": 1
   },
   "7.22f|tinker|10": {
    "changed": 2
@@ -2176,12 +1346,7 @@
    "changed": 1
   },
   "7.22f|phantom_assassin|10": {
-   "changed": 1,
-   "share_delta": 0.098,
-   "n": [
-    31,
-    274
-   ]
+   "changed": 1
   },
   "7.22f|viper|25": {
    "changed": 1
@@ -2190,79 +1355,34 @@
    "changed": 1
   },
   "7.22f|omniknight|20": {
-   "changed": 1,
-   "share_delta": -0.024,
-   "n": [
-    97,
-    283
-   ]
+   "changed": 1
   },
   "7.22f|ancient_apparition|15": {
-   "changed": 1,
-   "share_delta": -0.186,
-   "n": [
-    204,
-    382
-   ]
+   "changed": 1
   },
   "7.22f|terrorblade|10": {
-   "changed": 1,
-   "share_delta": 0.084,
-   "n": [
-    34,
-    93
-   ]
+   "changed": 1
   },
   "7.22g|kunkka|15": {
-   "changed": 1,
-   "share_delta": -0.148,
-   "n": [
-    425,
-    993
-   ]
+   "changed": 1
   },
   "7.22g|kunkka|20": {
-   "changed": 1,
-   "share_delta": -0.123,
-   "n": [
-    315,
-    689
-   ]
+   "changed": 1
   },
   "7.22g|alchemist|15": {
-   "changed": 1,
-   "share_delta": -0.168,
-   "n": [
-    229,
-    228
-   ]
+   "changed": 1
   },
   "7.22g|shadow_demon|15": {
-   "changed": 1,
-   "share_delta": -0.108,
-   "n": [
-    450,
-    558
-   ]
+   "changed": 1
   },
   "7.22g|chaos_knight|15": {
-   "changed": 1,
-   "share_delta": 0.064,
-   "n": [
-    54,
-    334
-   ]
+   "changed": 1
   },
   "7.22g|wisp|10": {
    "changed": 1
   },
   "7.22g|wisp|15": {
    "changed": 1,
-   "share_delta": 0.103,
-   "n": [
-    131,
-    47
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_wisp_7",
@@ -2286,12 +1406,7 @@
    ]
   },
   "7.22h|crystal_maiden|15": {
-   "changed": 1,
-   "share_delta": 0.932,
-   "n": [
-    34,
-    395
-   ]
+   "changed": 1
   },
   "7.22h|puck|25": {
    "changed": 1
@@ -2300,12 +1415,7 @@
    "changed": 1
   },
   "7.22h|windrunner|10": {
-   "changed": 1,
-   "share_delta": 0.005,
-   "n": [
-    364,
-    228
-   ]
+   "changed": 1
   },
   "7.22h|lion|15": {
    "changed": 1
@@ -2314,12 +1424,7 @@
    "changed": 1
   },
   "7.22h|enigma|15": {
-   "changed": 1,
-   "share_delta": 0.802,
-   "n": [
-    33,
-    81
-   ]
+   "changed": 1
   },
   "7.22h|tinker|15": {
    "changed": 1
@@ -2328,23 +1433,13 @@
    "changed": 1
   },
   "7.22h|dragon_knight|20": {
-   "changed": 1,
-   "share_delta": 0.462,
-   "n": [
-    37,
-    104
-   ]
+   "changed": 1
   },
   "7.22h|omniknight|10": {
    "changed": 1
   },
   "7.22h|night_stalker|20": {
-   "changed": 1,
-   "share_delta": -0.053,
-   "n": [
-    141,
-    232
-   ]
+   "changed": 1
   },
   "7.22h|jakiro|20": {
    "changed": 1
@@ -2362,12 +1457,7 @@
    "changed": 1
   },
   "7.22h|ogre_magi|10": {
-   "changed": 1,
-   "share_delta": 0.915,
-   "n": [
-    87,
-    1123
-   ]
+   "changed": 1
   },
   "7.22h|disruptor|20": {
    "changed": 1
@@ -2391,12 +1481,7 @@
    "changed": 1
   },
   "7.22h|oracle|15": {
-   "changed": 1,
-   "share_delta": 0.78,
-   "n": [
-    56,
-    186
-   ]
+   "changed": 1
   },
   "7.22h|techies|20": {
    "changed": 1
@@ -2411,12 +1496,7 @@
    "changed": 1
   },
   "7.23|antimage|10": {
-   "changed": 1,
-   "share_delta": 0.51,
-   "n": [
-    216,
-    67
-   ]
+   "changed": 1
   },
   "7.23|bane|15": {
    "changed": 1
@@ -2425,23 +1505,13 @@
    "changed": 1
   },
   "7.23|drow_ranger|20": {
-   "changed": 1,
-   "share_delta": 0.214,
-   "n": [
-    181,
-    55
-   ]
+   "changed": 1
   },
   "7.23|drow_ranger|25": {
    "changed": 1
   },
   "7.23|morphling|15": {
-   "changed": 1,
-   "share_delta": 0.561,
-   "n": [
-    499,
-    93
-   ]
+   "changed": 1
   },
   "7.23|puck|10": {
    "changed": 2
@@ -2450,28 +1520,13 @@
    "changed": 1
   },
   "7.23|razor|15": {
-   "changed": 1,
-   "share_delta": 0.184,
-   "n": [
-    306,
-    154
-   ]
+   "changed": 1
   },
   "7.23|tiny|20": {
-   "changed": 1,
-   "share_delta": 0.156,
-   "n": [
-    812,
-    175
-   ]
+   "changed": 1
   },
   "7.23|vengefulspirit|15": {
    "changed": 1,
-   "share_delta": -0.092,
-   "n": [
-    118,
-    193
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_vengeful_spirit_5",
@@ -2507,12 +1562,7 @@
    "changed": 1
   },
   "7.23|enigma|10": {
-   "changed": 1,
-   "share_delta": 0.031,
-   "n": [
-    226,
-    33
-   ]
+   "changed": 1
   },
   "7.23|sniper|20": {
    "changed": 1
@@ -2524,44 +1574,19 @@
    "changed": 1
   },
   "7.23|beastmaster|10": {
-   "changed": 1,
-   "share_delta": -0.029,
-   "n": [
-    351,
-    96
-   ]
+   "changed": 1
   },
   "7.23|beastmaster|15": {
-   "changed": 1,
-   "share_delta": 0.015,
-   "n": [
-    297,
-    95
-   ]
+   "changed": 1
   },
   "7.23|faceless_void|10": {
-   "changed": 1,
-   "share_delta": -0.2,
-   "n": [
-    1282,
-    101
-   ]
+   "changed": 1
   },
   "7.23|viper|20": {
-   "changed": 1,
-   "share_delta": 0.325,
-   "n": [
-    203,
-    96
-   ]
+   "changed": 1
   },
   "7.23|viper|25": {
    "changed": 1,
-   "share_delta": 0.07,
-   "n": [
-    90,
-    44
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_viper_4",
@@ -2573,66 +1598,31 @@
    ]
   },
   "7.23|dragon_knight|20": {
-   "changed": 1,
-   "share_delta": -0.143,
-   "n": [
-    104,
-    44
-   ]
+   "changed": 1
   },
   "7.23|leshrac|20": {
-   "changed": 1,
-   "share_delta": 0.118,
-   "n": [
-    891,
-    132
-   ]
+   "changed": 1
   },
   "7.23|life_stealer|10": {
-   "changed": 1,
-   "share_delta": -0.176,
-   "n": [
-    902,
-    131
-   ]
+   "changed": 1
   },
   "7.23|clinkz|20": {
    "changed": 1
   },
   "7.23|night_stalker|20": {
-   "changed": 1,
-   "share_delta": -0.059,
-   "n": [
-    232,
-    70
-   ]
+   "changed": 1
   },
   "7.23|batrider|20": {
-   "changed": 1,
-   "share_delta": -0.115,
-   "n": [
-    135,
-    54
-   ]
+   "changed": 1
   },
   "7.23|chen|10": {
-   "changed": 1,
-   "share_delta": -0.304,
-   "n": [
-    374,
-    52
-   ]
+   "changed": 1
   },
   "7.23|alchemist|25": {
    "changed": 1
   },
   "7.23|invoker|20": {
    "changed": 1,
-   "share_delta": -0.498,
-   "n": [
-    484,
-    82
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_invoker_3",
@@ -2644,23 +1634,13 @@
    ]
   },
   "7.23|invoker|25": {
-   "changed": 1,
-   "share_delta": -0.546,
-   "n": [
-    218,
-    47
-   ]
+   "changed": 1
   },
   "7.23|meepo|10": {
    "changed": 1
   },
   "7.23|treant|10": {
-   "changed": 1,
-   "share_delta": -0.007,
-   "n": [
-    482,
-    43
-   ]
+   "changed": 1
   },
   "7.23|treant|15": {
    "changed": 1
@@ -2672,36 +1652,16 @@
    "changed": 1
   },
   "7.23|undying|10": {
-   "changed": 1,
-   "share_delta": -0.068,
-   "n": [
-    648,
-    108
-   ]
+   "changed": 1
   },
   "7.23|disruptor|10": {
-   "changed": 1,
-   "share_delta": -0.103,
-   "n": [
-    352,
-    136
-   ]
+   "changed": 1
   },
   "7.23|keeper_of_the_light|15": {
-   "changed": 1,
-   "share_delta": -0.056,
-   "n": [
-    718,
-    94
-   ]
+   "changed": 1
   },
   "7.23|wisp|10": {
-   "changed": 1,
-   "share_delta": -0.139,
-   "n": [
-    32,
-    100
-   ]
+   "changed": 1
   },
   "7.23|wisp|15": {
    "changed": 2
@@ -2713,31 +1673,16 @@
    "changed": 1
   },
   "7.23|tusk|15": {
-   "changed": 1,
-   "share_delta": 0.059,
-   "n": [
-    195,
-    130
-   ]
+   "changed": 1
   },
   "7.23|ember_spirit|20": {
-   "changed": 1,
-   "share_delta": 0.287,
-   "n": [
-    966,
-    135
-   ]
+   "changed": 1
   },
   "7.23|earth_spirit|10": {
    "changed": 2
   },
   "7.23|earth_spirit|15": {
-   "changed": 1,
-   "share_delta": 0.08,
-   "n": [
-    201,
-    40
-   ]
+   "changed": 1
   },
   "7.23|abyssal_underlord|15": {
    "changed": 1
@@ -2746,20 +1691,10 @@
    "changed": 1
   },
   "7.23a|morphling|10": {
-   "changed": 1,
-   "share_delta": 0.214,
-   "n": [
-    427,
-    108
-   ]
+   "changed": 1
   },
   "7.23a|razor|10": {
-   "changed": 1,
-   "share_delta": -0.053,
-   "n": [
-    268,
-    185
-   ]
+   "changed": 1
   },
   "7.23a|vengefulspirit|20": {
    "changed": 1,
@@ -2792,23 +1727,13 @@
    "changed": 1
   },
   "7.23c|juggernaut|15": {
-   "changed": 1,
-   "share_delta": -0.023,
-   "n": [
-    32,
-    57
-   ]
+   "changed": 1
   },
   "7.23c|pudge|10": {
    "changed": 1
   },
   "7.23c|zuus|10": {
-   "changed": 1,
-   "share_delta": -0.145,
-   "n": [
-    62,
-    31
-   ]
+   "changed": 1
   },
   "7.23c|tidehunter|15": {
    "changed": 1
@@ -2820,12 +1745,7 @@
    "changed": 1
   },
   "7.23c|templar_assassin|15": {
-   "changed": 1,
-   "share_delta": 0.063,
-   "n": [
-    138,
-    406
-   ]
+   "changed": 1
   },
   "7.23c|dazzle|10": {
    "changed": 1
@@ -2834,23 +1754,13 @@
    "changed": 1
   },
   "7.23c|weaver|10": {
-   "changed": 1,
-   "share_delta": -0.093,
-   "n": [
-    80,
-    41
-   ]
+   "changed": 1
   },
   "7.23c|jakiro|15": {
    "changed": 1
   },
   "7.23c|ursa|10": {
-   "changed": 1,
-   "share_delta": -0.094,
-   "n": [
-    116,
-    202
-   ]
+   "changed": 1
   },
   "7.23c|shadow_demon|10": {
    "changed": 1
@@ -2874,47 +1784,22 @@
    "changed": 1
   },
   "7.23c|keeper_of_the_light|10": {
-   "changed": 1,
-   "share_delta": -0.043,
-   "n": [
-    99,
-    43
-   ]
+   "changed": 1
   },
   "7.23c|visage|15": {
    "changed": 1
   },
   "7.23c|tusk|10": {
-   "changed": 1,
-   "share_delta": -0.069,
-   "n": [
-    129,
-    74
-   ]
+   "changed": 1
   },
   "7.23c|skywrath_mage|10": {
-   "changed": 1,
-   "share_delta": -0.022,
-   "n": [
-    107,
-    67
-   ]
+   "changed": 1
   },
   "7.23c|abaddon|10": {
-   "changed": 1,
-   "share_delta": -0.124,
-   "n": [
-    135,
-    77
-   ]
+   "changed": 1
   },
   "7.23c|legion_commander|10": {
-   "changed": 1,
-   "share_delta": -0.195,
-   "n": [
-    177,
-    109
-   ]
+   "changed": 1
   },
   "7.23c|oracle|10": {
    "changed": 1
@@ -2923,12 +1808,7 @@
    "changed": 1
   },
   "7.23d|drow_ranger|15": {
-   "changed": 1,
-   "share_delta": 0.021,
-   "n": [
-    87,
-    480
-   ]
+   "changed": 1
   },
   "7.23d|drow_ranger|25": {
    "changed": 1
@@ -2940,20 +1820,10 @@
    "changed": 1
   },
   "7.23e|zuus|10": {
-   "changed": 1,
-   "share_delta": -0.6,
-   "n": [
-    31,
-    168
-   ]
+   "changed": 1
   },
   "7.23e|shadow_shaman|10": {
-   "changed": 1,
-   "share_delta": -0.708,
-   "n": [
-    62,
-    202
-   ]
+   "changed": 1
   },
   "7.23e|tidehunter|15": {
    "changed": 1
@@ -2968,23 +1838,13 @@
    "changed": 1
   },
   "7.23e|omniknight|15": {
-   "changed": 1,
-   "share_delta": -0.079,
-   "n": [
-    96,
-    398
-   ]
+   "changed": 1
   },
   "7.23e|bounty_hunter|10": {
    "changed": 1
   },
   "7.23e|weaver|10": {
-   "changed": 1,
-   "share_delta": -0.413,
-   "n": [
-    41,
-    179
-   ]
+   "changed": 1
   },
   "7.23e|jakiro|15": {
    "changed": 1
@@ -2993,47 +1853,22 @@
    "changed": 1
   },
   "7.23e|keeper_of_the_light|10": {
-   "changed": 1,
-   "share_delta": -0.68,
-   "n": [
-    43,
-    176
-   ]
+   "changed": 1
   },
   "7.23e|visage|15": {
    "changed": 1
   },
   "7.23e|tusk|10": {
-   "changed": 1,
-   "share_delta": -0.237,
-   "n": [
-    74,
-    247
-   ]
+   "changed": 1
   },
   "7.23e|skywrath_mage|10": {
-   "changed": 1,
-   "share_delta": -0.866,
-   "n": [
-    67,
-    352
-   ]
+   "changed": 1
   },
   "7.23e|abaddon|10": {
-   "changed": 1,
-   "share_delta": 0.012,
-   "n": [
-    77,
-    671
-   ]
+   "changed": 1
   },
   "7.23e|legion_commander|10": {
-   "changed": 1,
-   "share_delta": -0.565,
-   "n": [
-    109,
-    818
-   ]
+   "changed": 1
   },
   "7.23e|oracle|10": {
    "changed": 1
@@ -3042,20 +1877,10 @@
    "changed": 1
   },
   "7.23f|puck|10": {
-   "changed": 1,
-   "share_delta": -0.296,
-   "n": [
-    559,
-    989
-   ]
+   "changed": 1
   },
   "7.23f|puck|15": {
    "changed": 1,
-   "share_delta": -0.293,
-   "n": [
-    505,
-    876
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_puck_5",
@@ -3067,47 +1892,22 @@
    ]
   },
   "7.24|crystal_maiden|15": {
-   "changed": 1,
-   "share_delta": -0.576,
-   "n": [
-    174,
-    109
-   ]
+   "changed": 1
   },
   "7.24|phantom_lancer|15": {
-   "changed": 1,
-   "share_delta": 0.016,
-   "n": [
-    250,
-    403
-   ]
+   "changed": 1
   },
   "7.24|puck|25": {
-   "changed": 1,
-   "share_delta": 0.311,
-   "n": [
-    222,
-    189
-   ]
+   "changed": 1
   },
   "7.24|pudge|20": {
    "changed": 1
   },
   "7.24|lion|15": {
-   "changed": 1,
-   "share_delta": -0.583,
-   "n": [
-    94,
-    100
-   ]
+   "changed": 1
   },
   "7.24|witch_doctor|15": {
-   "changed": 1,
-   "share_delta": -0.234,
-   "n": [
-    48,
-    64
-   ]
+   "changed": 1
   },
   "7.24|enigma|15": {
    "changed": 1
@@ -3116,106 +1916,46 @@
    "changed": 1
   },
   "7.24|venomancer|10": {
-   "changed": 1,
-   "share_delta": -0.472,
-   "n": [
-    191,
-    122
-   ]
+   "changed": 1
   },
   "7.24|omniknight|10": {
-   "changed": 1,
-   "share_delta": -0.153,
-   "n": [
-    256,
-    285
-   ]
+   "changed": 1
   },
   "7.24|jakiro|20": {
-   "changed": 1,
-   "share_delta": -0.153,
-   "n": [
-    57,
-    31
-   ]
+   "changed": 1
   },
   "7.24|chen|20": {
    "changed": 1
   },
   "7.24|ancient_apparition|10": {
-   "changed": 1,
-   "share_delta": -0.822,
-   "n": [
-    66,
-    452
-   ]
+   "changed": 1
   },
   "7.24|silencer|15": {
-   "changed": 1,
-   "share_delta": -0.393,
-   "n": [
-    48,
-    95
-   ]
+   "changed": 1
   },
   "7.24|chaos_knight|20": {
    "changed": 1
   },
   "7.24|ogre_magi|10": {
-   "changed": 1,
-   "share_delta": -0.707,
-   "n": [
-    176,
-    236
-   ]
+   "changed": 1
   },
   "7.24|disruptor|20": {
-   "changed": 1,
-   "share_delta": -0.297,
-   "n": [
-    232,
-    134
-   ]
+   "changed": 1
   },
   "7.24|nyx_assassin|10": {
-   "changed": 1,
-   "share_delta": -0.052,
-   "n": [
-    38,
-    470
-   ]
+   "changed": 1
   },
   "7.24|wisp|15": {
-   "changed": 1,
-   "share_delta": -0.618,
-   "n": [
-    153,
-    130
-   ]
+   "changed": 1
   },
   "7.24|slark|15": {
-   "changed": 1,
-   "share_delta": -0.046,
-   "n": [
-    346,
-    464
-   ]
+   "changed": 1
   },
   "7.24|magnataur|10": {
-   "changed": 1,
-   "share_delta": 0.01,
-   "n": [
-    319,
-    330
-   ]
+   "changed": 1
   },
   "7.24|tusk|10": {
-   "changed": 1,
-   "share_delta": -0.206,
-   "n": [
-    247,
-    225
-   ]
+   "changed": 1
   },
   "7.24|skywrath_mage|25": {
    "changed": 1
@@ -3224,82 +1964,37 @@
    "changed": 1
   },
   "7.24|phoenix|10": {
-   "changed": 1,
-   "share_delta": -0.646,
-   "n": [
-    72,
-    132
-   ]
+   "changed": 1
   },
   "7.24|oracle|15": {
-   "changed": 1,
-   "share_delta": -0.709,
-   "n": [
-    43,
-    238
-   ]
+   "changed": 1
   },
   "7.24|techies|20": {
    "changed": 1
   },
   "7.24|winter_wyvern|10": {
-   "changed": 1,
-   "share_delta": -0.638,
-   "n": [
-    380,
-    472
-   ]
+   "changed": 1
   },
   "7.24|abyssal_underlord|15": {
-   "changed": 1,
-   "share_delta": -0.009,
-   "n": [
-    99,
-    169
-   ]
+   "changed": 1
   },
   "7.24|abyssal_underlord|20": {
-   "changed": 1,
-   "share_delta": 0.095,
-   "n": [
-    58,
-    109
-   ]
+   "changed": 1
   },
   "7.24|dark_willow|15": {
-   "changed": 1,
-   "share_delta": -0.005,
-   "n": [
-    48,
-    171
-   ]
+   "changed": 1
   },
   "7.24|grimstroke|10": {
-   "changed": 1,
-   "share_delta": -0.537,
-   "n": [
-    83,
-    286
-   ]
+   "changed": 1
   },
   "7.24|grimstroke|15": {
    "changed": 2
   },
   "7.25|kunkka|10": {
-   "changed": 1,
-   "share_delta": -0.006,
-   "n": [
-    314,
-    184
-   ]
+   "changed": 1
   },
   "7.25|riki|15": {
-   "changed": 1,
-   "share_delta": -0.021,
-   "n": [
-    309,
-    187
-   ]
+   "changed": 1
   },
   "7.25|tinker|10": {
    "changed": 1
@@ -3308,39 +2003,19 @@
    "changed": 1
   },
   "7.25|viper|10": {
-   "changed": 1,
-   "share_delta": 0.033,
-   "n": [
-    210,
-    42
-   ]
+   "changed": 1
   },
   "7.25|dazzle|10": {
    "changed": 1
   },
   "7.25|dark_seer|10": {
-   "changed": 1,
-   "share_delta": 0.449,
-   "n": [
-    141,
-    78
-   ]
+   "changed": 1
   },
   "7.25|night_stalker|15": {
-   "changed": 1,
-   "share_delta": 0.167,
-   "n": [
-    53,
-    30
-   ]
+   "changed": 1
   },
   "7.25|broodmother|10": {
-   "changed": 1,
-   "share_delta": -0.069,
-   "n": [
-    77,
-    32
-   ]
+   "changed": 1
   },
   "7.25|bounty_hunter|15": {
    "changed": 1,
@@ -3361,28 +2036,13 @@
    "changed": 1
   },
   "7.25|lone_druid|10": {
-   "changed": 1,
-   "share_delta": 0.559,
-   "n": [
-    109,
-    46
-   ]
+   "changed": 1
   },
   "7.25|keeper_of_the_light|10": {
-   "changed": 1,
-   "share_delta": 0.326,
-   "n": [
-    103,
-    256
-   ]
+   "changed": 1
   },
   "7.25|keeper_of_the_light|15": {
    "changed": 1,
-   "share_delta": 0.173,
-   "n": [
-    78,
-    138
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_keeper_of_the_light_3",
@@ -3409,31 +2069,16 @@
    ]
   },
   "7.25|magnataur|10": {
-   "changed": 1,
-   "share_delta": -0.006,
-   "n": [
-    330,
-    64
-   ]
+   "changed": 1
   },
   "7.25|elder_titan|15": {
    "changed": 1
   },
   "7.25|earth_spirit|10": {
-   "changed": 1,
-   "share_delta": 0.206,
-   "n": [
-    147,
-    156
-   ]
+   "changed": 1
   },
   "7.25|earth_spirit|20": {
-   "changed": 1,
-   "share_delta": 0.08,
-   "n": [
-    42,
-    44
-   ]
+   "changed": 1
   },
   "7.25|terrorblade|10": {
    "changed": 2
@@ -3442,47 +2087,22 @@
    "changed": 2
   },
   "7.25|grimstroke|15": {
-   "changed": 1,
-   "share_delta": -0.003,
-   "n": [
-    154,
-    195
-   ]
+   "changed": 1
   },
   "7.25a|meepo|10": {
-   "changed": 1,
-   "share_delta": -0.17,
-   "n": [
-    102,
-    92
-   ]
+   "changed": 1
   },
   "7.26a|phoenix|20": {
-   "changed": 1,
-   "share_delta": 0.251,
-   "n": [
-    111,
-    339
-   ]
+   "changed": 1
   },
   "7.26a|void_spirit|10": {
-   "changed": 1,
-   "share_delta": -0.025,
-   "n": [
-    421,
-    111
-   ]
+   "changed": 1
   },
   "7.26b|antimage|10": {
    "changed": 2
   },
   "7.26b|antimage|15": {
-   "changed": 1,
-   "share_delta": -0.016,
-   "n": [
-    66,
-    345
-   ]
+   "changed": 1
   },
   "7.26b|axe|10": {
    "changed": 2
@@ -3491,12 +2111,7 @@
    "changed": 2
   },
   "7.26b|axe|20": {
-   "changed": 1,
-   "share_delta": -0.064,
-   "n": [
-    58,
-    161
-   ]
+   "changed": 1
   },
   "7.26b|bane|10": {
    "changed": 2
@@ -3511,20 +2126,10 @@
    "changed": 2
   },
   "7.26b|bloodseeker|15": {
-   "changed": 1,
-   "share_delta": -0.087,
-   "n": [
-    71,
-    211
-   ]
+   "changed": 1
   },
   "7.26b|bloodseeker|20": {
-   "changed": 1,
-   "share_delta": 0.077,
-   "n": [
-    46,
-    145
-   ]
+   "changed": 1
   },
   "7.26b|crystal_maiden|10": {
    "changed": 2
@@ -3554,20 +2159,10 @@
    "changed": 2
   },
   "7.26b|juggernaut|15": {
-   "changed": 1,
-   "share_delta": -0.058,
-   "n": [
-    135,
-    416
-   ]
+   "changed": 1
   },
   "7.26b|juggernaut|20": {
-   "changed": 1,
-   "share_delta": 0.005,
-   "n": [
-    91,
-    257
-   ]
+   "changed": 1
   },
   "7.26b|juggernaut|25": {
    "changed": 1
@@ -3582,74 +2177,34 @@
    "changed": 2
   },
   "7.26b|nevermore|15": {
-   "changed": 1,
-   "share_delta": -0.055,
-   "n": [
-    205,
-    498
-   ]
+   "changed": 1
   },
   "7.26b|nevermore|25": {
-   "changed": 1,
-   "share_delta": 0.14,
-   "n": [
-    40,
-    125
-   ]
+   "changed": 1
   },
   "7.26b|morphling|10": {
-   "changed": 1,
-   "share_delta": -0.042,
-   "n": [
-    232,
-    832
-   ]
+   "changed": 1
   },
   "7.26b|morphling|15": {
-   "changed": 1,
-   "share_delta": -0.055,
-   "n": [
-    211,
-    762
-   ]
+   "changed": 1
   },
   "7.26b|morphling|20": {
-   "changed": 1,
-   "share_delta": 0.032,
-   "n": [
-    149,
-    556
-   ]
+   "changed": 1
   },
   "7.26b|phantom_lancer|10": {
    "changed": 2
   },
   "7.26b|phantom_lancer|15": {
-   "changed": 1,
-   "share_delta": -0.009,
-   "n": [
-    237,
-    591
-   ]
+   "changed": 1
   },
   "7.26b|phantom_lancer|25": {
-   "changed": 1,
-   "share_delta": 0.43,
-   "n": [
-    38,
-    186
-   ]
+   "changed": 1
   },
   "7.26b|puck|10": {
    "changed": 2
   },
   "7.26b|puck|15": {
-   "changed": 1,
-   "share_delta": 0.029,
-   "n": [
-    165,
-    566
-   ]
+   "changed": 1
   },
   "7.26b|pudge|10": {
    "changed": 1
@@ -3664,20 +2219,10 @@
    "changed": 1
   },
   "7.26b|razor|20": {
-   "changed": 1,
-   "share_delta": -0.134,
-   "n": [
-    82,
-    167
-   ]
+   "changed": 1
   },
   "7.26b|razor|25": {
-   "changed": 1,
-   "share_delta": -0.046,
-   "n": [
-    31,
-    63
-   ]
+   "changed": 1
   },
   "7.26b|sand_king|10": {
    "changed": 2
@@ -3689,28 +2234,13 @@
    "changed": 1
   },
   "7.26b|storm_spirit|10": {
-   "changed": 1,
-   "share_delta": 0.136,
-   "n": [
-    258,
-    679
-   ]
+   "changed": 1
   },
   "7.26b|storm_spirit|15": {
-   "changed": 1,
-   "share_delta": -0.073,
-   "n": [
-    238,
-    630
-   ]
+   "changed": 1
   },
   "7.26b|storm_spirit|20": {
-   "changed": 1,
-   "share_delta": -0.004,
-   "n": [
-    167,
-    425
-   ]
+   "changed": 1
   },
   "7.26b|sven|10": {
    "changed": 2
@@ -3725,34 +2255,19 @@
    "changed": 2
   },
   "7.26b|tiny|15": {
-   "changed": 1,
-   "share_delta": -0.036,
-   "n": [
-    62,
-    369
-   ]
+   "changed": 1
   },
   "7.26b|tiny|20": {
    "changed": 1
   },
   "7.26b|vengefulspirit|10": {
-   "changed": 1,
-   "share_delta": -0.021,
-   "n": [
-    56,
-    464
-   ]
+   "changed": 1
   },
   "7.26b|vengefulspirit|15": {
    "changed": 1
   },
   "7.26b|windrunner|10": {
-   "changed": 1,
-   "share_delta": -0.1,
-   "n": [
-    45,
-    267
-   ]
+   "changed": 1
   },
   "7.26b|windrunner|15": {
    "changed": 1
@@ -3776,12 +2291,7 @@
    "changed": 2
   },
   "7.26b|kunkka|15": {
-   "changed": 1,
-   "share_delta": -0.14,
-   "n": [
-    153,
-    609
-   ]
+   "changed": 1
   },
   "7.26b|kunkka|20": {
    "changed": 1
@@ -3790,20 +2300,10 @@
    "changed": 2
   },
   "7.26b|lina|15": {
-   "changed": 1,
-   "share_delta": 0.038,
-   "n": [
-    164,
-    35
-   ]
+   "changed": 1
   },
   "7.26b|lina|20": {
-   "changed": 1,
-   "share_delta": -0.129,
-   "n": [
-    103,
-    248
-   ]
+   "changed": 1
   },
   "7.26b|lina|25": {
    "changed": 1
@@ -3812,20 +2312,10 @@
    "changed": 2
   },
   "7.26b|lich|15": {
-   "changed": 1,
-   "share_delta": -0.126,
-   "n": [
-    132,
-    306
-   ]
+   "changed": 1
   },
   "7.26b|lich|20": {
-   "changed": 1,
-   "share_delta": -0.092,
-   "n": [
-    38,
-    100
-   ]
+   "changed": 1
   },
   "7.26b|lion|10": {
    "changed": 2
@@ -3843,31 +2333,16 @@
    "changed": 2
   },
   "7.26b|slardar|15": {
-   "changed": 1,
-   "share_delta": 0.106,
-   "n": [
-    52,
-    155
-   ]
+   "changed": 1
   },
   "7.26b|slardar|20": {
    "changed": 2
   },
   "7.26b|tidehunter|10": {
-   "changed": 1,
-   "share_delta": -0.131,
-   "n": [
-    88,
-    316
-   ]
+   "changed": 1
   },
   "7.26b|tidehunter|15": {
-   "changed": 1,
-   "share_delta": -0.079,
-   "n": [
-    78,
-    258
-   ]
+   "changed": 1
   },
   "7.26b|tidehunter|25": {
    "changed": 2
@@ -3879,20 +2354,10 @@
    "changed": 2
   },
   "7.26b|riki|15": {
-   "changed": 1,
-   "share_delta": -0.02,
-   "n": [
-    184,
-    40
-   ]
+   "changed": 1
   },
   "7.26b|enigma|10": {
-   "changed": 1,
-   "share_delta": 0.116,
-   "n": [
-    41,
-    288
-   ]
+   "changed": 1
   },
   "7.26b|enigma|15": {
    "changed": 1
@@ -3913,12 +2378,7 @@
    "changed": 2
   },
   "7.26b|sniper|15": {
-   "changed": 1,
-   "share_delta": -0.171,
-   "n": [
-    54,
-    158
-   ]
+   "changed": 1
   },
   "7.26b|sniper|25": {
    "changed": 1
@@ -3927,12 +2387,7 @@
    "changed": 2
   },
   "7.26b|necrolyte|20": {
-   "changed": 1,
-   "share_delta": 0.023,
-   "n": [
-    57,
-    217
-   ]
+   "changed": 1
   },
   "7.26b|warlock|10": {
    "changed": 1
@@ -3944,12 +2399,7 @@
    "changed": 2
   },
   "7.26b|beastmaster|15": {
-   "changed": 1,
-   "share_delta": -0.023,
-   "n": [
-    156,
-    31
-   ]
+   "changed": 1
   },
   "7.26b|beastmaster|20": {
    "changed": 1
@@ -3961,20 +2411,10 @@
    "changed": 2
   },
   "7.26b|queenofpain|20": {
-   "changed": 1,
-   "share_delta": -0.046,
-   "n": [
-    163,
-    871
-   ]
+   "changed": 1
   },
   "7.26b|queenofpain|25": {
-   "changed": 1,
-   "share_delta": -0.021,
-   "n": [
-    68,
-    342
-   ]
+   "changed": 1
   },
   "7.26b|venomancer|20": {
    "changed": 1
@@ -3989,31 +2429,16 @@
    "changed": 1
   },
   "7.26b|skeleton_king|15": {
-   "changed": 1,
-   "share_delta": 0.002,
-   "n": [
-    148,
-    308
-   ]
+   "changed": 1
   },
   "7.26b|death_prophet|10": {
    "changed": 2
   },
   "7.26b|death_prophet|15": {
-   "changed": 1,
-   "share_delta": -0.017,
-   "n": [
-    304,
-    560
-   ]
+   "changed": 1
   },
   "7.26b|death_prophet|20": {
-   "changed": 1,
-   "share_delta": 0.003,
-   "n": [
-    166,
-    331
-   ]
+   "changed": 1
   },
   "7.26b|phantom_assassin|10": {
    "changed": 2
@@ -4022,12 +2447,7 @@
    "changed": 2
   },
   "7.26b|phantom_assassin|20": {
-   "changed": 1,
-   "share_delta": 0.043,
-   "n": [
-    39,
-    150
-   ]
+   "changed": 1
   },
   "7.26b|pugna|10": {
    "changed": 2
@@ -4060,12 +2480,7 @@
    "changed": 1
   },
   "7.26b|dragon_knight|10": {
-   "changed": 1,
-   "share_delta": -0.084,
-   "n": [
-    386,
-    61
-   ]
+   "changed": 1
   },
   "7.26b|dragon_knight|15": {
    "changed": 2
@@ -4077,31 +2492,16 @@
    "changed": 2
   },
   "7.26b|dazzle|15": {
-   "changed": 1,
-   "share_delta": 0.003,
-   "n": [
-    107,
-    210
-   ]
+   "changed": 1
   },
   "7.26b|dazzle|20": {
-   "changed": 1,
-   "share_delta": -0.094,
-   "n": [
-    48,
-    96
-   ]
+   "changed": 1
   },
   "7.26b|rattletrap|10": {
    "changed": 2
   },
   "7.26b|rattletrap|15": {
-   "changed": 1,
-   "share_delta": 0.124,
-   "n": [
-    142,
-    563
-   ]
+   "changed": 1
   },
   "7.26b|rattletrap|25": {
    "changed": 1
@@ -4119,12 +2519,7 @@
    "changed": 2
   },
   "7.26b|furion|15": {
-   "changed": 1,
-   "share_delta": -0.008,
-   "n": [
-    275,
-    1153
-   ]
+   "changed": 1
   },
   "7.26b|furion|20": {
    "changed": 2
@@ -4136,12 +2531,7 @@
    "changed": 2
   },
   "7.26b|life_stealer|20": {
-   "changed": 1,
-   "share_delta": -0.071,
-   "n": [
-    53,
-    157
-   ]
+   "changed": 1
   },
   "7.26b|dark_seer|10": {
    "changed": 1
@@ -4150,12 +2540,7 @@
    "changed": 1
   },
   "7.26b|dark_seer|20": {
-   "changed": 1,
-   "share_delta": -0.091,
-   "n": [
-    33,
-    35
-   ]
+   "changed": 1
   },
   "7.26b|clinkz|10": {
    "changed": 2
@@ -4173,23 +2558,13 @@
    "changed": 2
   },
   "7.26b|enchantress|15": {
-   "changed": 1,
-   "share_delta": 0.14,
-   "n": [
-    39,
-    318
-   ]
+   "changed": 1
   },
   "7.26b|huskar|10": {
    "changed": 2
   },
   "7.26b|huskar|15": {
-   "changed": 1,
-   "share_delta": 0.174,
-   "n": [
-    47,
-    68
-   ]
+   "changed": 1
   },
   "7.26b|huskar|20": {
    "changed": 1
@@ -4219,12 +2594,7 @@
    "changed": 2
   },
   "7.26b|bounty_hunter|15": {
-   "changed": 1,
-   "share_delta": -0.063,
-   "n": [
-    47,
-    115
-   ]
+   "changed": 1
   },
   "7.26b|bounty_hunter|20": {
    "changed": 1
@@ -4233,12 +2603,7 @@
    "changed": 1
   },
   "7.26b|weaver|10": {
-   "changed": 1,
-   "share_delta": -0.014,
-   "n": [
-    182,
-    502
-   ]
+   "changed": 1
   },
   "7.26b|weaver|15": {
    "changed": 2
@@ -4247,23 +2612,13 @@
    "changed": 2
   },
   "7.26b|jakiro|15": {
-   "changed": 1,
-   "share_delta": 0.064,
-   "n": [
-    48,
-    298
-   ]
+   "changed": 1
   },
   "7.26b|batrider|10": {
    "changed": 2
   },
   "7.26b|batrider|15": {
-   "changed": 1,
-   "share_delta": 0.009,
-   "n": [
-    144,
-    501
-   ]
+   "changed": 1
   },
   "7.26b|batrider|20": {
    "changed": 2
@@ -4275,12 +2630,7 @@
    "changed": 2
   },
   "7.26b|spectre|20": {
-   "changed": 1,
-   "share_delta": -0.01,
-   "n": [
-    36,
-    342
-   ]
+   "changed": 1
   },
   "7.26b|doom_bringer|15": {
    "changed": 1
@@ -4289,20 +2639,10 @@
    "changed": 1
   },
   "7.26b|ancient_apparition|10": {
-   "changed": 1,
-   "share_delta": -0.106,
-   "n": [
-    148,
-    346
-   ]
+   "changed": 1
   },
   "7.26b|ancient_apparition|15": {
-   "changed": 1,
-   "share_delta": -0.148,
-   "n": [
-    88,
-    210
-   ]
+   "changed": 1
   },
   "7.26b|ursa|10": {
    "changed": 2
@@ -4332,12 +2672,7 @@
    "changed": 2
   },
   "7.26b|alchemist|20": {
-   "changed": 1,
-   "share_delta": -0.037,
-   "n": [
-    54,
-    108
-   ]
+   "changed": 1
   },
   "7.26b|silencer|10": {
    "changed": 2
@@ -4358,47 +2693,22 @@
    "changed": 2
   },
   "7.26b|lycan|15": {
-   "changed": 1,
-   "share_delta": -0.041,
-   "n": [
-    125,
-    462
-   ]
+   "changed": 1
   },
   "7.26b|brewmaster|10": {
    "changed": 2
   },
   "7.26b|brewmaster|15": {
-   "changed": 1,
-   "share_delta": 0.009,
-   "n": [
-    57,
-    124
-   ]
+   "changed": 1
   },
   "7.26b|brewmaster|20": {
-   "changed": 1,
-   "share_delta": -0.135,
-   "n": [
-    35,
-    69
-   ]
+   "changed": 1
   },
   "7.26b|shadow_demon|10": {
-   "changed": 1,
-   "share_delta": -0.035,
-   "n": [
-    286,
-    50
-   ]
+   "changed": 1
   },
   "7.26b|shadow_demon|15": {
-   "changed": 1,
-   "share_delta": 0.014,
-   "n": [
-    168,
-    416
-   ]
+   "changed": 1
   },
   "7.26b|lone_druid|10": {
    "changed": 1
@@ -4413,12 +2723,7 @@
    "changed": 2
   },
   "7.26b|meepo|15": {
-   "changed": 1,
-   "share_delta": -0.104,
-   "n": [
-    39,
-    71
-   ]
+   "changed": 1
   },
   "7.26b|meepo|20": {
    "changed": 1
@@ -4433,12 +2738,7 @@
    "changed": 1
   },
   "7.26b|ogre_magi|10": {
-   "changed": 1,
-   "share_delta": -0.084,
-   "n": [
-    178,
-    660
-   ]
+   "changed": 1
   },
   "7.26b|ogre_magi|15": {
    "changed": 2
@@ -4459,31 +2759,16 @@
    "changed": 2
   },
   "7.26b|rubick|15": {
-   "changed": 1,
-   "share_delta": -0.052,
-   "n": [
-    320,
-    1115
-   ]
+   "changed": 1
   },
   "7.26b|disruptor|10": {
    "changed": 1
   },
   "7.26b|disruptor|15": {
-   "changed": 1,
-   "share_delta": 0.012,
-   "n": [
-    93,
-    228
-   ]
+   "changed": 1
   },
   "7.26b|nyx_assassin|10": {
-   "changed": 1,
-   "share_delta": 0.044,
-   "n": [
-    186,
-    397
-   ]
+   "changed": 1
   },
   "7.26b|nyx_assassin|15": {
    "changed": 2
@@ -4501,20 +2786,10 @@
    "changed": 1
   },
   "7.26b|keeper_of_the_light|10": {
-   "changed": 1,
-   "share_delta": 0.021,
-   "n": [
-    352,
-    647
-   ]
+   "changed": 1
   },
   "7.26b|keeper_of_the_light|15": {
-   "changed": 1,
-   "share_delta": -0.059,
-   "n": [
-    205,
-    384
-   ]
+   "changed": 1
   },
   "7.26b|wisp|10": {
    "changed": 2
@@ -4541,12 +2816,7 @@
    "changed": 2
   },
   "7.26b|medusa|15": {
-   "changed": 1,
-   "share_delta": -0.102,
-   "n": [
-    40,
-    151
-   ]
+   "changed": 1
   },
   "7.26b|medusa|25": {
    "changed": 1
@@ -4561,12 +2831,7 @@
    "changed": 2
   },
   "7.26b|centaur|15": {
-   "changed": 1,
-   "share_delta": 0.048,
-   "n": [
-    332,
-    553
-   ]
+   "changed": 1
   },
   "7.26b|centaur|20": {
    "changed": 1
@@ -4575,12 +2840,7 @@
    "changed": 2
   },
   "7.26b|magnataur|15": {
-   "changed": 1,
-   "share_delta": 0.128,
-   "n": [
-    43,
-    78
-   ]
+   "changed": 1
   },
   "7.26b|magnataur|20": {
    "changed": 1
@@ -4589,12 +2849,7 @@
    "changed": 2
   },
   "7.26b|shredder|15": {
-   "changed": 1,
-   "share_delta": 0.046,
-   "n": [
-    153,
-    403
-   ]
+   "changed": 1
   },
   "7.26b|shredder|20": {
    "changed": 2
@@ -4603,39 +2858,19 @@
    "changed": 2
   },
   "7.26b|bristleback|15": {
-   "changed": 1,
-   "share_delta": -0.019,
-   "n": [
-    179,
-    252
-   ]
+   "changed": 1
   },
   "7.26b|bristleback|20": {
-   "changed": 1,
-   "share_delta": -0.081,
-   "n": [
-    102,
-    149
-   ]
+   "changed": 1
   },
   "7.26b|bristleback|25": {
    "changed": 1
   },
   "7.26b|tusk|10": {
-   "changed": 1,
-   "share_delta": -0.072,
-   "n": [
-    308,
-    740
-   ]
+   "changed": 1
   },
   "7.26b|tusk|15": {
-   "changed": 1,
-   "share_delta": 0.03,
-   "n": [
-    206,
-    458
-   ]
+   "changed": 1
   },
   "7.26b|skywrath_mage|10": {
    "changed": 2
@@ -4644,12 +2879,7 @@
    "changed": 2
   },
   "7.26b|abaddon|15": {
-   "changed": 1,
-   "share_delta": 0.067,
-   "n": [
-    60,
-    205
-   ]
+   "changed": 1
   },
   "7.26b|abaddon|20": {
    "changed": 2
@@ -4670,52 +2900,22 @@
    "changed": 1
   },
   "7.26b|legion_commander|20": {
-   "changed": 1,
-   "share_delta": -0.084,
-   "n": [
-    96,
-    302
-   ]
+   "changed": 1
   },
   "7.26b|ember_spirit|10": {
-   "changed": 1,
-   "share_delta": -0.063,
-   "n": [
-    612,
-    98
-   ]
+   "changed": 1
   },
   "7.26b|ember_spirit|20": {
-   "changed": 1,
-   "share_delta": -0.009,
-   "n": [
-    299,
-    950
-   ]
+   "changed": 1
   },
   "7.26b|earth_spirit|10": {
-   "changed": 1,
-   "share_delta": -0.227,
-   "n": [
-    151,
-    461
-   ]
+   "changed": 1
   },
   "7.26b|earth_spirit|15": {
-   "changed": 1,
-   "share_delta": 0.05,
-   "n": [
-    110,
-    321
-   ]
+   "changed": 1
   },
   "7.26b|earth_spirit|20": {
-   "changed": 1,
-   "share_delta": -0.215,
-   "n": [
-    37,
-    135
-   ]
+   "changed": 1
   },
   "7.26b|terrorblade|10": {
    "changed": 2
@@ -4727,36 +2927,16 @@
    "changed": 1
   },
   "7.26b|phoenix|10": {
-   "changed": 1,
-   "share_delta": 0.003,
-   "n": [
-    380,
-    1026
-   ]
+   "changed": 1
   },
   "7.26b|phoenix|15": {
-   "changed": 1,
-   "share_delta": 0.115,
-   "n": [
-    267,
-    801
-   ]
+   "changed": 1
   },
   "7.26b|oracle|10": {
-   "changed": 1,
-   "share_delta": -0.191,
-   "n": [
-    192,
-    581
-   ]
+   "changed": 1
   },
   "7.26b|oracle|15": {
-   "changed": 1,
-   "share_delta": 0.059,
-   "n": [
-    113,
-    385
-   ]
+   "changed": 1
   },
   "7.26b|oracle|20": {
    "changed": 1
@@ -4771,12 +2951,7 @@
    "changed": 1
   },
   "7.26b|winter_wyvern|10": {
-   "changed": 1,
-   "share_delta": -0.001,
-   "n": [
-    138,
-    378
-   ]
+   "changed": 1
   },
   "7.26b|winter_wyvern|15": {
    "changed": 2
@@ -4803,39 +2978,19 @@
    "changed": 2
   },
   "7.26b|monkey_king|10": {
-   "changed": 1,
-   "share_delta": -0.053,
-   "n": [
-    195,
-    522
-   ]
+   "changed": 1
   },
   "7.26b|pangolier|10": {
-   "changed": 1,
-   "share_delta": -0.055,
-   "n": [
-    394,
-    66
-   ]
+   "changed": 1
   },
   "7.26b|pangolier|20": {
-   "changed": 1,
-   "share_delta": -0.058,
-   "n": [
-    162,
-    480
-   ]
+   "changed": 1
   },
   "7.26b|dark_willow|10": {
    "changed": 2
   },
   "7.26b|dark_willow|15": {
-   "changed": 1,
-   "share_delta": 0.066,
-   "n": [
-    44,
-    180
-   ]
+   "changed": 1
   },
   "7.26b|dark_willow|20": {
    "changed": 1
@@ -4844,12 +2999,7 @@
    "changed": 1
   },
   "7.26b|grimstroke|10": {
-   "changed": 1,
-   "share_delta": -0.046,
-   "n": [
-    421,
-    94
-   ]
+   "changed": 1
   },
   "7.26b|grimstroke|15": {
    "changed": 2
@@ -4864,12 +3014,7 @@
    "changed": 2
   },
   "7.26b|void_spirit|20": {
-   "changed": 1,
-   "share_delta": -0.026,
-   "n": [
-    187,
-    45
-   ]
+   "changed": 1
   },
   "7.26b|snapfire|10": {
    "changed": 2
@@ -4930,11 +3075,6 @@
   },
   "7.26c|sand_king|15": {
    "changed": 1,
-   "share_delta": 0.045,
-   "n": [
-    32,
-    184
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_sand_king",
@@ -4973,12 +3113,7 @@
    "changed": 1
   },
   "7.26c|lina|15": {
-   "changed": 1,
-   "share_delta": -0.013,
-   "n": [
-    35,
-    363
-   ]
+   "changed": 1
   },
   "7.26c|lion|15": {
    "changed": 1
@@ -4987,20 +3122,10 @@
    "changed": 2
   },
   "7.26c|riki|15": {
-   "changed": 1,
-   "share_delta": -0.073,
-   "n": [
-    40,
-    421
-   ]
+   "changed": 1
   },
   "7.26c|riki|25": {
-   "changed": 1,
-   "share_delta": -0.085,
-   "n": [
-    49,
-    126
-   ]
+   "changed": 1
   },
   "7.26c|enigma|15": {
    "changed": 1
@@ -5010,11 +3135,6 @@
   },
   "7.26c|beastmaster|15": {
    "changed": 1,
-   "share_delta": 0.019,
-   "n": [
-    31,
-    741
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_beastmaster_3",
@@ -5056,12 +3176,7 @@
    "changed": 1
   },
   "7.26c|skeleton_king|20": {
-   "changed": 1,
-   "share_delta": 0.077,
-   "n": [
-    61,
-    198
-   ]
+   "changed": 1
   },
   "7.26c|phantom_assassin|15": {
    "changed": 1
@@ -5088,31 +3203,16 @@
    "changed": 1
   },
   "7.26c|dragon_knight|10": {
-   "changed": 1,
-   "share_delta": 0.006,
-   "n": [
-    61,
-    1035
-   ]
+   "changed": 1
   },
   "7.26c|dragon_knight|15": {
-   "changed": 1,
-   "share_delta": 0.062,
-   "n": [
-    55,
-    888
-   ]
+   "changed": 1
   },
   "7.26c|leshrac|20": {
    "changed": 1
   },
   "7.26c|furion|10": {
-   "changed": 1,
-   "share_delta": 0.06,
-   "n": [
-    57,
-    1317
-   ]
+   "changed": 1
   },
   "7.26c|dark_seer|10": {
    "changed": 1,
@@ -5191,11 +3291,6 @@
   },
   "7.26c|gyrocopter|15": {
    "changed": 1,
-   "share_delta": -0.164,
-   "n": [
-    149,
-    252
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_gyrocopter_4",
@@ -5226,11 +3321,6 @@
   },
   "7.26c|silencer|15": {
    "changed": 1,
-   "share_delta": -0.108,
-   "n": [
-    31,
-    70
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_silencer",
@@ -5257,12 +3347,7 @@
    "changed": 2
   },
   "7.26c|shadow_demon|10": {
-   "changed": 1,
-   "share_delta": -0.036,
-   "n": [
-    50,
-    725
-   ]
+   "changed": 1
   },
   "7.26c|chaos_knight|10": {
    "changed": 2
@@ -5298,12 +3383,7 @@
    "changed": 2
   },
   "7.26c|centaur|10": {
-   "changed": 1,
-   "share_delta": 0.241,
-   "n": [
-    35,
-    654
-   ]
+   "changed": 1
   },
   "7.26c|centaur|20": {
    "changed": 1
@@ -5321,12 +3401,7 @@
    "changed": 1
   },
   "7.26c|ember_spirit|10": {
-   "changed": 1,
-   "share_delta": -0.154,
-   "n": [
-    98,
-    1542
-   ]
+   "changed": 1
   },
   "7.26c|terrorblade|20": {
    "changed": 1
@@ -5341,12 +3416,7 @@
    "changed": 1
   },
   "7.26c|pangolier|10": {
-   "changed": 1,
-   "share_delta": -0.016,
-   "n": [
-    66,
-    1051
-   ]
+   "changed": 1
   },
   "7.26c|dark_willow|10": {
    "changed": 1
@@ -5358,63 +3428,28 @@
    "changed": 1
   },
   "7.26c|grimstroke|10": {
-   "changed": 1,
-   "share_delta": 0.002,
-   "n": [
-    94,
-    1092
-   ]
+   "changed": 1
   },
   "7.26c|mars|10": {
    "changed": 2
   },
   "7.26c|mars|15": {
-   "changed": 1,
-   "share_delta": -0.389,
-   "n": [
-    44,
-    749
-   ]
+   "changed": 1
   },
   "7.26c|void_spirit|10": {
-   "changed": 1,
-   "share_delta": -0.125,
-   "n": [
-    69,
-    1138
-   ]
+   "changed": 1
   },
   "7.26c|void_spirit|20": {
-   "changed": 1,
-   "share_delta": 0.118,
-   "n": [
-    45,
-    606
-   ]
+   "changed": 1
   },
   "7.27b|antimage|10": {
-   "changed": 1,
-   "share_delta": -0.127,
-   "n": [
-    358,
-    862
-   ]
+   "changed": 1
   },
   "7.27b|axe|10": {
-   "changed": 1,
-   "share_delta": -0.183,
-   "n": [
-    357,
-    420
-   ]
+   "changed": 1
   },
   "7.27b|axe|15": {
    "changed": 1,
-   "share_delta": 0.098,
-   "n": [
-    286,
-    346
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_axe_3",
@@ -5426,125 +3461,55 @@
    ]
   },
   "7.27b|axe|20": {
-   "changed": 1,
-   "share_delta": 0.499,
-   "n": [
-    149,
-    192
-   ]
+   "changed": 1
   },
   "7.27b|bane|15": {
-   "changed": 1,
-   "share_delta": 0.001,
-   "n": [
-    355,
-    151
-   ]
+   "changed": 1
   },
   "7.27b|bane|20": {
-   "changed": 1,
-   "share_delta": -0.278,
-   "n": [
-    82,
-    34
-   ]
+   "changed": 1
   },
   "7.27b|bloodseeker|10": {
    "changed": 2
   },
   "7.27b|drow_ranger|15": {
-   "changed": 1,
-   "share_delta": 0.159,
-   "n": [
-    121,
-    1171
-   ]
+   "changed": 1
   },
   "7.27b|earthshaker|10": {
-   "changed": 1,
-   "share_delta": 0.191,
-   "n": [
-    1056,
-    581
-   ]
+   "changed": 1
   },
   "7.27b|phantom_lancer|15": {
-   "changed": 1,
-   "share_delta": 0.0,
-   "n": [
-    561,
-    427
-   ]
+   "changed": 1
   },
   "7.27b|phantom_lancer|20": {
-   "changed": 1,
-   "share_delta": -0.01,
-   "n": [
-    409,
-    335
-   ]
+   "changed": 1
   },
   "7.27b|razor|25": {
    "changed": 1
   },
   "7.27b|sand_king|10": {
-   "changed": 1,
-   "share_delta": 0.399,
-   "n": [
-    226,
-    560
-   ]
+   "changed": 1
   },
   "7.27b|sand_king|15": {
-   "changed": 1,
-   "share_delta": -0.065,
-   "n": [
-    184,
-    470
-   ]
+   "changed": 1
   },
   "7.27b|sand_king|20": {
    "changed": 2
   },
   "7.27b|sand_king|25": {
-   "changed": 1,
-   "share_delta": 0.053,
-   "n": [
-    37,
-    56
-   ]
+   "changed": 1
   },
   "7.27b|tiny|15": {
-   "changed": 1,
-   "share_delta": -0.181,
-   "n": [
-    353,
-    1885
-   ]
+   "changed": 1
   },
   "7.27b|tiny|20": {
-   "changed": 1,
-   "share_delta": 0.035,
-   "n": [
-    167,
-    959
-   ]
+   "changed": 1
   },
   "7.27b|vengefulspirit|20": {
-   "changed": 1,
-   "share_delta": 0.036,
-   "n": [
-    76,
-    194
-   ]
+   "changed": 1
   },
   "7.27b|zuus|10": {
-   "changed": 1,
-   "share_delta": 0.018,
-   "n": [
-    117,
-    138
-   ]
+   "changed": 1
   },
   "7.27b|zuus|25": {
    "changed": 1
@@ -5553,20 +3518,10 @@
    "changed": 2
   },
   "7.27b|lich|20": {
-   "changed": 1,
-   "share_delta": -0.367,
-   "n": [
-    91,
-    100
-   ]
+   "changed": 1
   },
   "7.27b|lion|10": {
    "changed": 1,
-   "share_delta": -0.445,
-   "n": [
-    91,
-    164
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_lion_6",
@@ -5584,55 +3539,25 @@
    "changed": 1
   },
   "7.27b|slardar|20": {
-   "changed": 1,
-   "share_delta": 0.424,
-   "n": [
-    64,
-    514
-   ]
+   "changed": 1
   },
   "7.27b|witch_doctor|20": {
-   "changed": 1,
-   "share_delta": -0.06,
-   "n": [
-    76,
-    67
-   ]
+   "changed": 1
   },
   "7.27b|enigma|10": {
    "changed": 2
   },
   "7.27b|beastmaster|15": {
-   "changed": 1,
-   "share_delta": -0.201,
-   "n": [
-    741,
-    722
-   ]
+   "changed": 1
   },
   "7.27b|beastmaster|20": {
-   "changed": 1,
-   "share_delta": 0.105,
-   "n": [
-    342,
-    333
-   ]
+   "changed": 1
   },
   "7.27b|faceless_void|15": {
-   "changed": 1,
-   "share_delta": 0.63,
-   "n": [
-    302,
-    1487
-   ]
+   "changed": 1
   },
   "7.27b|faceless_void|20": {
    "changed": 1,
-   "share_delta": -0.423,
-   "n": [
-    211,
-    1113
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_faceless_void_5",
@@ -5644,84 +3569,34 @@
    ]
   },
   "7.27b|phantom_assassin|10": {
-   "changed": 1,
-   "share_delta": -0.472,
-   "n": [
-    220,
-    864
-   ]
+   "changed": 1
   },
   "7.27b|phantom_assassin|15": {
-   "changed": 1,
-   "share_delta": 0.674,
-   "n": [
-    200,
-    860
-   ]
+   "changed": 1
   },
   "7.27b|dazzle|10": {
-   "changed": 1,
-   "share_delta": 0.133,
-   "n": [
-    264,
-    112
-   ]
+   "changed": 1
   },
   "7.27b|rattletrap|15": {
-   "changed": 1,
-   "share_delta": -0.358,
-   "n": [
-    535,
-    1111
-   ]
+   "changed": 1
   },
   "7.27b|leshrac|10": {
-   "changed": 1,
-   "share_delta": 0.129,
-   "n": [
-    428,
-    1308
-   ]
+   "changed": 1
   },
   "7.27b|leshrac|20": {
-   "changed": 1,
-   "share_delta": 0.055,
-   "n": [
-    143,
-    711
-   ]
+   "changed": 1
   },
   "7.27b|leshrac|25": {
-   "changed": 1,
-   "share_delta": 0.515,
-   "n": [
-    41,
-    221
-   ]
+   "changed": 1
   },
   "7.27b|furion|10": {
-   "changed": 1,
-   "share_delta": -0.031,
-   "n": [
-    1317,
-    1443
-   ]
+   "changed": 1
   },
   "7.27b|furion|15": {
-   "changed": 1,
-   "share_delta": -0.018,
-   "n": [
-    1100,
-    1191
-   ]
+   "changed": 1
   },
   "7.27b|furion|20": {
    "changed": 1,
-   "share_delta": 0.003,
-   "n": [
-    670,
-    671
-   ],
    "moves": [
     {
      "slug": "special_bonus_armor_8",
@@ -5736,20 +3611,10 @@
    "changed": 2
   },
   "7.27b|life_stealer|20": {
-   "changed": 1,
-   "share_delta": -0.027,
-   "n": [
-    152,
-    599
-   ]
+   "changed": 1
   },
   "7.27b|dark_seer|10": {
-   "changed": 1,
-   "share_delta": 0.212,
-   "n": [
-    64,
-    547
-   ]
+   "changed": 1
   },
   "7.27b|dark_seer|15": {
    "changed": 2
@@ -5758,23 +3623,13 @@
    "changed": 2
   },
   "7.27b|clinkz|15": {
-   "changed": 1,
-   "share_delta": 0.385,
-   "n": [
-    282,
-    188
-   ]
+   "changed": 1
   },
   "7.27b|clinkz|20": {
    "changed": 2
   },
   "7.27b|clinkz|25": {
-   "changed": 1,
-   "share_delta": 0.381,
-   "n": [
-    35,
-    45
-   ]
+   "changed": 1
   },
   "7.27b|omniknight|20": {
    "changed": 1,
@@ -5792,12 +3647,7 @@
    "changed": 1
   },
   "7.27b|enchantress|10": {
-   "changed": 1,
-   "share_delta": 0.021,
-   "n": [
-    463,
-    753
-   ]
+   "changed": 1
   },
   "7.27b|huskar|25": {
    "changed": 1
@@ -5809,76 +3659,31 @@
    "changed": 2
   },
   "7.27b|weaver|10": {
-   "changed": 1,
-   "share_delta": 0.179,
-   "n": [
-    468,
-    186
-   ]
+   "changed": 1
   },
   "7.27b|weaver|15": {
-   "changed": 1,
-   "share_delta": 0.095,
-   "n": [
-    389,
-    170
-   ]
+   "changed": 1
   },
   "7.27b|jakiro|10": {
-   "changed": 1,
-   "share_delta": -0.053,
-   "n": [
-    491,
-    656
-   ]
+   "changed": 1
   },
   "7.27b|jakiro|15": {
-   "changed": 1,
-   "share_delta": 0.116,
-   "n": [
-    289,
-    401
-   ]
+   "changed": 1
   },
   "7.27b|batrider|15": {
-   "changed": 1,
-   "share_delta": 0.187,
-   "n": [
-    464,
-    804
-   ]
+   "changed": 1
   },
   "7.27b|doom_bringer|10": {
-   "changed": 1,
-   "share_delta": -0.452,
-   "n": [
-    183,
-    1387
-   ]
+   "changed": 1
   },
   "7.27b|doom_bringer|15": {
-   "changed": 1,
-   "share_delta": 0.115,
-   "n": [
-    151,
-    1202
-   ]
+   "changed": 1
   },
   "7.27b|ursa|20": {
-   "changed": 1,
-   "share_delta": -0.14,
-   "n": [
-    498,
-    305
-   ]
+   "changed": 1
   },
   "7.27b|spirit_breaker|15": {
-   "changed": 1,
-   "share_delta": 0.212,
-   "n": [
-    72,
-    169
-   ]
+   "changed": 1
   },
   "7.27b|gyrocopter|10": {
    "changed": 2
@@ -5890,55 +3695,25 @@
    "changed": 1
   },
   "7.27b|brewmaster|10": {
-   "changed": 1,
-   "share_delta": 0.001,
-   "n": [
-    144,
-    217
-   ]
+   "changed": 1
   },
   "7.27b|shadow_demon|10": {
-   "changed": 1,
-   "share_delta": -0.007,
-   "n": [
-    725,
-    726
-   ]
+   "changed": 1
   },
   "7.27b|chaos_knight|15": {
-   "changed": 1,
-   "share_delta": 0.291,
-   "n": [
-    30,
-    350
-   ]
+   "changed": 1
   },
   "7.27b|chaos_knight|25": {
    "changed": 1
   },
   "7.27b|rubick|10": {
-   "changed": 1,
-   "share_delta": -0.004,
-   "n": [
-    1408,
-    2168
-   ]
+   "changed": 1
   },
   "7.27b|rubick|15": {
-   "changed": 1,
-   "share_delta": -0.048,
-   "n": [
-    1061,
-    1758
-   ]
+   "changed": 1
   },
   "7.27b|disruptor|10": {
    "changed": 1,
-   "share_delta": -0.145,
-   "n": [
-    363,
-    594
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_disruptor_2",
@@ -5950,103 +3725,43 @@
    ]
   },
   "7.27b|disruptor|15": {
-   "changed": 1,
-   "share_delta": 0.226,
-   "n": [
-    217,
-    387
-   ]
+   "changed": 1
   },
   "7.27b|nyx_assassin|10": {
-   "changed": 1,
-   "share_delta": 0.069,
-   "n": [
-    363,
-    390
-   ]
+   "changed": 1
   },
   "7.27b|keeper_of_the_light|20": {
-   "changed": 1,
-   "share_delta": 0.202,
-   "n": [
-    112,
-    42
-   ]
+   "changed": 1
   },
   "7.27b|visage|15": {
-   "changed": 1,
-   "share_delta": -0.019,
-   "n": [
-    109,
-    86
-   ]
+   "changed": 1
   },
   "7.27b|troll_warlord|15": {
-   "changed": 1,
-   "share_delta": 0.048,
-   "n": [
-    744,
-    817
-   ]
+   "changed": 1
   },
   "7.27b|centaur|15": {
-   "changed": 1,
-   "share_delta": -0.139,
-   "n": [
-    517,
-    434
-   ]
+   "changed": 1
   },
   "7.27b|magnataur|10": {
-   "changed": 1,
-   "share_delta": -0.054,
-   "n": [
-    86,
-    380
-   ]
+   "changed": 1
   },
   "7.27b|shredder|10": {
-   "changed": 1,
-   "share_delta": -0.047,
-   "n": [
-    447,
-    696
-   ]
+   "changed": 1
   },
   "7.27b|abaddon|20": {
-   "changed": 1,
-   "share_delta": -0.061,
-   "n": [
-    93,
-    98
-   ]
+   "changed": 1
   },
   "7.27b|elder_titan|10": {
-   "changed": 1,
-   "share_delta": -0.186,
-   "n": [
-    75,
-    537
-   ]
+   "changed": 1
   },
   "7.27b|elder_titan|20": {
    "changed": 1
   },
   "7.27b|terrorblade|10": {
-   "changed": 1,
-   "share_delta": -0.026,
-   "n": [
-    413,
-    1109
-   ]
+   "changed": 1
   },
   "7.27b|phoenix|15": {
-   "changed": 1,
-   "share_delta": 0.168,
-   "n": [
-    743,
-    1355
-   ]
+   "changed": 1
   },
   "7.27b|oracle|25": {
    "changed": 1
@@ -6064,127 +3779,52 @@
    "changed": 2
   },
   "7.27b|monkey_king|10": {
-   "changed": 1,
-   "share_delta": 0.033,
-   "n": [
-    499,
-    479
-   ]
+   "changed": 1
   },
   "7.27b|dark_willow|10": {
-   "changed": 1,
-   "share_delta": -0.007,
-   "n": [
-    246,
-    297
-   ]
+   "changed": 1
   },
   "7.27b|dark_willow|15": {
-   "changed": 1,
-   "share_delta": -0.048,
-   "n": [
-    170,
-    205
-   ]
+   "changed": 1
   },
   "7.27b|grimstroke|10": {
-   "changed": 1,
-   "share_delta": 0.396,
-   "n": [
-    1092,
-    1018
-   ]
+   "changed": 1
   },
   "7.27b|grimstroke|15": {
-   "changed": 1,
-   "share_delta": -0.365,
-   "n": [
-    729,
-    606
-   ]
+   "changed": 1
   },
   "7.27b|snapfire|25": {
    "changed": 1
   },
   "7.27c|bloodseeker|15": {
-   "changed": 1,
-   "share_delta": -0.731,
-   "n": [
-    50,
-    659
-   ]
+   "changed": 1
   },
   "7.27c|bloodseeker|20": {
-   "changed": 1,
-   "share_delta": -0.376,
-   "n": [
-    34,
-    395
-   ]
+   "changed": 1
   },
   "7.27d|zuus|10": {
-   "changed": 1,
-   "share_delta": -0.011,
-   "n": [
-    138,
-    500
-   ]
+   "changed": 1
   },
   "7.27d|ursa|10": {
-   "changed": 1,
-   "share_delta": -0.249,
-   "n": [
-    331,
-    562
-   ]
+   "changed": 1
   },
   "7.27d|ursa|15": {
-   "changed": 1,
-   "share_delta": 0.27,
-   "n": [
-    303,
-    200
-   ]
+   "changed": 1
   },
   "7.27d|magnataur|10": {
-   "changed": 1,
-   "share_delta": 0.049,
-   "n": [
-    380,
-    933
-   ]
+   "changed": 1
   },
   "7.27d|magnataur|20": {
-   "changed": 1,
-   "share_delta": -0.395,
-   "n": [
-    233,
-    515
-   ]
+   "changed": 1
   },
   "7.28|antimage|15": {
-   "changed": 1,
-   "share_delta": 0.059,
-   "n": [
-    795,
-    255
-   ]
+   "changed": 1
   },
   "7.28|antimage|20": {
-   "changed": 1,
-   "share_delta": -0.023,
-   "n": [
-    671,
-    221
-   ]
+   "changed": 1
   },
   "7.28|axe|10": {
-   "changed": 1,
-   "share_delta": -0.069,
-   "n": [
-    420,
-    140
-   ]
+   "changed": 1
   },
   "7.28|axe|15": {
    "changed": 2
@@ -6193,52 +3833,22 @@
    "changed": 2
   },
   "7.28|drow_ranger|20": {
-   "changed": 1,
-   "share_delta": -0.011,
-   "n": [
-    735,
-    116
-   ]
+   "changed": 1
   },
   "7.28|juggernaut|15": {
-   "changed": 1,
-   "share_delta": -0.1,
-   "n": [
-    864,
-    650
-   ]
+   "changed": 1
   },
   "7.28|mirana|10": {
-   "changed": 1,
-   "share_delta": -0.019,
-   "n": [
-    1311,
-    627
-   ]
+   "changed": 1
   },
   "7.28|nevermore|10": {
-   "changed": 1,
-   "share_delta": -0.223,
-   "n": [
-    494,
-    247
-   ]
+   "changed": 1
   },
   "7.28|morphling|25": {
-   "changed": 1,
-   "share_delta": -0.034,
-   "n": [
-    296,
-    221
-   ]
+   "changed": 1
   },
   "7.28|puck|10": {
-   "changed": 1,
-   "share_delta": 0.249,
-   "n": [
-    674,
-    1295
-   ]
+   "changed": 1
   },
   "7.28|pudge|10": {
    "changed": 1,
@@ -6256,98 +3866,43 @@
    "changed": 1
   },
   "7.28|storm_spirit|15": {
-   "changed": 1,
-   "share_delta": 0.111,
-   "n": [
-    892,
-    495
-   ]
+   "changed": 1
   },
   "7.28|storm_spirit|25": {
-   "changed": 1,
-   "share_delta": 0.491,
-   "n": [
-    217,
-    157
-   ]
+   "changed": 1
   },
   "7.28|sven|15": {
-   "changed": 1,
-   "share_delta": -0.478,
-   "n": [
-    1334,
-    45
-   ]
+   "changed": 1
   },
   "7.28|vengefulspirit|20": {
-   "changed": 1,
-   "share_delta": -0.137,
-   "n": [
-    194,
-    33
-   ]
+   "changed": 1
   },
   "7.28|vengefulspirit|25": {
    "changed": 1
   },
   "7.28|zuus|10": {
-   "changed": 1,
-   "share_delta": -0.116,
-   "n": [
-    500,
-    101
-   ]
+   "changed": 1
   },
   "7.28|zuus|20": {
-   "changed": 1,
-   "share_delta": -0.306,
-   "n": [
-    381,
-    64
-   ]
+   "changed": 1
   },
   "7.28|kunkka|10": {
-   "changed": 1,
-   "share_delta": -0.003,
-   "n": [
-    691,
-    242
-   ]
+   "changed": 1
   },
   "7.28|kunkka|20": {
-   "changed": 1,
-   "share_delta": -0.031,
-   "n": [
-    413,
-    149
-   ]
+   "changed": 1
   },
   "7.28|lina|15": {
-   "changed": 1,
-   "share_delta": 0.082,
-   "n": [
-    1195,
-    312
-   ]
+   "changed": 1
   },
   "7.28|lion|15": {
-   "changed": 1,
-   "share_delta": 0.02,
-   "n": [
-    99,
-    356
-   ]
+   "changed": 1
   },
   "7.28|tidehunter|10": {
    "changed": 2
   },
   "7.28|tidehunter|15": {
    "changed": 1,
-   "share_delta": 0.098,
-   "n": [
-    483,
-    604
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_tidehunter_2",
@@ -6360,11 +3915,6 @@
   },
   "7.28|enigma|10": {
    "changed": 1,
-   "share_delta": 0.085,
-   "n": [
-    159,
-    323
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_enigma_6",
@@ -6379,20 +3929,10 @@
    "changed": 2
   },
   "7.28|beastmaster|15": {
-   "changed": 1,
-   "share_delta": -0.161,
-   "n": [
-    722,
-    564
-   ]
+   "changed": 1
   },
   "7.28|beastmaster|20": {
    "changed": 1,
-   "share_delta": -0.04,
-   "n": [
-    333,
-    297
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_beastmaster",
@@ -6404,100 +3944,40 @@
    ]
   },
   "7.28|beastmaster|25": {
-   "changed": 1,
-   "share_delta": -0.077,
-   "n": [
-    72,
-    70
-   ]
+   "changed": 1
   },
   "7.28|queenofpain|10": {
-   "changed": 1,
-   "share_delta": -0.02,
-   "n": [
-    1039,
-    340
-   ]
+   "changed": 1
   },
   "7.28|queenofpain|25": {
-   "changed": 1,
-   "share_delta": -0.675,
-   "n": [
-    231,
-    99
-   ]
+   "changed": 1
   },
   "7.28|venomancer|15": {
-   "changed": 1,
-   "share_delta": -0.322,
-   "n": [
-    601,
-    124
-   ]
+   "changed": 1
   },
   "7.28|skeleton_king|20": {
-   "changed": 1,
-   "share_delta": 0.054,
-   "n": [
-    163,
-    581
-   ]
+   "changed": 1
   },
   "7.28|skeleton_king|25": {
-   "changed": 1,
-   "share_delta": 0.475,
-   "n": [
-    56,
-    286
-   ]
+   "changed": 1
   },
   "7.28|death_prophet|25": {
-   "changed": 1,
-   "share_delta": -0.499,
-   "n": [
-    111,
-    197
-   ]
+   "changed": 1
   },
   "7.28|phantom_assassin|10": {
-   "changed": 1,
-   "share_delta": 0.062,
-   "n": [
-    864,
-    601
-   ]
+   "changed": 1
   },
   "7.28|phantom_assassin|25": {
-   "changed": 1,
-   "share_delta": -0.135,
-   "n": [
-    271,
-    212
-   ]
+   "changed": 1
   },
   "7.28|templar_assassin|10": {
-   "changed": 1,
-   "share_delta": 0.002,
-   "n": [
-    764,
-    227
-   ]
+   "changed": 1
   },
   "7.28|viper|25": {
-   "changed": 1,
-   "share_delta": -0.099,
-   "n": [
-    95,
-    49
-   ]
+   "changed": 1
   },
   "7.28|dragon_knight|15": {
-   "changed": 1,
-   "share_delta": 0.264,
-   "n": [
-    379,
-    213
-   ]
+   "changed": 1
   },
   "7.28|dazzle|15": {
    "changed": 1
@@ -6506,44 +3986,19 @@
    "changed": 1
   },
   "7.28|life_stealer|20": {
-   "changed": 1,
-   "share_delta": 0.041,
-   "n": [
-    599,
-    87
-   ]
+   "changed": 1
   },
   "7.28|dark_seer|15": {
-   "changed": 1,
-   "share_delta": -0.576,
-   "n": [
-    473,
-    169
-   ]
+   "changed": 1
   },
   "7.28|dark_seer|20": {
-   "changed": 1,
-   "share_delta": -0.025,
-   "n": [
-    219,
-    101
-   ]
+   "changed": 1
   },
   "7.28|clinkz|10": {
-   "changed": 1,
-   "share_delta": -0.493,
-   "n": [
-    211,
-    57
-   ]
+   "changed": 1
   },
   "7.28|clinkz|20": {
-   "changed": 1,
-   "share_delta": 0.296,
-   "n": [
-    121,
-    38
-   ]
+   "changed": 1
   },
   "7.28|huskar|20": {
    "changed": 1
@@ -6552,20 +4007,10 @@
    "changed": 1
   },
   "7.28|night_stalker|10": {
-   "changed": 1,
-   "share_delta": -0.156,
-   "n": [
-    383,
-    229
-   ]
+   "changed": 1
   },
   "7.28|night_stalker|15": {
    "changed": 1,
-   "share_delta": 0.061,
-   "n": [
-    319,
-    178
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_night_stalker_5",
@@ -6580,55 +4025,25 @@
    "changed": 2
   },
   "7.28|batrider|25": {
-   "changed": 1,
-   "share_delta": 0.366,
-   "n": [
-    116,
-    139
-   ]
+   "changed": 1
   },
   "7.28|chen|10": {
    "changed": 2
   },
   "7.28|chen|15": {
-   "changed": 1,
-   "share_delta": -0.044,
-   "n": [
-    180,
-    30
-   ]
+   "changed": 1
   },
   "7.28|ursa|15": {
-   "changed": 1,
-   "share_delta": 0.273,
-   "n": [
-    200,
-    585
-   ]
+   "changed": 1
   },
   "7.28|alchemist|20": {
-   "changed": 1,
-   "share_delta": -0.223,
-   "n": [
-    116,
-    207
-   ]
+   "changed": 1
   },
   "7.28|invoker|15": {
-   "changed": 1,
-   "share_delta": -0.252,
-   "n": [
-    665,
-    278
-   ]
+   "changed": 1
   },
   "7.28|lycan|10": {
    "changed": 1,
-   "share_delta": -0.046,
-   "n": [
-    148,
-    355
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_lycan_3",
@@ -6644,11 +4059,6 @@
   },
   "7.28|brewmaster|10": {
    "changed": 1,
-   "share_delta": -0.132,
-   "n": [
-    217,
-    250
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_brewmaster_3",
@@ -6676,11 +4086,6 @@
   },
   "7.28|undying|10": {
    "changed": 1,
-   "share_delta": -0.026,
-   "n": [
-    1105,
-    480
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_undying_4",
@@ -6692,20 +4097,10 @@
    ]
   },
   "7.28|undying|15": {
-   "changed": 1,
-   "share_delta": 0.282,
-   "n": [
-    681,
-    272
-   ]
+   "changed": 1
   },
   "7.28|undying|20": {
    "changed": 1,
-   "share_delta": -0.056,
-   "n": [
-    216,
-    87
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_undying_2",
@@ -6730,11 +4125,6 @@
   },
   "7.28|rubick|10": {
    "changed": 1,
-   "share_delta": -0.086,
-   "n": [
-    2168,
-    786
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_rubick_6",
@@ -6746,36 +4136,16 @@
    ]
   },
   "7.28|rubick|15": {
-   "changed": 1,
-   "share_delta": 0.003,
-   "n": [
-    1758,
-    730
-   ]
+   "changed": 1
   },
   "7.28|naga_siren|20": {
-   "changed": 1,
-   "share_delta": 0.138,
-   "n": [
-    132,
-    81
-   ]
+   "changed": 1
   },
   "7.28|keeper_of_the_light|10": {
-   "changed": 1,
-   "share_delta": 0.03,
-   "n": [
-    194,
-    595
-   ]
+   "changed": 1
   },
   "7.28|keeper_of_the_light|15": {
    "changed": 1,
-   "share_delta": -0.218,
-   "n": [
-    122,
-    446
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_keeper_of_the_light_5",
@@ -6787,103 +4157,43 @@
    ]
   },
   "7.28|keeper_of_the_light|20": {
-   "changed": 1,
-   "share_delta": 0.176,
-   "n": [
-    42,
-    181
-   ]
+   "changed": 1
   },
   "7.28|keeper_of_the_light|25": {
    "changed": 1
   },
   "7.28|slark|10": {
-   "changed": 1,
-   "share_delta": -0.16,
-   "n": [
-    487,
-    239
-   ]
+   "changed": 1
   },
   "7.28|medusa|25": {
-   "changed": 1,
-   "share_delta": -0.059,
-   "n": [
-    76,
-    116
-   ]
+   "changed": 1
   },
   "7.28|troll_warlord|25": {
-   "changed": 1,
-   "share_delta": 0.046,
-   "n": [
-    169,
-    249
-   ]
+   "changed": 1
   },
   "7.28|centaur|15": {
-   "changed": 1,
-   "share_delta": 0.09,
-   "n": [
-    434,
-    143
-   ]
+   "changed": 1
   },
   "7.28|magnataur|15": {
-   "changed": 1,
-   "share_delta": -0.023,
-   "n": [
-    1113,
-    102
-   ]
+   "changed": 1
   },
   "7.28|shredder|10": {
-   "changed": 1,
-   "share_delta": 0.079,
-   "n": [
-    696,
-    107
-   ]
+   "changed": 1
   },
   "7.28|bristleback|15": {
-   "changed": 1,
-   "share_delta": -0.12,
-   "n": [
-    75,
-    182
-   ]
+   "changed": 1
   },
   "7.28|abaddon|15": {
-   "changed": 1,
-   "share_delta": -0.176,
-   "n": [
-    255,
-    216
-   ]
+   "changed": 1
   },
   "7.28|abaddon|20": {
-   "changed": 1,
-   "share_delta": -0.13,
-   "n": [
-    98,
-    92
-   ]
+   "changed": 1
   },
   "7.28|legion_commander|15": {
-   "changed": 1,
-   "share_delta": -0.109,
-   "n": [
-    694,
-    253
-   ]
+   "changed": 1
   },
   "7.28|oracle|20": {
-   "changed": 1,
-   "share_delta": -0.135,
-   "n": [
-    138,
-    124
-   ]
+   "changed": 1
   },
   "7.28|techies|25": {
    "changed": 1
@@ -6893,11 +4203,6 @@
   },
   "7.28|arc_warden|20": {
    "changed": 1,
-   "share_delta": 0.05,
-   "n": [
-    203,
-    98
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_arc_warden",
@@ -6909,36 +4214,16 @@
    ]
   },
   "7.28|arc_warden|25": {
-   "changed": 1,
-   "share_delta": 0.317,
-   "n": [
-    105,
-    54
-   ]
+   "changed": 1
   },
   "7.28|abyssal_underlord|10": {
-   "changed": 1,
-   "share_delta": 0.233,
-   "n": [
-    669,
-    320
-   ]
+   "changed": 1
   },
   "7.28|pangolier|20": {
-   "changed": 1,
-   "share_delta": 0.08,
-   "n": [
-    310,
-    398
-   ]
+   "changed": 1
   },
   "7.28|dark_willow|10": {
    "changed": 1,
-   "share_delta": -0.147,
-   "n": [
-    297,
-    261
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_dark_willow_5",
@@ -6950,44 +4235,19 @@
    ]
   },
   "7.28|dark_willow|15": {
-   "changed": 1,
-   "share_delta": 0.319,
-   "n": [
-    205,
-    204
-   ]
+   "changed": 1
   },
   "7.28|grimstroke|10": {
-   "changed": 1,
-   "share_delta": -0.014,
-   "n": [
-    1018,
-    793
-   ]
+   "changed": 1
   },
   "7.28|mars|10": {
-   "changed": 1,
-   "share_delta": -0.24,
-   "n": [
-    1826,
-    1436
-   ]
+   "changed": 1
   },
   "7.28|mars|15": {
-   "changed": 1,
-   "share_delta": 0.408,
-   "n": [
-    1491,
-    1176
-   ]
+   "changed": 1
   },
   "7.28a|mirana|20": {
-   "changed": 1,
-   "share_delta": 0.017,
-   "n": [
-    479,
-    245
-   ]
+   "changed": 1
   },
   "7.28a|enigma|15": {
    "changed": 1
@@ -6996,23 +4256,13 @@
    "changed": 1
   },
   "7.28a|obsidian_destroyer|25": {
-   "changed": 1,
-   "share_delta": 0.001,
-   "n": [
-    36,
-    57
-   ]
+   "changed": 1
   },
   "7.28a|lycan|15": {
    "changed": 1
   },
   "7.28a|snapfire|10": {
-   "changed": 1,
-   "share_delta": 0.027,
-   "n": [
-    1821,
-    256
-   ]
+   "changed": 1
   },
   "7.28a|hoodwink|20": {
    "changed": 1
@@ -7021,39 +4271,19 @@
    "changed": 1
   },
   "7.28b|omniknight|15": {
-   "changed": 1,
-   "share_delta": 0.274,
-   "n": [
-    218,
-    36
-   ]
+   "changed": 1
   },
   "7.28b|obsidian_destroyer|15": {
    "changed": 1
   },
   "7.28b|shredder|10": {
-   "changed": 1,
-   "share_delta": -0.039,
-   "n": [
-    107,
-    603
-   ]
+   "changed": 1
   },
   "7.29|antimage|15": {
-   "changed": 1,
-   "share_delta": -0.53,
-   "n": [
-    224,
-    220
-   ]
+   "changed": 1
   },
   "7.29|antimage|20": {
-   "changed": 1,
-   "share_delta": -0.319,
-   "n": [
-    195,
-    171
-   ]
+   "changed": 1
   },
   "7.29|axe|10": {
    "changed": 2
@@ -7062,124 +4292,49 @@
    "changed": 2
   },
   "7.29|bloodseeker|10": {
-   "changed": 1,
-   "share_delta": -0.002,
-   "n": [
-    315,
-    285
-   ]
+   "changed": 1
   },
   "7.29|crystal_maiden|10": {
-   "changed": 1,
-   "share_delta": -0.139,
-   "n": [
-    392,
-    126
-   ]
+   "changed": 1
   },
   "7.29|earthshaker|15": {
-   "changed": 1,
-   "share_delta": -0.022,
-   "n": [
-    371,
-    38
-   ]
+   "changed": 1
   },
   "7.29|morphling|10": {
-   "changed": 1,
-   "share_delta": 0.108,
-   "n": [
-    577,
-    606
-   ]
+   "changed": 1
   },
   "7.29|morphling|15": {
-   "changed": 1,
-   "share_delta": 0.255,
-   "n": [
-    534,
-    540
-   ]
+   "changed": 1
   },
   "7.29|morphling|20": {
-   "changed": 1,
-   "share_delta": -0.028,
-   "n": [
-    431,
-    401
-   ]
+   "changed": 1
   },
   "7.29|morphling|25": {
-   "changed": 1,
-   "share_delta": -0.042,
-   "n": [
-    206,
-    159
-   ]
+   "changed": 1
   },
   "7.29|puck|10": {
-   "changed": 1,
-   "share_delta": -0.26,
-   "n": [
-    1257,
-    93
-   ]
+   "changed": 1
   },
   "7.29|puck|20": {
-   "changed": 1,
-   "share_delta": -0.044,
-   "n": [
-    802,
-    897
-   ]
+   "changed": 1
   },
   "7.29|razor|10": {
-   "changed": 1,
-   "share_delta": -0.02,
-   "n": [
-    203,
-    434
-   ]
+   "changed": 1
   },
   "7.29|razor|15": {
-   "changed": 1,
-   "share_delta": 0.064,
-   "n": [
-    189,
-    365
-   ]
+   "changed": 1
   },
   "7.29|sand_king|10": {
-   "changed": 1,
-   "share_delta": 0.068,
-   "n": [
-    306,
-    667
-   ]
+   "changed": 1
   },
   "7.29|sand_king|20": {
-   "changed": 1,
-   "share_delta": -0.033,
-   "n": [
-    164,
-    365
-   ]
+   "changed": 1
   },
   "7.29|storm_spirit|10": {
-   "changed": 1,
-   "share_delta": -0.041,
-   "n": [
-    518,
-    713
-   ]
+   "changed": 1
   },
   "7.29|storm_spirit|15": {
    "changed": 1,
-   "share_delta": -0.398,
-   "n": [
-    467,
-    635
-   ],
    "moves": [
     {
      "slug": "special_bonus_attack_speed_25",
@@ -7191,12 +4346,7 @@
    ]
   },
   "7.29|storm_spirit|20": {
-   "changed": 1,
-   "share_delta": -0.048,
-   "n": [
-    356,
-    461
-   ]
+   "changed": 1
   },
   "7.29|sven|10": {
    "changed": 2,
@@ -7211,12 +4361,7 @@
    ]
   },
   "7.29|sven|15": {
-   "changed": 1,
-   "share_delta": 0.094,
-   "n": [
-    36,
-    259
-   ]
+   "changed": 1
   },
   "7.29|sven|20": {
    "changed": 1
@@ -7225,36 +4370,16 @@
    "changed": 2
   },
   "7.29|tiny|15": {
-   "changed": 1,
-   "share_delta": 0.285,
-   "n": [
-    249,
-    843
-   ]
+   "changed": 1
   },
   "7.29|tiny|20": {
-   "changed": 1,
-   "share_delta": 0.152,
-   "n": [
-    134,
-    497
-   ]
+   "changed": 1
   },
   "7.29|vengefulspirit|10": {
-   "changed": 1,
-   "share_delta": -0.005,
-   "n": [
-    62,
-    40
-   ]
+   "changed": 1
   },
   "7.29|vengefulspirit|15": {
    "changed": 1,
-   "share_delta": 0.342,
-   "n": [
-    47,
-    30
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_vengeful_spirit_4",
@@ -7269,42 +4394,22 @@
    "changed": 1
   },
   "7.29|zuus|10": {
-   "changed": 1,
-   "share_delta": 0.107,
-   "n": [
-    85,
-    94
-   ]
+   "changed": 1
   },
   "7.29|zuus|15": {
-   "changed": 1,
-   "share_delta": -0.251,
-   "n": [
-    71,
-    79
-   ]
+   "changed": 1
   },
   "7.29|zuus|25": {
    "changed": 1
   },
   "7.29|kunkka|10": {
-   "changed": 1,
-   "share_delta": 0.125,
-   "n": [
-    224,
-    397
-   ]
+   "changed": 1
   },
   "7.29|kunkka|15": {
    "changed": 1
   },
   "7.29|kunkka|20": {
    "changed": 1,
-   "share_delta": -0.1,
-   "n": [
-    136,
-    260
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_kunkka_4",
@@ -7316,20 +4421,10 @@
    ]
   },
   "7.29|kunkka|25": {
-   "changed": 1,
-   "share_delta": -0.041,
-   "n": [
-    56,
-    88
-   ]
+   "changed": 1
   },
   "7.29|lina|10": {
    "changed": 1,
-   "share_delta": -0.281,
-   "n": [
-    321,
-    1072
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_lina_1",
@@ -7341,124 +4436,49 @@
    ]
   },
   "7.29|lina|25": {
-   "changed": 1,
-   "share_delta": -0.297,
-   "n": [
-    68,
-    248
-   ]
+   "changed": 1
   },
   "7.29|lich|10": {
-   "changed": 1,
-   "share_delta": -0.267,
-   "n": [
-    176,
-    75
-   ]
+   "changed": 1
   },
   "7.29|lion|10": {
-   "changed": 1,
-   "share_delta": 0.027,
-   "n": [
-    476,
-    1610
-   ]
+   "changed": 1
   },
   "7.29|lion|15": {
-   "changed": 1,
-   "share_delta": -0.338,
-   "n": [
-    353,
-    1229
-   ]
+   "changed": 1
   },
   "7.29|lion|20": {
-   "changed": 1,
-   "share_delta": 0.048,
-   "n": [
-    121,
-    472
-   ]
+   "changed": 1
   },
   "7.29|shadow_shaman|15": {
-   "changed": 1,
-   "share_delta": -0.83,
-   "n": [
-    426,
-    139
-   ]
+   "changed": 1
   },
   "7.29|slardar|10": {
-   "changed": 1,
-   "share_delta": 0.033,
-   "n": [
-    222,
-    276
-   ]
+   "changed": 1
   },
   "7.29|slardar|15": {
-   "changed": 1,
-   "share_delta": 0.059,
-   "n": [
-    169,
-    230
-   ]
+   "changed": 1
   },
   "7.29|witch_doctor|10": {
-   "changed": 1,
-   "share_delta": 0.06,
-   "n": [
-    291,
-    172
-   ]
+   "changed": 1
   },
   "7.29|riki|10": {
-   "changed": 1,
-   "share_delta": 0.164,
-   "n": [
-    342,
-    215
-   ]
+   "changed": 1
   },
   "7.29|riki|15": {
-   "changed": 1,
-   "share_delta": -0.377,
-   "n": [
-    301,
-    180
-   ]
+   "changed": 1
   },
   "7.29|riki|20": {
-   "changed": 1,
-   "share_delta": -0.333,
-   "n": [
-    228,
-    114
-   ]
+   "changed": 1
   },
   "7.29|tinker|10": {
-   "changed": 1,
-   "share_delta": -0.068,
-   "n": [
-    61,
-    64
-   ]
+   "changed": 1
   },
   "7.29|tinker|15": {
-   "changed": 1,
-   "share_delta": -0.116,
-   "n": [
-    57,
-    59
-   ]
+   "changed": 1
   },
   "7.29|warlock|10": {
-   "changed": 1,
-   "share_delta": -0.237,
-   "n": [
-    36,
-    238
-   ]
+   "changed": 1
   },
   "7.29|warlock|15": {
    "changed": 1
@@ -7467,20 +4487,10 @@
    "changed": 1
   },
   "7.29|beastmaster|10": {
-   "changed": 1,
-   "share_delta": 0.105,
-   "n": [
-    648,
-    302
-   ]
+   "changed": 1
   },
   "7.29|beastmaster|15": {
    "changed": 1,
-   "share_delta": -0.233,
-   "n": [
-    546,
-    272
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_beastmaster_6",
@@ -7492,44 +4502,19 @@
    ]
   },
   "7.29|beastmaster|20": {
-   "changed": 1,
-   "share_delta": 0.31,
-   "n": [
-    287,
-    178
-   ]
+   "changed": 1
   },
   "7.29|beastmaster|25": {
-   "changed": 1,
-   "share_delta": 0.687,
-   "n": [
-    67,
-    54
-   ]
+   "changed": 1
   },
   "7.29|queenofpain|20": {
-   "changed": 1,
-   "share_delta": 0.024,
-   "n": [
-    232,
-    107
-   ]
+   "changed": 1
   },
   "7.29|queenofpain|25": {
-   "changed": 1,
-   "share_delta": 0.039,
-   "n": [
-    97,
-    47
-   ]
+   "changed": 1
   },
   "7.29|venomancer|10": {
    "changed": 1,
-   "share_delta": -0.356,
-   "n": [
-    151,
-    156
-   ],
    "moves": [
     {
      "slug": "special_bonus_attack_range_100",
@@ -7542,11 +4527,6 @@
   },
   "7.29|venomancer|15": {
    "changed": 1,
-   "share_delta": 0.103,
-   "n": [
-    124,
-    140
-   ],
    "moves": [
     {
      "slug": "special_bonus_spell_lifesteal_12",
@@ -7558,98 +4538,43 @@
    ]
   },
   "7.29|venomancer|20": {
-   "changed": 1,
-   "share_delta": 0.5,
-   "n": [
-    58,
-    65
-   ]
+   "changed": 1
   },
   "7.29|faceless_void|10": {
    "changed": 2
   },
   "7.29|faceless_void|15": {
-   "changed": 1,
-   "share_delta": -0.096,
-   "n": [
-    53,
-    551
-   ]
+   "changed": 1
   },
   "7.29|skeleton_king|10": {
-   "changed": 1,
-   "share_delta": 0.123,
-   "n": [
-    816,
-    730
-   ]
+   "changed": 1
   },
   "7.29|skeleton_king|15": {
-   "changed": 1,
-   "share_delta": -0.074,
-   "n": [
-    749,
-    655
-   ]
+   "changed": 1
   },
   "7.29|skeleton_king|20": {
-   "changed": 1,
-   "share_delta": 0.073,
-   "n": [
-    573,
-    483
-   ]
+   "changed": 1
   },
   "7.29|death_prophet|15": {
-   "changed": 1,
-   "share_delta": -0.469,
-   "n": [
-    715,
-    475
-   ]
+   "changed": 1
   },
   "7.29|templar_assassin|10": {
    "changed": 2
   },
   "7.29|viper|15": {
-   "changed": 1,
-   "share_delta": 0.177,
-   "n": [
-    306,
-    517
-   ]
+   "changed": 1
   },
   "7.29|viper|25": {
-   "changed": 1,
-   "share_delta": 0.139,
-   "n": [
-    44,
-    82
-   ]
+   "changed": 1
   },
   "7.29|luna|10": {
-   "changed": 1,
-   "share_delta": -0.184,
-   "n": [
-    102,
-    1011
-   ]
+   "changed": 1
   },
   "7.29|dragon_knight|10": {
-   "changed": 1,
-   "share_delta": -0.119,
-   "n": [
-    238,
-    1015
-   ]
+   "changed": 1
   },
   "7.29|dragon_knight|15": {
    "changed": 1,
-   "share_delta": -0.252,
-   "n": [
-    207,
-    906
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_dragon_knight_2",
@@ -7661,20 +4586,10 @@
    ]
   },
   "7.29|dragon_knight|20": {
-   "changed": 1,
-   "share_delta": -0.156,
-   "n": [
-    138,
-    553
-   ]
+   "changed": 1
   },
   "7.29|dragon_knight|25": {
-   "changed": 1,
-   "share_delta": 0.078,
-   "n": [
-    48,
-    164
-   ]
+   "changed": 1
   },
   "7.29|dazzle|15": {
    "changed": 2
@@ -7684,11 +4599,6 @@
   },
   "7.29|leshrac|15": {
    "changed": 1,
-   "share_delta": -0.443,
-   "n": [
-    368,
-    736
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_leshrac_6",
@@ -7700,28 +4610,13 @@
    ]
   },
   "7.29|leshrac|20": {
-   "changed": 1,
-   "share_delta": 0.316,
-   "n": [
-    238,
-    487
-   ]
+   "changed": 1
   },
   "7.29|leshrac|25": {
-   "changed": 1,
-   "share_delta": 0.116,
-   "n": [
-    104,
-    181
-   ]
+   "changed": 1
   },
   "7.29|life_stealer|10": {
    "changed": 1,
-   "share_delta": 0.086,
-   "n": [
-    134,
-    542
-   ],
    "moves": [
     {
      "slug": "special_bonus_movement_speed_20",
@@ -7733,20 +4628,10 @@
    ]
   },
   "7.29|life_stealer|15": {
-   "changed": 1,
-   "share_delta": 0.253,
-   "n": [
-    119,
-    480
-   ]
+   "changed": 1
   },
   "7.29|dark_seer|10": {
    "changed": 1,
-   "share_delta": -0.413,
-   "n": [
-    188,
-    544
-   ],
    "moves": [
     {
      "slug": "special_bonus_armor_6",
@@ -7759,11 +4644,6 @@
   },
   "7.29|dark_seer|15": {
    "changed": 1,
-   "share_delta": 0.428,
-   "n": [
-    165,
-    507
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_dark_seer_2",
@@ -7775,12 +4655,7 @@
    ]
   },
   "7.29|dark_seer|20": {
-   "changed": 1,
-   "share_delta": 0.116,
-   "n": [
-    99,
-    289
-   ]
+   "changed": 1
   },
   "7.29|omniknight|10": {
    "changed": 1
@@ -7789,28 +4664,13 @@
    "changed": 1
   },
   "7.29|night_stalker|10": {
-   "changed": 1,
-   "share_delta": 0.249,
-   "n": [
-    205,
-    160
-   ]
+   "changed": 1
   },
   "7.29|night_stalker|20": {
-   "changed": 1,
-   "share_delta": 0.101,
-   "n": [
-    108,
-    85
-   ]
+   "changed": 1
   },
   "7.29|weaver|10": {
    "changed": 1,
-   "share_delta": -0.188,
-   "n": [
-    441,
-    112
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_weaver_3",
@@ -7822,20 +4682,10 @@
    ]
   },
   "7.29|weaver|20": {
-   "changed": 1,
-   "share_delta": 0.63,
-   "n": [
-    300,
-    64
-   ]
+   "changed": 1
   },
   "7.29|weaver|25": {
-   "changed": 1,
-   "share_delta": -0.35,
-   "n": [
-    159,
-    31
-   ]
+   "changed": 1
   },
   "7.29|jakiro|15": {
    "changed": 2,
@@ -7881,20 +4731,10 @@
    ]
   },
   "7.29|batrider|10": {
-   "changed": 1,
-   "share_delta": 0.087,
-   "n": [
-    542,
-    309
-   ]
+   "changed": 1
   },
   "7.29|batrider|20": {
-   "changed": 1,
-   "share_delta": -0.542,
-   "n": [
-    365,
-    207
-   ]
+   "changed": 1
   },
   "7.29|chen|10": {
    "changed": 1
@@ -7925,11 +4765,6 @@
   },
   "7.29|doom_bringer|20": {
    "changed": 1,
-   "share_delta": 0.224,
-   "n": [
-    71,
-    314
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_doom_6",
@@ -7941,39 +4776,19 @@
    ]
   },
   "7.29|ursa|10": {
-   "changed": 1,
-   "share_delta": 0.171,
-   "n": [
-    573,
-    615
-   ]
+   "changed": 1
   },
   "7.29|ursa|15": {
-   "changed": 1,
-   "share_delta": -0.229,
-   "n": [
-    552,
-    550
-   ]
+   "changed": 1
   },
   "7.29|ursa|20": {
-   "changed": 1,
-   "share_delta": 0.03,
-   "n": [
-    424,
-    416
-   ]
+   "changed": 1
   },
   "7.29|spirit_breaker|25": {
    "changed": 1
   },
   "7.29|silencer|10": {
-   "changed": 1,
-   "share_delta": 0.148,
-   "n": [
-    51,
-    37
-   ]
+   "changed": 1
   },
   "7.29|lycan|15": {
    "changed": 1
@@ -8009,20 +4824,10 @@
    "changed": 1
   },
   "7.29|chaos_knight|15": {
-   "changed": 1,
-   "share_delta": 0.17,
-   "n": [
-    91,
-    175
-   ]
+   "changed": 1
   },
   "7.29|chaos_knight|20": {
    "changed": 1,
-   "share_delta": -0.066,
-   "n": [
-    55,
-    119
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_chaos_knight_3",
@@ -8058,55 +4863,25 @@
    "changed": 1
   },
   "7.29|ogre_magi|10": {
-   "changed": 1,
-   "share_delta": -0.384,
-   "n": [
-    289,
-    151
-   ]
+   "changed": 1
   },
   "7.29|ogre_magi|20": {
-   "changed": 1,
-   "share_delta": -0.083,
-   "n": [
-    53,
-    30
-   ]
+   "changed": 1
   },
   "7.29|undying|10": {
    "changed": 2
   },
   "7.29|rubick|10": {
-   "changed": 1,
-   "share_delta": -0.021,
-   "n": [
-    747,
-    414
-   ]
+   "changed": 1
   },
   "7.29|rubick|15": {
-   "changed": 1,
-   "share_delta": -0.032,
-   "n": [
-    694,
-    390
-   ]
+   "changed": 1
   },
   "7.29|disruptor|15": {
-   "changed": 1,
-   "share_delta": -0.733,
-   "n": [
-    129,
-    159
-   ]
+   "changed": 1
   },
   "7.29|disruptor|20": {
    "changed": 1,
-   "share_delta": -0.125,
-   "n": [
-    54,
-    47
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_disruptor_5",
@@ -8139,50 +4914,25 @@
    ]
   },
   "7.29|keeper_of_the_light|20": {
-   "changed": 1,
-   "share_delta": 0.089,
-   "n": [
-    175,
-    42
-   ]
+   "changed": 1
   },
   "7.29|wisp|10": {
    "changed": 2
   },
   "7.29|wisp|15": {
-   "changed": 1,
-   "share_delta": -0.013,
-   "n": [
-    255,
-    123
-   ]
+   "changed": 1
   },
   "7.29|wisp|25": {
    "changed": 1
   },
   "7.29|visage|10": {
-   "changed": 1,
-   "share_delta": 0.008,
-   "n": [
-    50,
-    66
-   ]
+   "changed": 1
   },
   "7.29|slark|10": {
-   "changed": 1,
-   "share_delta": 0.112,
-   "n": [
-    228,
-    258
-   ]
+   "changed": 1
   },
   "7.29|slark|15": {
-   "changed": 1,
-   "share_delta": 0.141,
-   "n": [
-    212,
-    225
-   ]
+   "changed": 1
   },
   "7.29|troll_warlord|10": {
    "changed": 2
@@ -8191,218 +4941,88 @@
    "changed": 2
   },
   "7.29|centaur|15": {
-   "changed": 1,
-   "share_delta": 0.334,
-   "n": [
-    133,
-    533
-   ]
+   "changed": 1
   },
   "7.29|magnataur|15": {
-   "changed": 1,
-   "share_delta": -0.208,
-   "n": [
-    84,
-    545
-   ]
+   "changed": 1
   },
   "7.29|bristleback|10": {
    "changed": 2
   },
   "7.29|bristleback|15": {
-   "changed": 1,
-   "share_delta": 0.093,
-   "n": [
-    179,
-    288
-   ]
+   "changed": 1
   },
   "7.29|skywrath_mage|10": {
-   "changed": 1,
-   "share_delta": -0.023,
-   "n": [
-    70,
-    200
-   ]
+   "changed": 1
   },
   "7.29|abaddon|20": {
-   "changed": 1,
-   "share_delta": -0.113,
-   "n": [
-    91,
-    188
-   ]
+   "changed": 1
   },
   "7.29|legion_commander|15": {
-   "changed": 1,
-   "share_delta": 0.154,
-   "n": [
-    239,
-    269
-   ]
+   "changed": 1
   },
   "7.29|earth_spirit|10": {
-   "changed": 1,
-   "share_delta": -0.009,
-   "n": [
-    1023,
-    633
-   ]
+   "changed": 1
   },
   "7.29|earth_spirit|15": {
-   "changed": 1,
-   "share_delta": 0.006,
-   "n": [
-    736,
-    441
-   ]
+   "changed": 1
   },
   "7.29|earth_spirit|20": {
-   "changed": 1,
-   "share_delta": -0.006,
-   "n": [
-    324,
-    191
-   ]
+   "changed": 1
   },
   "7.29|terrorblade|10": {
-   "changed": 1,
-   "share_delta": 0.025,
-   "n": [
-    337,
-    751
-   ]
+   "changed": 1
   },
   "7.29|phoenix|20": {
-   "changed": 1,
-   "share_delta": -0.526,
-   "n": [
-    310,
-    291
-   ]
+   "changed": 1
   },
   "7.29|oracle|15": {
-   "changed": 1,
-   "share_delta": -0.3,
-   "n": [
-    402,
-    283
-   ]
+   "changed": 1
   },
   "7.29|techies|15": {
    "changed": 1
   },
   "7.29|winter_wyvern|20": {
-   "changed": 1,
-   "share_delta": -0.225,
-   "n": [
-    42,
-    219
-   ]
+   "changed": 1
   },
   "7.29|arc_warden|10": {
-   "changed": 1,
-   "share_delta": 0.069,
-   "n": [
-    125,
-    137
-   ]
+   "changed": 1
   },
   "7.29|abyssal_underlord|10": {
-   "changed": 1,
-   "share_delta": -0.135,
-   "n": [
-    303,
-    201
-   ]
+   "changed": 1
   },
   "7.29|abyssal_underlord|20": {
-   "changed": 1,
-   "share_delta": -0.066,
-   "n": [
-    149,
-    109
-   ]
+   "changed": 1
   },
   "7.29|abyssal_underlord|25": {
-   "changed": 1,
-   "share_delta": 0.211,
-   "n": [
-    46,
-    32
-   ]
+   "changed": 1
   },
   "7.29|monkey_king|20": {
-   "changed": 1,
-   "share_delta": 0.378,
-   "n": [
-    558,
-    167
-   ]
+   "changed": 1
   },
   "7.29|monkey_king|25": {
-   "changed": 1,
-   "share_delta": 0.047,
-   "n": [
-    258,
-    72
-   ]
+   "changed": 1
   },
   "7.29|pangolier|10": {
-   "changed": 1,
-   "share_delta": -0.194,
-   "n": [
-    757,
-    616
-   ]
+   "changed": 1
   },
   "7.29|dark_willow|15": {
-   "changed": 1,
-   "share_delta": 0.232,
-   "n": [
-    195,
-    386
-   ]
+   "changed": 1
   },
   "7.29|grimstroke|10": {
-   "changed": 1,
-   "share_delta": -0.823,
-   "n": [
-    781,
-    1251
-   ]
+   "changed": 1
   },
   "7.29|mars|10": {
-   "changed": 1,
-   "share_delta": 0.015,
-   "n": [
-    1357,
-    1545
-   ]
+   "changed": 1
   },
   "7.29|mars|15": {
-   "changed": 1,
-   "share_delta": -0.017,
-   "n": [
-    1107,
-    1298
-   ]
+   "changed": 1
   },
   "7.29b|phantom_lancer|10": {
-   "changed": 1,
-   "share_delta": 0.007,
-   "n": [
-    334,
-    423
-   ]
+   "changed": 1
   },
   "7.29b|phantom_lancer|15": {
    "changed": 1,
-   "share_delta": -0.609,
-   "n": [
-    319,
-    386
-   ],
    "moves": [
     {
      "slug": "special_bonus_evasion_16",
@@ -8414,31 +5034,16 @@
    ]
   },
   "7.29b|puck|10": {
-   "changed": 1,
-   "share_delta": 0.062,
-   "n": [
-    93,
-    1265
-   ]
+   "changed": 1
   },
   "7.29b|kunkka|15": {
    "changed": 1
   },
   "7.29b|phantom_assassin|10": {
-   "changed": 1,
-   "share_delta": -0.225,
-   "n": [
-    478,
-    322
-   ]
+   "changed": 1
   },
   "7.29b|weaver|15": {
-   "changed": 1,
-   "share_delta": -0.143,
-   "n": [
-    366,
-    87
-   ]
+   "changed": 1
   },
   "7.29b|lycan|15": {
    "changed": 1
@@ -8456,28 +5061,13 @@
    "changed": 1
   },
   "7.29c|queenofpain|10": {
-   "changed": 1,
-   "share_delta": 0.056,
-   "n": [
-    224,
-    239
-   ]
+   "changed": 1
   },
   "7.29c|lycan|10": {
-   "changed": 1,
-   "share_delta": 0.255,
-   "n": [
-    179,
-    67
-   ]
+   "changed": 1
   },
   "7.29c|centaur|10": {
-   "changed": 1,
-   "share_delta": -0.136,
-   "n": [
-    252,
-    586
-   ]
+   "changed": 1
   },
   "7.29c|terrorblade|15": {
    "changed": 2
@@ -8486,20 +5076,10 @@
    "changed": 1
   },
   "7.29d|broodmother|15": {
-   "changed": 1,
-   "share_delta": 0.099,
-   "n": [
-    120,
-    253
-   ]
+   "changed": 1
   },
   "7.29d|medusa|15": {
    "changed": 1,
-   "share_delta": -0.576,
-   "n": [
-    270,
-    575
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_medusa_5",
@@ -8512,11 +5092,6 @@
   },
   "7.29d|medusa|20": {
    "changed": 1,
-   "share_delta": 0.244,
-   "n": [
-    206,
-    465
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_medusa_3",
@@ -8528,36 +5103,16 @@
    ]
   },
   "7.29d|centaur|15": {
-   "changed": 1,
-   "share_delta": -0.047,
-   "n": [
-    533,
-    249
-   ]
+   "changed": 1
   },
   "7.29d|bristleback|10": {
-   "changed": 1,
-   "share_delta": -0.168,
-   "n": [
-    146,
-    193
-   ]
+   "changed": 1
   },
   "7.30|antimage|10": {
-   "changed": 1,
-   "share_delta": 0.123,
-   "n": [
-    242,
-    122
-   ]
+   "changed": 1
   },
   "7.30|antimage|15": {
    "changed": 1,
-   "share_delta": -0.156,
-   "n": [
-    208,
-    112
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_antimage_8",
@@ -8569,60 +5124,25 @@
    ]
   },
   "7.30|antimage|20": {
-   "changed": 1,
-   "share_delta": 0.179,
-   "n": [
-    161,
-    93
-   ]
+   "changed": 1
   },
   "7.30|axe|10": {
-   "changed": 1,
-   "share_delta": -0.228,
-   "n": [
-    863,
-    74
-   ]
+   "changed": 1
   },
   "7.30|axe|15": {
-   "changed": 1,
-   "share_delta": -0.18,
-   "n": [
-    758,
-    60
-   ]
+   "changed": 1
   },
   "7.30|bloodseeker|10": {
-   "changed": 1,
-   "share_delta": -0.125,
-   "n": [
-    244,
-    484
-   ]
+   "changed": 1
   },
   "7.30|bloodseeker|15": {
-   "changed": 1,
-   "share_delta": 0.222,
-   "n": [
-    204,
-    420
-   ]
+   "changed": 1
   },
   "7.30|drow_ranger|10": {
-   "changed": 1,
-   "share_delta": -0.123,
-   "n": [
-    326,
-    71
-   ]
+   "changed": 1
   },
   "7.30|drow_ranger|15": {
-   "changed": 1,
-   "share_delta": -0.495,
-   "n": [
-    279,
-    62
-   ]
+   "changed": 1
   },
   "7.30|drow_ranger|25": {
    "changed": 1
@@ -8631,23 +5151,13 @@
    "changed": 2
   },
   "7.30|earthshaker|15": {
-   "changed": 1,
-   "share_delta": 0.698,
-   "n": [
-    35,
-    290
-   ]
+   "changed": 1
   },
   "7.30|earthshaker|25": {
    "changed": 1
   },
   "7.30|juggernaut|10": {
-   "changed": 1,
-   "share_delta": -0.014,
-   "n": [
-    628,
-    132
-   ]
+   "changed": 1
   },
   "7.30|mirana|10": {
    "changed": 2,
@@ -8662,20 +5172,10 @@
    ]
   },
   "7.30|mirana|15": {
-   "changed": 1,
-   "share_delta": 0.037,
-   "n": [
-    707,
-    248
-   ]
+   "changed": 1
   },
   "7.30|mirana|20": {
    "changed": 1,
-   "share_delta": 0.079,
-   "n": [
-    342,
-    130
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_mirana_4",
@@ -8687,23 +5187,13 @@
    ]
   },
   "7.30|mirana|25": {
-   "changed": 1,
-   "share_delta": 0.014,
-   "n": [
-    74,
-    37
-   ]
+   "changed": 1
   },
   "7.30|nevermore|10": {
    "changed": 2
   },
   "7.30|nevermore|15": {
    "changed": 1,
-   "share_delta": -0.159,
-   "n": [
-    191,
-    130
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_nevermore_2",
@@ -8715,52 +5205,22 @@
    ]
   },
   "7.30|nevermore|20": {
-   "changed": 1,
-   "share_delta": -0.282,
-   "n": [
-    134,
-    90
-   ]
+   "changed": 1
   },
   "7.30|nevermore|25": {
-   "changed": 1,
-   "share_delta": -0.311,
-   "n": [
-    66,
-    39
-   ]
+   "changed": 1
   },
   "7.30|puck|10": {
-   "changed": 1,
-   "share_delta": -0.284,
-   "n": [
-    1265,
-    279
-   ]
+   "changed": 1
   },
   "7.30|razor|10": {
-   "changed": 1,
-   "share_delta": -0.102,
-   "n": [
-    411,
-    129
-   ]
+   "changed": 1
   },
   "7.30|razor|20": {
-   "changed": 1,
-   "share_delta": -0.18,
-   "n": [
-    253,
-    83
-   ]
+   "changed": 1
   },
   "7.30|sand_king|10": {
    "changed": 1,
-   "share_delta": 0.214,
-   "n": [
-    646,
-    466
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_sand_king_2",
@@ -8772,28 +5232,13 @@
    ]
   },
   "7.30|sand_king|15": {
-   "changed": 1,
-   "share_delta": -0.028,
-   "n": [
-    552,
-    409
-   ]
+   "changed": 1
   },
   "7.30|sand_king|20": {
-   "changed": 1,
-   "share_delta": -0.153,
-   "n": [
-    354,
-    267
-   ]
+   "changed": 1
   },
   "7.30|storm_spirit|10": {
    "changed": 1,
-   "share_delta": 0.065,
-   "n": [
-    661,
-    446
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_storm_spirit_5",
@@ -8805,28 +5250,13 @@
    ]
   },
   "7.30|storm_spirit|15": {
-   "changed": 1,
-   "share_delta": -0.125,
-   "n": [
-    590,
-    399
-   ]
+   "changed": 1
   },
   "7.30|sven|10": {
-   "changed": 1,
-   "share_delta": -0.444,
-   "n": [
-    272,
-    129
-   ]
+   "changed": 1
   },
   "7.30|windrunner|15": {
    "changed": 1,
-   "share_delta": 0.097,
-   "n": [
-    280,
-    235
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_windranger",
@@ -8844,28 +5274,13 @@
    "changed": 1
   },
   "7.30|lich|15": {
-   "changed": 1,
-   "share_delta": 0.529,
-   "n": [
-    40,
-    68
-   ]
+   "changed": 1
   },
   "7.30|lion|10": {
-   "changed": 1,
-   "share_delta": -0.063,
-   "n": [
-    1512,
-    469
-   ]
+   "changed": 1
   },
   "7.30|shadow_shaman|10": {
    "changed": 1,
-   "share_delta": 0.071,
-   "n": [
-    135,
-    71
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_shadow_shaman_5",
@@ -8878,11 +5293,6 @@
   },
   "7.30|shadow_shaman|15": {
    "changed": 1,
-   "share_delta": -0.366,
-   "n": [
-    114,
-    55
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_shadow_shaman_2",
@@ -8900,12 +5310,7 @@
    "changed": 2
   },
   "7.30|slardar|20": {
-   "changed": 1,
-   "share_delta": 0.003,
-   "n": [
-    122,
-    43
-   ]
+   "changed": 1
   },
   "7.30|tidehunter|10": {
    "changed": 2
@@ -8926,74 +5331,34 @@
    ]
   },
   "7.30|witch_doctor|15": {
-   "changed": 1,
-   "share_delta": -0.215,
-   "n": [
-    93,
-    34
-   ]
+   "changed": 1
   },
   "7.30|enigma|10": {
-   "changed": 1,
-   "share_delta": -0.062,
-   "n": [
-    83,
-    30
-   ]
+   "changed": 1
   },
   "7.30|enigma|15": {
    "changed": 1
   },
   "7.30|tinker|10": {
-   "changed": 1,
-   "share_delta": -0.146,
-   "n": [
-    58,
-    197
-   ]
+   "changed": 1
   },
   "7.30|tinker|20": {
    "changed": 2
   },
   "7.30|sniper|10": {
-   "changed": 1,
-   "share_delta": -0.244,
-   "n": [
-    30,
-    131
-   ]
+   "changed": 1
   },
   "7.30|necrolyte|10": {
-   "changed": 1,
-   "share_delta": 0.214,
-   "n": [
-    123,
-    117
-   ]
+   "changed": 1
   },
   "7.30|queenofpain|15": {
-   "changed": 1,
-   "share_delta": 0.015,
-   "n": [
-    139,
-    301
-   ]
+   "changed": 1
   },
   "7.30|queenofpain|20": {
-   "changed": 1,
-   "share_delta": 0.276,
-   "n": [
-    96,
-    235
-   ]
+   "changed": 1
   },
   "7.30|venomancer|10": {
-   "changed": 1,
-   "share_delta": 0.348,
-   "n": [
-    142,
-    101
-   ]
+   "changed": 1
   },
   "7.30|faceless_void|10": {
    "changed": 2
@@ -9023,20 +5388,10 @@
    ]
   },
   "7.30|skeleton_king|10": {
-   "changed": 1,
-   "share_delta": 0.112,
-   "n": [
-    699,
-    145
-   ]
+   "changed": 1
   },
   "7.30|skeleton_king|15": {
    "changed": 1,
-   "share_delta": -0.322,
-   "n": [
-    629,
-    126
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_wraith_king_11",
@@ -9048,20 +5403,10 @@
    ]
   },
   "7.30|skeleton_king|20": {
-   "changed": 1,
-   "share_delta": -0.217,
-   "n": [
-    460,
-    94
-   ]
+   "changed": 1
   },
   "7.30|death_prophet|15": {
    "changed": 1,
-   "share_delta": 0.035,
-   "n": [
-    426,
-    126
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_death_prophet_2",
@@ -9073,28 +5418,13 @@
    ]
   },
   "7.30|death_prophet|20": {
-   "changed": 1,
-   "share_delta": -0.139,
-   "n": [
-    269,
-    80
-   ]
+   "changed": 1
   },
   "7.30|phantom_assassin|10": {
-   "changed": 1,
-   "share_delta": -0.165,
-   "n": [
-    322,
-    120
-   ]
+   "changed": 1
   },
   "7.30|templar_assassin|10": {
    "changed": 1,
-   "share_delta": -0.484,
-   "n": [
-    1004,
-    324
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_templar_assassin_3",
@@ -9107,11 +5437,6 @@
   },
   "7.30|templar_assassin|15": {
    "changed": 1,
-   "share_delta": 0.304,
-   "n": [
-    904,
-    290
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_templar_assassin_8",
@@ -9123,44 +5448,19 @@
    ]
   },
   "7.30|viper|15": {
-   "changed": 1,
-   "share_delta": -0.267,
-   "n": [
-    495,
-    169
-   ]
+   "changed": 1
   },
   "7.30|luna|10": {
-   "changed": 1,
-   "share_delta": 0.078,
-   "n": [
-    1000,
-    361
-   ]
+   "changed": 1
   },
   "7.30|luna|15": {
-   "changed": 1,
-   "share_delta": -0.074,
-   "n": [
-    919,
-    330
-   ]
+   "changed": 1
   },
   "7.30|luna|20": {
-   "changed": 1,
-   "share_delta": -0.224,
-   "n": [
-    723,
-    271
-   ]
+   "changed": 1
   },
   "7.30|luna|25": {
-   "changed": 1,
-   "share_delta": 0.011,
-   "n": [
-    296,
-    121
-   ]
+   "changed": 1
   },
   "7.30|dazzle|15": {
    "changed": 1
@@ -9181,44 +5481,19 @@
    "changed": 2
   },
   "7.30|leshrac|10": {
-   "changed": 1,
-   "share_delta": -0.168,
-   "n": [
-    795,
-    313
-   ]
+   "changed": 1
   },
   "7.30|leshrac|25": {
-   "changed": 1,
-   "share_delta": -0.14,
-   "n": [
-    174,
-    90
-   ]
+   "changed": 1
   },
   "7.30|furion|20": {
-   "changed": 1,
-   "share_delta": -0.133,
-   "n": [
-    136,
-    59
-   ]
+   "changed": 1
   },
   "7.30|life_stealer|10": {
-   "changed": 1,
-   "share_delta": 0.012,
-   "n": [
-    499,
-    232
-   ]
+   "changed": 1
   },
   "7.30|dark_seer|10": {
    "changed": 1,
-   "share_delta": -0.08,
-   "n": [
-    531,
-    166
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_dark_seer_7",
@@ -9231,11 +5506,6 @@
   },
   "7.30|dark_seer|15": {
    "changed": 1,
-   "share_delta": 0.104,
-   "n": [
-    497,
-    151
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_dark_seer_5",
@@ -9250,20 +5520,10 @@
    "changed": 1
   },
   "7.30|enchantress|10": {
-   "changed": 1,
-   "share_delta": -0.017,
-   "n": [
-    606,
-    155
-   ]
+   "changed": 1
   },
   "7.30|enchantress|15": {
-   "changed": 1,
-   "share_delta": -0.051,
-   "n": [
-    455,
-    120
-   ]
+   "changed": 1
   },
   "7.30|huskar|10": {
    "changed": 2
@@ -9272,44 +5532,19 @@
    "changed": 1
   },
   "7.30|night_stalker|10": {
-   "changed": 1,
-   "share_delta": 0.309,
-   "n": [
-    144,
-    550
-   ]
+   "changed": 1
   },
   "7.30|night_stalker|15": {
-   "changed": 1,
-   "share_delta": 0.081,
-   "n": [
-    125,
-    458
-   ]
+   "changed": 1
   },
   "7.30|night_stalker|20": {
-   "changed": 1,
-   "share_delta": 0.095,
-   "n": [
-    73,
-    121
-   ]
+   "changed": 1
   },
   "7.30|bounty_hunter|10": {
-   "changed": 1,
-   "share_delta": -0.351,
-   "n": [
-    50,
-    37
-   ]
+   "changed": 1
   },
   "7.30|bounty_hunter|15": {
-   "changed": 1,
-   "share_delta": -0.237,
-   "n": [
-    32,
-    31
-   ]
+   "changed": 1
   },
   "7.30|bounty_hunter|20": {
    "changed": 1
@@ -9318,20 +5553,10 @@
    "changed": 1
   },
   "7.30|weaver|10": {
-   "changed": 1,
-   "share_delta": 0.26,
-   "n": [
-    102,
-    438
-   ]
+   "changed": 1
   },
   "7.30|weaver|15": {
    "changed": 1,
-   "share_delta": 0.11,
-   "n": [
-    87,
-    390
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_weaver_4",
@@ -9356,11 +5581,6 @@
   },
   "7.30|spectre|10": {
    "changed": 1,
-   "share_delta": 0.373,
-   "n": [
-    597,
-    206
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_spectre",
@@ -9372,28 +5592,13 @@
    ]
   },
   "7.30|spectre|15": {
-   "changed": 1,
-   "share_delta": -0.125,
-   "n": [
-    523,
-    195
-   ]
+   "changed": 1
   },
   "7.30|ancient_apparition|15": {
-   "changed": 1,
-   "share_delta": 0.205,
-   "n": [
-    713,
-    100
-   ]
+   "changed": 1
   },
   "7.30|spirit_breaker|15": {
    "changed": 1,
-   "share_delta": 0.105,
-   "n": [
-    55,
-    170
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_spirit_breaker_2",
@@ -9429,28 +5634,13 @@
    ]
   },
   "7.30|gyrocopter|10": {
-   "changed": 1,
-   "share_delta": 0.107,
-   "n": [
-    509,
-    484
-   ]
+   "changed": 1
   },
   "7.30|gyrocopter|15": {
-   "changed": 1,
-   "share_delta": 0.081,
-   "n": [
-    432,
-    431
-   ]
+   "changed": 1
   },
   "7.30|invoker|15": {
    "changed": 1,
-   "share_delta": -0.012,
-   "n": [
-    432,
-    226
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_invoker_11",
@@ -9462,20 +5652,10 @@
    ]
   },
   "7.30|invoker|25": {
-   "changed": 1,
-   "share_delta": 0.159,
-   "n": [
-    145,
-    70
-   ]
+   "changed": 1
   },
   "7.30|silencer|10": {
    "changed": 1,
-   "share_delta": 0.639,
-   "n": [
-    36,
-    491
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_silencer",
@@ -9512,39 +5692,19 @@
    "changed": 1
   },
   "7.30|lycan|10": {
-   "changed": 1,
-   "share_delta": 0.043,
-   "n": [
-    67,
-    273
-   ]
+   "changed": 1
   },
   "7.30|lycan|15": {
-   "changed": 1,
-   "share_delta": 0.046,
-   "n": [
-    58,
-    238
-   ]
+   "changed": 1
   },
   "7.30|chaos_knight|10": {
    "changed": 2
   },
   "7.30|chaos_knight|15": {
-   "changed": 1,
-   "share_delta": -0.181,
-   "n": [
-    165,
-    51
-   ]
+   "changed": 1
   },
   "7.30|treant|10": {
    "changed": 1,
-   "share_delta": 0.482,
-   "n": [
-    286,
-    115
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_treant_8",
@@ -9556,36 +5716,16 @@
    ]
   },
   "7.30|treant|15": {
-   "changed": 1,
-   "share_delta": -0.518,
-   "n": [
-    219,
-    79
-   ]
+   "changed": 1
   },
   "7.30|undying|10": {
-   "changed": 1,
-   "share_delta": 0.058,
-   "n": [
-    189,
-    324
-   ]
+   "changed": 1
   },
   "7.30|rubick|10": {
-   "changed": 1,
-   "share_delta": 0.297,
-   "n": [
-    376,
-    288
-   ]
+   "changed": 1
   },
   "7.30|rubick|15": {
    "changed": 1,
-   "share_delta": 0.8,
-   "n": [
-    356,
-    272
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_rubick_6",
@@ -9597,12 +5737,7 @@
    ]
   },
   "7.30|naga_siren|10": {
-   "changed": 1,
-   "share_delta": -0.288,
-   "n": [
-    92,
-    89
-   ]
+   "changed": 1
   },
   "7.30|naga_siren|15": {
    "changed": 2,
@@ -9617,12 +5752,7 @@
    ]
   },
   "7.30|slark|10": {
-   "changed": 1,
-   "share_delta": -0.051,
-   "n": [
-    233,
-    310
-   ]
+   "changed": 1
   },
   "7.30|slark|15": {
    "changed": 2,
@@ -9637,47 +5767,22 @@
    ]
   },
   "7.30|slark|20": {
-   "changed": 1,
-   "share_delta": 0.125,
-   "n": [
-    144,
-    201
-   ]
+   "changed": 1
   },
   "7.30|troll_warlord|10": {
    "changed": 2
   },
   "7.30|magnataur|10": {
-   "changed": 1,
-   "share_delta": 0.225,
-   "n": [
-    586,
-    361
-   ]
+   "changed": 1
   },
   "7.30|shredder|20": {
-   "changed": 1,
-   "share_delta": -0.242,
-   "n": [
-    564,
-    89
-   ]
+   "changed": 1
   },
   "7.30|tusk|10": {
-   "changed": 1,
-   "share_delta": 0.496,
-   "n": [
-    505,
-    134
-   ]
+   "changed": 1
   },
   "7.30|abaddon|20": {
    "changed": 1,
-   "share_delta": 0.102,
-   "n": [
-    177,
-    37
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_abaddon",
@@ -9695,52 +5800,22 @@
    "changed": 2
   },
   "7.30|legion_commander|15": {
-   "changed": 1,
-   "share_delta": 0.191,
-   "n": [
-    244,
-    168
-   ]
+   "changed": 1
   },
   "7.30|ember_spirit|20": {
-   "changed": 1,
-   "share_delta": -0.031,
-   "n": [
-    484,
-    308
-   ]
+   "changed": 1
   },
   "7.30|earth_spirit|10": {
-   "changed": 1,
-   "share_delta": 0.005,
-   "n": [
-    581,
-    248
-   ]
+   "changed": 1
   },
   "7.30|earth_spirit|15": {
-   "changed": 1,
-   "share_delta": -0.083,
-   "n": [
-    407,
-    191
-   ]
+   "changed": 1
   },
   "7.30|terrorblade|10": {
-   "changed": 1,
-   "share_delta": -0.108,
-   "n": [
-    734,
-    244
-   ]
+   "changed": 1
   },
   "7.30|winter_wyvern|10": {
-   "changed": 1,
-   "share_delta": 0.062,
-   "n": [
-    759,
-    263
-   ]
+   "changed": 1
   },
   "7.30|winter_wyvern|15": {
    "changed": 2
@@ -9755,47 +5830,22 @@
    "changed": 2
   },
   "7.30|monkey_king|10": {
-   "changed": 1,
-   "share_delta": -0.201,
-   "n": [
-    229,
-    690
-   ]
+   "changed": 1
   },
   "7.30|monkey_king|20": {
-   "changed": 1,
-   "share_delta": -0.221,
-   "n": [
-    154,
-    401
-   ]
+   "changed": 1
   },
   "7.30|pangolier|10": {
-   "changed": 1,
-   "share_delta": -0.115,
-   "n": [
-    559,
-    630
-   ]
+   "changed": 1
   },
   "7.30|dark_willow|20": {
-   "changed": 1,
-   "share_delta": 0.322,
-   "n": [
-    159,
-    65
-   ]
+   "changed": 1
   },
   "7.30|mars|10": {
    "changed": 2
   },
   "7.30|mars|15": {
    "changed": 1,
-   "share_delta": -0.01,
-   "n": [
-    1204,
-    624
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_mars_spear_bonus_damage",
@@ -9807,44 +5857,19 @@
    ]
   },
   "7.30|mars|20": {
-   "changed": 1,
-   "share_delta": -0.042,
-   "n": [
-    728,
-    367
-   ]
+   "changed": 1
   },
   "7.30|void_spirit|10": {
-   "changed": 1,
-   "share_delta": 0.073,
-   "n": [
-    588,
-    226
-   ]
+   "changed": 1
   },
   "7.30|snapfire|10": {
-   "changed": 1,
-   "share_delta": 0.086,
-   "n": [
-    889,
-    509
-   ]
+   "changed": 1
   },
   "7.30|hoodwink|10": {
-   "changed": 1,
-   "share_delta": -0.037,
-   "n": [
-    1107,
-    301
-   ]
+   "changed": 1
   },
   "7.30|hoodwink|15": {
-   "changed": 1,
-   "share_delta": 0.215,
-   "n": [
-    830,
-    234
-   ]
+   "changed": 1
   },
   "7.30|dawnbreaker|10": {
    "changed": 2
@@ -9877,36 +5902,16 @@
    ]
   },
   "7.30c|bane|10": {
-   "changed": 1,
-   "share_delta": -0.048,
-   "n": [
-    142,
-    369
-   ]
+   "changed": 1
   },
   "7.30c|sven|10": {
-   "changed": 1,
-   "share_delta": 0.501,
-   "n": [
-    129,
-    580
-   ]
+   "changed": 1
   },
   "7.30c|lina|25": {
-   "changed": 1,
-   "share_delta": 0.038,
-   "n": [
-    247,
-    509
-   ]
+   "changed": 1
   },
   "7.30c|beastmaster|10": {
-   "changed": 1,
-   "share_delta": -0.251,
-   "n": [
-    218,
-    969
-   ]
+   "changed": 1
   },
   "7.30c|beastmaster|15": {
    "changed": 2,
@@ -9922,11 +5927,6 @@
   },
   "7.30c|beastmaster|20": {
    "changed": 1,
-   "share_delta": -0.276,
-   "n": [
-    90,
-    464
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_beastmaster_6",
@@ -9950,186 +5950,76 @@
    ]
   },
   "7.30c|night_stalker|20": {
-   "changed": 1,
-   "share_delta": 0.042,
-   "n": [
-    121,
-    622
-   ]
+   "changed": 1
   },
   "7.30c|chen|10": {
-   "changed": 1,
-   "share_delta": 0.217,
-   "n": [
-    44,
-    92
-   ]
+   "changed": 1
   },
   "7.30c|abaddon|20": {
-   "changed": 1,
-   "share_delta": 0.351,
-   "n": [
-    37,
-    174
-   ]
+   "changed": 1
   },
   "7.30c|arc_warden|25": {
    "changed": 1
   },
   "7.30c|void_spirit|10": {
-   "changed": 1,
-   "share_delta": -0.125,
-   "n": [
-    226,
-    1693
-   ]
+   "changed": 1
   },
   "7.30e|bane|10": {
-   "changed": 1,
-   "share_delta": -0.058,
-   "n": [
-    369,
-    3064
-   ]
+   "changed": 1
   },
   "7.30e|lina|10": {
-   "changed": 1,
-   "share_delta": 0.054,
-   "n": [
-    751,
-    2001
-   ]
+   "changed": 1
   },
   "7.30e|pugna|10": {
    "changed": 2
   },
   "7.30e|obsidian_destroyer|10": {
-   "changed": 1,
-   "share_delta": 0.064,
-   "n": [
-    39,
-    1120
-   ]
+   "changed": 1
   },
   "7.30e|wisp|10": {
-   "changed": 1,
-   "share_delta": -0.058,
-   "n": [
-    238,
-    717
-   ]
+   "changed": 1
   },
   "7.30e|void_spirit|20": {
-   "changed": 1,
-   "share_delta": 0.069,
-   "n": [
-    363,
-    1404
-   ]
+   "changed": 1
   },
   "7.31|axe|10": {
-   "changed": 1,
-   "share_delta": 0.085,
-   "n": [
-    216,
-    392
-   ]
+   "changed": 1
   },
   "7.31|axe|15": {
-   "changed": 1,
-   "share_delta": -0.085,
-   "n": [
-    183,
-    348
-   ]
+   "changed": 1
   },
   "7.31|axe|20": {
-   "changed": 1,
-   "share_delta": 0.087,
-   "n": [
-    123,
-    226
-   ]
+   "changed": 1
   },
   "7.31|bloodseeker|20": {
-   "changed": 1,
-   "share_delta": -0.362,
-   "n": [
-    448,
-    955
-   ]
+   "changed": 1
   },
   "7.31|bloodseeker|25": {
-   "changed": 1,
-   "share_delta": 0.699,
-   "n": [
-    190,
-    471
-   ]
+   "changed": 1
   },
   "7.31|crystal_maiden|10": {
-   "changed": 1,
-   "share_delta": 0.138,
-   "n": [
-    77,
-    478
-   ]
+   "changed": 1
   },
   "7.31|earthshaker|15": {
-   "changed": 1,
-   "share_delta": 0.179,
-   "n": [
-    456,
-    308
-   ]
+   "changed": 1
   },
   "7.31|juggernaut|15": {
-   "changed": 1,
-   "share_delta": 0.286,
-   "n": [
-    378,
-    1578
-   ]
+   "changed": 1
   },
   "7.31|juggernaut|20": {
-   "changed": 1,
-   "share_delta": -0.081,
-   "n": [
-    270,
-    1201
-   ]
+   "changed": 1
   },
   "7.31|nevermore|10": {
-   "changed": 1,
-   "share_delta": -0.064,
-   "n": [
-    469,
-    384
-   ]
+   "changed": 1
   },
   "7.31|phantom_lancer|10": {
-   "changed": 1,
-   "share_delta": 0.367,
-   "n": [
-    624,
-    657
-   ]
+   "changed": 1
   },
   "7.31|phantom_lancer|15": {
-   "changed": 1,
-   "share_delta": 0.467,
-   "n": [
-    560,
-    576
-   ]
+   "changed": 1
   },
   "7.31|puck|10": {
    "changed": 1,
-   "share_delta": 0.259,
-   "n": [
-    1269,
-    3082
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_puck_8",
@@ -10153,20 +6043,10 @@
    ]
   },
   "7.31|puck|20": {
-   "changed": 1,
-   "share_delta": -0.45,
-   "n": [
-    901,
-    2129
-   ]
+   "changed": 1
   },
   "7.31|puck|25": {
    "changed": 1,
-   "share_delta": 0.039,
-   "n": [
-    411,
-    1053
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_puck_5",
@@ -10178,20 +6058,10 @@
    ]
   },
   "7.31|razor|20": {
-   "changed": 1,
-   "share_delta": 0.133,
-   "n": [
-    647,
-    1293
-   ]
+   "changed": 1
   },
   "7.31|sand_king|10": {
    "changed": 1,
-   "share_delta": -0.097,
-   "n": [
-    811,
-    2308
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_sand_king_6",
@@ -10204,11 +6074,6 @@
   },
   "7.31|sand_king|15": {
    "changed": 1,
-   "share_delta": 0.002,
-   "n": [
-    703,
-    2061
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_sand_king_8",
@@ -10220,23 +6085,13 @@
    ]
   },
   "7.31|sand_king|20": {
-   "changed": 1,
-   "share_delta": 0.061,
-   "n": [
-    466,
-    1386
-   ]
+   "changed": 1
   },
   "7.31|storm_spirit|10": {
    "changed": 2
   },
   "7.31|storm_spirit|15": {
    "changed": 1,
-   "share_delta": 0.154,
-   "n": [
-    1138,
-    1689
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_storm_spirit_5",
@@ -10248,28 +6103,13 @@
    ]
   },
   "7.31|sven|15": {
-   "changed": 1,
-   "share_delta": 0.361,
-   "n": [
-    496,
-    256
-   ]
+   "changed": 1
   },
   "7.31|sven|20": {
-   "changed": 1,
-   "share_delta": -0.156,
-   "n": [
-    383,
-    187
-   ]
+   "changed": 1
   },
   "7.31|windrunner|10": {
    "changed": 1,
-   "share_delta": -0.186,
-   "n": [
-    615,
-    850
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_windranger_3",
@@ -10281,20 +6121,10 @@
    ]
   },
   "7.31|windrunner|15": {
-   "changed": 1,
-   "share_delta": 0.463,
-   "n": [
-    544,
-    746
-   ]
+   "changed": 1
   },
   "7.31|kunkka|15": {
-   "changed": 1,
-   "share_delta": -0.592,
-   "n": [
-    1654,
-    1644
-   ]
+   "changed": 1
   },
   "7.31|riki|10": {
    "changed": 2,
@@ -10309,28 +6139,13 @@
    ]
   },
   "7.31|riki|15": {
-   "changed": 1,
-   "share_delta": -0.137,
-   "n": [
-    109,
-    162
-   ]
+   "changed": 1
   },
   "7.31|riki|25": {
-   "changed": 1,
-   "share_delta": -0.277,
-   "n": [
-    34,
-    37
-   ]
+   "changed": 1
   },
   "7.31|tinker|15": {
    "changed": 1,
-   "share_delta": -0.369,
-   "n": [
-    444,
-    88
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_tinker_7",
@@ -10343,11 +6158,6 @@
   },
   "7.31|tinker|20": {
    "changed": 1,
-   "share_delta": 0.031,
-   "n": [
-    338,
-    71
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_tinker_5",
@@ -10359,84 +6169,34 @@
    ]
   },
   "7.31|beastmaster|15": {
-   "changed": 1,
-   "share_delta": 0.092,
-   "n": [
-    812,
-    1178
-   ]
+   "changed": 1
   },
   "7.31|venomancer|25": {
-   "changed": 1,
-   "share_delta": -0.233,
-   "n": [
-    30,
-    33
-   ]
+   "changed": 1
   },
   "7.31|phantom_assassin|15": {
-   "changed": 1,
-   "share_delta": -0.013,
-   "n": [
-    1062,
-    1069
-   ]
+   "changed": 1
   },
   "7.31|phantom_assassin|20": {
-   "changed": 1,
-   "share_delta": -0.284,
-   "n": [
-    800,
-    796
-   ]
+   "changed": 1
   },
   "7.31|templar_assassin|15": {
-   "changed": 1,
-   "share_delta": 0.035,
-   "n": [
-    1085,
-    2274
-   ]
+   "changed": 1
   },
   "7.31|viper|10": {
-   "changed": 1,
-   "share_delta": -0.13,
-   "n": [
-    513,
-    1354
-   ]
+   "changed": 1
   },
   "7.31|viper|20": {
-   "changed": 1,
-   "share_delta": -0.123,
-   "n": [
-    285,
-    705
-   ]
+   "changed": 1
   },
   "7.31|dazzle|15": {
-   "changed": 1,
-   "share_delta": 0.137,
-   "n": [
-    71,
-    535
-   ]
+   "changed": 1
   },
   "7.31|furion|10": {
-   "changed": 1,
-   "share_delta": -0.435,
-   "n": [
-    342,
-    1022
-   ]
+   "changed": 1
   },
   "7.31|furion|20": {
-   "changed": 1,
-   "share_delta": 0.294,
-   "n": [
-    196,
-    640
-   ]
+   "changed": 1
   },
   "7.31|clinkz|10": {
    "changed": 2,
@@ -10470,20 +6230,10 @@
    ]
   },
   "7.31|clinkz|25": {
-   "changed": 1,
-   "share_delta": -0.009,
-   "n": [
-    74,
-    107
-   ]
+   "changed": 1
   },
   "7.31|omniknight|15": {
    "changed": 1,
-   "share_delta": 0.33,
-   "n": [
-    32,
-    302
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_omniknight_7",
@@ -10498,20 +6248,10 @@
    "changed": 1
   },
   "7.31|broodmother|10": {
-   "changed": 1,
-   "share_delta": 0.242,
-   "n": [
-    214,
-    157
-   ]
+   "changed": 1
   },
   "7.31|broodmother|15": {
-   "changed": 1,
-   "share_delta": 0.027,
-   "n": [
-    193,
-    142
-   ]
+   "changed": 1
   },
   "7.31|batrider|10": {
    "changed": 2
@@ -10541,36 +6281,16 @@
    ]
   },
   "7.31|batrider|25": {
-   "changed": 1,
-   "share_delta": 0.166,
-   "n": [
-    139,
-    194
-   ]
+   "changed": 1
   },
   "7.31|spectre|20": {
-   "changed": 1,
-   "share_delta": 0.066,
-   "n": [
-    249,
-    254
-   ]
+   "changed": 1
   },
   "7.31|ursa|25": {
-   "changed": 1,
-   "share_delta": -0.001,
-   "n": [
-    246,
-    314
-   ]
+   "changed": 1
   },
   "7.31|silencer|20": {
-   "changed": 1,
-   "share_delta": 0.084,
-   "n": [
-    269,
-    64
-   ]
+   "changed": 1
   },
   "7.31|meepo|10": {
    "changed": 1,
@@ -10588,108 +6308,43 @@
    "changed": 1
   },
   "7.31|ogre_magi|15": {
-   "changed": 1,
-   "share_delta": -0.023,
-   "n": [
-    970,
-    774
-   ]
+   "changed": 1
   },
   "7.31|ogre_magi|20": {
-   "changed": 1,
-   "share_delta": 0.054,
-   "n": [
-    389,
-    320
-   ]
+   "changed": 1
   },
   "7.31|ogre_magi|25": {
-   "changed": 1,
-   "share_delta": 0.017,
-   "n": [
-    52,
-    40
-   ]
+   "changed": 1
   },
   "7.31|nyx_assassin|15": {
-   "changed": 1,
-   "share_delta": 0.256,
-   "n": [
-    560,
-    758
-   ]
+   "changed": 1
   },
   "7.31|nyx_assassin|25": {
-   "changed": 1,
-   "share_delta": 0.23,
-   "n": [
-    50,
-    51
-   ]
+   "changed": 1
   },
   "7.31|naga_siren|10": {
-   "changed": 1,
-   "share_delta": 0.272,
-   "n": [
-    291,
-    266
-   ]
+   "changed": 1
   },
   "7.31|wisp|10": {
-   "changed": 1,
-   "share_delta": 0.462,
-   "n": [
-    717,
-    1352
-   ]
+   "changed": 1
   },
   "7.31|wisp|15": {
-   "changed": 1,
-   "share_delta": 0.046,
-   "n": [
-    585,
-    966
-   ]
+   "changed": 1
   },
   "7.31|wisp|20": {
-   "changed": 1,
-   "share_delta": 0.408,
-   "n": [
-    259,
-    370
-   ]
+   "changed": 1
   },
   "7.31|wisp|25": {
-   "changed": 1,
-   "share_delta": -0.106,
-   "n": [
-    39,
-    45
-   ]
+   "changed": 1
   },
   "7.31|visage|10": {
-   "changed": 1,
-   "share_delta": 0.34,
-   "n": [
-    145,
-    999
-   ]
+   "changed": 1
   },
   "7.31|visage|15": {
-   "changed": 1,
-   "share_delta": 0.687,
-   "n": [
-    133,
-    855
-   ]
+   "changed": 1
   },
   "7.31|slark|10": {
    "changed": 1,
-   "share_delta": -0.087,
-   "n": [
-    391,
-    303
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_slark",
@@ -10701,20 +6356,10 @@
    ]
   },
   "7.31|slark|15": {
-   "changed": 1,
-   "share_delta": -0.199,
-   "n": [
-    337,
-    264
-   ]
+   "changed": 1
   },
   "7.31|slark|20": {
    "changed": 1,
-   "share_delta": 0.186,
-   "n": [
-    237,
-    195
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_slark_7",
@@ -10729,20 +6374,10 @@
    "changed": 2
   },
   "7.31|medusa|15": {
-   "changed": 1,
-   "share_delta": 0.007,
-   "n": [
-    1172,
-    1717
-   ]
+   "changed": 1
   },
   "7.31|troll_warlord|20": {
    "changed": 1,
-   "share_delta": -0.141,
-   "n": [
-    290,
-    299
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_troll_warlord_7",
@@ -10754,55 +6389,25 @@
    ]
   },
   "7.31|troll_warlord|25": {
-   "changed": 1,
-   "share_delta": 0.035,
-   "n": [
-    128,
-    130
-   ]
+   "changed": 1
   },
   "7.31|centaur|15": {
-   "changed": 1,
-   "share_delta": 0.011,
-   "n": [
-    256,
-    225
-   ]
+   "changed": 1
   },
   "7.31|magnataur|20": {
-   "changed": 1,
-   "share_delta": -0.007,
-   "n": [
-    356,
-    232
-   ]
+   "changed": 1
   },
   "7.31|bristleback|10": {
-   "changed": 1,
-   "share_delta": 0.01,
-   "n": [
-    183,
-    918
-   ]
+   "changed": 1
   },
   "7.31|bristleback|25": {
-   "changed": 1,
-   "share_delta": -0.283,
-   "n": [
-    58,
-    280
-   ]
+   "changed": 1
   },
   "7.31|elder_titan|10": {
    "changed": 2
   },
   "7.31|legion_commander|20": {
    "changed": 1,
-   "share_delta": 0.134,
-   "n": [
-    435,
-    238
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_legion_commander_5",
@@ -10814,39 +6419,19 @@
    ]
   },
   "7.31|legion_commander|25": {
-   "changed": 1,
-   "share_delta": 0.118,
-   "n": [
-    95,
-    51
-   ]
+   "changed": 1
   },
   "7.31|terrorblade|10": {
-   "changed": 1,
-   "share_delta": 0.046,
-   "n": [
-    813,
-    1153
-   ]
+   "changed": 1
   },
   "7.31|terrorblade|15": {
    "changed": 2
   },
   "7.31|terrorblade|20": {
-   "changed": 1,
-   "share_delta": 0.037,
-   "n": [
-    565,
-    772
-   ]
+   "changed": 1
   },
   "7.31|phoenix|20": {
    "changed": 1,
-   "share_delta": 0.179,
-   "n": [
-    123,
-    336
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_phoenix_5",
@@ -10870,31 +6455,16 @@
    ]
   },
   "7.31|techies|20": {
-   "changed": 1,
-   "share_delta": -0.004,
-   "n": [
-    69,
-    133
-   ]
+   "changed": 1
   },
   "7.31|arc_warden|15": {
-   "changed": 1,
-   "share_delta": 0.116,
-   "n": [
-    39,
-    122
-   ]
+   "changed": 1
   },
   "7.31|arc_warden|25": {
    "changed": 1
   },
   "7.31|pangolier|20": {
-   "changed": 1,
-   "share_delta": -0.131,
-   "n": [
-    592,
-    1480
-   ]
+   "changed": 1
   },
   "7.31|dark_willow|25": {
    "changed": 1
@@ -10904,11 +6474,6 @@
   },
   "7.31|snapfire|15": {
    "changed": 1,
-   "share_delta": -0.224,
-   "n": [
-    1714,
-    1828
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_snapfire_2",
@@ -10920,20 +6485,10 @@
    ]
   },
   "7.31|hoodwink|20": {
-   "changed": 1,
-   "share_delta": 0.021,
-   "n": [
-    247,
-    628
-   ]
+   "changed": 1
   },
   "7.31|hoodwink|25": {
-   "changed": 1,
-   "share_delta": -0.015,
-   "n": [
-    54,
-    139
-   ]
+   "changed": 1
   },
   "7.31|marci|20": {
    "changed": 1,
@@ -10963,28 +6518,13 @@
    "changed": 1
   },
   "7.31c|storm_spirit|10": {
-   "changed": 1,
-   "share_delta": -0.034,
-   "n": [
-    900,
-    1040
-   ]
+   "changed": 1
   },
   "7.31c|tiny|15": {
-   "changed": 1,
-   "share_delta": -0.597,
-   "n": [
-    1659,
-    3113
-   ]
+   "changed": 1
   },
   "7.31c|tiny|20": {
    "changed": 1,
-   "share_delta": -0.217,
-   "n": [
-    1224,
-    1856
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_tiny_7",
@@ -10996,12 +6536,7 @@
    ]
   },
   "7.32|antimage|15": {
-   "changed": 1,
-   "share_delta": -0.402,
-   "n": [
-    763,
-    323
-   ]
+   "changed": 1
   },
   "7.32|axe|10": {
    "changed": 2
@@ -11010,117 +6545,52 @@
    "changed": 2
   },
   "7.32|crystal_maiden|15": {
-   "changed": 1,
-   "share_delta": 0.692,
-   "n": [
-    314,
-    1606
-   ]
+   "changed": 1
   },
   "7.32|drow_ranger|10": {
-   "changed": 1,
-   "share_delta": -0.073,
-   "n": [
-    413,
-    1689
-   ]
+   "changed": 1
   },
   "7.32|drow_ranger|15": {
-   "changed": 1,
-   "share_delta": -0.044,
-   "n": [
-    359,
-    1519
-   ]
+   "changed": 1
   },
   "7.32|earthshaker|10": {
-   "changed": 1,
-   "share_delta": -0.139,
-   "n": [
-    372,
-    886
-   ]
+   "changed": 1
   },
   "7.32|juggernaut|25": {
-   "changed": 1,
-   "share_delta": -0.004,
-   "n": [
-    570,
-    148
-   ]
+   "changed": 1
   },
   "7.32|mirana|20": {
-   "changed": 1,
-   "share_delta": 0.128,
-   "n": [
-    505,
-    761
-   ]
+   "changed": 1
   },
   "7.32|nevermore|25": {
    "changed": 2
   },
   "7.32|morphling|20": {
-   "changed": 1,
-   "share_delta": -0.017,
-   "n": [
-    622,
-    1138
-   ]
+   "changed": 1
   },
   "7.32|morphling|25": {
-   "changed": 1,
-   "share_delta": 0.01,
-   "n": [
-    316,
-    233
-   ]
+   "changed": 1
   },
   "7.32|phantom_lancer|10": {
-   "changed": 1,
-   "share_delta": -0.145,
-   "n": [
-    630,
-    392
-   ]
+   "changed": 1
   },
   "7.32|puck|10": {
-   "changed": 1,
-   "share_delta": -0.007,
-   "n": [
-    3024,
-    1321
-   ]
+   "changed": 1
   },
   "7.32|puck|20": {
-   "changed": 1,
-   "share_delta": 0.016,
-   "n": [
-    2096,
-    807
-   ]
+   "changed": 1
   },
   "7.32|razor|25": {
    "changed": 2
   },
   "7.32|sand_king|10": {
-   "changed": 1,
-   "share_delta": 0.085,
-   "n": [
-    2282,
-    377
-   ]
+   "changed": 1
   },
   "7.32|vengefulspirit|10": {
    "changed": 2
   },
   "7.32|windrunner|10": {
    "changed": 1,
-   "share_delta": 0.087,
-   "n": [
-    837,
-    827
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_windranger",
@@ -11133,11 +6603,6 @@
   },
   "7.32|windrunner|15": {
    "changed": 1,
-   "share_delta": 0.011,
-   "n": [
-    732,
-    757
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_windranger_3",
@@ -11149,23 +6614,13 @@
    ]
   },
   "7.32|windrunner|25": {
-   "changed": 1,
-   "share_delta": -0.448,
-   "n": [
-    141,
-    100
-   ]
+   "changed": 1
   },
   "7.32|zuus|10": {
    "changed": 2
   },
   "7.32|zuus|15": {
-   "changed": 1,
-   "share_delta": -0.141,
-   "n": [
-    1278,
-    1240
-   ]
+   "changed": 1
   },
   "7.32|kunkka|10": {
    "changed": 2
@@ -11183,23 +6638,13 @@
    ]
   },
   "7.32|lina|25": {
-   "changed": 1,
-   "share_delta": -0.026,
-   "n": [
-    526,
-    743
-   ]
+   "changed": 1
   },
   "7.32|lion|10": {
    "changed": 2
   },
   "7.32|lion|15": {
    "changed": 1,
-   "share_delta": 0.059,
-   "n": [
-    380,
-    353
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_lion_10",
@@ -11211,55 +6656,25 @@
    ]
   },
   "7.32|lion|20": {
-   "changed": 1,
-   "share_delta": 0.018,
-   "n": [
-    142,
-    104
-   ]
+   "changed": 1
   },
   "7.32|lion|25": {
    "changed": 1
   },
   "7.32|slardar|10": {
-   "changed": 1,
-   "share_delta": 0.229,
-   "n": [
-    382,
-    559
-   ]
+   "changed": 1
   },
   "7.32|tidehunter|10": {
-   "changed": 1,
-   "share_delta": 0.449,
-   "n": [
-    535,
-    727
-   ]
+   "changed": 1
   },
   "7.32|tidehunter|20": {
-   "changed": 1,
-   "share_delta": -0.5,
-   "n": [
-    289,
-    313
-   ]
+   "changed": 1
   },
   "7.32|enigma|15": {
-   "changed": 1,
-   "share_delta": -0.133,
-   "n": [
-    766,
-    236
-   ]
+   "changed": 1
   },
   "7.32|enigma|20": {
    "changed": 1,
-   "share_delta": -0.05,
-   "n": [
-    404,
-    441
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_enigma_9",
@@ -11271,52 +6686,22 @@
    ]
   },
   "7.32|tinker|20": {
-   "changed": 1,
-   "share_delta": -0.37,
-   "n": [
-    61,
-    203
-   ]
+   "changed": 1
   },
   "7.32|sniper|10": {
-   "changed": 1,
-   "share_delta": 0.143,
-   "n": [
-    541,
-    1275
-   ]
+   "changed": 1
   },
   "7.32|necrolyte|10": {
-   "changed": 1,
-   "share_delta": -0.147,
-   "n": [
-    1025,
-    371
-   ]
+   "changed": 1
   },
   "7.32|necrolyte|20": {
-   "changed": 1,
-   "share_delta": -0.186,
-   "n": [
-    635,
-    167
-   ]
+   "changed": 1
   },
   "7.32|warlock|10": {
-   "changed": 1,
-   "share_delta": -0.18,
-   "n": [
-    635,
-    153
-   ]
+   "changed": 1
   },
   "7.32|beastmaster|10": {
    "changed": 1,
-   "share_delta": 0.19,
-   "n": [
-    1258,
-    46
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_beastmaster_4",
@@ -11328,44 +6713,19 @@
    ]
   },
   "7.32|beastmaster|25": {
-   "changed": 1,
-   "share_delta": -0.127,
-   "n": [
-    139,
-    150
-   ]
+   "changed": 1
   },
   "7.32|queenofpain|20": {
-   "changed": 1,
-   "share_delta": 0.019,
-   "n": [
-    883,
-    797
-   ]
+   "changed": 1
   },
   "7.32|queenofpain|25": {
-   "changed": 1,
-   "share_delta": -0.529,
-   "n": [
-    442,
-    281
-   ]
+   "changed": 1
   },
   "7.32|venomancer|10": {
-   "changed": 1,
-   "share_delta": 0.448,
-   "n": [
-    272,
-    329
-   ]
+   "changed": 1
   },
   "7.32|venomancer|15": {
    "changed": 1,
-   "share_delta": 0.088,
-   "n": [
-    236,
-    261
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_venomancer_8",
@@ -11377,23 +6737,13 @@
    ]
   },
   "7.32|venomancer|20": {
-   "changed": 1,
-   "share_delta": -0.033,
-   "n": [
-    127,
-    120
-   ]
+   "changed": 1
   },
   "7.32|skeleton_king|10": {
    "changed": 2
   },
   "7.32|phantom_assassin|15": {
    "changed": 1,
-   "share_delta": 0.054,
-   "n": [
-    1007,
-    763
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_phantom_assassin_3",
@@ -11405,36 +6755,16 @@
    ]
   },
   "7.32|phantom_assassin|20": {
-   "changed": 1,
-   "share_delta": 0.179,
-   "n": [
-    753,
-    494
-   ]
+   "changed": 1
   },
   "7.32|templar_assassin|10": {
-   "changed": 1,
-   "share_delta": 0.04,
-   "n": [
-    2422,
-    1317
-   ]
+   "changed": 1
   },
   "7.32|templar_assassin|15": {
-   "changed": 1,
-   "share_delta": 0.022,
-   "n": [
-    2206,
-    1202
-   ]
+   "changed": 1
   },
   "7.32|viper|10": {
    "changed": 1,
-   "share_delta": -0.248,
-   "n": [
-    1327,
-    916
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_viper_4",
@@ -11446,116 +6776,46 @@
    ]
   },
   "7.32|viper|15": {
-   "changed": 1,
-   "share_delta": -0.14,
-   "n": [
-    1129,
-    788
-   ]
+   "changed": 1
   },
   "7.32|viper|20": {
-   "changed": 1,
-   "share_delta": 0.254,
-   "n": [
-    690,
-    442
-   ]
+   "changed": 1
   },
   "7.32|viper|25": {
-   "changed": 1,
-   "share_delta": -0.248,
-   "n": [
-    202,
-    113
-   ]
+   "changed": 1
   },
   "7.32|dragon_knight|20": {
-   "changed": 1,
-   "share_delta": -0.545,
-   "n": [
-    1414,
-    321
-   ]
+   "changed": 1
   },
   "7.32|dazzle|15": {
-   "changed": 1,
-   "share_delta": 0.211,
-   "n": [
-    530,
-    432
-   ]
+   "changed": 1
   },
   "7.32|rattletrap|10": {
-   "changed": 1,
-   "share_delta": -0.012,
-   "n": [
-    1400,
-    2151
-   ]
+   "changed": 1
   },
   "7.32|life_stealer|10": {
-   "changed": 1,
-   "share_delta": -0.714,
-   "n": [
-    793,
-    1099
-   ]
+   "changed": 1
   },
   "7.32|life_stealer|20": {
-   "changed": 1,
-   "share_delta": -0.664,
-   "n": [
-    526,
-    677
-   ]
+   "changed": 1
   },
   "7.32|dark_seer|10": {
-   "changed": 1,
-   "share_delta": 0.037,
-   "n": [
-    278,
-    336
-   ]
+   "changed": 1
   },
   "7.32|dark_seer|15": {
-   "changed": 1,
-   "share_delta": 0.251,
-   "n": [
-    262,
-    311
-   ]
+   "changed": 1
   },
   "7.32|dark_seer|25": {
-   "changed": 1,
-   "share_delta": -0.448,
-   "n": [
-    49,
-    40
-   ]
+   "changed": 1
   },
   "7.32|enchantress|10": {
-   "changed": 1,
-   "share_delta": 0.044,
-   "n": [
-    1327,
-    952
-   ]
+   "changed": 1
   },
   "7.32|night_stalker|15": {
-   "changed": 1,
-   "share_delta": 0.011,
-   "n": [
-    882,
-    480
-   ]
+   "changed": 1
   },
   "7.32|broodmother|15": {
-   "changed": 1,
-   "share_delta": -0.215,
-   "n": [
-    129,
-    955
-   ]
+   "changed": 1
   },
   "7.32|broodmother|20": {
    "changed": 2
@@ -11573,42 +6833,22 @@
    ]
   },
   "7.32|bounty_hunter|15": {
-   "changed": 1,
-   "share_delta": -0.268,
-   "n": [
-    141,
-    255
-   ]
+   "changed": 1
   },
   "7.32|jakiro|10": {
    "changed": 2
   },
   "7.32|chen|10": {
-   "changed": 1,
-   "share_delta": -0.364,
-   "n": [
-    364,
-    282
-   ]
+   "changed": 1
   },
   "7.32|chen|25": {
    "changed": 1
   },
   "7.32|doom_bringer|10": {
-   "changed": 1,
-   "share_delta": 0.001,
-   "n": [
-    939,
-    2057
-   ]
+   "changed": 1
   },
   "7.32|doom_bringer|15": {
    "changed": 1,
-   "share_delta": -0.046,
-   "n": [
-    793,
-    1774
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_doom_6",
@@ -11632,74 +6872,34 @@
    ]
   },
   "7.32|doom_bringer|25": {
-   "changed": 1,
-   "share_delta": 0.186,
-   "n": [
-    190,
-    399
-   ]
+   "changed": 1
   },
   "7.32|ancient_apparition|10": {
-   "changed": 1,
-   "share_delta": -0.19,
-   "n": [
-    352,
-    358
-   ]
+   "changed": 1
   },
   "7.32|ursa|15": {
    "changed": 2
   },
   "7.32|ursa|20": {
-   "changed": 1,
-   "share_delta": 0.053,
-   "n": [
-    612,
-    945
-   ]
+   "changed": 1
   },
   "7.32|ursa|25": {
-   "changed": 1,
-   "share_delta": 0.025,
-   "n": [
-    304,
-    428
-   ]
+   "changed": 1
   },
   "7.32|gyrocopter|20": {
-   "changed": 1,
-   "share_delta": 0.236,
-   "n": [
-    336,
-    244
-   ]
+   "changed": 1
   },
   "7.32|alchemist|10": {
-   "changed": 1,
-   "share_delta": -0.056,
-   "n": [
-    804,
-    300
-   ]
+   "changed": 1
   },
   "7.32|alchemist|15": {
    "changed": 2
   },
   "7.32|alchemist|20": {
-   "changed": 1,
-   "share_delta": 0.245,
-   "n": [
-    541,
-    190
-   ]
+   "changed": 1
   },
   "7.32|invoker|10": {
    "changed": 1,
-   "share_delta": 0.165,
-   "n": [
-    579,
-    426
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_invoker_3",
@@ -11712,11 +6912,6 @@
   },
   "7.32|invoker|20": {
    "changed": 1,
-   "share_delta": 0.681,
-   "n": [
-    578,
-    517
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_invoker_6",
@@ -11753,95 +6948,40 @@
    "changed": 1
   },
   "7.32|obsidian_destroyer|15": {
-   "changed": 1,
-   "share_delta": 0.014,
-   "n": [
-    305,
-    671
-   ]
+   "changed": 1
   },
   "7.32|obsidian_destroyer|25": {
-   "changed": 1,
-   "share_delta": 0.224,
-   "n": [
-    68,
-    109
-   ]
+   "changed": 1
   },
   "7.32|brewmaster|15": {
-   "changed": 1,
-   "share_delta": 0.162,
-   "n": [
-    591,
-    237
-   ]
+   "changed": 1
   },
   "7.32|shadow_demon|20": {
-   "changed": 1,
-   "share_delta": 0.114,
-   "n": [
-    214,
-    85
-   ]
+   "changed": 1
   },
   "7.32|chaos_knight|15": {
-   "changed": 1,
-   "share_delta": -0.255,
-   "n": [
-    1840,
-    689
-   ]
+   "changed": 1
   },
   "7.32|meepo|25": {
    "changed": 1
   },
   "7.32|nyx_assassin|15": {
-   "changed": 1,
-   "share_delta": 0.104,
-   "n": [
-    744,
-    662
-   ]
+   "changed": 1
   },
   "7.32|naga_siren|10": {
-   "changed": 1,
-   "share_delta": -0.172,
-   "n": [
-    258,
-    1134
-   ]
+   "changed": 1
   },
   "7.32|keeper_of_the_light|10": {
-   "changed": 1,
-   "share_delta": 0.202,
-   "n": [
-    2108,
-    476
-   ]
+   "changed": 1
   },
   "7.32|wisp|10": {
-   "changed": 1,
-   "share_delta": -0.153,
-   "n": [
-    1294,
-    599
-   ]
+   "changed": 1
   },
   "7.32|medusa|10": {
-   "changed": 1,
-   "share_delta": -0.486,
-   "n": [
-    1862,
-    357
-   ]
+   "changed": 1
   },
   "7.32|troll_warlord|10": {
-   "changed": 1,
-   "share_delta": -0.252,
-   "n": [
-    412,
-    643
-   ]
+   "changed": 1
   },
   "7.32|troll_warlord|20": {
    "changed": 2,
@@ -11856,39 +6996,19 @@
    ]
   },
   "7.32|magnataur|15": {
-   "changed": 1,
-   "share_delta": -0.156,
-   "n": [
-    360,
-    666
-   ]
+   "changed": 1
   },
   "7.32|bristleback|15": {
    "changed": 2
   },
   "7.32|skywrath_mage|10": {
-   "changed": 1,
-   "share_delta": -0.116,
-   "n": [
-    1606,
-    1299
-   ]
+   "changed": 1
   },
   "7.32|abaddon|10": {
-   "changed": 1,
-   "share_delta": -0.292,
-   "n": [
-    621,
-    259
-   ]
+   "changed": 1
   },
   "7.32|elder_titan|15": {
    "changed": 1,
-   "share_delta": 0.022,
-   "n": [
-    45,
-    140
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_elder_titan_2",
@@ -11904,11 +7024,6 @@
   },
   "7.32|legion_commander|10": {
    "changed": 1,
-   "share_delta": -0.045,
-   "n": [
-    477,
-    1300
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_legion_commander",
@@ -11920,28 +7035,13 @@
    ]
   },
   "7.32|legion_commander|25": {
-   "changed": 1,
-   "share_delta": -0.042,
-   "n": [
-    46,
-    100
-   ]
+   "changed": 1
   },
   "7.32|earth_spirit|15": {
-   "changed": 1,
-   "share_delta": -0.02,
-   "n": [
-    655,
-    495
-   ]
+   "changed": 1
   },
   "7.32|earth_spirit|20": {
    "changed": 1,
-   "share_delta": -0.037,
-   "n": [
-    322,
-    188
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_earth_spirit_2",
@@ -11953,20 +7053,10 @@
    ]
   },
   "7.32|earth_spirit|25": {
-   "changed": 1,
-   "share_delta": 0.153,
-   "n": [
-    72,
-    37
-   ]
+   "changed": 1
   },
   "7.32|oracle|10": {
    "changed": 1,
-   "share_delta": 0.449,
-   "n": [
-    152,
-    149
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_oracle_9",
@@ -11978,63 +7068,28 @@
    ]
   },
   "7.32|oracle|15": {
-   "changed": 1,
-   "share_delta": -0.525,
-   "n": [
-    144,
-    108
-   ]
+   "changed": 1
   },
   "7.32|monkey_king|10": {
-   "changed": 1,
-   "share_delta": -0.186,
-   "n": [
-    1876,
-    1371
-   ]
+   "changed": 1
   },
   "7.32|pangolier|10": {
-   "changed": 1,
-   "share_delta": -0.226,
-   "n": [
-    2464,
-    2491
-   ]
+   "changed": 1
   },
   "7.32|pangolier|20": {
-   "changed": 1,
-   "share_delta": -0.355,
-   "n": [
-    1444,
-    1448
-   ]
+   "changed": 1
   },
   "7.32|grimstroke|15": {
-   "changed": 1,
-   "share_delta": 0.077,
-   "n": [
-    1995,
-    353
-   ]
+   "changed": 1
   },
   "7.32|mars|10": {
    "changed": 2
   },
   "7.32|void_spirit|15": {
-   "changed": 1,
-   "share_delta": 0.037,
-   "n": [
-    1824,
-    582
-   ]
+   "changed": 1
   },
   "7.32|void_spirit|20": {
    "changed": 1,
-   "share_delta": -0.229,
-   "n": [
-    1266,
-    375
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_void_spirit_4",
@@ -12047,11 +7102,6 @@
   },
   "7.32|snapfire|10": {
    "changed": 1,
-   "share_delta": 0.047,
-   "n": [
-    2299,
-    3128
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_snapfire_7",
@@ -12063,36 +7113,16 @@
    ]
   },
   "7.32|snapfire|15": {
-   "changed": 1,
-   "share_delta": 0.037,
-   "n": [
-    1778,
-    2279
-   ]
+   "changed": 1
   },
   "7.32|snapfire|20": {
-   "changed": 1,
-   "share_delta": 0.228,
-   "n": [
-    849,
-    927
-   ]
+   "changed": 1
   },
   "7.32|hoodwink|10": {
-   "changed": 1,
-   "share_delta": 0.032,
-   "n": [
-    1668,
-    2171
-   ]
+   "changed": 1
   },
   "7.32|hoodwink|15": {
-   "changed": 1,
-   "share_delta": 0.036,
-   "n": [
-    1288,
-    1533
-   ]
+   "changed": 1
   },
   "7.32|marci|10": {
    "changed": 2,
@@ -12162,11 +7192,6 @@
   },
   "7.32b|beastmaster|10": {
    "changed": 1,
-   "share_delta": -0.117,
-   "n": [
-    46,
-    1888
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_beastmaster_9",
@@ -12179,11 +7204,6 @@
   },
   "7.32b|beastmaster|15": {
    "changed": 1,
-   "share_delta": 0.264,
-   "n": [
-    954,
-    1868
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_beastmaster_4",
@@ -12196,11 +7216,6 @@
   },
   "7.32b|batrider|20": {
    "changed": 1,
-   "share_delta": -0.012,
-   "n": [
-    471,
-    1028
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_batrider_1",
@@ -12213,11 +7228,6 @@
   },
   "7.32b|batrider|25": {
    "changed": 1,
-   "share_delta": 0.0,
-   "n": [
-    157,
-    370
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_batrider_4",
@@ -12229,108 +7239,43 @@
    ]
   },
   "7.32c|pudge|15": {
-   "changed": 1,
-   "share_delta": -0.071,
-   "n": [
-    1033,
-    1766
-   ]
+   "changed": 1
   },
   "7.32c|lina|10": {
-   "changed": 1,
-   "share_delta": 0.057,
-   "n": [
-    1031,
-    2668
-   ]
+   "changed": 1
   },
   "7.32c|enigma|15": {
-   "changed": 1,
-   "share_delta": -0.051,
-   "n": [
-    236,
-    859
-   ]
+   "changed": 1
   },
   "7.32c|shadow_demon|10": {
-   "changed": 1,
-   "share_delta": 0.118,
-   "n": [
-    208,
-    445
-   ]
+   "changed": 1
   },
   "7.32d|morphling|25": {
-   "changed": 1,
-   "share_delta": -0.146,
-   "n": [
-    233,
-    352
-   ]
+   "changed": 1
   },
   "7.32d|razor|10": {
-   "changed": 1,
-   "share_delta": 0.013,
-   "n": [
-    276,
-    653
-   ]
+   "changed": 1
   },
   "7.32d|death_prophet|10": {
-   "changed": 1,
-   "share_delta": 0.056,
-   "n": [
-    1004,
-    1799
-   ]
+   "changed": 1
   },
   "7.32d|leshrac|10": {
-   "changed": 1,
-   "share_delta": -0.083,
-   "n": [
-    877,
-    1622
-   ]
+   "changed": 1
   },
   "7.32d|arc_warden|10": {
-   "changed": 1,
-   "share_delta": -0.056,
-   "n": [
-    74,
-    139
-   ]
+   "changed": 1
   },
   "7.32e|lina|15": {
-   "changed": 1,
-   "share_delta": -0.223,
-   "n": [
-    2592,
-    134
-   ]
+   "changed": 1
   },
   "7.32e|death_prophet|10": {
-   "changed": 1,
-   "share_delta": 0.061,
-   "n": [
-    1799,
-    939
-   ]
+   "changed": 1
   },
   "7.32e|death_prophet|15": {
-   "changed": 1,
-   "share_delta": 0.008,
-   "n": [
-    2390,
-    786
-   ]
+   "changed": 1
   },
   "7.32e|death_prophet|20": {
    "changed": 1,
-   "share_delta": 0.068,
-   "n": [
-    1326,
-    405
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_death_prophet_3",
@@ -12342,28 +7287,13 @@
    ]
   },
   "7.32e|dazzle|10": {
-   "changed": 1,
-   "share_delta": -0.011,
-   "n": [
-    449,
-    99
-   ]
+   "changed": 1
   },
   "7.32e|ember_spirit|10": {
-   "changed": 1,
-   "share_delta": -0.122,
-   "n": [
-    2699,
-    2022
-   ]
+   "changed": 1
   },
   "7.33|bane|10": {
    "changed": 1,
-   "share_delta": -0.037,
-   "n": [
-    348,
-    89
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_bane_8",
@@ -12375,47 +7305,22 @@
    ]
   },
   "7.33|bane|15": {
-   "changed": 1,
-   "share_delta": -0.125,
-   "n": [
-    241,
-    61
-   ]
+   "changed": 1
   },
   "7.33|crystal_maiden|20": {
-   "changed": 1,
-   "share_delta": 0.022,
-   "n": [
-    508,
-    224
-   ]
+   "changed": 1
   },
   "7.33|puck|25": {
-   "changed": 1,
-   "share_delta": 0.097,
-   "n": [
-    362,
-    128
-   ]
+   "changed": 1
   },
   "7.33|vengefulspirit|25": {
    "changed": 1
   },
   "7.33|zuus|20": {
-   "changed": 1,
-   "share_delta": 0.367,
-   "n": [
-    846,
-    187
-   ]
+   "changed": 1
   },
   "7.33|zuus|25": {
    "changed": 1,
-   "share_delta": -0.164,
-   "n": [
-    281,
-    43
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_zeus_4",
@@ -12428,11 +7333,6 @@
   },
   "7.33|riki|10": {
    "changed": 1,
-   "share_delta": 0.178,
-   "n": [
-    1309,
-    436
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_riki_8",
@@ -12444,20 +7344,10 @@
    ]
   },
   "7.33|riki|15": {
-   "changed": 1,
-   "share_delta": 0.37,
-   "n": [
-    1012,
-    375
-   ]
+   "changed": 1
   },
   "7.33|warlock|15": {
    "changed": 1,
-   "share_delta": -0.144,
-   "n": [
-    120,
-    37
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_warlock_7",
@@ -12484,36 +7374,16 @@
    "changed": 1
   },
   "7.33|rattletrap|20": {
-   "changed": 1,
-   "share_delta": -0.337,
-   "n": [
-    479,
-    107
-   ]
+   "changed": 1
   },
   "7.33|leshrac|15": {
-   "changed": 1,
-   "share_delta": -0.18,
-   "n": [
-    2155,
-    289
-   ]
+   "changed": 1
   },
   "7.33|leshrac|20": {
-   "changed": 1,
-   "share_delta": 0.123,
-   "n": [
-    1446,
-    172
-   ]
+   "changed": 1
   },
   "7.33|furion|15": {
-   "changed": 1,
-   "share_delta": -0.057,
-   "n": [
-    2120,
-    68
-   ]
+   "changed": 1
   },
   "7.33|clinkz|15": {
    "changed": 2
@@ -12531,68 +7401,28 @@
    ]
   },
   "7.33|enchantress|10": {
-   "changed": 1,
-   "share_delta": -0.036,
-   "n": [
-    1187,
-    835
-   ]
+   "changed": 1
   },
   "7.33|enchantress|20": {
-   "changed": 1,
-   "share_delta": -0.06,
-   "n": [
-    348,
-    250
-   ]
+   "changed": 1
   },
   "7.33|broodmother|20": {
-   "changed": 1,
-   "share_delta": 0.586,
-   "n": [
-    615,
-    235
-   ]
+   "changed": 1
   },
   "7.33|spirit_breaker|25": {
-   "changed": 1,
-   "share_delta": 0.098,
-   "n": [
-    92,
-    202
-   ]
+   "changed": 1
   },
   "7.33|invoker|10": {
-   "changed": 1,
-   "share_delta": -0.113,
-   "n": [
-    420,
-    106
-   ]
+   "changed": 1
   },
   "7.33|invoker|20": {
-   "changed": 1,
-   "share_delta": -0.03,
-   "n": [
-    516,
-    130
-   ]
+   "changed": 1
   },
   "7.33|brewmaster|10": {
-   "changed": 1,
-   "share_delta": 0.225,
-   "n": [
-    293,
-    127
-   ]
+   "changed": 1
   },
   "7.33|shadow_demon|15": {
    "changed": 1,
-   "share_delta": -0.359,
-   "n": [
-    315,
-    365
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_shadow_demon_3",
@@ -12605,11 +7435,6 @@
   },
   "7.33|shadow_demon|20": {
    "changed": 1,
-   "share_delta": 0.297,
-   "n": [
-    92,
-    138
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_shadow_demon_1",
@@ -12624,28 +7449,13 @@
    "changed": 1
   },
   "7.33|undying|25": {
-   "changed": 1,
-   "share_delta": -0.514,
-   "n": [
-    93,
-    37
-   ]
+   "changed": 1
   },
   "7.33|medusa|10": {
-   "changed": 1,
-   "share_delta": -0.465,
-   "n": [
-    352,
-    1212
-   ]
+   "changed": 1
   },
   "7.33|medusa|25": {
    "changed": 1,
-   "share_delta": 0.052,
-   "n": [
-    109,
-    311
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_medusa_6",
@@ -12657,60 +7467,25 @@
    ]
   },
   "7.33|magnataur|15": {
-   "changed": 1,
-   "share_delta": 0.241,
-   "n": [
-    825,
-    1088
-   ]
+   "changed": 1
   },
   "7.33|shredder|20": {
-   "changed": 1,
-   "share_delta": 0.105,
-   "n": [
-    628,
-    658
-   ]
+   "changed": 1
   },
   "7.33|skywrath_mage|10": {
-   "changed": 1,
-   "share_delta": 0.175,
-   "n": [
-    1411,
-    1301
-   ]
+   "changed": 1
   },
   "7.33|abaddon|20": {
-   "changed": 1,
-   "share_delta": -0.122,
-   "n": [
-    179,
-    113
-   ]
+   "changed": 1
   },
   "7.33|legion_commander|10": {
-   "changed": 1,
-   "share_delta": -0.035,
-   "n": [
-    1503,
-    1477
-   ]
+   "changed": 1
   },
   "7.33|earth_spirit|10": {
-   "changed": 1,
-   "share_delta": 0.012,
-   "n": [
-    657,
-    261
-   ]
+   "changed": 1
   },
   "7.33|earth_spirit|20": {
-   "changed": 1,
-   "share_delta": 0.25,
-   "n": [
-    166,
-    61
-   ]
+   "changed": 1
   },
   "7.33|earth_spirit|25": {
    "changed": 1,
@@ -12725,23 +7500,13 @@
    ]
   },
   "7.33|arc_warden|20": {
-   "changed": 1,
-   "share_delta": 0.921,
-   "n": [
-    115,
-    56
-   ]
+   "changed": 1
   },
   "7.33|arc_warden|25": {
    "changed": 1
   },
   "7.33|monkey_king|20": {
    "changed": 1,
-   "share_delta": 0.005,
-   "n": [
-    957,
-    521
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_monkey_king_8",
@@ -12754,11 +7519,6 @@
   },
   "7.33|monkey_king|25": {
    "changed": 1,
-   "share_delta": 0.021,
-   "n": [
-    371,
-    180
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_monkey_king_11",
@@ -12779,55 +7539,25 @@
    "changed": 1
   },
   "7.33|primal_beast|25": {
-   "changed": 1,
-   "share_delta": -0.49,
-   "n": [
-    366,
-    65
-   ]
+   "changed": 1
   },
   "7.33c|lina|15": {
-   "changed": 1,
-   "share_delta": -0.371,
-   "n": [
-    134,
-    270
-   ]
+   "changed": 1
   },
   "7.33c|dazzle|10": {
    "changed": 1
   },
   "7.33c|nyx_assassin|10": {
-   "changed": 1,
-   "share_delta": 0.249,
-   "n": [
-    275,
-    327
-   ]
+   "changed": 1
   },
   "7.33c|void_spirit|10": {
-   "changed": 1,
-   "share_delta": 0.002,
-   "n": [
-    437,
-    1044
-   ]
+   "changed": 1
   },
   "7.33d|phantom_lancer|10": {
-   "changed": 1,
-   "share_delta": -0.296,
-   "n": [
-    356,
-    274
-   ]
+   "changed": 1
   },
   "7.33d|phantom_lancer|15": {
    "changed": 1,
-   "share_delta": -0.316,
-   "n": [
-    326,
-    263
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_phantom_lancer_2",
@@ -12845,36 +7575,16 @@
    "changed": 2
   },
   "7.33d|shredder|15": {
-   "changed": 1,
-   "share_delta": 0.002,
-   "n": [
-    556,
-    867
-   ]
+   "changed": 1
   },
   "7.33d|abaddon|10": {
-   "changed": 1,
-   "share_delta": -0.011,
-   "n": [
-    177,
-    118
-   ]
+   "changed": 1
   },
   "7.33d|abaddon|15": {
-   "changed": 1,
-   "share_delta": -0.039,
-   "n": [
-    143,
-    84
-   ]
+   "changed": 1
   },
   "7.33d|void_spirit|15": {
    "changed": 1,
-   "share_delta": -0.096,
-   "n": [
-    1249,
-    406
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_void_spirit_4",
@@ -12887,11 +7597,6 @@
   },
   "7.33d|void_spirit|20": {
    "changed": 1,
-   "share_delta": 0.294,
-   "n": [
-    736,
-    291
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_void_spirit_dissimilate_outerring",
@@ -12904,11 +7609,6 @@
   },
   "7.33d|marci|10": {
    "changed": 1,
-   "share_delta": -0.035,
-   "n": [
-    231,
-    225
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_marci_guardian_lifesteal",
@@ -12921,11 +7621,6 @@
   },
   "7.33d|marci|15": {
    "changed": 1,
-   "share_delta": 0.077,
-   "n": [
-    49,
-    143
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_marci_grapple_damage",
@@ -12938,11 +7633,6 @@
   },
   "7.34|antimage|10": {
    "changed": 1,
-   "share_delta": -0.371,
-   "n": [
-    460,
-    216
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_antimage_manavoid_aoe",
@@ -12955,11 +7645,6 @@
   },
   "7.34|antimage|15": {
    "changed": 1,
-   "share_delta": 0.514,
-   "n": [
-    398,
-    200
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_antimage",
@@ -12971,36 +7656,16 @@
    ]
   },
   "7.34|juggernaut|15": {
-   "changed": 1,
-   "share_delta": 0.063,
-   "n": [
-    818,
-    267
-   ]
+   "changed": 1
   },
   "7.34|juggernaut|20": {
-   "changed": 1,
-   "share_delta": -0.005,
-   "n": [
-    595,
-    187
-   ]
+   "changed": 1
   },
   "7.34|razor|20": {
-   "changed": 1,
-   "share_delta": -0.498,
-   "n": [
-    104,
-    363
-   ]
+   "changed": 1
   },
   "7.34|lion|15": {
    "changed": 1,
-   "share_delta": -0.023,
-   "n": [
-    336,
-    500
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_lion_5",
@@ -13012,20 +7677,10 @@
    ]
   },
   "7.34|lion|20": {
-   "changed": 1,
-   "share_delta": 0.301,
-   "n": [
-    102,
-    144
-   ]
+   "changed": 1
   },
   "7.34|faceless_void|15": {
    "changed": 1,
-   "share_delta": -0.017,
-   "n": [
-    575,
-    805
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_faceless_void_3",
@@ -13038,11 +7693,6 @@
   },
   "7.34|faceless_void|20": {
    "changed": 1,
-   "share_delta": 0.005,
-   "n": [
-    401,
-    616
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_faceless_void_5",
@@ -13054,20 +7704,10 @@
    ]
   },
   "7.34|death_prophet|20": {
-   "changed": 1,
-   "share_delta": -0.213,
-   "n": [
-    57,
-    83
-   ]
+   "changed": 1
   },
   "7.34|dazzle|10": {
    "changed": 1,
-   "share_delta": 0.468,
-   "n": [
-    60,
-    660
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_dazzle_poison_touch_attack_range_bonus",
@@ -13082,23 +7722,13 @@
    "changed": 1
   },
   "7.34|leshrac|25": {
-   "changed": 1,
-   "share_delta": 0.167,
-   "n": [
-    86,
-    70
-   ]
+   "changed": 1
   },
   "7.34|life_stealer|15": {
    "changed": 2
   },
   "7.34|omniknight|10": {
    "changed": 1,
-   "share_delta": -0.069,
-   "n": [
-    190,
-    129
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_omniknight_6",
@@ -13111,11 +7741,6 @@
   },
   "7.34|omniknight|15": {
    "changed": 1,
-   "share_delta": -0.126,
-   "n": [
-    143,
-    94
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_omniknight_2",
@@ -13128,11 +7753,6 @@
   },
   "7.34|omniknight|20": {
    "changed": 1,
-   "share_delta": 0.188,
-   "n": [
-    75,
-    57
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_omniknight_5",
@@ -13145,11 +7765,6 @@
   },
   "7.34|doom_bringer|20": {
    "changed": 1,
-   "share_delta": -0.574,
-   "n": [
-    514,
-    256
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_doom_1",
@@ -13162,11 +7777,6 @@
   },
   "7.34|doom_bringer|25": {
    "changed": 1,
-   "share_delta": 0.22,
-   "n": [
-    173,
-    87
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_doom_10",
@@ -13178,28 +7788,13 @@
    ]
   },
   "7.34|ancient_apparition|20": {
-   "changed": 1,
-   "share_delta": 0.006,
-   "n": [
-    30,
-    201
-   ]
+   "changed": 1
   },
   "7.34|ursa|25": {
-   "changed": 1,
-   "share_delta": 0.366,
-   "n": [
-    107,
-    180
-   ]
+   "changed": 1
   },
   "7.34|spirit_breaker|20": {
    "changed": 1,
-   "share_delta": 0.461,
-   "n": [
-    921,
-    621
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_spirit_breaker_3",
@@ -13212,11 +7807,6 @@
   },
   "7.34|spirit_breaker|25": {
    "changed": 1,
-   "share_delta": -0.19,
-   "n": [
-    262,
-    233
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_spirit_breaker_1",
@@ -13229,11 +7819,6 @@
   },
   "7.34|silencer|20": {
    "changed": 1,
-   "share_delta": 0.147,
-   "n": [
-    161,
-    96
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_silencer_glaives_bounces",
@@ -13257,28 +7842,13 @@
    ]
   },
   "7.34|lycan|10": {
-   "changed": 1,
-   "share_delta": -0.05,
-   "n": [
-    403,
-    307
-   ]
+   "changed": 1
   },
   "7.34|meepo|10": {
-   "changed": 1,
-   "share_delta": -0.03,
-   "n": [
-    181,
-    66
-   ]
+   "changed": 1
   },
   "7.34|meepo|15": {
    "changed": 1,
-   "share_delta": -0.345,
-   "n": [
-    155,
-    53
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_meepo_3",
@@ -13290,36 +7860,16 @@
    ]
   },
   "7.34|meepo|20": {
-   "changed": 1,
-   "share_delta": 0.406,
-   "n": [
-    107,
-    37
-   ]
+   "changed": 1
   },
   "7.34|disruptor|10": {
-   "changed": 1,
-   "share_delta": 0.066,
-   "n": [
-    930,
-    491
-   ]
+   "changed": 1
   },
   "7.34|visage|15": {
-   "changed": 1,
-   "share_delta": -0.209,
-   "n": [
-    321,
-    192
-   ]
+   "changed": 1
   },
   "7.34|visage|20": {
    "changed": 1,
-   "share_delta": -0.007,
-   "n": [
-    165,
-    91
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_visage_1",
@@ -13331,55 +7881,25 @@
    ]
   },
   "7.34|shredder|15": {
-   "changed": 1,
-   "share_delta": -0.048,
-   "n": [
-    867,
-    329
-   ]
+   "changed": 1
   },
   "7.34|bristleback|10": {
-   "changed": 1,
-   "share_delta": -0.018,
-   "n": [
-    48,
-    584
-   ]
+   "changed": 1
   },
   "7.34|bristleback|20": {
    "changed": 1
   },
   "7.34|skywrath_mage|15": {
-   "changed": 1,
-   "share_delta": -0.112,
-   "n": [
-    1065,
-    860
-   ]
+   "changed": 1
   },
   "7.34|earth_spirit|10": {
-   "changed": 1,
-   "share_delta": 0.132,
-   "n": [
-    255,
-    1299
-   ]
+   "changed": 1
   },
   "7.34|arc_warden|10": {
-   "changed": 1,
-   "share_delta": -0.097,
-   "n": [
-    94,
-    62
-   ]
+   "changed": 1
   },
   "7.34|snapfire|20": {
    "changed": 1,
-   "share_delta": -0.224,
-   "n": [
-    613,
-    184
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_snapfire_8",
@@ -13391,79 +7911,34 @@
    ]
   },
   "7.34|snapfire|25": {
-   "changed": 1,
-   "share_delta": -0.165,
-   "n": [
-    176,
-    44
-   ]
+   "changed": 1
   },
   "7.34|hoodwink|20": {
-   "changed": 1,
-   "share_delta": 0.059,
-   "n": [
-    58,
-    150
-   ]
+   "changed": 1
   },
   "7.34|marci|15": {
-   "changed": 1,
-   "share_delta": -0.05,
-   "n": [
-    143,
-    324
-   ]
+   "changed": 1
   },
   "7.34|marci|25": {
    "changed": 1
   },
   "7.34b|mirana|20": {
-   "changed": 1,
-   "share_delta": -0.091,
-   "n": [
-    130,
-    95
-   ]
+   "changed": 1
   },
   "7.34b|lina|10": {
-   "changed": 1,
-   "share_delta": -0.0,
-   "n": [
-    291,
-    1157
-   ]
+   "changed": 1
   },
   "7.34b|lina|15": {
-   "changed": 1,
-   "share_delta": 0.004,
-   "n": [
-    258,
-    1046
-   ]
+   "changed": 1
   },
   "7.34b|jakiro|10": {
-   "changed": 1,
-   "share_delta": -0.023,
-   "n": [
-    300,
-    744
-   ]
+   "changed": 1
   },
   "7.34c|earthshaker|10": {
-   "changed": 1,
-   "share_delta": -0.12,
-   "n": [
-    508,
-    940
-   ]
+   "changed": 1
   },
   "7.34c|earthshaker|15": {
    "changed": 1,
-   "share_delta": -0.631,
-   "n": [
-    423,
-    786
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_earthshaker_3",
@@ -13476,11 +7951,6 @@
   },
   "7.34c|earthshaker|20": {
    "changed": 1,
-   "share_delta": 0.3,
-   "n": [
-    257,
-    484
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_earthshaker_totem_damage",
@@ -13495,28 +7965,13 @@
    "changed": 1
   },
   "7.34c|spirit_breaker|15": {
-   "changed": 1,
-   "share_delta": -0.007,
-   "n": [
-    690,
-    1220
-   ]
+   "changed": 1
   },
   "7.34c|gyrocopter|10": {
-   "changed": 1,
-   "share_delta": -0.072,
-   "n": [
-    581,
-    765
-   ]
+   "changed": 1
   },
   "7.34c|gyrocopter|15": {
    "changed": 1,
-   "share_delta": -0.241,
-   "n": [
-    512,
-    649
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_gyrocopter_flak_cannon_bonus_damage",
@@ -13529,11 +7984,6 @@
   },
   "7.34c|gyrocopter|20": {
    "changed": 1,
-   "share_delta": -0.148,
-   "n": [
-    319,
-    365
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_gyrocopter_2",
@@ -13545,111 +7995,46 @@
    ]
   },
   "7.34c|terrorblade|15": {
-   "changed": 1,
-   "share_delta": 0.014,
-   "n": [
-    462,
-    468
-   ]
+   "changed": 1
   },
   "7.35|axe|10": {
-   "changed": 1,
-   "share_delta": 0.098,
-   "n": [
-    679,
-    333
-   ]
+   "changed": 1
   },
   "7.35|drow_ranger|15": {
-   "changed": 1,
-   "share_delta": 0.236,
-   "n": [
-    172,
-    265
-   ]
+   "changed": 1
   },
   "7.35|juggernaut|10": {
    "changed": 2
   },
   "7.35|juggernaut|15": {
-   "changed": 1,
-   "share_delta": 0.13,
-   "n": [
-    197,
-    293
-   ]
+   "changed": 1
   },
   "7.35|mirana|20": {
-   "changed": 1,
-   "share_delta": -0.388,
-   "n": [
-    60,
-    160
-   ]
+   "changed": 1
   },
   "7.35|phantom_lancer|10": {
-   "changed": 1,
-   "share_delta": 0.087,
-   "n": [
-    218,
-    186
-   ]
+   "changed": 1
   },
   "7.35|pudge|10": {
-   "changed": 1,
-   "share_delta": 0.036,
-   "n": [
-    615,
-    801
-   ]
+   "changed": 1
   },
   "7.35|razor|10": {
-   "changed": 1,
-   "share_delta": -0.292,
-   "n": [
-    444,
-    563
-   ]
+   "changed": 1
   },
   "7.35|razor|15": {
-   "changed": 1,
-   "share_delta": 0.004,
-   "n": [
-    379,
-    505
-   ]
+   "changed": 1
   },
   "7.35|storm_spirit|10": {
-   "changed": 1,
-   "share_delta": -0.045,
-   "n": [
-    573,
-    777
-   ]
+   "changed": 1
   },
   "7.35|sven|20": {
-   "changed": 1,
-   "share_delta": 0.049,
-   "n": [
-    795,
-    451
-   ]
+   "changed": 1
   },
   "7.35|vengefulspirit|20": {
-   "changed": 1,
-   "share_delta": -0.135,
-   "n": [
-    328,
-    419
-   ]
+   "changed": 1
   },
   "7.35|vengefulspirit|25": {
    "changed": 1,
-   "share_delta": 0.21,
-   "n": [
-    43,
-    79
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_vengeful_spirit_9",
@@ -13661,87 +8046,37 @@
    ]
   },
   "7.35|windrunner|10": {
-   "changed": 1,
-   "share_delta": -0.063,
-   "n": [
-    388,
-    1208
-   ]
+   "changed": 1
   },
   "7.35|kunkka|20": {
-   "changed": 1,
-   "share_delta": 0.03,
-   "n": [
-    893,
-    504
-   ]
+   "changed": 1
   },
   "7.35|lina|20": {
-   "changed": 1,
-   "share_delta": -0.54,
-   "n": [
-    667,
-    677
-   ]
+   "changed": 1
   },
   "7.35|lina|25": {
-   "changed": 1,
-   "share_delta": -0.047,
-   "n": [
-    271,
-    284
-   ]
+   "changed": 1
   },
   "7.35|shadow_shaman|10": {
-   "changed": 1,
-   "share_delta": 0.038,
-   "n": [
-    260,
-    284
-   ]
+   "changed": 1
   },
   "7.35|queenofpain|10": {
    "changed": 2
   },
   "7.35|skeleton_king|20": {
-   "changed": 1,
-   "share_delta": 0.149,
-   "n": [
-    694,
-    139
-   ]
+   "changed": 1
   },
   "7.35|death_prophet|20": {
-   "changed": 1,
-   "share_delta": -0.02,
-   "n": [
-    81,
-    338
-   ]
+   "changed": 1
   },
   "7.35|pugna|10": {
-   "changed": 1,
-   "share_delta": 0.018,
-   "n": [
-    1051,
-    669
-   ]
+   "changed": 1
   },
   "7.35|enchantress|10": {
-   "changed": 1,
-   "share_delta": -0.262,
-   "n": [
-    447,
-    597
-   ]
+   "changed": 1
   },
   "7.35|bounty_hunter|15": {
    "changed": 1,
-   "share_delta": -0.222,
-   "n": [
-    131,
-    142
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_bounty_hunter_3",
@@ -13756,28 +8091,13 @@
    "changed": 1
   },
   "7.35|weaver|10": {
-   "changed": 1,
-   "share_delta": -0.031,
-   "n": [
-    1201,
-    519
-   ]
+   "changed": 1
   },
   "7.35|jakiro|10": {
-   "changed": 1,
-   "share_delta": -0.087,
-   "n": [
-    622,
-    380
-   ]
+   "changed": 1
   },
   "7.35|spectre|10": {
-   "changed": 1,
-   "share_delta": -0.515,
-   "n": [
-    1208,
-    223
-   ]
+   "changed": 1
   },
   "7.35|spirit_breaker|20": {
    "changed": 2,
@@ -13818,44 +8138,19 @@
    ]
   },
   "7.35|obsidian_destroyer|20": {
-   "changed": 1,
-   "share_delta": -0.192,
-   "n": [
-    231,
-    250
-   ]
+   "changed": 1
   },
   "7.35|brewmaster|20": {
-   "changed": 1,
-   "share_delta": -0.0,
-   "n": [
-    455,
-    238
-   ]
+   "changed": 1
   },
   "7.35|ogre_magi|15": {
-   "changed": 1,
-   "share_delta": -0.207,
-   "n": [
-    469,
-    350
-   ]
+   "changed": 1
   },
   "7.35|rubick|20": {
-   "changed": 1,
-   "share_delta": -0.039,
-   "n": [
-    271,
-    468
-   ]
+   "changed": 1
   },
   "7.35|rubick|25": {
    "changed": 1,
-   "share_delta": 0.123,
-   "n": [
-    50,
-    82
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_rubick",
@@ -13867,28 +8162,13 @@
    ]
   },
   "7.35|nyx_assassin|10": {
-   "changed": 1,
-   "share_delta": -0.034,
-   "n": [
-    269,
-    236
-   ]
+   "changed": 1
   },
   "7.35|keeper_of_the_light|20": {
-   "changed": 1,
-   "share_delta": 0.016,
-   "n": [
-    243,
-    304
-   ]
+   "changed": 1
   },
   "7.35|keeper_of_the_light|25": {
    "changed": 1,
-   "share_delta": -0.057,
-   "n": [
-    56,
-    97
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_keeper_of_the_light_14",
@@ -13900,84 +8180,34 @@
    ]
   },
   "7.35|shredder|10": {
-   "changed": 1,
-   "share_delta": -0.52,
-   "n": [
-    303,
-    1156
-   ]
+   "changed": 1
   },
   "7.35|bristleback|10": {
-   "changed": 1,
-   "share_delta": 0.256,
-   "n": [
-    625,
-    107
-   ]
+   "changed": 1
   },
   "7.35|abaddon|10": {
-   "changed": 1,
-   "share_delta": -0.375,
-   "n": [
-    93,
-    633
-   ]
+   "changed": 1
   },
   "7.35|abaddon|15": {
-   "changed": 1,
-   "share_delta": 0.333,
-   "n": [
-    69,
-    502
-   ]
+   "changed": 1
   },
   "7.35|legion_commander|10": {
-   "changed": 1,
-   "share_delta": -0.743,
-   "n": [
-    1080,
-    291
-   ]
+   "changed": 1
   },
   "7.35|terrorblade|15": {
-   "changed": 1,
-   "share_delta": -0.124,
-   "n": [
-    468,
-    446
-   ]
+   "changed": 1
   },
   "7.35|phoenix|10": {
-   "changed": 1,
-   "share_delta": -0.626,
-   "n": [
-    1069,
-    563
-   ]
+   "changed": 1
   },
   "7.35|oracle|15": {
-   "changed": 1,
-   "share_delta": 0.242,
-   "n": [
-    204,
-    83
-   ]
+   "changed": 1
   },
   "7.35|monkey_king|10": {
-   "changed": 1,
-   "share_delta": 0.179,
-   "n": [
-    510,
-    523
-   ]
+   "changed": 1
   },
   "7.35|pangolier|15": {
    "changed": 1,
-   "share_delta": -0.804,
-   "n": [
-    1031,
-    1062
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_pangolier_shield_crash_herostacks",
@@ -13989,34 +8219,24 @@
    ]
   },
   "7.35|pangolier|20": {
-   "changed": 1,
-   "share_delta": -0.011,
-   "n": [
-    704,
-    747
-   ]
+   "changed": 1
   },
   "7.35|void_spirit|10": {
-   "changed": 1,
-   "share_delta": 0.024,
-   "n": [
-    309,
-    301
-   ]
+   "changed": 1
   },
   "7.35d|dragon_knight|15": {
    "changed": 1,
-   "share_delta": -0.027,
+   "share_delta": -0.005,
    "n": [
-    804,
+    99,
     293
    ]
   },
   "7.35d|centaur|10": {
    "changed": 1,
-   "share_delta": -0.026,
+   "share_delta": -0.077,
    "n": [
-    1345,
+    150,
     385
    ]
   },
@@ -14063,12 +8283,7 @@
    ]
   },
   "7.36|axe|20": {
-   "changed": 1,
-   "share_delta": -0.033,
-   "n": [
-    147,
-    41
-   ]
+   "changed": 1
   },
   "7.36|drow_ranger|10": {
    "changed": 1,
@@ -14098,63 +8313,43 @@
    "changed": 1
   },
   "7.36|nevermore|10": {
-   "changed": 1,
-   "share_delta": -0.509,
-   "n": [
-    312,
-    226
-   ]
+   "changed": 1
   },
   "7.36|nevermore|25": {
-   "changed": 1,
-   "share_delta": 0.662,
-   "n": [
-    43,
-    53
-   ]
+   "changed": 1
   },
   "7.36|phantom_lancer|25": {
    "changed": 1
   },
   "7.36|sand_king|15": {
-   "changed": 1,
-   "share_delta": 0.612,
-   "n": [
-    74,
-    140
-   ]
+   "changed": 1
   },
   "7.36|tiny|10": {
    "changed": 1,
-   "share_delta": -0.098,
+   "share_delta": -0.071,
    "n": [
-    1360,
+    395,
     89
    ]
   },
   "7.36|tiny|15": {
    "changed": 1,
-   "share_delta": 0.255,
+   "share_delta": 0.242,
    "n": [
-    1114,
+    333,
     343
    ]
   },
   "7.36|vengefulspirit|15": {
    "changed": 1,
-   "share_delta": -0.422,
+   "share_delta": -0.264,
    "n": [
-    1023,
+    68,
     84
    ]
   },
   "7.36|vengefulspirit|20": {
    "changed": 1,
-   "share_delta": -0.34,
-   "n": [
-    401,
-    48
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_vengeful_spirit_5",
@@ -14185,9 +8380,9 @@
   },
   "7.36|lina|15": {
    "changed": 1,
-   "share_delta": -0.013,
+   "share_delta": -0.079,
    "n": [
-    879,
+    114,
     38
    ]
   },
@@ -14213,20 +8408,10 @@
    "changed": 1
   },
   "7.36|witch_doctor|10": {
-   "changed": 1,
-   "share_delta": -0.195,
-   "n": [
-    167,
-    83
-   ]
+   "changed": 1
   },
   "7.36|witch_doctor|15": {
-   "changed": 1,
-   "share_delta": 0.095,
-   "n": [
-    113,
-    71
-   ]
+   "changed": 1
   },
   "7.36|tinker|10": {
    "changed": 1
@@ -14290,9 +8475,9 @@
   },
   "7.36|beastmaster|10": {
    "changed": 1,
-   "share_delta": -0.107,
+   "share_delta": 0.014,
    "n": [
-    304,
+    56,
     208
    ]
   },
@@ -14303,12 +8488,7 @@
    "changed": 1
   },
   "7.36|skeleton_king|10": {
-   "changed": 1,
-   "share_delta": -0.678,
-   "n": [
-    225,
-    30
-   ]
+   "changed": 1
   },
   "7.36|skeleton_king|15": {
    "changed": 1
@@ -14351,9 +8531,9 @@
   },
   "7.36|leshrac|10": {
    "changed": 1,
-   "share_delta": -0.014,
+   "share_delta": -0.018,
    "n": [
-    405,
+    300,
     92
    ]
   },
@@ -14365,9 +8545,9 @@
   },
   "7.36|enchantress|15": {
    "changed": 1,
-   "share_delta": 0.256,
+   "share_delta": 0.244,
    "n": [
-    548,
+    156,
     128
    ],
    "moves": [
@@ -14400,11 +8580,6 @@
   },
   "7.36|jakiro|15": {
    "changed": 1,
-   "share_delta": 0.378,
-   "n": [
-    248,
-    141
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_jakiro_6",
@@ -14420,9 +8595,9 @@
   },
   "7.36|gyrocopter|10": {
    "changed": 1,
-   "share_delta": -0.062,
+   "share_delta": -0.008,
    "n": [
-    749,
+    332,
     238
    ]
   },
@@ -14437,9 +8612,9 @@
   },
   "7.36|shadow_demon|10": {
    "changed": 1,
-   "share_delta": 0.032,
+   "share_delta": -0.075,
    "n": [
-    682,
+    303,
     115
    ]
   },
@@ -14451,9 +8626,9 @@
   },
   "7.36|chaos_knight|15": {
    "changed": 1,
-   "share_delta": 0.184,
+   "share_delta": -0.062,
    "n": [
-    97,
+    42,
     92
    ]
   },
@@ -14461,21 +8636,16 @@
    "changed": 2
   },
   "7.36|nyx_assassin|15": {
-   "changed": 1,
-   "share_delta": -0.188,
-   "n": [
-    167,
-    58
-   ]
+   "changed": 1
   },
   "7.36|nyx_assassin|25": {
    "changed": 1
   },
   "7.36|naga_siren|15": {
    "changed": 1,
-   "share_delta": 0.177,
+   "share_delta": 0.11,
    "n": [
-    360,
+    120,
     43
    ]
   },
@@ -14484,25 +8654,25 @@
   },
   "7.36|keeper_of_the_light|15": {
    "changed": 1,
-   "share_delta": -0.137,
+   "share_delta": -0.131,
    "n": [
-    490,
+    135,
     62
    ]
   },
   "7.36|keeper_of_the_light|20": {
    "changed": 1,
-   "share_delta": -0.069,
+   "share_delta": -0.091,
    "n": [
-    288,
+    88,
     33
    ]
   },
   "7.36|medusa|10": {
    "changed": 1,
-   "share_delta": 0.224,
+   "share_delta": 0.314,
    "n": [
-    317,
+    90,
     32
    ]
   },
@@ -14511,17 +8681,17 @@
   },
   "7.36|ember_spirit|20": {
    "changed": 1,
-   "share_delta": 0.129,
+   "share_delta": 0.173,
    "n": [
-    701,
+    59,
     182
    ]
   },
   "7.36|phoenix|15": {
    "changed": 1,
-   "share_delta": -0.488,
+   "share_delta": -0.516,
    "n": [
-    488,
+    98,
     237
    ]
   },
@@ -14529,12 +8699,7 @@
    "changed": 1
   },
   "7.36|abyssal_underlord|10": {
-   "changed": 1,
-   "share_delta": 0.019,
-   "n": [
-    61,
-    151
-   ]
+   "changed": 1
   },
   "7.36|dark_willow|25": {
    "changed": 1
@@ -14556,17 +8721,17 @@
   },
   "7.36|hoodwink|10": {
    "changed": 1,
-   "share_delta": -0.188,
+   "share_delta": -0.245,
    "n": [
-    1157,
+    255,
     297
    ]
   },
   "7.36|hoodwink|25": {
    "changed": 1,
-   "share_delta": 0.008,
+   "share_delta": 0.098,
    "n": [
-    107,
+    31,
     36
    ]
   },
@@ -14599,11 +8764,6 @@
   },
   "7.36|muerta|20": {
    "changed": 1,
-   "share_delta": -0.3,
-   "n": [
-    117,
-    34
-   ],
    "moves": [
     {
      "slug": "special_bonus_unique_muerta_the_calling_num_revenants",
@@ -18082,7 +12242,12 @@
    "changed": 2
   },
   "7.42|antimage|15": {
-   "changed": 1
+   "changed": 1,
+   "share_delta": -0.301,
+   "n": [
+    107,
+    32
+   ]
   },
   "7.42|arc_warden|20": {
    "changed": 1
@@ -18139,7 +12304,12 @@
    "changed": 1
   },
   "7.42|dark_seer|10": {
-   "changed": 1
+   "changed": 1,
+   "share_delta": -0.429,
+   "n": [
+    366,
+    31
+   ]
   },
   "7.42|dazzle|10": {
    "changed": 2,
@@ -18155,10 +12325,10 @@
   },
   "7.42|dazzle|15": {
    "changed": 1,
-   "share_delta": 0.129,
+   "share_delta": 0.143,
    "n": [
     151,
-    42
+    58
    ],
    "moves": [
     {
@@ -18171,7 +12341,12 @@
    ]
   },
   "7.42|dazzle|20": {
-   "changed": 1
+   "changed": 1,
+   "share_delta": 0.389,
+   "n": [
+    64,
+    31
+   ]
   },
   "7.42|dazzle|25": {
    "changed": 2
@@ -18218,7 +12393,7 @@
    "share_delta": 0.121,
    "n": [
     366,
-    80
+    93
    ]
   },
   "7.42|elder_titan|10": {
@@ -18289,13 +12464,23 @@
    "changed": 1
   },
   "7.42|hoodwink|10": {
-   "changed": 1
+   "changed": 1,
+   "share_delta": 0.196,
+   "n": [
+    924,
+    31
+   ]
   },
   "7.42|hoodwink|15": {
    "changed": 1
   },
   "7.42|invoker|20": {
    "changed": 1,
+   "share_delta": -0.088,
+   "n": [
+    228,
+    35
+   ],
    "moves": [
     {
      "slug": "special_bonus_unique_invoker_13",
@@ -18371,10 +12556,10 @@
   },
   "7.42|mars|10": {
    "changed": 1,
-   "share_delta": -0.548,
+   "share_delta": -0.547,
    "n": [
     62,
-    31
+    36
    ]
   },
   "7.42|medusa|10": {
@@ -18520,7 +12705,12 @@
    ]
   },
   "7.42|queenofpain|15": {
-   "changed": 1
+   "changed": 1,
+   "share_delta": 0.118,
+   "n": [
+    67,
+    31
+   ]
   },
   "7.42|rattletrap|10": {
    "changed": 1
@@ -18563,18 +12753,18 @@
   },
   "7.42|storm_spirit|10": {
    "changed": 1,
-   "share_delta": 0.163,
+   "share_delta": 0.143,
    "n": [
     344,
-    45
+    53
    ]
   },
   "7.42|storm_spirit|15": {
    "changed": 1,
-   "share_delta": -0.293,
+   "share_delta": -0.263,
    "n": [
     311,
-    39
+    47
    ],
    "moves": [
     {
@@ -18606,10 +12796,10 @@
   },
   "7.42|warlock|10": {
    "changed": 1,
-   "share_delta": 0.243,
+   "share_delta": 0.234,
    "n": [
     50,
-    70
+    83
    ],
    "moves": [
     {
@@ -18623,10 +12813,10 @@
   },
   "7.42|warlock|15": {
    "changed": 1,
-   "share_delta": 0.205,
+   "share_delta": 0.17,
    "n": [
     33,
-    44
+    53
    ]
   },
   "7.42|weaver|10": {
@@ -18634,10 +12824,10 @@
   },
   "7.42|witch_doctor|10": {
    "changed": 1,
-   "share_delta": 0.113,
+   "share_delta": 0.109,
    "n": [
     320,
-    97
+    115
    ]
   },
   "7.42a|centaur|10": {

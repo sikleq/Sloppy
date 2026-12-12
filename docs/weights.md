@@ -580,8 +580,10 @@ match database). Besides the last-year table (`abilities`) it writes `by_patch`:
 a hero needs 200 skill points in the window). `weights.ability_priority(slug, version)` takes the patch's own
 table, else the last year, else 1.0 — a 7.37 change is weighed by how central the ability was in 7.37, not today.
 Effect on the built pages: 853 of 8 442 rows move, every patch total within ±1.4 % (biggest rows: 7.41 Breathe
-Fire ×1.14 → ×0.74, 7.37 Scorpion Strike ×0.70 → ×1.21). The talent history before 2024 still rests on the
-old one-off pull — keeping or dropping it is the owner's call.
+Fire ×1.14 → ×0.74, 7.37 Scorpion Strike ×0.70 → ×1.21). The talent picks before 2024 (89 windows of the old
+one-off pull) are dropped too: `talent_picks.json` keeps only the match database's 31 windows (7.35c+), and
+`talent_tiers.json` has 194 measured shifts. No annotated row used the old ones (the pages before 7.37 are 7.08
+only), so the built pages did not move; a future page of 7.09–7.36 weighs talent swaps by level moves alone.
 
 **2026-12-12: Valve's own build suggestions are not a patch signal.** Replays of the match database carry Valve's
 in-game suggestions for Dota Plus players (which ability to skill, with weights). Pilot, 7.37–7.42, up to 400
