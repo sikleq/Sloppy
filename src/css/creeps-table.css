@@ -57,7 +57,7 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: 12px; }
 }
 .creeps-scroll::-webkit-scrollbar-thumb {
   background: var(--muted-45);
-  border-radius: 5px;
+  border-radius: var(--r-m);
   border: 2px solid var(--bg-deep-60);
 }
 .creeps-scroll::-webkit-scrollbar-thumb:hover {
@@ -84,7 +84,7 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: 12px; }
      the cell's paint layer (above the table's collapsed-border layer)
      and fills the whole inner area, masking any seam during scroll. */
   border-collapse: collapse;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   color: var(--text-main);
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -195,7 +195,7 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: 12px; }
   height: 18px;
   box-sizing: border-box;
   margin-left: 6px;
-  border-radius: 5px;
+  border-radius: var(--r-m);
   /* Frosted glass without backdrop-filter (blur is GPU-heavy ×40 cells and
      caused scroll jank) — a soft translucent gradient instead. */
   background: linear-gradient(rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
@@ -348,7 +348,7 @@ nav.top-nav::after { background: rgba(227, 196, 106, 0.42); opacity: 1; }
 /* ---- Grouped sub-nav dropdowns (Creeps ▾ / Items ▾ / Heroes ▾) ---- */
 .nav-subgroup { position: relative; display: inline-flex; align-items: flex-end; }
 .nav-subtab-group { cursor: pointer; }
-.nav-caret { margin-left: 6px; font-size: 9px; opacity: 0.75; }
+.nav-caret { margin-left: 6px; font-size: var(--fs-3xs); opacity: 0.75; }
 .nav-submenu {
   position: absolute;
   top: 100%;
@@ -382,12 +382,12 @@ nav.top-nav::after { background: rgba(227, 196, 106, 0.42); opacity: 1; }
   transform: translateY(0);
 }
 .nav-subitem {
-  font-size: 12.5px;
+  font-size: var(--fs-s);
   font-weight: 600;
   color: var(--text-muted-blue);
   text-decoration: none;
   padding: 7px 12px;
-  border-radius: 5px;
+  border-radius: var(--r-m);
   white-space: nowrap;
   display: flex;
   align-items: center;
@@ -409,12 +409,12 @@ nav.top-nav::after { background: rgba(227, 196, 106, 0.42); opacity: 1; }
    a second menu to its RIGHT on hover — a classic cascading menu. */
 .nav-subgroup-nested { position: relative; display: block; }
 .nav-subitem-parent { cursor: pointer; }
-.nav-caret-side { font-size: 9px; opacity: 0.7; margin-left: 8px; }
+.nav-caret-side { font-size: var(--fs-3xs); opacity: 0.7; margin-left: 8px; }
 .nav-submenu-flyout {
   top: -6px;                 /* align the flyout's first row with the parent */
   left: 100%;
   margin-left: 5px;
-  border-radius: 8px;
+  border-radius: var(--r-m);
 }
 /* The nested parent stays visually "open" (highlighted) while its flyout shows. */
 .nav-subgroup-nested:hover > .nav-subitem-parent { color: var(--text-bright); background: rgba(54, 53, 50, 0.55); }
@@ -424,7 +424,7 @@ nav.top-nav::after { background: rgba(227, 196, 106, 0.42); opacity: 1; }
   letter-spacing: 0.05em;
   color: #b59a48;
   border: 1px solid rgba(227, 196, 106, 0.4);
-  border-radius: 4px;
+  border-radius: var(--r-s);
   padding: 0 4px;
   line-height: 1.4;
 }
@@ -446,7 +446,7 @@ nav.top-nav::after { background: rgba(227, 196, 106, 0.42); opacity: 1; }
 .creeps-table td.upg-on { color: var(--gold); }
 /* Inspiration Aura button: the ability's icon alone; off = dimmed, on = full colour in the gold frame */
 .aura-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 2px 4px; }
-.aura-toggle .aura-ico { width: 22px; height: 22px; border-radius: 3px; display: block; opacity: 0.45; filter: grayscale(0.6); }
+.aura-toggle .aura-ico { width: 22px; height: 22px; border-radius: var(--r-s); display: block; opacity: 0.45; filter: grayscale(0.6); }
 .aura-toggle[aria-pressed="true"] .aura-ico { opacity: 1; filter: none; }
 /* Nuke: two damage boxes; the HP cell light green when the unit lives, red when it dies (owner 2026-11-26) */
 .nuke-group { display: inline-flex; align-items: center; gap: 6px; }
@@ -463,7 +463,7 @@ nav.top-nav::after { background: rgba(227, 196, 106, 0.42); opacity: 1; }
 .nuke-tip tr.nuke-tip-h td { color: var(--px-text-dim, #9a907d); font-weight: 400; }
 .nuke-tip tr.nuke-tip-sum td { font-weight: 700; }
 .nuke-tip-unit { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.nuke-tip-unit img { width: 22px; height: 22px; max-width: none; object-fit: cover; border-radius: 3px; }
+.nuke-tip-unit img { width: 22px; height: 22px; max-width: none; object-fit: cover; border-radius: var(--r-s); }
 .nuke-tip-unit i { font-style: normal; color: var(--px-text-dim, #9a907d); }
 .nuke-tip-dead { color: #e8806f; }
 .nuke-tip-live { color: #8fd17d; }
@@ -494,12 +494,12 @@ body.view-waves .upg-group { display: none !important; }
    icons, max-width:none — the site's img max-width:100% let the column shrink under its icons */
 .waves-table .wv-units-in { display: flex; gap: 4px; }
 .waves-table .wv-unit { position: relative; flex: none; }
-.waves-table .wv-unit img { width: 28px; height: 28px; max-width: none; object-fit: cover; border-radius: 3px; display: block; }
+.waves-table .wv-unit img { width: 28px; height: 28px; max-width: none; object-fit: cover; border-radius: var(--r-s); display: block; }
 /* the count on a dark plate, so it reads on any portrait (owner 2026-11-26: "цифры не видны, нужна подложка") */
 .waves-table .wv-unit b {
   position: absolute; right: 0; bottom: 0; min-width: 11px; padding: 1px 2px 0;
-  background: rgba(10, 9, 8, 0.85); border-top-left-radius: 3px;
-  font-weight: 700; font-size: 11px; line-height: 11px; text-align: center; color: #f3ead6;
+  background: rgba(10, 9, 8, 0.85); border-top-left-radius: var(--r-s);
+  font-weight: 700; font-size: var(--fs-xs); line-height: 11px; text-align: center; color: #f3ead6;
 }
 /* any unit: a click greys it and takes it out of its row's sums (src/js/creeps-upgrade.js waves) */
 .waves-table .wv-unit { cursor: pointer; }

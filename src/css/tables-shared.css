@@ -14,7 +14,7 @@
 .toolbar-panel {
   display: flex; flex-wrap: wrap; align-items: center;
   gap: 6px 6px; width: 100%; flex: 1 1 100%; box-sizing: border-box;
-  background: var(--bg-panel-2); border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg-panel-2); border: 1px solid var(--line); border-radius: var(--r-m);
   padding: 7px 12px;
 }
 /* Switches + chip/label groups go FLAT (transparent) — the panel border replaces
@@ -54,10 +54,10 @@
   gap: 6px;
   height: 28px;
   border: 1px solid var(--white-12);
-  border-radius: 5px;
+  border-radius: var(--r-m);
   background: rgba(255, 255, 255, 0.035);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--fs-s);
   cursor: pointer;
   transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease, filter 0.12s ease;
 }
@@ -69,7 +69,7 @@
   height: 28px;
   padding: 0;
   border: 1px solid var(--white-12);
-  border-radius: 5px;
+  border-radius: var(--r-m);
   background: rgba(255, 255, 255, 0.035);
   cursor: pointer;
   transition: border-color 0.12s ease, background 0.12s ease, filter 0.12s ease;

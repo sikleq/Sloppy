@@ -87,7 +87,7 @@ h4.subgroup .subgroup-new-type {
 .properties-change .properties-arrow {
   align-self: center;
   justify-self: center;
-  font-size: 22px;
+  font-size: var(--fs-2xl);
   font-weight: 700;
   color: var(--text-main);
   opacity: 0.85;
@@ -97,13 +97,13 @@ h4.subgroup .subgroup-new-type {
    barely visible); padding shrinks by the same amount so the chip keeps its size */
 .component.component-added {
   border: 2px solid rgba(226, 178, 52, 0.95);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   padding: 1px;
   box-shadow: 0 0 8px rgba(218, 165, 32, 0.35);
 }
 .component.component-removed {
   border: 2px solid rgba(226, 88, 88, 0.85);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   padding: 1px;
   opacity: 0.85;
 }
@@ -122,7 +122,7 @@ h4.subgroup .subgroup-new-type {
 .ability-change-arrow {
   align-self: center;
   justify-self: center;
-  font-size: 22px;
+  font-size: var(--fs-2xl);
   font-weight: 700;
   color: var(--text-main);
   opacity: 0.85;
@@ -136,7 +136,7 @@ h4.subgroup .subgroup-new-type {
   --pt: 10px; --px: 14px;   /* the header strip (.pane-head) spans the pane edge to edge */
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   min-width: 0;
 }
 .ability-change-head {
@@ -160,7 +160,7 @@ h4.subgroup .subgroup-new-type {
 .ability-change-icon {
   width: 100%;
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--r-s);
   object-fit: cover;
   box-shadow: 0 0 0 1px var(--shadow-50);
   display: block;
@@ -174,7 +174,7 @@ h4.subgroup .subgroup-new-type {
   transform: translateX(-50%);
   width: 18px;
   height: 18px;
-  border-radius: 50%;
+  border-radius: var(--r-round);
   background: var(--bg-page);
   padding: 1px;
   box-shadow: 0 0 0 1px rgba(220, 175, 95, 0.45);
@@ -182,7 +182,7 @@ h4.subgroup .subgroup-new-type {
   box-sizing: border-box;
 }
 .ability-change-name {
-  font-size: 14.5px;
+  font-size: var(--fs-m);
   font-weight: 600;
   letter-spacing: 0.2px;
   color: var(--text-main);
@@ -191,7 +191,7 @@ h4.subgroup .subgroup-new-type {
   display: flex;
   flex-direction: column;
   gap: 4px;                 /* rows closer: 14px between two lines read as an empty line (owner 2026-11-05) */
-  font-size: 15px;          /* as an item ability card's text (owner 2026-09-30: 13.5px "very small" next to them) */
+  font-size: var(--fs-l);          /* as an item ability card's text (owner 2026-09-30: 13.5px "very small" next to them) */
   line-height: 1.5;
   color: var(--text-main);
   min-width: 0;

@@ -62,7 +62,7 @@
      column then grows to fit. */
   max-width: none;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: var(--r-s);
   background: rgba(150, 146, 137, 0.15);
   display: inline-block;
   vertical-align: middle;
@@ -201,9 +201,9 @@
   padding: 7px 11px;
   background: var(--bg-deep-97);
   border: 1px solid var(--blue-35);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   box-shadow: 0 4px 18px var(--shadow-50);
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   color: var(--text-main);
   text-align: center;
   /* Tall histories (e.g. Guardian Greaves) would overflow the viewport.
@@ -232,7 +232,7 @@
   margin-right: 5px;
 }
 .stat-hist-tip .chg-patch { font-weight: 600; color: var(--gold); }
-.stat-hist-tip .chg-date { color: var(--text-dim); font-size: 10px; }
+.stat-hist-tip .chg-date { color: var(--text-dim); font-size: var(--fs-2xs); }
 .stat-hist-tip .stat-chg-line {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -259,11 +259,11 @@
   display: inline-block;
   margin-left: 6px;
   padding: 1px;
-  font-size: 9px;
+  font-size: var(--fs-3xs);
   font-weight: 700;
   letter-spacing: 0.04em;
   border: 1px solid;
-  border-radius: 4px;
+  border-radius: var(--r-s);
   vertical-align: 1px;
 }
 .stat-hist-tip .chg-tag.added    { color: #9a7f4d; background: rgba(220,175,95,0.06); border-color: rgba(220,175,95,0.22); }
@@ -304,12 +304,12 @@
   z-index: var(--z-menu-2);
   pointer-events: none;
   padding: 4px 10px;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: var(--text-bright);
   background: rgba(17, 16, 16, 0.92);
   border: 1px solid var(--blue-35);
-  border-radius: 5px;
+  border-radius: var(--r-m);
   box-shadow: 0 4px 14px var(--shadow-50);
   opacity: 0;
   transition: opacity 0.18s ease, transform 0.35s ease;
@@ -337,7 +337,7 @@
    the bottom-right of the main word, like a formula subscript, so the
    column stays narrow without a full second line. */
 .creeps-table thead th .th-sub {
-  font-size: 8.5px;
+  font-size: var(--fs-3xs);
   font-weight: 400;
   color: var(--text-dim);
   margin-left: 1px;

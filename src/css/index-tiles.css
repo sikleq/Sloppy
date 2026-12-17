@@ -182,7 +182,7 @@
   letter-spacing: 0.5px;
   color: #14100a;
   background: var(--gold);
-  border-radius: 3px;
+  border-radius: var(--r-s);
   text-transform: lowercase;
 }
 .support-ru-tag,
@@ -195,7 +195,7 @@
   font-size: 11px;
   letter-spacing: 0.5px;
   color: #14100a;
-  border-radius: 3px;
+  border-radius: var(--r-s);
   text-transform: uppercase;
 }
 .support-ru-tag,

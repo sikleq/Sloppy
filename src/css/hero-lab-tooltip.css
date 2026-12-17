@@ -52,7 +52,7 @@
 .hlt-title { display: flex; flex-direction: column; gap: 3px; }
 .hlt-name {
   color: #fff;
-  font-size: 18px;
+  font-size: var(--fs-xl);
   font-weight: 600;            /* Radiance SemiBold */
   text-transform: uppercase;
   letter-spacing: 0.5px;       /* TitleFont (game uses 2px panorama-units → ~0.5px web) */
@@ -60,7 +60,7 @@
 }
 .hlt-cost {
   color: #FFEDD2;              /* Gold1 */
-  font-size: 15px;
+  font-size: var(--fs-l);
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -74,7 +74,7 @@
 }
 .hlt-info {
   padding: 4px 12px 6px;
-  font-size: 12px;
+  font-size: var(--fs-s);
   color: #757E91;             /* TextColorStat */
   letter-spacing: 0.04em;
 }
@@ -85,7 +85,7 @@
   gap: 2px;
 }
 .hlt-stat {
-  font-size: 15px;
+  font-size: var(--fs-l);
   color: #8698B0;             /* TextColorDark */
 }
 .hlt-stat b {
@@ -100,7 +100,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 5px 11px;
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -125,7 +125,7 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  font-size: 14px;
+  font-size: var(--fs-m);
   font-weight: 700;
   color: #CEDDF0;
 }
@@ -145,7 +145,7 @@
 .hlt-cooldown::before { background-image: url('icons/misc/tt_cooldown.png'); }
 .hlt-desc {
   padding: 9px 12px;
-  font-size: 15px;
+  font-size: var(--fs-l);
   color: #626d7b;            /* item description body (game) */
   background: #1b242d;
 }
@@ -167,7 +167,7 @@
   position: relative;
   padding-left: 10px;
   color: #757e91;
-  font-size: 13px;
+  font-size: var(--fs-s);
   line-height: 1.35;
 }
 .hlt-note::before {
@@ -231,14 +231,14 @@
 }
 .hs-level-group {
   color: var(--text-main);
-  font-size: 12px;
+  font-size: var(--fs-s);
 }
 .hs-level-group span {
   color: var(--text-dim);
   /* Match the "View" label spec (the toolbar-label standard): 600 / 11px /
      0.6px tracking — was 700 / 12px, which read taller than its neighbours. */
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.6px;
 }
@@ -247,7 +247,7 @@
   height: 28px;
   box-sizing: border-box;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: var(--r-m);
   background: var(--bg-panel);
   font: inherit;
   text-align: center;
@@ -284,7 +284,7 @@
 .hd-remove-group {
   display: inline-flex; align-items: center; gap: 6px;
   height: 32px; box-sizing: border-box; padding: 0 10px;
-  background: var(--bg-panel-3); border: 1px solid var(--line); border-radius: 5px;
+  background: var(--bg-panel-3); border: 1px solid var(--line); border-radius: var(--r-m);
 }
 /* a phone: the eight tags wrap onto two lines, the row was cut at the panel's edge ("REWORK S…", audit 2026-11-08) */
 @media (max-width: 760px) {
@@ -295,7 +295,7 @@
 /* "Remove" tag chips: the patch-page badges, clickable. A removed tag sinks in
    (inset shadow + nudge) and greys out — visibly "off". */
 .hd-tag {
-  cursor: pointer; user-select: none; font-family: inherit; font-size: 11px;
+  cursor: pointer; user-select: none; font-family: inherit; font-size: var(--fs-xs);
   padding: 2px 9px; transition: filter 0.12s, transform 0.12s, opacity 0.12s, box-shadow 0.12s;
 }
 .hd-tag:hover { filter: brightness(1.18); transform: translateY(-1px); }
@@ -313,7 +313,7 @@
   display: inline-flex; align-items: center; gap: 6px;
   height: 32px; box-sizing: border-box; padding: 0 2px;
   background: transparent; border: none; border-radius: 0;
-  color: var(--text-main); font-family: inherit; font-size: 12.5px;
+  color: var(--text-main); font-family: inherit; font-size: var(--fs-s);
   cursor: pointer; user-select: none; transition: color 0.12s;
 }
 .hd-dd-caret { flex: none; transition: transform 0.12s; }
@@ -325,15 +325,15 @@
 .hd-dd-menu {
   position: fixed; z-index: var(--z-menu);
   min-width: 150px; white-space: nowrap; max-height: 70vh; overflow: auto;
-  background: var(--bg-panel); border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--r-m);
   padding: 5px; box-shadow: 0 6px 22px var(--shadow-50);
   display: flex; flex-direction: column; gap: 1px;
 }
 .hd-dd-menu[hidden] { display: none; }
 .hd-dd-opt {
   display: flex; align-items: center; gap: 8px;
-  padding: 6px 10px; border-radius: 4px;
-  font-size: 12.5px; color: var(--text-main); cursor: pointer; user-select: none;
+  padding: 6px 10px; border-radius: var(--r-s);
+  font-size: var(--fs-s); color: var(--text-main); cursor: pointer; user-select: none;
 }
 .hd-dd-opt:hover { background: var(--bg-panel-3); }
 .hd-dd-opt input { accent-color: var(--gold); width: 14px; height: 14px; cursor: pointer; flex: none; }
@@ -353,7 +353,7 @@
   background: transparent; border-color: transparent;
 }
 .mr-price-label {
-  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px;
+  font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px;
   color: var(--text-dim); padding-right: 4px; user-select: none;
 }
 .toolbar-panel .mr-price-clear { border-left: none; }
@@ -366,7 +366,7 @@
 .heroes-dyn-table td.hd-gsep { border-left: 2px solid rgba(213, 207, 195, 0.22); }
 /* Patch column header: just the version; release date shows in the hover tip. */
 .heroes-dyn-table th.hd-patch {
-  white-space: nowrap; padding: 4px 2px; font-weight: 600; font-size: 12px;
+  white-space: nowrap; padding: 4px 2px; font-weight: 600; font-size: var(--fs-s);
   color: var(--text-main); text-align: center; vertical-align: bottom; cursor: help;
   overflow: hidden;
 }
@@ -376,7 +376,7 @@
    (single patch, no letters) render an empty cell — no label. JS
    dynRecomputeSupercats() re-spans these to the visible columns after fit. */
 .heroes-dyn-table thead tr.cat-row th.hd-supercat {
-  font-size: 12px; text-transform: none; letter-spacing: 0.02em;
+  font-size: var(--fs-s); text-transform: none; letter-spacing: 0.02em;
   color: #bcb7ac; text-align: center;
 }
 /* The cell over the frozen Hero column continues the hero divider (0.30) up
@@ -415,7 +415,7 @@
    shadows — the main scroll-jank source on this page. */
 .heroes-dyn-table td.hd-cell.hd-empty::after,
 .heroes-dyn-table td.he::after {
-  content: ''; display: inline-block; width: 28px; height: 28px; border-radius: 4px;
+  content: ''; display: inline-block; width: 28px; height: 28px; border-radius: var(--r-s);
   background: rgba(14, 14, 13, 0.72);
 }
 /* Outside the item's lifespan (items_dyn): the item wasn't in the game in this
@@ -424,7 +424,7 @@
    "n/a" gaps. Flat fill (no shadow) keeps the big grid cheap to paint. */
 .heroes-dyn-table td.hd-cell.hd-absent::after,
 .heroes-dyn-table td.ha::after {
-  content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+  content: ''; display: inline-block; width: 5px; height: 5px; border-radius: var(--r-round);
   background: rgba(138, 134, 126, 0.16);
 }
 /* three panels side by side but each under ~500px (1280-1500px screens): the 6 slots and the two circles don't fit

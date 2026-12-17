@@ -69,7 +69,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 .iab-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
   margin: -6px -12px 5px; padding: 2px 12px; min-height: 22px; box-sizing: border-box;
   background: rgba(255, 255, 255, 0.035); border-bottom: 1px solid var(--line-soft);
-  border-radius: 6px 6px 0 0; line-height: 18px; flex-wrap: nowrap; row-gap: 0; }
+  border-radius: var(--r-m) var(--r-m) 0 0; line-height: 18px; flex-wrap: nowrap; row-gap: 0; }
 /* the values never leave the first line (owner 2026-11-06, 7.38 Demonic Cleanse: "shares level with Demonic Purge
    заставляет перезарядку … съезжать на другую строку. Этого в шапках не допускаем"): the title gives way, its kind and
    name whole, "– scales / shares level with …" wrapping under them */
@@ -87,7 +87,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 .iab-m { display: inline-flex; align-items: center; }
 /* Radiance's digits sit 1px above their line's middle: the icon goes up 1px so the two centres meet (owner 2026-11-06,
    7.38 Time Zone; measured by ink, 1.0-1.25px on every head, dotted or not) */
-.iab-ico { width: 13px; height: 13px; border-radius: 2px; display: block; position: relative; top: -1px; }
+.iab-ico { width: 13px; height: 13px; border-radius: var(--r-s); display: block; position: relative; top: -1px; }
 .iab-desc { display: block; }
 .iab-num { font-weight: 700; color: var(--text-bright); }
 /* An ability / facet card has no header strip (its name is the title above), so its radius / range / cost /
@@ -95,7 +95,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 /* ...so the pane gets the item card's own header strip: "Passive" / "Active" left (game files), values right; edge
    to edge whatever the pane's padding (--pt / --px, set with each padding rule) */
 .ability-change-pane > .pane-head, .ability-change-pane > .deck-card > .pane-head { margin: calc(-1 * var(--pt, 0px)) calc(-1 * var(--px, 0px)) 0;
-  padding: 2px var(--px, 12px); border-radius: 5px 5px 0 0; }
+  padding: 2px var(--px, 12px); border-radius: var(--r-m) var(--r-m) 0 0; }
 .ability-change-head + .pane-head { margin-top: 0; border-radius: 0; }   /* under a pane's own icon + name head */
 /* a card row's own % badges (a facet's "Path Duration increased from 3/3.5/4/4.5s to 6s") sit at the row's right edge,
    as on every list row — not right after the text (owner 2026-10-29, 7.38 Ice Breaker) */
@@ -141,13 +141,13 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 /* another ability named inside a card's text: a small icon + its name (sub_ability, 7.41 Overclocking) */
 /* inline, not inline-flex: the name stays on the baseline of the words around it (owner 2026-11-04, 7.39 Sange) */
 .ac-sub { white-space: nowrap; margin-right: 2px; }
-.ac-sub-ico { width: 20px; height: 20px; object-fit: cover; margin-right: 5px; vertical-align: -5px; border-radius: 3px; border: 1px solid var(--line-soft); }
+.ac-sub-ico { width: 20px; height: 20px; object-fit: cover; margin-right: 5px; vertical-align: -5px; border-radius: var(--r-s); border: 1px solid var(--line-soft); }
 .ac-sub-name { color: var(--text-bright); font-weight: 600; }
 /* changed words in a card's text: the change's colour as a light highlighter under the text, the text keeps its
    own colour (owner: preview on Dragon Knight 2026-10-24, the whole site 10-25 at ~0.15). The colour is the side
    of the change, not the row's tag: removed = del, added = new, rewritten = rework; the % of a changed number sits
    in its hover tip */
-.iab-hl { padding: 0 3px; margin: 0 -1px; border-radius: 3px;
+.iab-hl { padding: 0 3px; margin: 0 -1px; border-radius: var(--r-s);
   -webkit-box-decoration-break: clone; box-decoration-break: clone; background: var(--hl-bg); }
 .iab-hl-new { --hl-bg: rgba(224, 189, 98, 0.15); }
 .iab-hl-buff { --hl-bg: rgba(127, 208, 140, 0.14); }
@@ -174,7 +174,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
    правила"; the three-layer one on the card's dark colour of 10-24 is gone) */
 /* the colour-blind variants come from scripts/gen/gen_colorblind_css.py */
 .iab-tip-pct .badge-group { display: inline-flex; }
-.iab-card { background: var(--muted-04); border: 1px solid var(--line-soft); border-radius: 6px; padding: 6px 12px; }
+.iab-card { background: var(--muted-04); border: 1px solid var(--line-soft); border-radius: var(--r-m); padding: 6px 12px; }
 .iab-card .iab-desc { line-height: 1.45; }
 /* Tagged item-ability box: the chip's top edge on the header's top edge (owner 2026-09-27) */
 ul.changes li.item-ability.ability-box-tagged > .badge:first-child { top: 0; }
@@ -239,7 +239,7 @@ h4.subgroup.all-covered, .ability-block.other-block.all-covered { display: none 
 .sc-absent { color: #78756e; font-style: italic; }
 .sc-flag { display: inline-block; padding: 1px 6px; margin: 2px 4px 2px 0;
             background: rgba(227, 196, 106, 0.12); color: #e3c46a;
-            border-radius: 3px; font-size: 10.5px;
+            border-radius: var(--r-s); font-size: 10.5px;
             font-family: 'Courier New', monospace; }
 .sc-empty { color: #969289; font-style: italic; padding: 40px 0;
              text-align: center; }

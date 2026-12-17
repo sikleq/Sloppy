@@ -125,7 +125,7 @@
 }
 .nav-context .version.version-materials {
   color: var(--text-main);
-  font-size: 18px;
+  font-size: var(--fs-xl);
   letter-spacing: 1px;
   padding: 0 16px;
 }
@@ -137,7 +137,7 @@
 .nav-context.nav-context-materials { }
 
 .nav-context .version-chev {
-  font-size: 14px;
+  font-size: var(--fs-m);
   color: var(--text-muted-blue-2);
   line-height: 1;
   margin-top: 2px;
@@ -156,7 +156,7 @@
   min-width: 180px;
   background: var(--bg-panel);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   box-shadow: 0 8px 24px var(--shadow-40);
   padding: 6px;
   display: none;
@@ -175,10 +175,10 @@
   justify-content: space-between;
   align-items: center;
   padding: 8px 12px;
-  border-radius: 4px;
+  border-radius: var(--r-s);
   text-decoration: none;
   color: var(--text-main);
-  font-size: 14px;
+  font-size: var(--fs-m);
   transition: background 0.12s ease;
 }
 .version-item:hover {
@@ -196,7 +196,7 @@
 }
 .version-item .vi-date {
   color: var(--text-dimmer);
-  font-size: 12px;
+  font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;
   margin-left: 14px;
 }
@@ -211,8 +211,8 @@
 .version-group-row { display: flex; align-items: stretch; gap: 2px; }
 .version-group-row > .version-item { flex: 1 1 auto; }
 .vi-sub-toggle {
-  display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border: 0; border-radius: 4px;
-  background: none; color: var(--text-dim); font: inherit; font-size: 14px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border: 0; border-radius: var(--r-s);
+  background: none; color: var(--text-dim); font: inherit; font-size: var(--fs-m); cursor: pointer;
 }
 .vi-sub-toggle:hover { background: var(--bg-panel-4); color: var(--text-main); }
 .vi-sub-chev { display: inline-block; transition: transform 0.12s ease; }
@@ -242,7 +242,7 @@
   padding: 0;
   appearance: none;
   -webkit-appearance: none;
-  border-radius: 50%;
+  border-radius: var(--r-round);
   border: 2px solid var(--gold);
   box-shadow:
     inset 0 1px 0 var(--blue-cold-10),

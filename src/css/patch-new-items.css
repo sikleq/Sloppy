@@ -67,8 +67,8 @@ ul.changes li.ability-row-end > .row-text::before {
 ul.changes li.ability-row-solo,
 ul.changes li.ability-row-start {
   border-top: 1px solid var(--line-soft);
-  border-top-left-radius: 6px;
-  border-top-right-radius: 6px;
+  border-top-left-radius: var(--r-m);
+  border-top-right-radius: var(--r-m);
   padding-top: 6px;
           /* gap between adjacent ability boxes */
 }
@@ -84,8 +84,8 @@ ul.changes li.ability-row-start.ability-box-tagged > .badge:first-child { top: 8
 ul.changes li.ability-row-solo,
 ul.changes li.ability-row-end {
   border-bottom: 1px solid var(--line-soft);
-  border-bottom-left-radius: 6px;
-  border-bottom-right-radius: 6px;
+  border-bottom-left-radius: var(--r-m);
+  border-bottom-right-radius: var(--r-m);
   padding-bottom: 6px;
 }
 
@@ -101,7 +101,7 @@ ul.changes li.ability-row-end {
   padding: 8px 14px;
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   font-variant-numeric: tabular-nums;
 }
 .components-row {
@@ -119,29 +119,29 @@ ul.changes li.ability-row-end {
 .component img {
   width: 48px;
   height: 36px;
-  border-radius: 3px;
+  border-radius: var(--r-s);
   object-fit: cover;
   box-shadow: 0 0 0 1px rgba(150, 146, 137, 0.25);
 }
 .component-price {
-  font-size: 11px;
+  font-size: var(--fs-xs);
   color: var(--text-main);
   font-weight: 600;
   background: rgba(0, 0, 0, 0.30);
   padding: 1px 6px;
-  border-radius: 2px;
+  border-radius: var(--r-s);
   min-width: 32px;
   text-align: center;
 }
 .components-plus {
   color: var(--text-dimmer);
-  font-size: 16px;
+  font-size: var(--fs-l);
   font-weight: 700;
   padding: 0 2px;
 }
 .components-total {
   color: var(--text-main);
-  font-size: 14px;
+  font-size: var(--fs-m);
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
@@ -174,9 +174,9 @@ body.patch-page .entity-block.enchant-list-head {
   margin-top: 6px;
   padding-top: 5px;
   padding-bottom: 5px;
-  border-radius: 6px 6px 0 0;
+  border-radius: var(--r-m) var(--r-m) 0 0;
   color: var(--text-dim);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -186,7 +186,7 @@ body.patch-page .entity-block.enchant-list-row + :not(.enchant-list-row) { margi
 .enchant-list-head .ench-dyn-h { grid-column: 4; text-align: right; }
 .enchant-list-row > .entity { display: contents; }
 .enchant-list-row .entity-icon { grid-column: 1; grid-row: 1; }
-.enchant-list-row .entity-icon img { width: 34px; height: auto; display: block; border-radius: 3px; }
+.enchant-list-row .entity-icon img { width: 34px; height: auto; display: block; border-radius: var(--r-s); }
 .enchant-list-row .entity-name { grid-column: 2; grid-row: 1; font-size: 16px; }
 .enchant-list-row .ench-tiers { grid-column: 3; grid-row: 1; }
 .enchant-list-row .dyn-row-wrap { grid-column: 4; grid-row: 1; justify-self: end; margin: 0 !important; }
@@ -196,7 +196,7 @@ body.patch-page .entity-block.enchant-list-row + :not(.enchant-list-row) { margi
   column-gap: 0;
   row-gap: 2px;
   align-items: center;
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;
 }
 /* thin column lines before every tier column, through the whole table (owner 2026-09-28): the tier columns
@@ -233,10 +233,10 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
 .ench-stat { color: var(--text-main); overflow-wrap: anywhere; }
 .ench-v { color: var(--text-bright); font-weight: 600; }
 .ench-v.ench-zero { color: var(--text-dimmer); font-weight: 400; }
-.ench-v.ench-off { align-self: stretch; background: rgba(0, 0, 0, 0.12); border-radius: 2px; }
+.ench-v.ench-off { align-self: stretch; background: rgba(0, 0, 0, 0.12); border-radius: var(--r-s); }
 .ench-stat.ench-neg, .ench-v.ench-neg { color: #e3806e; }
 .ench-row-h { display: contents; }
-.ench-row-h .ench-tier-h { color: var(--text-dim); font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+.ench-row-h .ench-tier-h { color: var(--text-dim); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
 .enchant-list-head ~ .enchant-list-row .ench-row-h { display: none; }   /* the table's own head row says it */
 /* AN ENCHANTMENT'S TIERS, BEFORE -> AFTER (owner 2026-10-17, 7.41 variant A): the 7.38 table under the block's
    header, framed like the item cards; a changed cell "was → now" (the new value coloured by what it does to the
@@ -247,7 +247,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
   padding: 8px 12px;
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   row-gap: 0;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -275,7 +275,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
 .ench-change .ench-arrow { color: var(--text-dimmer); font-weight: 400; margin: 0 3px; }
 /* the head row and the stats column a shade darker; "Stats" heads the column (owner 2026-10-21) */
 .ench-change .ench-row-h > *, .ench-change .ench-stat { background: rgba(0, 0, 0, 0.18); }
-.ench-change .ench-stat-h { color: var(--text-dim); font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+.ench-change .ench-stat-h { color: var(--text-dim); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
 /* a removed bonus: grey (red read as a penalty, owner 2026-10-21), its name and old value struck through — no cross
    before the name, no "→ —" (owner 2026-10-26, 7.41 Mystical Cast Range, 7.39 Crude Slow Resistance) */
 .ench-change .ench-stat.ench-gone {
@@ -302,7 +302,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
   padding: 8px 14px;
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
-  border-radius: 6px;
+  border-radius: var(--r-m);
 }
 .enchant-attr-row {
   display: grid;
@@ -319,7 +319,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  font-size: 13.5px;
+  font-size: var(--fs-m);
 }
 .enchant-attr-ico {
   width: 22px;

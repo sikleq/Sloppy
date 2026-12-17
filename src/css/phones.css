@@ -38,15 +38,15 @@
   /* auto side margins centre the row but collapse to 0 when it overflows (safe centring) */
   .nav-tabs > .nav-tab:first-child { margin-left: auto; }
   .nav-tabs > .nav-tab:last-child { margin-right: auto; }
-  .nav-tab { flex: 0 0 auto; height: 36px; padding: 0 7px; font-size: 16px; letter-spacing: 0.5px; }
+  .nav-tab { flex: 0 0 auto; height: 36px; padding: 0 7px; font-size: var(--fs-l); letter-spacing: 0.5px; }
 
   /* Materials sub-tabs: centred, wrapping to a second line when they don't fit (NOT a scroll strip: a
      scroll box would clip the tap-to-open submenus); the right-hand groups open their menu leftwards */
   .materials-subnav-inner { padding: 0 6px; justify-content: center; }
   .materials-subnav-links { flex-wrap: wrap; justify-content: center; row-gap: 0; }
-  .nav-subtab { flex: 0 0 auto; padding-left: 10px; padding-right: 10px; font-size: 17px; }
+  .nav-subtab { flex: 0 0 auto; padding-left: 10px; padding-right: 10px; font-size: var(--fs-xl); }
   .nav-submenu { min-width: 160px; }
-  .materials-subnav-links > .nav-subgroup:nth-child(n+3) > .nav-submenu { left: auto; right: 0; border-radius: 8px 0 8px 8px; }
+  .materials-subnav-links > .nav-subgroup:nth-child(n+3) > .nav-submenu { left: auto; right: 0; border-radius: var(--r-m) 0 var(--r-m) var(--r-m); }
   /* the nested flyout (Neutral Abilities) has no room to the right of its menu on a phone: hidden, it still stood
      48px past the screen edge and gave hero / item / unit pages a sideways scroll (2026-11-19). It is a plain indented
      row of the open menu instead, shown and hidden with it */
@@ -164,11 +164,11 @@
     text-align: left;
   }
 
-  .selves-table { display: grid; font-size: 11.5px; max-width: calc(100% + 2 * var(--px, 0px)); overflow-x: auto; }
+  .selves-table { display: grid; font-size: var(--fs-xs); max-width: calc(100% + 2 * var(--px, 0px)); overflow-x: auto; }
   .value-table { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .value-table > .vt-l, .value-table > .vt-v { padding: 3px 6px; overflow-wrap: anywhere; }
   .selves-table > span { padding: 2px 3px; }
-  .selves-table > .selves-head { font-size: 10px; }
+  .selves-table > .selves-head { font-size: var(--fs-2xs); }
   .selves-table > .selves-chips { flex-direction: column; row-gap: 2px; }
   /* Before -> after cards: the two panes stack (old, arrow down, new) */
   .properties-change,
@@ -234,7 +234,7 @@
   .enchant-list-row .dyn-row-wrap { grid-column: 1 / -1; grid-row: 3; }
   .ench-tiers { grid-template-columns: minmax(0, 1fr) repeat(5, 44px); }
   /* a phone: "was" above "now" in the cell, the arrow left out */
-  .ench-tiers.ench-change { grid-template-columns: minmax(0, 1fr) repeat(5, 46px); padding: 6px 8px; font-size: 12px; }
+  .ench-tiers.ench-change { grid-template-columns: minmax(0, 1fr) repeat(5, 46px); padding: 6px 8px; font-size: var(--fs-s); }
   .ench-change .ench-chg { white-space: normal; flex-direction: column; }
   .ench-change .ench-was { display: block; }
   .ench-change .ench-arrow { display: none; }

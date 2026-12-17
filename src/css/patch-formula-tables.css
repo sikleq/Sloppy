@@ -36,7 +36,7 @@ ul.changes li.aghanim-shard.li-formula {
   background: rgba(150, 146, 137, 0.08);
   color: var(--text-dim);
   padding: 1px;
-  border-radius: 3px;
+  border-radius: var(--r-s);
 }
 
 /* FORMULA TRIGGER — same neutral, squared-off look as .wrong-word, clickable */
@@ -44,7 +44,7 @@ ul.changes li.aghanim-shard.li-formula {
   display: inline-block;
   white-space: nowrap;
   padding: 1px;
-  border-radius: 3px;
+  border-radius: var(--r-s);
   background: rgba(150, 146, 137, 0.08);
   color: var(--text-dim);
   border: 1px solid rgba(150, 146, 137, 0.30);
@@ -59,7 +59,7 @@ ul.changes li.aghanim-shard.li-formula {
    badge to clarify which hero-level its number represents. */
 .formula-endpoint-label {
   display: inline-block;
-  font-size: 10px;
+  font-size: var(--fs-2xs);
   letter-spacing: 0.4px;
   text-transform: uppercase;
   color: var(--text-dimmer);
@@ -94,7 +94,7 @@ ul.changes li.aghanim-shard.li-formula {
   margin: 8px 0 6px;
   border-collapse: separate;
   border-spacing: 2px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   width: 100%;
   /* fixed → every level column is the SAME width (auto sized each cell to its
      own content, making short labels like "L7" narrow). */
@@ -111,10 +111,10 @@ ul.changes li.aghanim-shard.li-formula {
   background: rgba(54, 53, 50, 0.55);
   color: var(--gold);
   font-weight: 600;
-  font-size: 10.5px;
+  font-size: var(--fs-2xs);
   padding: 4px 0;
   text-align: center;
-  border-radius: 3px;
+  border-radius: var(--r-s);
 }
 .formula-table tbody th {
   width: 42px;
@@ -123,8 +123,8 @@ ul.changes li.aghanim-shard.li-formula {
   background: rgba(54, 53, 50, 0.5);
   color: var(--text-main);
   font-weight: 700;
-  font-size: 10.5px;
-  border-radius: 3px;
+  font-size: var(--fs-2xs);
+  border-radius: var(--r-s);
   letter-spacing: 0.3px;
 }
 .formula-table tbody td {
@@ -132,13 +132,13 @@ ul.changes li.aghanim-shard.li-formula {
   text-align: center;
   background: rgba(54, 53, 50, 0.30);
   color: var(--text-main);
-  border-radius: 3px;
-  font-size: 11px;
+  border-radius: var(--r-s);
+  font-size: var(--fs-xs);
 }
 .formula-table tbody td .badge {
   margin-left: 0;
   padding: 0;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   border-radius: 0;
   background: none !important;
   border: none !important;
@@ -153,12 +153,12 @@ ul.changes li.aghanim-shard.li-formula {
 .formula-table.lv-values { table-layout: auto; }
 .formula-table.lv-values th:first-child, .formula-table.lv-values td:first-child { width: auto; }
 /* the name may wrap: a phone squeezes this column and a nowrap name ran into Value (Sonnet review 2026-11-08) */
-.formula-table.lv-values tbody th.lv-ab { width: auto; min-width: 96px; overflow-wrap: normal; font-size: 12px; color: var(--text-bright); }
+.formula-table.lv-values tbody th.lv-ab { width: auto; min-width: 96px; overflow-wrap: normal; font-size: var(--fs-s); color: var(--text-bright); }
 .formula-table.lv-values .lv-ab-in { display: flex; align-items: center; gap: 6px; }   /* a wrapped name stays by the icon */
-.formula-table.lv-values .lv-ab img { width: 24px; height: 24px; flex: none; border-radius: 3px; }
+.formula-table.lv-values .lv-ab img { width: 24px; height: 24px; flex: none; border-radius: var(--r-s); }
 .formula-table.lv-values td.lv-label { text-align: left; padding: 4px 8px; }
 .formula-table.lv-values td.lv-scale { width: 22px; min-width: 22px; padding: 2px; }
-.formula-table.lv-values .lv-scale img { width: 16px; min-width: 16px; height: 16px; vertical-align: middle; border-radius: 50%; }
+.formula-table.lv-values .lv-scale img { width: 16px; min-width: 16px; height: 16px; vertical-align: middle; border-radius: var(--r-round); }
 .formula-table.lv-values td { color: var(--text-dim); }
 .formula-table.lv-values td.lv-label { color: var(--text-main); }
 .formula-table.lv-values .lv-new { color: var(--gold); font-weight: 700; background: rgba(255, 212, 107, 0.08); }
@@ -199,7 +199,7 @@ ul.changes li.li-formula { container-type: inline-size; }
 .legend-categories strong {
   color: var(--text-main);
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.6px;
   margin-right: 4px;
@@ -211,9 +211,9 @@ ul.changes li.li-formula { container-type: inline-size; }
   cursor: pointer;
   user-select: none;
   font-family: inherit;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   padding: 3px 9px;
-  border-radius: 3px;
+  border-radius: var(--r-s);
   background: rgba(227, 196, 106, 0.05);
   color: #a29e94;
   border: 1px solid rgba(227, 196, 106, 0.22);
@@ -238,7 +238,7 @@ body.cat-filter-active .cat-hide { display: none !important; }
   cursor: pointer;
   user-select: none;
   font-family: inherit;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   padding: 2px 9px;
   filter: brightness(1.15);             /* a little brighter (owner 2026-11-06: "фильтры-теги чуть-чуть ярче") */
   transition: filter 0.12s, transform 0.12s;

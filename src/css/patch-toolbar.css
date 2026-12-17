@@ -10,7 +10,7 @@
   padding: 0;
   background: var(--bg-panel-3);
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
+  font-size: var(--fs-s);
   color: var(--text-dim);
   position: sticky;
   top: var(--site-nav-h, 44px);
@@ -81,7 +81,7 @@
 .legend-tags strong {
   color: var(--text-main);
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.6px;
   margin-right: 4px;
@@ -102,10 +102,10 @@
   width: 100%;
   background: var(--bg-panel);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   padding: 6px 12px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--fs-s);
   transition: border-color 0.15s;
 }
 .search-box input:focus {
@@ -132,7 +132,7 @@
   right: 0;
   background: var(--bg-panel-3);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   margin-top: 4px;
   max-height: 320px;
   overflow-y: auto;
@@ -147,13 +147,13 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: var(--fs-s);
   color: var(--text-main);
   border-bottom: 1px solid var(--bg-panel-4);
 }
 .search-results .result-item:last-child { border-bottom: none; }
 /* the block a search jumped to: a gold frame and glow that fade out (owner 2026-11-06, src/js/patch-page.js jumpTo) */
-.search-hit { animation: search-hit 2.6s ease-out; border-radius: 6px; }
+.search-hit { animation: search-hit 2.6s ease-out; border-radius: var(--r-m); }
 @keyframes search-hit {
   0%, 55% { box-shadow: 0 0 0 2px #e3c46a, 0 0 18px rgba(227, 196, 106, 0.35); background-color: rgba(227, 196, 106, 0.10); }
   100% { box-shadow: 0 0 0 2px transparent, 0 0 18px transparent; background-color: transparent; }
@@ -167,7 +167,7 @@
   width: 32px;
   height: 18px;
   object-fit: cover;
-  border-radius: 2px;
+  border-radius: var(--r-s);
   background: var(--bg-panel-4);
   flex-shrink: 0;
 }
@@ -176,7 +176,7 @@
   justify-content: center;
   width: 32px;
   height: 18px;
-  border-radius: 2px;
+  border-radius: var(--r-s);
   flex-shrink: 0;
 }
 .search-results .result-item .result-facet > img { width: 18px; background: none; }
@@ -185,14 +185,14 @@
    шрифтом") */
 /* its gap from the name is a margin: the space written before it in the script is lost when the script is minified
    (owner 2026-11-10: "Side Gunner(Gyrocopter)", "пропущен пробел перед (") */
-.search-results .result-item .result-owner { font-size: 11.5px; line-height: 1.2; color: var(--text-dim); white-space: nowrap; margin-left: 4px; }
+.search-results .result-item .result-owner { font-size: var(--fs-xs); line-height: 1.2; color: var(--text-dim); white-space: nowrap; margin-left: 4px; }
 /* a long name with its owner keeps one line, whole: the list grows wider than the field instead (owner 2026-11-20:
    "Summon Ancient Thunderhide в поиске на 2 строчки переползает", then "а может не обрезать?") */
 .search-results .result-item .result-name { white-space: nowrap; }
 .search-results { width: max-content; min-width: 100%; max-width: min(560px, 92vw); }
 .search-results .result-item .kind {
   margin-left: auto;
-  font-size: 10.5px;
+  font-size: var(--fs-2xs);
   color: var(--text-dimmer);
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -201,13 +201,13 @@
   padding: 10px 12px;
   color: var(--text-dim);
   font-style: italic;
-  font-size: 12.5px;
+  font-size: var(--fs-s);
 }
 .search-results mark {
   background: rgba(240, 198, 116, 0.25);
   color: inherit;
   padding: 0 1px;
-  border-radius: 2px;
+  border-radius: var(--r-s);
 }
 
 /* MAJOR SECTION */
@@ -221,7 +221,7 @@ h2.section {
   font-weight: 400;
   padding: 12px 18px;
   margin: 36px 0 20px;
-  border-radius: 4px;
+  border-radius: var(--r-s);
   text-transform: uppercase;
   letter-spacing: 1.2px;
   box-shadow:
@@ -241,7 +241,7 @@ h2.section {
   align-items: center;
   gap: 14px;
   background: linear-gradient(90deg, #201f1d 0%, var(--bg-panel-3) 100%);
-  border-radius: 4px;
+  border-radius: var(--r-s);
   padding: 8px 14px;
   margin: 20px 0 8px;
 }
@@ -256,7 +256,7 @@ h2.section {
 }
 .entity-icon img {
   display: block;
-  border-radius: 3px;
+  border-radius: var(--r-s);
 }
 .hero-icon img {
   width: 80px;
@@ -274,7 +274,7 @@ h2.section {
   width: 45px;
   height: 45px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: var(--r-s);
 }
 .plain-entity .entity-name {
   color: var(--gold);
@@ -288,11 +288,11 @@ h2.section {
   align-items: center;
   gap: 7px;
   padding: 5px 12px;
-  border-radius: 6px;
+  border-radius: var(--r-m);
   background: linear-gradient(180deg, var(--bg-warm-dark), var(--bg-warm-darker));
   border: 1px solid var(--gold);
   color: var(--gold);
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;

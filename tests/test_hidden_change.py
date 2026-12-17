@@ -65,6 +65,6 @@ def test_a_glowing_diamond_has_the_tags_ring():
     css = read_css()
     # the tag's size and shadows (owner 2026-11-21: "не совпадает с обводкой у тега по размеру")
     ring = css.split(".tnum-dia.hidden-change::after, .tnum-dia.valve-error::after {", 1)[1].split("}", 1)[0]
-    assert "width: 22px; height: 18px;" in ring and "border-radius: 3px;" in ring
+    assert "width: 22px; height: 18px;" in ring and "border-radius: var(--r-s);" in ring
     tag = css.split(".badge.hidden-change { box-shadow:", 1)[1].split(";", 1)[0].strip()
     assert f"box-shadow: {tag};" in ring

@@ -363,7 +363,8 @@ def test_the_title_of_a_formula_has_the_type_of_a_row():
     from patch.css_bundle import read_css
     import re
     rule = re.search(r"\.formula-change-title \{[^}]*\}", read_css()).group(0)
-    assert "font-size: 15px" in rule and "font-weight: 400" in rule and "var(--text-main)" in rule
+    assert "font-size: var(--fs-l)" in rule and "font-weight: 400" in rule and "var(--text-main)" in rule
+    assert re.search(r"--fs-l:\s*15px;", read_css())
 
 
 def test_an_icon_named_in_a_text_grows_on_hover_as_the_others():

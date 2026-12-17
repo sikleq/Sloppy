@@ -17,7 +17,7 @@
 .cm-token {
   position: relative;
   align-self: stretch;            /* fill the row(s) the slot spans */
-  border-radius: 4px;
+  border-radius: var(--r-s);
   border: 1.5px solid rgba(154, 150, 141, 0.42);
   background: rgba(17, 16, 16, 0.85);
 }
@@ -54,7 +54,7 @@
 .tarot-card-icon {
   width: 22px;
   height: 22px;
-  border-radius: 3px;
+  border-radius: var(--r-s);
   vertical-align: middle;
   flex-shrink: 0;
 }
@@ -65,8 +65,8 @@
 .badge {
   display: inline-block;
   padding: 3px 7px;
-  border-radius: 2px;
-  font-size: 11px;
+  border-radius: var(--r-s);
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -89,8 +89,8 @@
   position: relative;
   display: inline-block;
   padding: 3px 7px 3px 14px;     /* more left pad pushes text toward dark side */
-  border-radius: 2px;
-  font-size: 11px;
+  border-radius: var(--r-s);
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -126,7 +126,7 @@
   vertical-align: baseline;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
-  font-size: 13px;
+  font-size: var(--fs-s);
 }
 /* Inside a li's right grid cell, the badge-group becomes a grid item (column 2).
    Keep it as an inline-block so its content (start/end pairs, % chips) doesn't
@@ -284,7 +284,7 @@ ul.changes li.aghanim-shard {
   background:
     linear-gradient(90deg, transparent 0 70px, rgba(72, 148, 255, 0.20) 70px, rgba(72, 148, 255, 0.10) 60%, transparent 100%) no-repeat 0 3px / 100% 22px,
     linear-gradient(90deg, rgba(72, 148, 255, 0.20) 0, rgba(72, 148, 255, 0.10) 60%, transparent 100%) no-repeat 0 25px / 100% calc(100% - 28px);
-  border-radius: 3px;
+  border-radius: var(--r-s);
 }
 /* Chip-less rows (bulleted description rows, rows of a NEW entity card) have no
    tag column to clear — the stripe starts at the left edge on every line. */
@@ -300,7 +300,7 @@ ul.changes li.item-potency {
   background:
     linear-gradient(90deg, transparent 0 70px, rgba(196, 190, 178, 0.10) 70px, rgba(196, 190, 178, 0.04) 60%, transparent 100%) no-repeat 0 3px / 100% 22px,
     linear-gradient(90deg, rgba(196, 190, 178, 0.10) 0, rgba(196, 190, 178, 0.04) 60%, transparent 100%) no-repeat 0 25px / 100% calc(100% - 28px);
-  border-radius: 3px;
+  border-radius: var(--r-s);
 }
 ul.changes li.item-potency.li-notag:not([class*="ability-row"]),
 .entity-block.is-new ul.changes li.item-potency:not([class*="ability-row"]) {
@@ -311,5 +311,5 @@ ul.changes li.curio-row {
   background:
     linear-gradient(90deg, transparent 0 70px, rgba(214, 120, 200, 0.10) 70px, rgba(214, 120, 200, 0.04) 60%, transparent 100%) no-repeat 0 3px / 100% 22px,
     linear-gradient(90deg, rgba(214, 120, 200, 0.10) 0, rgba(214, 120, 200, 0.04) 60%, transparent 100%) no-repeat 0 25px / 100% calc(100% - 28px);
-  border-radius: 3px;
+  border-radius: var(--r-s);
 }

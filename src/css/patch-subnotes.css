@@ -12,7 +12,7 @@
   display: inline-block;
   width: 10px;
   margin-right: 4px;
-  font-size: 9px;
+  font-size: var(--fs-3xs);
   color: var(--text-dimmer);
   transition: transform 0.15s;
 }
@@ -21,7 +21,7 @@
 .subnote-count {
   color: var(--text-dimmer);
   font-weight: 500;
-  font-size: 12px;
+  font-size: var(--fs-s);
 }
 ul.subnote-items {
   margin: 4px 0 4px 18px;
@@ -31,7 +31,7 @@ ul.subnote-items > li {
   padding: 1px 0;
   line-height: 1.45;
   color: var(--text-dim);
-  font-size: 13px;
+  font-size: var(--fs-s);
 }
 ul.subnote-items > li::before {
   content: "•  ";
@@ -53,7 +53,7 @@ ul.subnote-items > li::before {
   list-style: none;
   cursor: pointer;
   color: var(--text-dim);
-  font-size: 12.5px;
+  font-size: var(--fs-s);
   user-select: none;
 }
 .show-list-inline > summary::-webkit-details-marker { display: none; }
@@ -64,13 +64,13 @@ ul.subnote-items > li::before {
   content: '\21B3';           /* ↳ */
   display: inline-block;
   color: var(--text-dimmer);
-  font-size: 12.5px;
+  font-size: var(--fs-s);
   margin-right: 2px;
 }
 .show-list-inline > summary > .show-list-chevron {
   display: inline-block;
   color: var(--text-dimmer);
-  font-size: 11px;
+  font-size: var(--fs-xs);
   transition: transform 0.15s ease;
 }
 .show-list-inline[open] > summary > .show-list-chevron { transform: rotate(90deg); }
@@ -85,7 +85,7 @@ ul.subnote-items > li::before {
   display: block;
   padding: 1px 0;
   color: var(--text-dim);
-  font-size: 13px;
+  font-size: var(--fs-s);
   line-height: 1.45;
 }
 .show-list-inline > .show-list-body > .show-list-item::before {
@@ -102,7 +102,7 @@ ul.subnote-items > li::before {
   display: block;
   grid-column: 1 / -1;
   margin-top: 4px;
-  font-size: 12.5px;
+  font-size: var(--fs-s);
   color: var(--text-dim);
   line-height: 1.45;
   /* ↳ pseudo is absolute-positioned so the note's body content (including
@@ -125,13 +125,13 @@ ul.subnote-items > li::before {
 .section-intro {
   margin: 2px 0 14px;
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-style: italic;
   line-height: 1.5;
   color: #a7a298;
   border-left: 2px solid var(--gold-line);
   background: rgba(227, 196, 106, 0.05);
-  border-radius: 0 5px 5px 0;
+  border-radius: 0 var(--r-m) var(--r-m) 0;
 }
 /* ---- Game-formula change (formula_change): old → new, ability_change-style ---- */
 .formula-change { margin: 10px 0 8px; }
@@ -140,7 +140,7 @@ ul.subnote-items > li::before {
   align-items: center;
   gap: 12px;
   margin-bottom: 9px;
-  font-size: 15px;
+  font-size: var(--fs-l);
   font-weight: 400;
   color: var(--text-main);
 }
@@ -156,7 +156,7 @@ ul.subnote-items > li::before {
   justify-content: center;
   gap: 8px;
   margin-bottom: 11px;
-  font-size: 12px;
+  font-size: var(--fs-s);
 }
 .formula-input-label { color: #aaa59b; }   /* "Set" = normal text */
 .formula-input-label .fx-vname {            /* the variable name keeps the var colour */
@@ -176,7 +176,7 @@ ul.subnote-items > li::before {
   background-clip: padding-box;
   box-shadow: inset 0 -2px 0 var(--px-press);
   color: var(--text-bright);
-  font-size: 12px;
+  font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;
   appearance: textfield;
   -moz-appearance: textfield;    /* no number spinner arrows */
@@ -200,12 +200,12 @@ ul.subnote-items > li::before {
   padding: 12px 14px;
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
-  border-radius: 6px;
+  border-radius: var(--r-m);
 }
 .formula-expr {
   text-align: center;
   font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  font-size: 13px;
+  font-size: var(--fs-s);
   line-height: 1.6;
   color: #9a968d;               /* parentheses / operators — muted */
   overflow-wrap: anywhere;
@@ -215,7 +215,7 @@ ul.subnote-items > li::before {
 /* Worked-example table — faint grid lines, offset below the formula. */
 .formula-ex {
   border-collapse: collapse;
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
 }
 .formula-ex th,
@@ -224,7 +224,7 @@ ul.subnote-items > li::before {
   padding: 3px 12px;
 }
 .formula-ex th {
-  font-size: 9.5px;
+  font-size: var(--fs-3xs);
   font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -240,29 +240,29 @@ ul.subnote-items > li::before {
 /* a variable's field inside the formula itself, right after its name (owner 2026-11-19: "вместо отдельной строки с
    окнами, можно прям в блоках с формулами сделать поле ввода") */
 .fx-var-in { display: inline-flex; align-items: baseline; gap: 4px; }
-.formula-live .fx-var-in .formula-input { width: 50px; height: 22px; padding: 0 4px; font-size: 12px; text-align: center;
+.formula-live .fx-var-in .formula-input { width: 50px; height: 22px; padding: 0 4px; font-size: var(--fs-s); text-align: center;
   font-family: inherit; color: #e0b87a; }
 /* Item Potency's table: each potency over a bar of its strength (owner 2026-11-20, 7.42) */
-.pot-bar { display: block; width: 100%; padding: 1px 0; border-radius: 3px; color: var(--gold-strong);
+.pot-bar { display: block; width: 100%; padding: 1px 0; border-radius: var(--r-s); color: var(--gold-strong);
   font-weight: 600; background: linear-gradient(90deg, var(--gold-line-soft) var(--pot), transparent var(--pot)); }
 /* the second pane's copy of a field: the same value, shown, not typed into (owner 2026-11-20) */
-.formula-live .fx-var-in .fx-mirror { min-width: 20px; font-size: 12px; text-align: center; color: #e0b87a; }
+.formula-live .fx-var-in .fx-mirror { min-width: 20px; font-size: var(--fs-s); text-align: center; color: #e0b87a; }
 .fx-result {
   display: flex;
   align-items: baseline;
   gap: 6px;
   font-variant-numeric: tabular-nums;
 }
-.fx-val { font-size: 18px; font-weight: 700; }
+.fx-val { font-size: var(--fs-xl); font-weight: 700; }
 .fx-val-old { color: #a8a397; }
 .fx-val-new { color: #e0b87a; }
-.fx-unit { font-size: 11px; color: #8c8880; }
+.fx-unit { font-size: var(--fs-xs); color: #8c8880; }
 .fx-chart {                     /* the chart sits in a box like the two formula panes above it */
   margin-top: 12px;
   padding: 10px 12px 6px;
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
-  border-radius: 6px;
+  border-radius: var(--r-m);
 }
 .fx-svg {
   display: block;
@@ -275,10 +275,10 @@ ul.subnote-items > li::before {
   user-select: none;
 }
 .fx-svg .fx-grid { stroke: rgba(141, 137, 129, 0.14); stroke-width: 1; shape-rendering: crispEdges; }
-.fx-svg .fx-tick { fill: #8c8880; font-size: 10px; font-variant-numeric: tabular-nums; }
+.fx-svg .fx-tick { fill: #8c8880; font-size: var(--fs-2xs); font-variant-numeric: tabular-nums; }
 .fx-svg .fx-tick-y { text-anchor: end; dominant-baseline: middle; }
 .fx-svg .fx-tick-x { text-anchor: middle; }
-.fx-svg .fx-axis { fill: #aaa59b; font-size: 10.5px; text-anchor: middle; }
+.fx-svg .fx-axis { fill: #aaa59b; font-size: var(--fs-2xs); text-anchor: middle; }
 .fx-svg .fx-axis-y { text-anchor: end; }
 /* the gap between the curves: green where the new formula is better, red where worse (BUFF / NERF colours) */
 .fx-svg .fx-gain { fill: rgba(85, 205, 115, 0.16); }
@@ -288,7 +288,7 @@ html.cb-mode .fx-svg .fx-loss { fill: rgba(238, 135, 57, 0.28); }
 .fx-svg .fx-line { fill: none; stroke-width: 2; stroke-linejoin: miter; }
 .fx-svg .fx-line-old { stroke: #a8a397; stroke-dasharray: 5 4; }
 .fx-svg .fx-line-new { stroke: #e0b87a; stroke-width: 2.5; }
-.fx-svg .fx-mark { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+.fx-svg .fx-mark { font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums;
   paint-order: stroke; stroke: #17140f; stroke-width: 3px; stroke-linejoin: round; }
 .fx-svg .fx-mark-old { fill: #a8a397; }
 .fx-svg .fx-mark-new { fill: #e0b87a; }
@@ -319,14 +319,14 @@ html.cb-mode .fx-svg .fx-loss { fill: rgba(238, 135, 57, 0.28); }
 .cm-board {
   padding: 10px 12px;
   border: 1px solid var(--line-soft);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   background: var(--muted-04);
 }
 /* Arrow between the Old and New blocks — same glyph/style as .ability-change-arrow. */
 .cm-arrow {
   flex: none;
   align-self: center;
-  font-size: 22px;
+  font-size: var(--fs-2xl);
   font-weight: 700;
   color: var(--text-main);
   opacity: 0.85;
@@ -347,7 +347,7 @@ html.cb-mode .fx-svg .fx-loss { fill: rgba(238, 135, 57, 0.28); }
 .cm-vhead {
   text-align: center;
   white-space: nowrap;           /* "Second pick" stays on one line */
-  font-size: 9.5px;
+  font-size: var(--fs-3xs);
   font-weight: 700;
   letter-spacing: 0;
   text-transform: uppercase;
@@ -358,7 +358,7 @@ html.cb-mode .fx-svg .fx-loss { fill: rgba(238, 135, 57, 0.28); }
 .cm-vnum {
   position: relative;
   text-align: center;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 600;
   color: #8c8880;
   font-variant-numeric: tabular-nums;

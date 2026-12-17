@@ -1207,7 +1207,7 @@
       <div class="hl-picker-card hl-tier-picker" role="dialog" aria-modal="true">
         <div class="hl-picker-head">
           <button type="button" class="hl-picker-back" data-picker-back aria-label="Back"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="9,2 4,7 9,12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <img src="${item.icon}" style="width:28px;height:28px;border-radius:3px;margin-right:6px">
+          <img src="${item.icon}" style="width:28px;height:28px;border-radius:var(--r-s);margin-right:6px">
           <strong>${item.name}</strong>
           <div class="hl-picker-actions">
             <button type="button" class="hl-picker-close" data-picker-close aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><line x1="1" y1="1" x2="11" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="1" x2="1" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>

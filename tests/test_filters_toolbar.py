@@ -54,7 +54,7 @@ def test_a_search_result_of_an_ability_names_its_owner():
     assert '<span class="result-owner">(${escapeHtml(m.owner)})</span>' in js
     assert "if (e.name.startsWith(own)) e.name = e.name.slice(own.length);" in js
     css = (ROOT / "src" / "css" / "patch-toolbar.css").read_text(encoding="utf-8")
-    assert ".search-results .result-item .result-owner { font-size: 11.5px;" in css
+    assert ".search-results .result-item .result-owner { font-size: var(--fs-xs);" in css
     assert "result-owner { display: block" not in css
 
 

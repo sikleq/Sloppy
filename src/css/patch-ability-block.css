@@ -6,7 +6,7 @@
   transform: translateX(-50%);
   width: 22px;
   height: 22px;
-  border-radius: 50%;
+  border-radius: var(--r-round);
   background: var(--bg-page);
   padding: 1px;
   box-shadow: 0 0 0 1px rgba(220, 175, 95, 0.45);
@@ -16,7 +16,7 @@
   margin: -3px 0 0 0;        /* compensate for font cap-height offset (~3px below box top) */
   padding: 0 0 4px 0;
   color: var(--text-main);            /* same as body text — not coloured */
-  font-size: 17px;
+  font-size: var(--fs-xl);
   font-weight: 600;
   line-height: 1;
   align-self: start;
@@ -111,11 +111,11 @@ ul.changes {
 .tshots-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
 ul.changes li > .tshots {
   grid-column: 1 / -1; justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
-  margin: 6px 0 6px; padding: 8px; background: var(--muted-04); border: 1px solid var(--line-soft); border-radius: 6px;
+  margin: 6px 0 6px; padding: 8px; background: var(--muted-04); border: 1px solid var(--line-soft); border-radius: var(--r-m);
 }
 ul.changes li > .tshots[hidden] { display: none; }
 .tshots img {
-  width: 480px; max-width: 100%; height: auto; border-radius: 3px;
+  width: 480px; max-width: 100%; height: auto; border-radius: var(--r-s);
   border: 1px solid rgba(227, 196, 106, 0.22); background: #080b06; cursor: zoom-in;
   transition: border-color 0.15s ease;
 }
@@ -165,7 +165,7 @@ ul.changes li > .row-tag-empty {
   visibility: hidden;
   display: inline-block;
   padding: 3px 7px;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   line-height: 1;
   box-sizing: border-box;
   border: 1px solid transparent;
@@ -222,8 +222,8 @@ ul.changes li.li-notext::before {
   top: 2px;
   display: inline-block;
   padding: 3px 7px;
-  border-radius: 2px;
-  font-size: 11px;
+  border-radius: var(--r-s);
+  font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -274,7 +274,7 @@ ul.subnotes {
 }
 ul.subnotes li {
   color: var(--text-dim);
-  font-size: 13.5px;
+  font-size: var(--fs-m);
   padding: 1px 0;
   line-height: 1.4;
 }

@@ -9,7 +9,7 @@
      Neutral Abilities / Mana Items) — no max-width clamp. The toolbar's
      padding-top below handles the gap to the View / Price controls. */
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: var(--fs-s);
   line-height: 1.55;
   color: var(--text-dim);
 }
@@ -17,15 +17,15 @@
 .mr-blurb code {
   background: rgba(120, 117, 110, 0.12);
   padding: 1px 5px;
-  border-radius: 3px;
-  font-size: 12px;
+  border-radius: var(--r-s);
+  font-size: var(--fs-s);
   color: var(--text-main);
 }
 .mr-table {
   width: 100%;
   border-collapse: collapse;
   /* Match the Neutral Creeps / Unit Abilities tables exactly (11.5px). */
-  font-size: 11.5px;
+  font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
   /* Fixed layout: the Item column gets a set width, every numeric column then
      splits the remaining page width EQUALLY (no auto-sized narrow/wide mix). */
@@ -168,7 +168,7 @@
   width: 36px;
   height: 26px;
   object-fit: cover;
-  border-radius: 3px;
+  border-radius: var(--r-s);
   flex-shrink: 0;
   box-shadow: 0 0 0 1px var(--blue-18);
   transform-origin: center center;
@@ -216,7 +216,7 @@
   background-clip: padding-box;
   box-shadow: inset 0 -2px 0 var(--px-press);
   color: var(--text-main);
-  font-size: 12.5px;
+  font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;
   text-align: center;
   outline: none;
@@ -226,7 +226,7 @@
 .mr-price-input::-webkit-outer-spin-button,
 .mr-price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .mr-price-input { -moz-appearance: textfield; }
-.mr-price-sep { color: var(--text-dimmer); font-size: 12px; padding: 0 2px; user-select: none; }
+.mr-price-sep { color: var(--text-dimmer); font-size: var(--fs-s); padding: 0 2px; user-select: none; }
 /* X button — flush against the right edge of the combo, no own border.
    `hidden` attr on render hides it until at least one bound is set; JS
    un-hides on input. */

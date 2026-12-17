@@ -67,7 +67,7 @@
    room for the hover-zoom (below) so the popped icon never reaches the name. */
 .hd-hero-inner { display: inline-flex; align-items: center; gap: 22px; line-height: 1; }
 .hd-hero-inner img {
-  width: 40px; height: 23px; object-fit: cover; border-radius: 3px;
+  width: 40px; height: 23px; object-fit: cover; border-radius: var(--r-s);
   border: 1px solid var(--blue-18); flex: 0 0 auto;
   /* Anchor the zoom at the LEFT edge so it grows rightward only — never past the
      box's left edge (which would clip it behind the frozen-column boundary). */

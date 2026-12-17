@@ -391,7 +391,7 @@
   position: fixed; right: 22px; bottom: 74px;
   width: 42px; height: 42px; box-sizing: border-box; padding: 0;
   appearance: none; -webkit-appearance: none;
-  border-radius: 50%; border: 2px solid var(--gold);
+  border-radius: var(--r-round); border: 2px solid var(--gold);
   box-shadow: 0 5px 16px var(--shadow-55);
   background: url('icons/ui/gothic/icon_loupe.png') center / 22px 22px no-repeat,
               linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
@@ -407,7 +407,7 @@
   position: fixed; right: 22px; bottom: 126px;
   width: 42px; height: 42px; box-sizing: border-box; padding: 0;
   appearance: none; -webkit-appearance: none;
-  border-radius: 50%; border: 2px solid var(--gold);
+  border-radius: var(--r-round); border: 2px solid var(--gold);
   box-shadow: 0 5px 16px var(--shadow-55);
   background: url('icons/ui/gothic/icon_filter.png') center / 22px 22px no-repeat,
               linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
@@ -477,7 +477,7 @@
 }
 .filter-rail .cat-filter-btn { color: var(--px-on); }
 .filter-rail .legend-tags .badge.filter-btn::before, .filter-rail .cat-filter-btn::before {
-  content: ""; flex: none; width: 14px; height: 14px; border: 2px solid currentColor; border-radius: 3px; }
+  content: ""; flex: none; width: 14px; height: 14px; border: 2px solid currentColor; border-radius: var(--r-s); }
 .filter-rail .legend-tags .badge.filter-btn.active, .filter-rail .cat-filter-btn.active {
   background: none; box-shadow: none; filter: none; text-shadow: none; }
 .filter-rail .cat-filter-btn.active::before { background: currentColor; box-shadow: inset 0 0 0 2px var(--px-panel); }

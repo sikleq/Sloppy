@@ -26,7 +26,7 @@
     inset 0 1px 0 rgba(255, 242, 200, 0.08),
     inset 0 -1px 0 var(--shadow-45),
     0 8px 18px rgba(0, 0, 0, 0.3);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -64,7 +64,7 @@
   display: grid;
   place-items: center;
   border: 1px solid rgba(117, 108, 87, 0.72);
-  border-radius: 3px;
+  border-radius: var(--r-s);
   background:
     linear-gradient(180deg, rgba(36, 35, 33, 0.95), rgba(12, 12, 11, 0.98)),
     #0f0e0d;
@@ -100,7 +100,7 @@
   height: 72px;
   object-fit: cover;
   object-position: center;
-  border-radius: 4px;
+  border-radius: var(--r-s);
   display: block;
   border: 1px solid var(--blue-18);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
@@ -154,7 +154,7 @@
   height: 100%;
   box-sizing: border-box;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--r-round);
   background: transparent;
   color: #E7D291;
   font: inherit;
@@ -169,7 +169,7 @@
   text-shadow: 0 0 3px #EC780E66;
 }
 .hl-level-input {
-  font-size: 13px;
+  font-size: var(--fs-s);
   font-weight: 700;
   outline: none;
   caret-color: #E7D291;

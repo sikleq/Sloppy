@@ -6,7 +6,7 @@
 .properties-change .property-text {
   min-width: 0;
   color: var(--text-main);
-  font-size: 13.5px;
+  font-size: var(--fs-m);
   line-height: 1.5;
 }
 /* ABILITY ORDER FLOW (Spirit Bear 7.40): bare square ability icons in one
@@ -40,7 +40,7 @@
   padding: 8px 10px;
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
-  border-radius: 6px;
+  border-radius: var(--r-m);
 }
 .ability-order-flow .ao-icon {
   position: relative;
@@ -48,14 +48,14 @@
   height: 48px;
   flex: 0 0 auto;
   border: 1px solid rgba(150, 146, 137, 0.4);
-  border-radius: 4px;
+  border-radius: var(--r-s);
   background: var(--bg-panel-2);
   overflow: visible;          /* tooltip must escape the box */
 }
 .ability-order-flow .ao-icon img {
   width: 100%;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--r-s);
   display: block;
   object-fit: cover;
 }
@@ -71,7 +71,7 @@
 }
 .ability-order-flow .ao-arrow {
   color: var(--gold);
-  font-size: 18px;
+  font-size: var(--fs-xl);
   margin: 0 4px;
   flex: 0 0 auto;
 }
@@ -85,11 +85,11 @@
   white-space: nowrap;
   background: var(--bg-deep-97);
   color: var(--text-main);
-  font-size: 12px;
+  font-size: var(--fs-s);
   font-weight: 400;
   padding: 6px 10px;
   border: 1px solid var(--muted-35);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   opacity: 0;
   pointer-events: none;
   z-index: var(--z-float);
@@ -119,7 +119,7 @@
    Miscellaneous / Talents etc. all read as section dividers, not links. */
 h4.subgroup {
   color: var(--text-main);
-  font-size: 14px;
+  font-size: var(--fs-m);
   font-weight: 700;
   margin: 16px 0 4px 0;      /* aligned with entity-block left edge */
   text-transform: uppercase;
@@ -154,20 +154,20 @@ h4.subgroup {
 .ability-block > .ability-icon-wrap > .ability-icon-img {
   width: 48px;
   height: 48px;
-  border-radius: 6px;
+  border-radius: var(--r-m);
   object-fit: cover;
   box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18), 0 2px 6px var(--shadow-40);
 }
 /* Several abilities with the same change in one block (owner 2026-10-30, 7.37b Quas/Wex/Exort/Invoke): the icons
    share the usual 48px square (positions inline, patch/ability_group.py) so the rows keep their place; each grows on
    hover with its name above it, as .ability-chip */
-.ability-icon-stack > .stack-icon { position: absolute; display: block; border-radius: 4px; }
+.ability-icon-stack > .stack-icon { position: absolute; display: block; border-radius: var(--r-s); }
 .ability-icon-stack > .stack-icon > .ability-icon-img,
 .ability-icon-stack > .stack-icon > .stack-facet-tile {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--r-s);
   object-fit: cover;
   background: #111110;
   box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18), 0 1px 4px var(--shadow-40);
@@ -190,10 +190,10 @@ h4.subgroup {
   white-space: nowrap;
   background: var(--bg-deep-97);
   color: var(--text-main);
-  font-size: 12px;
+  font-size: var(--fs-s);
   padding: 5px 9px;
   border: 1px solid var(--muted-35);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
@@ -210,7 +210,7 @@ h4.subgroup {
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: 6px;
+  border-radius: var(--r-m);
   background-size: cover;
   box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18), 0 2px 6px var(--shadow-40);
 }
@@ -228,7 +228,7 @@ h4.subgroup {
 .ability-block.facet-block > .facet-icon-wrap {
   width: 48px;
   height: 48px;
-  border-radius: 6px;
+  border-radius: var(--r-m);
   background-size: cover;
   background-repeat: no-repeat;
   box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18), 0 2px 6px var(--shadow-40);
@@ -247,7 +247,7 @@ h4.subgroup {
   width: 19px;
   height: 19px;
   margin-right: 4px;
-  border-radius: 3px;
+  border-radius: var(--r-s);
   background-size: cover;
   vertical-align: -2px;               /* the same top and height as the row's tag chip (owner 2026-10-27) */
   box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18);
@@ -271,10 +271,10 @@ h4.subgroup {
      написано в разных таблицах") */
   color: var(--gold);
   font-weight: 700;
-  font-size: 12px;
+  font-size: var(--fs-s);
   padding: 5px 9px;
   border: 1px solid var(--muted-35);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   opacity: 0;
   pointer-events: none;
   z-index: var(--z-float);
@@ -299,7 +299,7 @@ h4.subgroup {
   height: 19px;
   margin-right: 5px;
   vertical-align: -4px;
-  border-radius: 3px;
+  border-radius: var(--r-s);
   box-shadow: 0 0 0 1px var(--muted-35);
 }
 /* an icon standing for a word in a sentence (runes, owner 2026-11-06): the text's own spaces are its gaps */
@@ -307,7 +307,7 @@ h4.subgroup {
 .ability-chip > img {
   width: 100%;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--r-s);
   object-fit: cover;
   /* an icon with a transparent background (7.40 Bounty Rune, Water, Wisdom, Illusion) sits on a dark square of its
      own: grown on hover, the text behind no longer shows through it (owner 2026-10-28) */
@@ -321,7 +321,7 @@ h4.subgroup {
   transform: translateX(-50%);
   width: 11px;
   height: 11px;
-  border-radius: 50%;
+  border-radius: var(--r-round);
   background: var(--bg-page);
 }
 /* an innate with only the generic innate icon: its hero's face in the mark's place (owner 2026-11-20, 7.42) */
@@ -348,7 +348,7 @@ h4.subgroup {
   grid-template-columns: fit-content(45%) 1fr;
   margin: 6px 0 2px;
   border: 1px solid var(--line-soft);
-  border-radius: 6px;
+  border-radius: var(--r-m);
 }
 .mech-abil-row { display: contents; }
 .mech-abil-row > span { padding: 5px 10px; border-top: 1px solid var(--line-soft); }
@@ -413,7 +413,7 @@ h4.subgroup {
 .mech-abils .facet-chip[data-tooltip]:hover::after { transform: translateX(-50%) scale(0.385); transform-origin: bottom center; }
 @media (prefers-reduced-motion: reduce) { .mech-abils .facet-chip { transition: none; } }
 .mech-hero { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.mech-hero > img { width: 32px; height: 18px; object-fit: cover; border-radius: 2px; }
+.mech-hero > img { width: 32px; height: 18px; object-fit: cover; border-radius: var(--r-s); }
 .mech-cols-hero .mech-abil-name { white-space: nowrap; }
 .mech-none { color: var(--text-dim); }
 .mech-cols-hero .ability-chip, .mech-cols-hero .facet-chip { margin-right: 2px; flex: none; }
@@ -466,7 +466,7 @@ h4.subgroup {
    changed values gold (the owner 2026-11-19: the 29-row column was "массивная") */
 .mech-abils.mech-levels { grid-template-columns: fit-content(18%) repeat(var(--mech-lv), minmax(0, 1fr)); margin: 6px 0 0; }
 .mech-abils.mech-levels + .mech-abils.mech-levels { margin-top: 6px; }
-.mech-abils.mech-levels .mech-abil-row > span { padding: 3px 4px; font-variant-numeric: tabular-nums; font-size: 12.5px; }
+.mech-abils.mech-levels .mech-abil-row > span { padding: 3px 4px; font-variant-numeric: tabular-nums; font-size: var(--fs-s); }
 .mech-abils.mech-levels .mech-abil-row > .mech-label { padding: 3px 8px; white-space: nowrap; }
 /* a table of changed values (mech_table cls="mech-grid", 7.42 building bounty): the value columns equal, a line
    between cells as every table of the site, the old value dim, the new in its colour with its % (mech_change_cell) */
@@ -480,16 +480,16 @@ h4.subgroup {
 .mech-abils.mech-cols-7.mech-change-grid { grid-template-columns: fit-content(30%) repeat(3, 1.6fr 0.6fr); }
 .mech-abils.mech-change-grid .mech-abil-row > span:nth-child(2n + 2) { border-left-color: var(--line-mid, rgba(227, 196, 106, 0.25)); }
 .mech-abils.mech-change-grid .mech-abil-row > span:nth-child(2n + 3) { border-left-color: transparent; }
-.mech-pct-cell { font-size: 12px; font-weight: 700; }
+.mech-pct-cell { font-size: var(--fs-s); font-weight: 700; }
 /* nothing on that side of a change (a tier gone): a small dim cross, not a long dash (owner 2026-11-20) */
-.mech-none-x { color: var(--text-dim, #969289); font-size: 11px; }
+.mech-none-x { color: var(--text-dim, #969289); font-size: var(--fs-xs); }
 /* PIP HEALTH (mech_abilities.pip_rows, owner 2026-11-19): the unit's icon and name, its pips as thin rounded sticks
    (variant A, "чуть ближе палочки друг к другу"), Fragile orange; two pairs of columns, left-aligned */
 .mech-abils.pip-table { display: grid; grid-template-columns: repeat(2, max-content minmax(max-content, 1fr)); text-align: left; }
 .mech-abils.pip-table .mech-abil-row { display: contents; }
 .mech-abils.pip-table .mech-cell { justify-content: flex-start; text-align: left; padding: 5px 14px 5px 10px;
   border-top: 1px solid var(--line-soft); display: flex; align-items: center; gap: 8px; }
-.mech-abils.pip-table .pip-name img { width: 22px; height: 22px; border-radius: 3px; flex: none;
+.mech-abils.pip-table .pip-name img { width: 22px; height: 22px; border-radius: var(--r-s); flex: none;
   transition: transform 0.12s ease; transform-origin: center; }
 /* the unit's icon grows on hover, as every icon of a table (.ability-chip:hover, owner 2026-11-20: "при наведении на
    иконку она не поднимается") */
@@ -498,7 +498,7 @@ h4.subgroup {
 .mech-abils.pip-table .pip-cell { flex-wrap: nowrap; white-space: nowrap; }     /* a row's levels on one line */
 .mech-abils.pip-table .pip-unsure .mech-cell { opacity: 0.6; }
 .pip-sticks { display: inline-flex; align-items: center; gap: 2px; }
-.pip-sticks > i { display: block; width: 3px; height: 14px; border-radius: 99px; background: #6fbf73; }
+.pip-sticks > i { display: block; width: 3px; height: 14px; border-radius: var(--r-pill); background: #6fbf73; }
 .pip-sticks.pip-fragile > i { background: #e0a96a; }
 .pip-sep { margin: 0 9px; color: var(--text-dim); font-weight: 700; }
 /* a bar over the table (owner 2026-11-19): the toggles at the table's left edge — a talent's / Aghanim's / Marci's
@@ -507,13 +507,13 @@ h4.subgroup {
 .pip-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
   margin: 2px 0 8px; }
 .pip-panel { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px;
-  border: 1px solid var(--line-soft); border-radius: 6px; background: rgba(0, 0, 0, 0.25); }
+  border: 1px solid var(--line-soft); border-radius: var(--r-m); background: rgba(0, 0, 0, 0.25); }
 .pip-panel.pip-keys { margin-left: auto; gap: 14px;   /* wrapped on a phone it still keeps the right edge */ padding: 4px 10px; min-height: 28px; box-sizing: border-box; }
 .pip-key { display: inline-flex; align-items: center; gap: 6px; }
-.pip-key-word { font-size: 12px; color: var(--text-dim); white-space: nowrap; }
+.pip-key-word { font-size: var(--fs-s); color: var(--text-dim); white-space: nowrap; }
 .pip-toggle { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
-  border-radius: 5px; border: 1px solid transparent; background: rgba(255, 255, 255, 0.03); cursor: pointer; }
-.pip-toggle img { width: 20px; height: 20px; border-radius: 3px; opacity: 0.45; filter: grayscale(0.6); }
+  border-radius: var(--r-m); border: 1px solid transparent; background: rgba(255, 255, 255, 0.03); cursor: pointer; }
+.pip-toggle img { width: 20px; height: 20px; border-radius: var(--r-s); opacity: 0.45; filter: grayscale(0.6); }
 .pip-toggle:hover img { opacity: 0.8; }
 .pip-toggle[aria-pressed="true"] { border-color: var(--gold); background: rgba(227, 196, 106, 0.12); }
 .pip-toggle[aria-pressed="true"] img { opacity: 1; filter: none; }
@@ -531,20 +531,20 @@ h4.subgroup {
 .mech-abils.mech-grid .mech-abil-row > span + span,
 .mech-abils.mech-levels .mech-abil-row > span + span { border-left: 1px solid var(--line-soft); }
 .mech-old { color: var(--text-dim); }
-.mech-pct { font-size: 12px; margin-left: 2px; }
+.mech-pct { font-size: var(--fs-s); margin-left: 2px; }
 .mech-lv-changed { font-weight: 600; }      /* its colour: .iab-lv.iab-buff / .iab-nerf, as every changed value */
 /* Valve's sentence under a table: a box of its own (owner 2026-11-19: the 7.42 experience approximation "стоит слишком
    кучно"); formula_approx keeps the words, the formula and what x is on one line, wrapping only when narrow (owner
    2026-11-19: the formula on a line of its own made the text "расползается на лишнюю строку") */
 .mech-levels-note, .formula-approx {
   display: block; margin-top: 8px; padding: 6px 10px; color: var(--text-dim);
-  border: 1px solid var(--line-soft); border-radius: 6px; background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line-soft); border-radius: var(--r-m); background: rgba(255, 255, 255, 0.02);
 }
 .mech-levels-note > .formula-expr { display: block; margin: 4px 0; white-space: normal; }
 .formula-approx { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px;
   margin-bottom: 14px; }        /* not stuck to the next row (owner 2026-11-19: "слишком близко к Building bounty") */
 .formula-approx > .formula-expr { white-space: normal; }
-@media (max-width: 760px) { .mech-abils.mech-levels .mech-abil-row > span { font-size: 11px; padding: 3px 2px; } }
+@media (max-width: 760px) { .mech-abils.mech-levels .mech-abil-row > span { font-size: var(--fs-xs); padding: 3px 2px; } }
 .mech-cell {
   display: flex;
   flex-wrap: wrap;
@@ -564,13 +564,13 @@ h4.subgroup {
   justify-content: center;
   text-align: center;
   color: var(--text-dim, #969289);
-  font-size: 12px;
+  font-size: var(--fs-s);
   padding-top: 3px;
   padding-bottom: 3px;
   background: var(--shadow-28);
 }
-.mech-head:first-child > .mech-cell:first-child { border-top-left-radius: 5px; }
-.mech-head:first-child > .mech-cell:last-child { border-top-right-radius: 5px; }
+.mech-head:first-child > .mech-cell:first-child { border-top-left-radius: var(--r-m); }
+.mech-head:first-child > .mech-cell:last-child { border-top-right-radius: var(--r-m); }
 .mech-ex-name { white-space: nowrap; }
 @media (max-width: 600px) { .mech-abil-row > span { padding-left: 6px; padding-right: 6px; } }
 /* a row with its table stands as a box of its own (page.py), with air above it */

@@ -51,6 +51,24 @@
   /* Dota 2 UI font (Radiance) — used by the in-game-style item tooltip. */
   --font-dota:        'Radiance', 'Segoe UI', sans-serif;
 
+  /* -- Text sizes (owner 2026-12-17, variant B: the patches' and tables' main text stays 11.5). The pixel fonts
+     (Jersey, Handjet) keep their own sizes: they are drawn on their pixel grid. -- */
+  --fs-3xs:           9px;
+  --fs-2xs:           10.5px;
+  --fs-xs:            11.5px;    /* the main text of patch rows and tables */
+  --fs-s:             12.5px;
+  --fs-m:             14px;
+  --fs-l:             15px;      /* a mechanic's paragraph, a formula */
+  --fs-xl:            18px;      /* an ability's title, a big number */
+  --fs-2xl:           22px;
+  --fs-3xl:           28px;
+
+  /* -- Corners (owner 2026-12-17, variant A) -- */
+  --r-s:              3px;       /* chips, icons, small boxes */
+  --r-m:              6px;       /* cards, panels */
+  --r-round:          50%;       /* a circle */
+  --r-pill:           999px;     /* a pill */
+
   /* -- Layers (z-index), lowest first (2026-12-17: every page-level z-index is one of these names; the numbers are
      the ones the site had, so nothing moved). Small numbers 1-10 that only order the parts of ONE element (a stack
      of icons, a table's sticky cells among themselves) stay plain numbers. tests/test_design_tokens.py keeps it so. */

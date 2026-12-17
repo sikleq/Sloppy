@@ -36,6 +36,43 @@ def test_layer_names_keep_their_order():
     assert values[0] > LOCAL_LAYER_MAX
 
 
+def test_corners_are_named():
+    """Corners (owner 2026-12-17, variant A): --r-s 3px, --r-m 6px, --r-round, --r-pill; 0 stays 0."""
+    bad = []
+    for p in CSS + CODE:
+        if p.name in ("tokens.css", "colorblind.generated.css"):
+            continue
+        for m in re.finditer(r"border(?:-(?:top|bottom)-(?:left|right))?-radius\s*:\s*([^;}\"'`]+)", _text(p)):
+            if re.search(r"\d+(?:\.\d+)?(?:px|%|em|rem)", m.group(1)):
+                bad.append(f"{p.name}: {m.group(0).strip()}")
+    assert not bad, "a corner must be a --r-* name from tokens.css: " + ", ".join(bad)
+
+
+# Text sizes (owner 2026-12-17, variant B): --fs-* in tokens.css. A number is left only where the text is drawn in a pixel
+# font (Jersey / Handjet / Radiance — sized to its pixel grid), in two pixel-skin files and in rules whose elements
+# get the pixel font from another rule. The count may only go down.
+FONT_NUMBERS_MAX = 76
+PIXEL_RULE = re.compile(r"font-j|Jersey|Handjet|Radiance|font-dota", re.I)
+
+
+def test_text_sizes_are_named_outside_the_pixel_fonts():
+    numbers = []
+    for p in CSS:
+        if p.name in ("tokens.css", "colorblind.generated.css", "fonts.css"):
+            continue
+        for m in re.finditer(r"([^{}]*)\{([^{}]*)\}", _text(p)):
+            for v in re.findall(r"(?<![\w-])font-size\s*:\s*(\d+(?:\.\d+)?px)", m.group(2)):
+                numbers.append(f"{p.name}: {' '.join(m.group(1).split())[:50]} {v}")
+    assert len(numbers) <= FONT_NUMBERS_MAX, (
+        f"{len(numbers)} font-size numbers (at most {FONT_NUMBERS_MAX}): use a --fs-* name, or for a pixel font keep "
+        "the number and raise nothing — lower FONT_NUMBERS_MAX when you name one")
+    for p in CODE:
+        for m in re.finditer(r"font-size\s*:\s*(\d+(?:\.\d+)?px)", _text(p)):
+            numbers.append(f"{p.name}: {m.group(0)}")
+    code = [n for n in numbers if not n.split(":")[0].endswith(".css")]
+    assert not code, "font-size in JS / Python must be a --fs-* name: " + ", ".join(code)
+
+
 def _declared():
     names = set()
     for p in CSS:

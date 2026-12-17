@@ -15,7 +15,7 @@
   height: 32px;
   margin-bottom: 8px;
   padding-left: 0;
-  font-size: 13px;
+  font-size: var(--fs-s);
   color: var(--text-dim);
 }
 /* One height for every toolbar control so the bar never measures differently
@@ -61,7 +61,7 @@
 .cal-toggle-bar strong {
   color: var(--text-main);
   font-weight: 600;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.6px;
 }
@@ -71,9 +71,9 @@
   /* Fixed width so the View select on every page is the same size regardless
      of which option label is longest (Expanded vs. Auras vs. Standard). */
   min-width: 130px;
-  border-radius: 5px;
+  border-radius: var(--r-m);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: var(--fs-s);
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
@@ -94,7 +94,7 @@
   padding: 5px 10px;
   background: var(--bg-panel-3);
   border: 1px solid var(--line);
-  font-size: 12.5px;
+  font-size: var(--fs-s);
   color: var(--text-main);
   cursor: pointer;
   user-select: none;
@@ -162,7 +162,7 @@
   position: absolute;
   inset: 3px;
   border: 1.5px solid rgba(227, 196, 106, 0.55);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   pointer-events: none;
 }
 
@@ -171,7 +171,7 @@
   margin-bottom: 6px;
   background: #191817;
   border: 1px solid var(--bg-panel-4);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   overflow: hidden;
 }
 /* While the year dropdown is open, let it escape the block's overflow:hidden
@@ -181,7 +181,7 @@
 .cal-year-block:has(.cal-year-picker.is-open) { overflow: visible; }
 .cal-year-label {
   color: var(--text-main);
-  font-size: 16px;
+  font-size: var(--fs-l);
   font-weight: 600;
   letter-spacing: 0.5px;
   user-select: none;
@@ -206,7 +206,7 @@
     0 4px 18px var(--shadow-35);
 }
 .cal-year-block.is-current .cal-year-label {
-  font-size: 20px;
+  font-size: var(--fs-2xl);
   padding: 11px 20px;
   /* Year picker on the left, Compact toggle on the right (top-right corner of
      the calendar block). */
@@ -244,7 +244,7 @@
   background:
     linear-gradient(180deg, rgba(46, 45, 42, 0.95) 0%, rgba(34, 33, 29, 0.95) 100%);
   border: 1px solid var(--blue-35);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   font: inherit;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -301,7 +301,7 @@
   padding: 8px 12px 0;
   margin-top: -8px;
   color: var(--text-dim);
-  font-size: 12px;
+  font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;
   border-top: 1px solid var(--bg-panel-4);
   margin-bottom: 8px;
@@ -309,9 +309,9 @@
   gap: 4px 16px;
 }
 .cal-year-summary-right { display: flex; flex-wrap: wrap; gap: 4px 16px; }
-.cal-year-summary-key { color: var(--text-dimmer); text-transform: uppercase; letter-spacing: 0.4px; font-size: 10.5px; }
+.cal-year-summary-key { color: var(--text-dimmer); text-transform: uppercase; letter-spacing: 0.4px; font-size: var(--fs-2xs); }
 .cal-year-summary-val { color: var(--text-main); font-weight: 600; }
-.cal-year-summary-meta { color: var(--text-dimmer); font-size: 11px; }
+.cal-year-summary-meta { color: var(--text-dimmer); font-size: var(--fs-xs); }
 .cal-year-block[data-collapsed="true"] .cal-year-summary { display: none; }
 .cal-year-block[data-collapsed="true"] .cal-mode-full,
 .cal-year-block[data-collapsed="true"] .cal-mode-compact {

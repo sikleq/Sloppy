@@ -36,8 +36,8 @@
   padding: 3px 9px 3px 4px;
   background: rgba(0, 0, 0, 0.22);
   border: 1px solid rgba(150, 146, 137, 0.22);
-  border-radius: 14px;
-  font-size: 12.5px;
+  border-radius: var(--r-m);
+  font-size: var(--fs-s);
   color: var(--text-main);
   line-height: 1.2;
   transition: background 0.15s, border-color 0.15s;
@@ -50,7 +50,7 @@
 .enchant-chip img {
   width: 22px;
   height: 22px;
-  border-radius: 50%;
+  border-radius: var(--r-round);
   object-fit: cover;
   box-shadow: 0 0 0 1px var(--shadow-40);
   flex-shrink: 0;
@@ -65,11 +65,11 @@
   white-space: pre-line;
   background: var(--bg-deep-97);
   color: var(--text-main);
-  font-size: 12px;
+  font-size: var(--fs-s);
   font-weight: 400;
   padding: 7px 11px;
   border: 1px solid var(--muted-35);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   opacity: 0;
   pointer-events: none;
   z-index: var(--z-float);
@@ -114,10 +114,10 @@
   height: 13px;            /* ~cap height of the row text so it fits the line */
   margin-left: 4px;
   border: 1px solid #77746d;
-  border-radius: 3px;
+  border-radius: var(--r-s);
   background: rgba(255, 255, 255, 0.04);
   color: var(--gold);
-  font-size: 9px;
+  font-size: var(--fs-3xs);
   font-weight: 700;
   line-height: 1;
   cursor: help;
@@ -152,12 +152,12 @@
   background: rgba(17, 16, 16, 0.98);
   color: var(--text-main);
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  font-size: 12px;
+  font-size: var(--fs-s);
   font-style: normal;
   font-weight: 400;
   padding: 8px 12px;
   border: 1px solid var(--gold-glow);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -193,11 +193,11 @@
   background: rgba(17, 16, 16, 0.98);
   color: var(--text-main);
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  font-size: 12px;
+  font-size: var(--fs-s);
   font-weight: 400;
   padding: 8px 12px;
   border: 1px solid var(--gold-glow);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   width: max-content;
   min-width: 150px;
   max-width: min(440px, calc(100vw - 16px));
@@ -241,12 +241,12 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
    идут без каких-то разделений"): talent | level | value, a quiet head, lines between the rows, the cells apart */
 .tal-moves { display: grid; grid-template-columns: auto auto auto; column-gap: 14px; }
 .tal-moves > span { padding: 3px 0; border-top: 1px solid var(--line-soft); white-space: nowrap; }
-.tal-moves > .tm-h { border-top: 0; padding-top: 0; color: var(--text-dim); font-size: 12px; }
+.tal-moves > .tm-h { border-top: 0; padding-top: 0; color: var(--text-dim); font-size: var(--fs-s); }
 /* the talent's name keeps a readable width; a long value wraps instead of squeezing it to a word a line (owner
    2026-11-20, 7.42 Elder Titan's "+3.5% Astral Spirit Bonus Move Speed per Hero" in six lines) */
 .tal-moves > .tm-n { white-space: normal; min-width: 150px; max-width: 260px; }
 .tal-moves > .tm-c:last-child, .tal-moves > .tm-c:nth-child(3n) { white-space: normal; max-width: 260px; }
-.tal-moves .tm-pct, .tal-moves .tm-same { color: var(--text-dim); font-size: 12px; }
+.tal-moves .tm-pct, .tal-moves .tm-same { color: var(--text-dim); font-size: var(--fs-s); }
 /* one "?" holding several notes of a row (patch/elements.py merge_tips): a thin line between them */
 .pop-part { display: block; }
 .pop-part + .pop-part { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(227, 196, 106, 0.18); }
@@ -276,7 +276,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 }
 .souvenir-group-label {
   font-weight: 600;
-  font-size: 12.5px;
+  font-size: var(--fs-s);
   color: #87847c;
   margin-right: 2px;
 }
@@ -294,9 +294,9 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
   padding: 6px 14px;
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
-  border-radius: 6px;
+  border-radius: var(--r-m);
   color: var(--text-main);
-  font-size: 13.5px;
+  font-size: var(--fs-m);
 }
 /* Flat purchase price for a basic (no-recipe) new item — same bordered box as
    the components() build, with the gold value on the right like a recipe total. */
@@ -306,11 +306,11 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
   gap: 2px;
   height: 15px;
   padding: 0 4px 0 2px;
-  border-radius: 3px;
+  border-radius: var(--r-s);
   background: var(--bg-deep-97);
   box-shadow: 0 0 0 1px rgba(240, 198, 116, 0.45);
   color: #f0c674;
-  font-size: 11px;
+  font-size: var(--fs-xs);
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -327,7 +327,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
    values the game scales (patch/item_marks.py; owner 2026-11-19: variant 2 "значок на иконке") */
 .ability-icon-wrap > .item-marks { position: absolute; right: -6px; top: -6px; display: flex; flex-direction: column; }
 .entity-icon > .item-marks { position: absolute; right: -6px; top: -6px; display: flex; flex-direction: column; gap: 3px; }
-.item-marks > .info-tip.item-mark { width: 19px; height: 19px; margin: 0; padding: 0; border-radius: 3px;
+.item-marks > .info-tip.item-mark { width: 19px; height: 19px; margin: 0; padding: 0; border-radius: var(--r-s);
   background: var(--bg-deep-97); box-shadow: 0 0 0 1px rgba(200, 196, 186, 0.5); border: 0; }
 .item-marks > .item-mark-curio { box-shadow: 0 0 0 1px rgba(214, 120, 200, 0.6); }
 .item-marks > .info-tip.item-mark > img { width: 14px; height: 14px; display: block; }

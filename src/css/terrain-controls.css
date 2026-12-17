@@ -66,7 +66,7 @@
   visibility: hidden;
   z-index: 7;
   padding: 1px 9px;
-  border-radius: 4px;
+  border-radius: var(--r-s);
   border: 1px solid rgba(227, 196, 106, 0.6);
   background: rgba(20, 16, 9, 0.78);
   color: #f4e6bf;
@@ -82,9 +82,9 @@
 /* Facts under the change list (builders/terrain.py _facts_html), in the list's own look (the owner: the tables
    "aren't harmonious"): headings as the list's subgroup heads, five tiles for what's on the map, then the changes as
    rows of chips under a small verb — one gold-outline language for tiles and chips, left-aligned like the list. */
-.terrain-facts { margin: 6px 0 0; font-size: 13px; line-height: 1.4; }
+.terrain-facts { margin: 6px 0 0; font-size: var(--fs-s); line-height: 1.4; }
 .tf-head {
-  font-size: 12px; font-weight: 700; color: var(--text-main); letter-spacing: 0.6px; text-transform: uppercase;
+  font-size: var(--fs-s); font-weight: 700; color: var(--text-main); letter-spacing: 0.6px; text-transform: uppercase;
   padding: 12px 0 4px; margin-bottom: 8px;
   border-bottom: 1px solid;
   border-image: linear-gradient(to right, var(--bg-panel-4) 0%, var(--bg-panel-4) 61%, transparent 71%) 1;
@@ -93,7 +93,7 @@
 /* every other kind of object, a gap below trees + camps (the owner: those two on one row, the rest on the others) */
 .tf-tiles-more { margin-top: 12px; }
 .tf-tile, .tf-chip {
-  border: 1px solid rgba(227, 196, 106, 0.18); background: rgba(227, 196, 106, 0.045); border-radius: 3px;
+  border: 1px solid rgba(227, 196, 106, 0.18); background: rgba(227, 196, 106, 0.045); border-radius: var(--r-s);
 }
 .tf-tile {
   position: relative; padding: 6px 2px 5px; text-align: center; min-width: 0;
@@ -111,18 +111,18 @@
 @media (prefers-reduced-motion: reduce) { .tf-tile, .tf-tile:hover { transition: none; transform: none; } }
 .tf-num {
   display: flex; align-items: center; justify-content: center; gap: 5px;
-  font-size: 15px; font-weight: 700; color: var(--text-bright); line-height: 1.15;
+  font-size: var(--fs-l); font-weight: 700; color: var(--text-bright); line-height: 1.15;
 }
 .tf-num img, .tf-chip img { width: 16px; height: 16px; flex: none; }
-.tf-name { margin-top: 2px; font-size: 11.5px; line-height: 1.2; color: var(--text-dim); }
-.tf-name .tm-add-text, .tf-name .tm-rem-text { font-size: 11px; white-space: nowrap; }
+.tf-name { margin-top: 2px; font-size: var(--fs-xs); line-height: 1.2; color: var(--text-dim); }
+.tf-name .tm-add-text, .tf-name .tm-rem-text { font-size: var(--fs-xs); white-space: nowrap; }
 /* a phone: the tiles stay five a row, a long name ("wisdom shrines") takes two lines instead of running into the next
    tile (the owner 2026-12-04), and the longest single word ("Tormentors") fits its tile */
 @media (max-width: 480px) {
   .tf-tiles { gap: 4px; }
   .tf-tile { padding: 5px 0 4px; }
-  .tf-num { gap: 3px; font-size: 14px; }
-  .tf-name { font-size: 10px; }
+  .tf-num { gap: 3px; font-size: var(--fs-m); }
+  .tf-name { font-size: var(--fs-2xs); }
 }
 /* "Changed in the map file": one chip per kind of object — "icon: change" (the name is the icon's alt text) */
 .tf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -152,14 +152,14 @@ button.tf-chip-btn[aria-pressed="true"] { border-color: var(--gold); background:
 /* moved / removed / added switches next to "Changed in the map file", each in its outline colour */
 .tf-head .tf-kinds { float: right; display: inline-flex; gap: 4px; text-transform: none; letter-spacing: 0; }
 button.tf-kind {
-  display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px; font: inherit; font-size: 11px;
+  display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px; font: inherit; font-size: var(--fs-xs);
   font-weight: 600; color: var(--text-dim); background: none; cursor: pointer;
-  border: 1px solid rgba(227, 196, 106, 0.18); border-radius: 3px;
+  border: 1px solid rgba(227, 196, 106, 0.18); border-radius: var(--r-s);
 }
 button.tf-kind:hover { border-color: rgba(227, 196, 106, 0.45); }
 button.tf-kind[aria-pressed="true"] { color: var(--text-bright); }
 button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
-.tf-kind-sw { width: 9px; height: 9px; border: 2px solid; border-radius: 1px; }
+.tf-kind-sw { width: 9px; height: 9px; border: 2px solid; border-radius: var(--r-s); }
 .tf-kind-moved { border-color: #ffd23f; }
 .tf-kind-removed { border-color: #ff4d4d; }
 .tf-kind-added { border-color: #5dff8a; }
@@ -191,7 +191,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 .ts-chart .ts-grid { stroke: rgba(255, 255, 255, 0.045); stroke-width: 1; }
 .ts-chart .ts-grid-major { stroke: rgba(255, 255, 255, 0.09); }
 .ts-chart .ts-axis { stroke: rgba(227, 196, 106, 0.35); stroke-width: 1; }
-.ts-chart .ts-ylab, .ts-chart .ts-xlab { fill: var(--text-dim); font-size: 11px; font-family: var(--font-ui, sans-serif); }
+.ts-chart .ts-ylab, .ts-chart .ts-xlab { fill: var(--text-dim); font-size: var(--fs-xs); font-family: var(--font-ui, sans-serif); }
 .ts-chart .ts-ylab { text-anchor: end; }
 .ts-chart .ts-xlab { text-anchor: middle; }
 .ts-chart .ts-line { fill: none; stroke: #e3c46a; stroke-width: 2; stroke-linejoin: round; }
@@ -203,7 +203,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 .ts-chart .ts-hit { fill: transparent; cursor: default; }
 .ts-chart .ts-tip { opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
 .ts-chart .ts-tip rect { fill: #1d1914; stroke: rgba(227, 196, 106, 0.7); stroke-width: 1; }
-.ts-chart .ts-tip text { font-size: 11.5px; font-weight: 600; fill: #fff3d6; text-anchor: middle; }
+.ts-chart .ts-tip text { font-size: var(--fs-xs); font-weight: 600; fill: #fff3d6; text-anchor: middle; }
 .ts-chart .ts-pt:hover .ts-tip { opacity: 1; }
 .ts-chart .ts-pt:hover .ts-dot { r: 5; fill: #fff3d6; }
 /* the wrap scrolls nothing, so the head sticks to the top of the page's scroll box as on the other tables (audit
@@ -216,12 +216,12 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   .terrain-stats-page .ts-wrap > :not(.ts-table-wrap) { position: sticky; left: 0; }
   .terrain-stats-page .ts-table-wrap { padding: 0 0 40px; }   /* a section title 8px over its table, as everywhere */
 }
-.ts-table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.ts-table { border-collapse: collapse; width: 100%; font-size: var(--fs-s); }
 .ts-table th, .ts-table td { padding: 5px 4px; text-align: center; vertical-align: middle;
   border-bottom: 1px solid var(--tbl-row-line); border-right: 1px solid var(--tbl-col-line); }
 .ts-table th:last-child, .ts-table td:last-child { border-right: 0; }
 .ts-table thead th { position: sticky; top: 0; z-index: 1; background: #17140f; color: var(--text-dim);
-  font-size: 10.5px; font-weight: 600; line-height: 1.2; }
+  font-size: var(--fs-2xs); font-weight: 600; line-height: 1.2; }
 .ts-table thead th img { display: block; margin: 0 auto 3px; width: 16px; height: 16px; }
 .ts-table thead th span { display: block; white-space: nowrap; }
 .ts-table tbody tr:hover td { background: rgba(227, 196, 106, 0.08); }   /* as Neutral Stats (2026-11-22) */
@@ -239,13 +239,13 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 .ts-table .ts-range { white-space: nowrap; }                       /* "7.35 – 7.37e": the versions one row covers */
 .ts-table td.ts-date { white-space: nowrap; color: var(--text-dim); }
 .ts-table td.ts-changed { color: var(--text-bright); font-weight: 700; }
-.ts-table .ts-delta { display: block; font-size: 10px; font-weight: 600; line-height: 1.25; }
+.ts-table .ts-delta { display: block; font-size: var(--fs-2xs); font-weight: 600; line-height: 1.25; }
 .ts-table .ts-up { color: #6fe089; }
 .ts-table .ts-down { color: #ff7a7a; }
 .ts-table .ts-zero { color: var(--text-main); }
 .ts-table .ts-moved { display: block; color: #ffd23f; white-space: nowrap; }
 .ts-table a.ts-thumb { display: inline-block; line-height: 0; }
-.ts-table a.ts-thumb img { width: 28px; height: 28px; border-radius: 3px; border: 1px solid rgba(227, 196, 106, 0.3);
+.ts-table a.ts-thumb img { width: 28px; height: 28px; border-radius: var(--r-s); border: 1px solid rgba(227, 196, 106, 0.3);
   transition: border-color 0.15s ease, transform 0.15s ease; }
 .ts-table a.ts-thumb:hover img { border-color: rgba(227, 196, 106, 0.85); transform: scale(1.12); }
 
@@ -269,7 +269,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   width: 100%;
   aspect-ratio: 1 / 1;
   border: 2px solid var(--gold);
-  border-radius: 8px;
+  border-radius: var(--r-m);
   overflow: hidden;
   background: #11140f;
   box-shadow: inset 0 1px 0 rgba(222, 216, 203, 0.08),
@@ -316,7 +316,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 }
 .tc-fallback-note {
   margin-top: 8px;
-  font-size: 12px;
+  font-size: var(--fs-s);
   color: #c4bfb3;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
@@ -339,7 +339,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   left: 0;
   width: var(--lens, 184px);
   height: var(--lens, 184px);
-  border-radius: 50%;
+  border-radius: var(--r-round);
   overflow: hidden;
   border: 3px solid var(--gold);
   box-shadow:
@@ -371,7 +371,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 .tc-lens-rim {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
+  border-radius: var(--r-round);
   pointer-events: none;
   box-shadow: inset 0 0 16px var(--shadow-55);
 }
@@ -381,7 +381,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   background: rgba(7, 7, 6,.86); cursor: zoom-out; padding: 24px; }
 .tshot-lightbox.is-open { display: flex; }
 .tshot-lightbox img { max-width: min(96vw, 1700px); max-height: 92vh; width: auto; height: auto;
-  border: 1px solid var(--gold-dim); border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.6);
+  border: 1px solid var(--gold-dim); border-radius: var(--r-m); box-shadow: 0 10px 40px rgba(0,0,0,.6);
   animation: tshot-zoom .16s ease-out; }
 @keyframes tshot-zoom { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
 
