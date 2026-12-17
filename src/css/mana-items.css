@@ -196,29 +196,32 @@
 .mr-table tbody tr.mr-active-row.mr-hide-active { display: none; }
 .mr-active-row .mr-name-text { color: var(--text-muted-blue-2); font-style: italic; }
 
-/* Price range combo — one bordered container holds both inputs + the
-   clear-X so they read as a single control. Inputs are borderless inside
-   (focus ring is drawn on the parent). */
+/* Price range: the label, two number fields and the clear-X in a row. Each field has the site's pixel frame, like
+   every other input (the owner 2026-12-17 chose variant B: the frame of Unit Stats' Upgrade field, the text font
+   kept) — before, the fields were a bare underline here, a rounded box in the formulas. */
 .mr-price-range {
   display: inline-flex;
   align-items: center;
-  background: var(--bg-panel-3);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  transition: border-color 0.12s;
+  gap: 4px;
 }
-.mr-price-range:focus-within { border-color: var(--gold); }
 .mr-price-input {
-  width: 56px;
-  background: transparent;
-  border: none;
+  box-sizing: border-box;
+  width: 52px;
+  height: 24px;
+  padding: 0 4px;
+  border: 2px solid transparent;
+  border-image: var(--px-edge) 2 stretch;
+  border-radius: 0;
+  background-color: var(--px-field);
+  background-clip: padding-box;
+  box-shadow: inset 0 -2px 0 var(--px-press);
   color: var(--text-main);
-  padding: 4px 6px;
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
   text-align: center;
   outline: none;
 }
+.mr-price-input:hover, .mr-price-input:focus { border-image-source: var(--px-edge-gold); }
 .mr-price-input::placeholder { color: var(--text-dimmer); }
 .mr-price-input::-webkit-outer-spin-button,
 .mr-price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }

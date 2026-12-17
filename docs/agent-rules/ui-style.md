@@ -210,6 +210,12 @@ Item Potency, Dormant Curio, AoE Increase, Terrain Stats) и таблицы ме
   (`width:0; padding:0; font-size:0`), не `display:none` (строка групп его считает). Ряд карточек листается вбок.
 
 **Грабли, на которых уже спотыкались (не повторять)**
+- Поля ввода трёх видов (2026-12-17, опись вида сайта): Upgrade в Unit Stats — пиксельная рамка, цена в Mana Items и
+  Items Dynamics — голая линия снизу, поля формул на патчах — тонкая скруглённая рамка. Владелец выбрал вариант B:
+  одна пиксельная рамка (`border-image: var(--px-edge) 2 stretch`, `border-radius: 0`, фон `--px-field`, наведение —
+  `--px-edge-gold`), шрифт поля свой. Новое поле — так же; сторож `tests/test_ui_inputs.py`. Выпадающие Type /
+  Category в Items Dynamics остаются без рамки, как соседние переключатели панели. Заодно выяснилось: «серая рамка»
+  кнопок Terrain в описи — только значение `border-color`, на экране её закрывает пиксельная `border-image`.
 - Плитки «On the map» на Terrain (2026-12-04): на телефоне «power runes» и «wisdom shrines» налезали на соседнюю плитку
   из-за `white-space: nowrap`. Подпись плитки переносится на вторую строку, число с «+2» не рвётся
   (`terrain-controls.css` `.tf-name`).
