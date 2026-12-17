@@ -256,7 +256,7 @@
      the compact grid shows 4 months a row ---- */
   .cal-mode-full { overflow-x: auto; padding-left: 0; padding-right: 0; }
   .cal-full-grid { grid-template-columns: 44px repeat(31, 30px); width: max-content; padding-right: 12px; }
-  .cal-full-month-name { position: sticky; left: 0; z-index: 2; background: #191817; }
+  .cal-full-month-name { position: sticky; left: 0; z-index: 2; background: var(--bg-panel-3); }
   .cal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 12px; }
 
   /* ---- Main page: the inventory book fits the phone (4 slots a row) ---- */

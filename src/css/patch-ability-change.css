@@ -93,7 +93,7 @@
   /* Solid backing so transparent PNGs (e.g. generic innate_icon.png used
      as an underlay when the old ability had no real icon) still render as
      a proper square with border instead of looking see-through. */
-  background: #111110;
+  background: var(--bg-panel);
   box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18), 0 2px 6px var(--shadow-40);
   display: block;
   transition: transform 0.32s cubic-bezier(0.42, 0, 0.16, 1.1),
@@ -289,11 +289,11 @@
      а не 1"): a dark card with a thin edge, smaller than the one on top, seen only at its bottom right and starting
      well under the top ("улучши золотую подсветку … обрамление", the solid bronze slab ran up beside the patch tab, "в
      углу ещё вот это"); the edge gold under the pointer and while the old card is up */
-  --deck-e1: rgba(150, 146, 137, 0.34);
-  --deck-under: 7px 7px 0 -4px #141312, 7px 7px 0 -3px var(--deck-e1);
+  --deck-e1: var(--muted-35);
+  --deck-under: 7px 7px 0 -4px var(--bg-panel-2), 7px 7px 0 -3px var(--deck-e1);
   /* the new ability's card glows a little yellow; the old one, when up, does not (owner 2026-11-09: "небольшое
      полупрозрачное жёлтое свечение у карточки с новой способностью") */
-  --deck-glow: 0 0 14px 1px rgba(227, 196, 106, 0.16); }
+  --deck-glow: 0 0 14px 1px var(--gold-14); }
 .ability-change.unified-panes.is-deck:hover,
 .ability-change.unified-panes.is-deck.deck-old { --deck-e1: rgba(227, 196, 106, 0.8); }
 .ability-change.unified-panes.is-deck.deck-old { --deck-glow: 0 0 0 0 transparent; }
@@ -306,7 +306,7 @@
   padding: 0 10px; --pt: 0px; --px: 10px;
   /* solid: the cards pass over each other when they swap (a see-through pane showed both texts at once) — the same
      4% tint over the page's own dark */
-  background-color: #121110; background-image: linear-gradient(rgba(150, 146, 137, 0.04), rgba(150, 146, 137, 0.04));
+  background-color: var(--bg-panel); background-image: linear-gradient(var(--muted-04), var(--muted-04));
   box-shadow: var(--deck-glow), var(--deck-under); transition: box-shadow 0.15s cubic-bezier(0.2, 0, 0, 1); }
 /* a card with a value table: two cards side by side, as the old -> new pair stood, the text on the left half and the
    values a card of their own on the right, both a card of the deck (owner 2026-11-09: "как раньше мы делали в 2
@@ -317,7 +317,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 47px; align-items: start; padding: 0; border: 0;
   background: none; box-shadow: none; }
 .has-vals > .deck-card, .has-vals > .deck-vals { min-width: 0; border: 1px solid var(--line-soft); border-radius: 0;
-  background-color: #121110; background-image: linear-gradient(rgba(150, 146, 137, 0.04), rgba(150, 146, 137, 0.04));
+  background-color: var(--bg-panel); background-image: linear-gradient(var(--muted-04), var(--muted-04));
   box-shadow: var(--deck-glow), var(--deck-under); transition: box-shadow 0.15s cubic-bezier(0.2, 0, 0, 1); }
 .has-vals > .deck-card { display: flex; flex-direction: column; row-gap: 8px; padding: var(--pt, 0px) var(--px, 0px);
   position: relative; }
@@ -326,7 +326,7 @@
   .ability-change.unified-panes.is-deck > .ability-change-pane.has-vals:not(.deck-hid) { grid-template-columns: minmax(0, 1fr);
     row-gap: 10px; } }
 /* ... a card of several abilities' values: each table under its ability's name, as in the text (7.40 Clinkz) */
-.deck-vals-head { padding: 4px 10px; border-bottom: 1px solid var(--line-soft); background: rgba(150, 146, 137, 0.06);
+.deck-vals-head { padding: 4px 10px; border-bottom: 1px solid var(--line-soft); background: var(--muted-04);
   font-size: var(--fs-s); }
 .deck-vals > .value-table + .deck-vals-head { border-top: 1px solid var(--line-soft); }
 /* a header value's icon before its name in the values card, a space between (owner 2026-11-09: "иконка слишком близко
@@ -349,10 +349,10 @@
 /* which card is on top: its patch on a tab over its top right corner, joined to the card (owner 2026-11-09: "непонятно,
    где новая, а где старая"); gold for this patch, grey for the one before */
 .deck-tab { position: absolute; right: -1px; bottom: 100%; margin: 0; padding: 1px 7px 0; border: 1px solid var(--line-soft);
-  border-bottom: 0; border-radius: 0; background: #151413; font: inherit; font-size: var(--fs-xs); line-height: 15px;
+  border-bottom: 0; border-radius: 0; background: var(--bg-panel-2); font: inherit; font-size: var(--fs-xs); line-height: 15px;
   font-weight: var(--fw-bold); letter-spacing: 0.4px; font-variant-numeric: tabular-nums; cursor: pointer; }
-.deck-tab:focus-visible { outline: 1px solid #e3c46a; outline-offset: 1px; }   /* a button: reached by the keyboard */
-.deck-tab-new { color: #e3c46a; }
+.deck-tab:focus-visible { outline: 1px solid var(--gold); outline-offset: 1px; }   /* a button: reached by the keyboard */
+.deck-tab-new { color: var(--gold); }
 .deck-tab-old { color: #a59f93; }
 /* When discrete change rows follow an ability_change card (numerical
    tweaks that complement the prose swap), give the ul.changes the same
@@ -526,7 +526,7 @@ ul.changes li.unit-sheet::before { content: none; display: none; }
 .us-bars { display: grid; grid-auto-rows: minmax(26px, 1fr); row-gap: 4px; }     /* level with the two rows of tiles */
 .us-bar {
   position: relative; display: flex; align-items: center; justify-content: center; min-height: 26px;
-  padding: 2px 30px 2px 8px; border: 1px solid rgba(0, 0, 0, 0.6); border-radius: var(--r-s);
+  padding: 2px 30px 2px 8px; border: 1px solid var(--shadow-60); border-radius: var(--r-s);
   color: #fff; font-size: var(--fs-m); text-shadow: 0 1px 1px #000; font-variant-numeric: tabular-nums;
 }
 /* a unit without mana (7.42 Eimermole) has the health bar alone: one tile row high, not stretched over both */
@@ -536,15 +536,15 @@ ul.changes li.unit-sheet::before { content: none; display: none; }
 .us-regen { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: var(--fs-s); opacity: 0.85; }
 .us-bar .us-v { color: #fff; }
 /* a summon's number that grows with the hero's level: "+2 per level" small under it (7.41f Chen's Zealot) */
-.us-per-lvl { display: block; font-size: var(--fs-2xs); font-weight: var(--fw-normal); color: var(--text-dim, #969289); }
-.us-bar .us-v.iab-buff, .us-bar .us-v.iab-nerf { padding: 0 6px; background: rgba(0, 0, 0, 0.6); border-radius: var(--r-s); text-shadow: none; }
+.us-per-lvl { display: block; font-size: var(--fs-2xs); font-weight: var(--fw-normal); color: var(--text-dim, var(--text-dim)); }
+.us-bar .us-v.iab-buff, .us-bar .us-v.iab-nerf { padding: 0 6px; background: var(--shadow-60); border-radius: var(--r-s); text-shadow: none; }
 .us-tiles { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .us-tile {
   display: flex; flex-direction: column; align-items: center; justify-content: center; row-gap: 3px; min-width: 0;
   padding: 5px 2px; text-align: center; line-height: var(--lh-tight);
   background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line-soft); border-radius: var(--r-s);
 }
-.us-k { color: var(--text-dim, #969289); font-size: var(--fs-s); }
+.us-k { color: var(--text-dim, var(--text-dim)); font-size: var(--fs-s); }
 .us-v { color: var(--text-main); font-size: var(--fs-m); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) {
   ul.changes li.unit-sheet { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
@@ -564,7 +564,7 @@ ul.changes li.li-notag:not([class*="ability-row"]) > .row-text::before {
   width: auto;
   height: auto;
   margin-right: 8px;
-  color: var(--text-dim, #969289);
+  color: var(--text-dim, var(--text-dim));
 }
 /* NEW MECHANIC description (plain_header/subgroup new="New mechanic"): how the new thing
    works, as prose in one soft box — no tag column, no chip, no bullet (patch/page.py

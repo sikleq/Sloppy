@@ -169,7 +169,7 @@ h4.subgroup {
   height: 100%;
   border-radius: var(--r-s);
   object-fit: cover;
-  background: #111110;
+  background: var(--bg-panel);
   box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18), 0 1px 4px var(--shadow-40);
   transition: transform 0.12s ease;
   transform-origin: center;
@@ -388,7 +388,7 @@ h4.subgroup {
 .mech-cols-flat .ability-chip, .mech-cols-flat .facet-chip { margin-right: 4px; flex: none; }
 .mech-cols-flat .mech-abil-name.iab-hint { text-decoration: none; }
 .mech-cols-flat > .mech-abil-row > .mech-table-lead { grid-column: 1 / -1; color: var(--text-main); }
-.mech-cols-flat > .mech-abil-row > .mech-table-note { grid-column: 1 / -1; color: var(--text-dim, #969289); }
+.mech-cols-flat > .mech-abil-row > .mech-table-note { grid-column: 1 / -1; color: var(--text-dim, var(--text-dim)); }
 @media (max-width: 700px) {
   .mech-abils.mech-cols-flat3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mech-cols-flat .mech-item { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
@@ -417,7 +417,7 @@ h4.subgroup {
 .mech-cols-hero .mech-abil-name { white-space: nowrap; }
 .mech-none { color: var(--text-dim); }
 .mech-cols-hero .ability-chip, .mech-cols-hero .facet-chip { margin-right: 2px; flex: none; }
-.mech-cols-hero > .mech-abil-row > .mech-table-note { justify-content: flex-start; text-align: left; color: var(--text-dim, #969289); }
+.mech-cols-hero > .mech-abil-row > .mech-table-note { justify-content: flex-start; text-align: left; color: var(--text-dim, var(--text-dim)); }
 /* a phone: one pair of columns, long names wrap inside their cell (7.37 "Fortune Favors the Bold" ran past it) — after
    the rules above, which keep names on one line on a wide screen */
 @media (max-width: 700px) {
@@ -482,7 +482,7 @@ h4.subgroup {
 .mech-abils.mech-change-grid .mech-abil-row > span:nth-child(2n + 3) { border-left-color: transparent; }
 .mech-pct-cell { font-size: var(--fs-s); font-weight: var(--fw-bold); }
 /* nothing on that side of a change (a tier gone): a small dim cross, not a long dash (owner 2026-11-20) */
-.mech-none-x { color: var(--text-dim, #969289); font-size: var(--fs-xs); }
+.mech-none-x { color: var(--text-dim, var(--text-dim)); font-size: var(--fs-xs); }
 /* PIP HEALTH (mech_abilities.pip_rows, owner 2026-11-19): the unit's icon and name, its pips as thin rounded sticks
    (variant A, "чуть ближе палочки друг к другу"), Fragile orange; two pairs of columns, left-aligned */
 .mech-abils.pip-table { display: grid; grid-template-columns: repeat(2, max-content minmax(max-content, 1fr)); text-align: left; }
@@ -563,7 +563,7 @@ h4.subgroup {
 .mech-head > .mech-cell, .mech-head > .mech-cell.mech-label, .mech-abils.pip-table .mech-head > .mech-cell {
   justify-content: center;
   text-align: center;
-  color: var(--text-dim, #969289);
+  color: var(--text-dim, var(--text-dim));
   font-size: var(--fs-s);
   padding-top: 3px;
   padding-bottom: 3px;

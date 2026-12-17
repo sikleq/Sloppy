@@ -32,7 +32,7 @@
 .tb-card {
   padding: 12px 18px;
   background: linear-gradient(180deg, rgba(36, 35, 33, 0.5) 0%, rgba(24, 23, 22, 0.5) 100%);
-  border: 1px solid rgba(213, 207, 195, 0.28);
+  border: 1px solid var(--blue-30);
   border-radius: var(--r-m);
   min-width: 0;
 }
@@ -83,7 +83,7 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-.tb-chip.is-major { background: rgba(222, 150, 62, 0.70); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.30); }
+.tb-chip.is-major { background: rgba(222, 150, 62, 0.70); color: #fff; text-shadow: 0 1px 2px var(--shadow-28); }
 .tb-chip.is-sub { background: rgba(120, 117, 110, 0.4); color: var(--text-main); }
 /* A count of builds: a small pill in its server's colour */
 .tb-count {
@@ -94,7 +94,7 @@
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
   text-align: center;
-  color: #191410;
+  color: var(--bg-panel-2);
   font-variant-numeric: tabular-nums;
 }
 
@@ -131,8 +131,8 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: 4px; }
 .tb-tip-sub { margin-left: 8px; color: var(--text-dimmer); font-size: var(--fs-xs); }
 .tb-tip-table tr.tb-tip-key td { color: #ffe08a; }
 /* A patch day stands out from the coloured days around it: a ring in its own colour, above its neighbours */
-.tb-calblock .cal-full-day.has-patch { z-index: 2; box-shadow: 0 0 0 2px #1a1816, 0 0 0 3px rgba(226, 217, 196, 0.75); }
-.tb-calblock .cal-full-day.has-patch.major { box-shadow: 0 0 0 2px #1a1816, 0 0 0 4px var(--gold); }
+.tb-calblock .cal-full-day.has-patch { z-index: 2; box-shadow: 0 0 0 2px var(--bg-panel-3), 0 0 0 3px rgba(226, 217, 196, 0.75); }
+.tb-calblock .cal-full-day.has-patch.major { box-shadow: 0 0 0 2px var(--bg-panel-3), 0 0 0 4px var(--gold); }
 
 /* Each patch: a table (the site's rule: centred, vertical lines between cells, a line between rows). The gold column
    (after the last Staging build) leads */

@@ -105,7 +105,7 @@
 /* OPAQUE hover background — a translucent one let table rows scrolling
    beneath the sticky header bleed through. This is the var(--bg-panel-3) base blended
    with the old rgba(48,54,61,0.5) tint, fully opaque. */
-.mr-table thead th.sortable:hover, .ts-table thead th.sortable:hover { background: #292825; cursor: pointer; }
+.mr-table thead th.sortable:hover, .ts-table thead th.sortable:hover { background: var(--bg-panel-4); cursor: pointer; }
 /* Sort indicator — identical glyph + dim/active logic to the creeps-table
    convention: ↕ (neutral, dim), ↓ (desc, active), ↑ (asc, active). */
 /* (sort-ind centering is defined once in the shared rule above.) */
@@ -113,7 +113,7 @@
    columns (Cost per regen onward). */
 .mr-table thead th.mr-col-cost_per_regen,
 .mr-table tbody td.mr-sep {
-  border-left: 2px solid rgba(213, 207, 195, 0.40);
+  border-left: 2px solid var(--blue-40);
 }
 /* sort-ind look (mask + colour) is defined once in the shared rule above. */
 .mr-table tbody td {

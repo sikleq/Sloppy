@@ -59,7 +59,7 @@ def test_an_old_new_card_on_7_38_is_a_deck_with_the_old_card_under():
     # the cards under it: thin edges starting well under the top, gold under the pointer — not a bronze slab running up
     # beside the patch tab ("улучши золотую подсветку … обрамление", "в углу ещё вот это")
     # ... one card under it, not two ("кажется будто сзади 2 карточки, а не 1")
-    assert "--deck-under: 7px 7px 0 -4px #141312, 7px 7px 0 -3px var(--deck-e1);" in css and "--deck-e2" not in css
+    assert "--deck-under: 7px 7px 0 -4px var(--bg-panel-2), 7px 7px 0 -3px var(--deck-e1);" in css and "--deck-e2" not in css
     # one value of a deck's card goes to the values card too (7.38 Reflect "Damage percentage: 50% + 2% per minute")
     from patch.value_tables import value_tables
     card = ('<div class="ability-change unified-panes"><div class="ability-change-pane ability-change-old">'
@@ -71,10 +71,10 @@ def test_an_old_new_card_on_7_38_is_a_deck_with_the_old_card_under():
     assert value_tables(card).count('<div class="value-table">') == 0      # elsewhere one value stays a sentence
     assert css.count("box-shadow: var(--deck-glow), var(--deck-under);") == 2 and "#6d5c30" not in css
     # "небольшое полупрозрачное жёлтое свечение у карточки с новой способностью"; none on the old one
-    assert "--deck-glow: 0 0 14px 1px rgba(227, 196, 106, 0.16); }" in css
+    assert "--deck-glow: 0 0 14px 1px var(--gold-14); }" in css
     assert ".ability-change.unified-panes.is-deck.deck-old { --deck-glow: 0 0 0 0 transparent; }" in css
     assert ".ability-change.unified-panes.is-deck > .deck-hid { display: none; }" in css
-    assert "background-color: #121110; background-image: linear-gradient(rgba(150, 146, 137, 0.04)" in css   # solid
+    assert "background-color: var(--bg-panel); background-image: linear-gradient(var(--muted-04)" in css   # solid
     # one column on a phone
     assert "  .ability-change.unified-panes.is-deck { grid-template-columns: minmax(0, 1fr); }" in css
     # which one is on top: its patch on a tab ("непонятно, где новая, а где старая")

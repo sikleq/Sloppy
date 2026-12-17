@@ -11,9 +11,9 @@ nav.top-nav {
       rgba(255, 244, 209, 0.035) 0%,
       rgba(255, 244, 209, 0.0) 12%),
     linear-gradient(180deg,
-      #1c1b19 0%,
-      #151513 58%,
-      #121211 100%);
+      var(--bg-panel-3) 0%,
+      var(--bg-panel-2) 58%,
+      var(--bg-panel) 100%);
   backdrop-filter: blur(8px) saturate(104%);
   -webkit-backdrop-filter: blur(8px) saturate(104%);
   /* PERF: sticky + backdrop-filter forces the browser to re-sample and
@@ -26,7 +26,7 @@ nav.top-nav {
   will-change: backdrop-filter;
   box-shadow:
     inset 0 1px 0 rgba(255, 244, 209, 0.06),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.44),
+    inset 0 -1px 0 var(--shadow-45),
     0 5px 16px rgba(0, 0, 0, 0.24);
   width: 100%;
   /* Pin to the viewport top so the brand + version picker stay visible
@@ -70,7 +70,7 @@ body:has(.creeps-page) nav.top-nav {
     linear-gradient(180deg,
       rgba(255, 244, 209, 0.035) 0%,
       rgba(255, 244, 209, 0.0) 12%),
-    linear-gradient(180deg, #1c1b19 0%, #121211 100%);
+    linear-gradient(180deg, var(--bg-panel-3) 0%, var(--bg-panel) 100%);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
@@ -151,7 +151,7 @@ html.cb-mode button.cb-toggle::after {
   font-size: 22px;
   letter-spacing: 1px;
   line-height: 1;
-  color: #d7d1c4;
+  color: var(--text-main);
   text-shadow:
     0 1px 0 rgba(0, 0, 0, 0.68);
 }

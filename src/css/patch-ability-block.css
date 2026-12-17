@@ -47,7 +47,7 @@
 }
 /* Other-block: neutral grey framing for the inline-SVG sliders icon */
 .ability-block.other-block > .ability-icon-wrap > .ability-icon-img {
-  background: rgba(150, 146, 137, 0.05);
+  background: var(--muted-04);
   padding: 6px;
   box-shadow: 0 0 0 1px var(--line-soft), 0 2px 6px var(--shadow-40);
 }
@@ -57,7 +57,7 @@
 .ability-block.other-block > .ability-icon-wrap > .stat-mosaic { display: grid; gap: 1px; padding: 0; overflow: hidden;
   background: var(--line-soft); grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
 .stat-mosaic > .sm-cell { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0;
-  background: #1d1a17; }
+  background: var(--bg-panel-3); }
 .stat-mosaic > .sm-cell > img { width: 20px; height: 20px; object-fit: contain; }
 .ability-block.other-block > .ability-icon-wrap > .stat-mosaic.n2 { grid-template-rows: 1fr; }
 .stat-mosaic.n2 > .sm-cell > img { width: 22px; height: 22px; }

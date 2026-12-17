@@ -82,7 +82,7 @@
   transform: scale(1.6);
   position: relative;
   z-index: var(--z-cell-pop);            /* above sticky header + neighbours */
-  background: #111110;    /* opaque under the portrait */
+  background: var(--bg-panel);    /* opaque under the portrait */
   box-shadow:
     0 3px 8px var(--shadow-60),
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
@@ -112,7 +112,7 @@
   user-select: none;
 }
 .creeps-table th.sortable:hover {
-  background: #252422;
+  background: var(--bg-panel-4);
 }
 /* Sort indicator — thin line arrows (↕ / ↑ / ↓) instead of heavy filled
    triangles, for a more refined look. Dim until the column is active. */
@@ -247,7 +247,7 @@
 .stat-hist-tip .stat-chg-grid > .chg-patch { padding-left: 0; }
 .stat-hist-tip .stat-chg-grid > .chg-date { padding-right: 0; line-height: var(--lh-normal); }
 .stat-hist-tip .stat-chg-grid > .stat-chg-line,
-.stat-hist-tip .stat-chg-grid > .chg-date { border-left: 1px solid rgba(150, 146, 137, 0.12); }
+.stat-hist-tip .stat-chg-grid > .chg-date { border-left: 1px solid var(--tbl-row-line); }
 .stat-hist-tip .stat-chg-grid > .grp-start { border-top: 1px solid rgba(150, 146, 137, 0.14); }
 .stat-hist-tip .stat-chg-grid > .chg-patch { text-align: left; }
 .stat-hist-tip .stat-chg-grid > .chg-date { text-align: right; }
@@ -276,7 +276,7 @@
 .stat-hist-tip .stat-pct.up   { color: #7fb88c; }
 .stat-hist-tip .stat-pct.down { color: #cf8b8b; }
 .stat-hist-tip .stat-pct.flat { color: var(--text-dim); }
-.stat-hist-tip .stat-pct.mixed { color: var(--gold, #e3c46a); white-space: nowrap; }   /* levels moved both ways, mean flat */
+.stat-hist-tip .stat-pct.mixed { color: var(--gold, var(--gold)); white-space: nowrap; }   /* levels moved both ways, mean flat */
 /* Per-column value tints. */
 .creeps-table td.col-hp_regen { color: #9ae66e; }   /* light green (салатовый) */
 .creeps-table td.col-mp_regen { color: #6fc3ec; }   /* light blue (голубоватый) */

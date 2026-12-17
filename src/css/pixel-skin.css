@@ -7,16 +7,16 @@
    RULE: a new toolbar control joins the selector lists below instead of its own colours.
    ========================================================================== */
 :root {
-  --px-panel: #141210;
-  --px-menu: #161311;
-  --px-field: #201b17;
+  --px-panel: var(--bg-panel);
+  --px-menu: var(--bg-panel-2);
+  --px-field: var(--bg-panel-3);
   --px-text: #c6bba3;
   --px-text-soft: #b2a893;
   --px-text-dim: #877b65;
   --px-hi: #ffe08a;
-  --px-press: #0d0b09;
+  --px-press: var(--bg-page);
   --px-on: #d9b25a;
-  --px-on-text: #191410;
+  --px-on-text: var(--bg-panel-2);
   --px-on-press: #9a7424;
   --px-line: #393127;
   --px-ember: linear-gradient(90deg, rgba(255, 138, 26, 0.22), transparent 85%);
@@ -55,7 +55,7 @@
 .toolbar-panel > *:not(:first-child)::before { background: var(--px-line); }
 .nav-submenu, .hd-dd-menu, .search-results {
   background-color: var(--px-menu);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 10px 22px var(--shadow-60);
 }
 .nav-submenu { border-radius: 0; }
 
@@ -213,7 +213,7 @@
 .cal-compact-toggle.ua-upgrades-toggle:hover { border-image-source: var(--px-edge-gold); }
 .cal-compact-toggle .ua-upgrades-label { font-weight: 400; font-size: 18px; letter-spacing: 0.3px; }
 /* Upgrade values ("40…26") and their per-tier popover */
-.lvl-toggle { text-decoration-color: rgba(227, 196, 106, 0.45); }
+.lvl-toggle { text-decoration-color: var(--gold-line); }
 .lvl-toggle:hover, .lvl-toggle[aria-expanded="true"] { color: var(--px-hi); }
 .lvl-popover { background: var(--px-menu); border-color: #524532; border-radius: 0; }
 /* Checkboxes in the dropdown menus: square pixel boxes, gold when ticked */
@@ -300,7 +300,7 @@
 .hd-dd-menu[data-dd="diffstat"] > .hd-dd-all { grid-column: 1 / -1; }
 .hd-dd-menu[data-dd="diffstat"] > .hd-dd-sep { display: none; }
 .hd-dd-menu[data-dd="diffstat"] > .hd-dd-opt { background: var(--px-menu); padding: 5px 10px; }
-.hd-dd-menu[data-dd="diffstat"] > .hd-dd-opt:hover { background: #1f1a15; }
+.hd-dd-menu[data-dd="diffstat"] > .hd-dd-opt:hover { background: var(--bg-panel-3); }
 /* Icon-only toggle buttons (attributes, AoE items / talent, Dynamics weights): ON = dark field with a
    bright gold frame and a warm glow — NOT a solid gold fill, which swallowed the gold pixel icons
    (weights, talent). Text buttons (Melee / Ranged) keep the solid gold "pressed" look. */
@@ -328,18 +328,18 @@
 .dyn-lens.no-anim { transition: none; }
 .dyn-lens .dyn-cell {
   width: 28px; height: 28px; transition: none; transform: none;
-  background-color: rgb(28, 27, 25);
+  background-color: var(--bg-panel-3);
   box-shadow: 0 2px 4px var(--shadow-60), inset 0 0 0 1px var(--white-12), 0 0 8px var(--white-22);
 }
 .dyn-lens.current .dyn-cell {
   box-shadow: 0 2px 4px var(--shadow-60), inset 0 0 0 1px var(--white-12), 0 0 8px var(--white-22),
-    0 0 0 1.5px rgba(227, 196, 106, 0.95), 0 0 0 2.5px rgba(0, 0, 0, 0.85);
+    0 0 0 1.5px var(--gold-95), 0 0 0 2.5px rgba(0, 0, 0, 0.85);
 }
 /* Patch-page toolbar: tags and group chips in ONE row, no "Tags:" / "Group:" labels — a thin
    vertical line parts them, like the hero / item / unit pages. */
 .legend-stack { flex-direction: row; align-items: center; gap: 6px; }
 .legend-categories:empty { display: none; }
-.ec-vsep { background: rgba(227, 196, 106, 0.28); margin: 0 6px; }
+.ec-vsep { background: var(--gold-line-soft); margin: 0 6px; }
 /* Tag colours: NEW and REWORK were too dim, DEL was nearly NERF's colour. NEW = warm gold,
    REWORK = clear violet, DEL = wine (rose-red, apart from NERF's orange-red). */
 .badge.new    { color: #d4ae55; background: rgba(220, 175, 95, 0.10);  border-color: rgba(220, 175, 95, 0.38); }
@@ -349,7 +349,7 @@
 /* A terrain row's number in its category, in the tag chip's frame (the owner 2026-10-03: no rework / buff tags on
    terrain notes, just numbers from 1 in each category) */
 .badge.tnum   { font-family: var(--font-j10); font-size: 15px; font-weight: 400; line-height: 11px; text-align: center;
-  color: var(--gold-dim); background: rgba(227, 196, 106, 0.06); border-color: rgba(227, 196, 106, 0.30); }
+  color: var(--gold-dim); background: rgba(227, 196, 106, 0.06); border-color: var(--gold-line-soft); }
 /* ... a row with a % lightly in its colour, as the text BUFF / NERF chips (owner 2026-10-27, 7.40 Watcher rows) */
 .badge.tnum.tnum-buff { color: #6da375; background: rgba(85, 205, 115, 0.10); border-color: rgba(85, 205, 115, 0.28); }
 .badge.tnum.tnum-nerf { color: #9a666d; background: rgba(199, 101, 115, 0.10); border-color: rgba(199, 101, 115, 0.28); }
@@ -432,7 +432,7 @@
 }
 .corner-dock > button {
   position: static; display: block; width: 34px; height: 34px; margin: 0; border: 0; border-radius: 0;
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.45), inset 0 -2px 0 var(--px-press); transform: none;
+  box-shadow: inset 0 1px 0 var(--shadow-45), inset 0 -2px 0 var(--px-press); transform: none;
 }
 .corner-dock > button:hover { transform: none; filter: brightness(1.25); }
 .corner-dock > .filter-fab[aria-expanded="true"],
@@ -485,12 +485,12 @@
    "вместо галочек, когда выбран фильтр можно вставлять иконку тега"; the icons: --tm, scripts/gen/gen_tag_marks_css.py) */
 .filter-rail .legend-tags .badge.filter-btn.active::before { background: currentColor; }
 .filter-rail .legend-tags .badge.filter-btn.active::after {
-  content: ""; position: absolute; left: 3px; top: 6px; width: 12px; height: 12px; background: #15120f;
+  content: ""; position: absolute; left: 3px; top: 6px; width: 12px; height: 12px; background: var(--bg-panel);
   -webkit-mask: var(--tm) center / contain no-repeat; mask: var(--tm) center / contain no-repeat; }
 .filter-rail .legend-tags .badge.filter-btn[data-filter="rework"].active::after { left: 2px; top: 5px; width: 14px;
   height: 14px; }
 /* Hidden: the rows whose tag glows (owner 2026-11-21) — a gold box with the tags' gold glow, an eye when ticked */
-.filter-rail .legend-tags .badge.filter-btn.hidden-filter { color: #e3c46a; }
+.filter-rail .legend-tags .badge.filter-btn.hidden-filter { color: var(--gold); }
 .filter-rail .legend-tags .badge.filter-btn.hidden-filter::before { box-shadow: 0 0 6px 1px rgba(240, 205, 110, 0.75); }
 .filter-btn[data-filter="hidden"] { --tm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 7C3 3.8 5 2.8 7 2.8S11 3.8 12.8 7C11 10.2 9 11.2 7 11.2S3 10.2 1.2 7z'/%3E%3Ccircle cx='7' cy='7' r='1.8' fill='black'/%3E%3C/svg%3E"); }
 .filter-rail .fp-word {
@@ -508,7 +508,7 @@
   height: 38px; padding: 0 12px 0 36px; text-align: left; font-size: 18px;
   background: var(--px-field) url('icons/ui/gothic/icon_loupe.png') 10px center / 16px 16px no-repeat;
   image-rendering: auto;
-  box-shadow: inset 0 -3px 0 var(--px-press), 0 8px 24px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 -3px 0 var(--px-press), 0 8px 24px var(--shadow-60);
   border-image-source: var(--px-edge-gold);
 }
 .search-pop .search-results { top: auto; bottom: calc(100% + 6px); max-height: min(60vh, 520px); overflow: auto; }

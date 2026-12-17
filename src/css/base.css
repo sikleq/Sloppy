@@ -48,7 +48,7 @@ body {
 body.patch-page {
   /* Shorthand on purpose: also WIPES the base body rule's radial gradients
      and their background-attachment:fixed (same repaint-on-scroll issue). */
-  background: #10100f;
+  background: var(--bg-panel);
 }
 /* Valve's patch-page texture (featured.jpg) as a FIXED UNDERLAY element, not
    `background-attachment: fixed` on body. A fixed-attachment background can't
@@ -64,7 +64,7 @@ body.patch-page::before {
   z-index: -1;
   /* Valve's dota2.com "featured" texture, self-hosted as a progressive q80 JPEG: 108 KB instead of 437 KB from
      the Steam CDN on every patch page; the grain survives (WebP smoothed it away) — audit 2026-10-05 */
-  background: #10100f url('icons/ui/bg/patch_bg.jpg') center top / cover no-repeat;
+  background: var(--bg-panel) url('icons/ui/bg/patch_bg.jpg') center top / cover no-repeat;
 }
 /* Container is transparent; patch-page depth comes from Valve-style section
    bars and per-entity changelog slabs rather than one large outer card. */

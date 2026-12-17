@@ -127,7 +127,7 @@ ul.changes li.ability-row-end {
   font-size: var(--fs-xs);
   color: var(--text-main);
   font-weight: var(--fw-semi);
-  background: rgba(0, 0, 0, 0.30);
+  background: var(--shadow-28);
   padding: 1px 6px;
   border-radius: var(--r-s);
   min-width: 32px;

@@ -113,7 +113,7 @@
   width: 13px;
   height: 13px;            /* ~cap height of the row text so it fits the line */
   margin-left: 4px;
-  border: 1px solid #77746d;
+  border: 1px solid var(--text-dimmer);
   border-radius: var(--r-s);
   background: rgba(255, 255, 255, 0.04);
   color: var(--gold);
@@ -139,7 +139,7 @@
 .info-tip:hover,
 .info-tip:focus {
   border-color: var(--gold);
-  background: rgba(227, 196, 106, 0.15);
+  background: var(--gold-14);
   outline: none;
 }
 /* HTML popup child — supports rich content (badges, <br>) + a bold header,
@@ -149,7 +149,7 @@
   bottom: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(17, 16, 16, 0.98);
+  background: var(--bg-deep-97);
   color: var(--text-main);
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   font-size: var(--fs-s);
@@ -190,7 +190,7 @@
   z-index: var(--z-menu-2);
   pointer-events: none;
   display: none;
-  background: rgba(17, 16, 16, 0.98);
+  background: var(--bg-deep-97);
   color: var(--text-main);
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   font-size: var(--fs-s);
@@ -250,7 +250,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 /* one "?" holding several notes of a row (patch/elements.py merge_tips): a thin line between them */
 .pop-part { display: block; }
 .pop-part + .pop-part { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(227, 196, 106, 0.18); }
-.pop-note { color: var(--text-dim, #969289); }
+.pop-note { color: var(--text-dim, var(--text-dim)); }
 .info-pop-h {
   display: block;
   margin-bottom: 5px;
@@ -340,7 +340,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 /* a change the game files show and Valve's notes don't (patch/hidden_change.py, owner 2026-11-21 'Свечение 3'): the tag
    in a gold ring with a soft glow, 'Hidden change' on hover */
 /* stronger since owner 2026-11-21 "светящиеся теги надо сделать заметнее": a 2px ring and a wider glow */
-.badge.hidden-change { box-shadow: inset 0 0 0 1px #fff3d6, 0 0 0 2px #e3c46a, 0 0 10px 3px rgba(240, 205, 110, 0.85); }
+.badge.hidden-change { box-shadow: inset 0 0 0 1px #fff3d6, 0 0 0 2px var(--gold), 0 0 10px 3px rgba(240, 205, 110, 0.85); }
 /* a mistake in Valve's notes (patch/valve_error.py, owner 2026-11-21): the same ring and glow in red, the real change
    on hover */
 .badge.valve-error { box-shadow: inset 0 0 0 1px #ffd9d3, 0 0 0 2px #ff5a48, 0 0 10px 3px rgba(255, 80, 60, 0.85); }

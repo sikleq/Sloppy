@@ -215,7 +215,7 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
   border-radius: var(--r-s);
   /* Opaque panel backing so transparent innate icons aren't see-through when
      zoomed. Blue ring matches the hero icon (.mr-ico) base exactly. */
-  background: var(--bg-panel-2, #1c1b19);
+  background: var(--bg-panel-2, var(--bg-panel-3));
   box-shadow: 0 0 0 1px var(--blue-18);
   transition: box-shadow 0.12s ease;
 }
@@ -236,7 +236,7 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
   transform-origin: center bottom;
 }
 .aoe-ico-wrap:hover .aoe-ico {
-  box-shadow: 0 3px 8px var(--shadow-60, rgba(0, 0, 0, 0.6)),
+  box-shadow: 0 3px 8px var(--shadow-60, var(--shadow-60)),
               0 0 0 1px var(--blue-40);
 }
 /* Upgrade mini-markers: pinned to the bottom-centre of the ability icon, like
@@ -257,11 +257,11 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
   display: block;
   object-fit: contain;
   border-radius: var(--r-s);
-  background: var(--bg-panel-2, #1c1b19);
+  background: var(--bg-panel-2, var(--bg-panel-3));
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 1px var(--shadow-60);
 }
 .aoe-mark-innate  { background-image: url('icons/misc/innate_icon.png'); }
 .aoe-mark-talent  { background-image: url('icons/misc/talents.svg'); }
@@ -288,12 +288,12 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
   font-weight: var(--fw-semi);
   margin-right: 4px;
 }
-.aoe-val.aoe-val-up { color: #e3c46a; }        /* boosted by any item — gold */
+.aoe-val.aoe-val-up { color: var(--gold); }        /* boosted by any item — gold */
 .aoe-val[hidden] { display: none; }
-.aoe-slash { color: var(--text-muted, #99958c); margin: 0 1px; }
-.aoe-sep { color: var(--text-muted, #99958c); margin-right: 4px; }
+.aoe-slash { color: var(--text-muted, var(--text-dim)); margin: 0 1px; }
+.aoe-sep { color: var(--text-muted, var(--text-dim)); margin-right: 4px; }
 .aoe-lbl {
-  color: var(--text-muted, #99958c);
+  color: var(--text-muted, var(--text-dim));
   font-size: var(--fs-2xs);
 }
 
@@ -385,7 +385,7 @@ table.mr-table.ipot-table td.ipot-p20 { color: rgba(214, 208, 196, 0.45); }
 table.mr-table.ipot-table td.ipot-p35 { color: rgba(214, 208, 196, 0.68); }
 table.mr-table.ipot-table td.ipot-p40 { color: rgba(214, 208, 196, 0.85); }
 /* illusions do not get it at all (the game's note on hover, owner 2026-11-21): a faint dash, not a number */
-table.mr-table.ipot-table td.ipot-no-ill { color: rgba(214, 208, 196, 0.3); }
+table.mr-table.ipot-table td.ipot-no-ill { color: var(--blue-30); }
 @media (max-width: 760px) {
   table.mr-table.ipot-table td.ipot-name { white-space: normal; min-width: 130px; }
   table.mr-table.ipot-table td.ipot-name .mr-name-text { white-space: normal; overflow-wrap: anywhere; }

@@ -45,7 +45,7 @@
   width: 58px;
   height: 42px;
   border: 1px solid #000;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.45);
+  box-shadow: 0 1px 6px var(--shadow-45);
   flex-shrink: 0;
   object-fit: cover;
 }

@@ -265,19 +265,19 @@
 .inv-special .inv-slot {
   box-shadow:
     0 0 17px 4px rgba(227, 196, 106, 0.55),
-    inset 0 0 11px rgba(227, 196, 106, 0.34);
+    inset 0 0 11px var(--gold-glow);
   animation: starGlow 2.6s ease-in-out infinite;
 }
 @keyframes starGlow {
   0%, 100% {
     box-shadow:
-      0 0 14px 3px rgba(227, 196, 106, 0.47),
-      inset 0 0 10px rgba(227, 196, 106, 0.30);
+      0 0 14px 3px var(--gold-line),
+      inset 0 0 10px var(--gold-line-soft);
   }
   50% {
     box-shadow:
       0 0 24px 7px rgba(227, 196, 106, 0.72),
-      inset 0 0 14px rgba(227, 196, 106, 0.44);
+      inset 0 0 14px var(--gold-line);
   }
 }
 .inv-special .inv-slot { position: relative; overflow: visible; }

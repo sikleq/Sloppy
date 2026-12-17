@@ -162,7 +162,7 @@
   /* Opaque backdrop under the translucent fluid: stops neighbouring cells
      from showing through the scaled-up hovered cell. Matches the
      entity-block gradient mid-tone (~#1c1b19). */
-  background-color: rgb(28, 27, 25);
+  background-color: var(--bg-panel-3);
   box-shadow:
     0 2px 4px var(--shadow-60),
     inset 0 0 0 1px var(--white-12),
@@ -181,9 +181,9 @@
     0 2px 4px var(--shadow-60),
     inset 0 0 0 1px var(--white-12),
     0 0 8px var(--white-22),
-    0 0 0 2.5px rgba(227, 196, 106, 0.95),
+    0 0 0 2.5px var(--gold-95),
     0 0 0 3.5px rgba(0, 0, 0, 0.85),
-    0 0 9px 2px rgba(227, 196, 106, 0.45);
+    0 0 9px 2px var(--gold-line);
 }
 /* Current patch (the page the user is on) — thin faint blue outline in
    the same style as .cal-patch.current in the calendar, just slimmer
@@ -199,9 +199,9 @@
   box-shadow:
     0 1px 1.5px var(--shadow-50),
     inset 0 0 0 1px rgba(255, 255, 255, 0.06),
-    0 0 0 2.5px rgba(227, 196, 106, 0.95),
+    0 0 0 2.5px var(--gold-95),
     0 0 0 3.5px rgba(0, 0, 0, 0.85),
-    0 0 9px 2px rgba(227, 196, 106, 0.45);
+    0 0 9px 2px var(--gold-line);
 }
 /* The convex highlight + specular layers used to live on ::before/::after
    with mix-blend-mode: screen. They've been folded directly into
@@ -272,7 +272,7 @@
 }
 .dyn-tip-note {
   font-size: var(--fs-xs);
-  color: #949087;
+  color: var(--text-dim);
   font-style: italic;
 }
 /* `.is-visible` toggle is handled higher up via display:flex. */

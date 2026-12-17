@@ -20,12 +20,12 @@
 .hl-diff-panel {
   background:
     linear-gradient(180deg, rgba(56, 54, 51, 0.9), rgba(30, 30, 28, 0.96)),
-    #1c1b19;
+    var(--bg-panel-3);
   border: 1px solid rgba(122, 111, 88, 0.55);
   box-shadow:
     inset 0 1px 0 rgba(255, 242, 200, 0.08),
     inset 0 -1px 0 var(--shadow-45),
-    0 8px 18px rgba(0, 0, 0, 0.3);
+    0 8px 18px var(--shadow-28);
   border-radius: var(--r-m);
   padding: 16px;
   display: flex;
@@ -67,7 +67,7 @@
   border-radius: var(--r-s);
   background:
     linear-gradient(180deg, rgba(36, 35, 33, 0.95), rgba(12, 12, 11, 0.98)),
-    #0f0e0d;
+    var(--bg-page);
   box-shadow: inset 0 1px 0 rgba(255, 241, 200, 0.05);
   z-index: 2;
 }
@@ -104,7 +104,7 @@
   display: block;
   border: 1px solid var(--blue-18);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
-  background: #111110;
+  background: var(--bg-panel);
 }
 .hl-hero-trigger {
   width: 124px;
@@ -134,7 +134,7 @@
   pointer-events: none;
 }
 .hl-level-ring-bg {
-  fill: #121212;
+  fill: var(--bg-panel);
   stroke: #393939;
   stroke-width: 2.5;
 }

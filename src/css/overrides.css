@@ -75,7 +75,7 @@
 /* an item named in a row's text: a link to its Changes page (owner 2026-10-30, 7.37 Roshan's drops) */
 /* a thin solid line, half-transparent: the dotted one drew crooked (owner 2026-10-30) */
 a.item-mention { color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px;
-  text-underline-offset: 3px; text-decoration-color: rgba(227, 196, 106, 0.45); }
+  text-underline-offset: 3px; text-decoration-color: var(--gold-line); }
 a.item-mention:hover { text-decoration-color: var(--gold); }
 .entity-name .entity-link:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .entity-icon .entity-link { display: block; line-height: 0; }
@@ -85,7 +85,7 @@ a.item-mention:hover { text-decoration-color: var(--gold); }
 body.patch-page .cat-panel.ec-head-panel {
   margin-top: 18px; padding: 14px 22px; border-left: 0;
   border-bottom: 1px solid var(--gold-line);
-  background: linear-gradient(90deg, rgba(227, 196, 106, 0.07) 0%, rgba(32, 31, 29, 0.30) 60%, rgba(0, 0, 0, 0.30) 100%);
+  background: linear-gradient(90deg, rgba(227, 196, 106, 0.07) 0%, rgba(32, 31, 29, 0.30) 60%, var(--shadow-28) 100%);
 }
 body.patch-page .ec-head-panel .entity-block { padding: 0; border: 0; }
 /* the panel's own 14px padding is the only gap, the same above and below the head row */
@@ -99,7 +99,7 @@ body.patch-page .cat-panel.ec-head-panel .entity-block.ec-head > .entity { paddi
 .ec-curve-line { fill: none; stroke: var(--gold); stroke-width: 2; }
 .ec-curve-area { fill: var(--gold-14); }
 .ec-curve-hit { fill: transparent; cursor: pointer; }
-.ec-curve-dot { fill: rgb(150, 146, 137); stroke: var(--bg-panel); stroke-width: 1.5; transition: r .12s; }
+.ec-curve-dot { fill: var(--text-dim); stroke: var(--bg-panel); stroke-width: 1.5; transition: r .12s; }
 .ec-curve-pt.is-buff .ec-curve-dot { fill: rgb(93, 177, 78); }
 .ec-curve-pt.is-nerf .ec-curve-dot { fill: rgb(190, 79, 79); }
 .ec-curve-pt:hover .ec-curve-dot, .ec-curve-pt.is-cur .ec-curve-dot { r: 6; stroke: var(--gold-strong); }
@@ -178,7 +178,7 @@ body.patch-page .cat-panel.ec-head-panel .entity-block.ec-head > .entity { paddi
 .ec-shop[data-panels="1"] { grid-template-columns: 1fr; }
 .hl-enchant-picker.ec-shop-card { width: min(460px, calc(100vw - 56px)); }
 .ec-shop .hl-item-tile {
-  width: auto; height: auto; aspect-ratio: 88 / 64; padding: 0; border: 1px solid rgba(0, 0, 0, 0.55);
+  width: auto; height: auto; aspect-ratio: 88 / 64; padding: 0; border: 1px solid var(--shadow-55);
   border-radius: var(--r-s); background: var(--bg-panel-3); box-shadow: none; overflow: hidden;
 }
 .ec-shop .hl-item-tile img { transform: none; }
@@ -191,10 +191,10 @@ section.ec-patch .entity-block.ec-item-inject { margin-top: 14px; padding-top: 1
 /* ability chips: gold, so they do not blend with the blue Show filters */
 .ec-ab-btn {
   cursor: pointer; user-select: none; padding: 3px 9px; border-radius: var(--r-s);
-  background: rgba(227, 196, 106, 0.06); color: #c9b57a; border: 1px solid rgba(227, 196, 106, 0.28);
+  background: rgba(227, 196, 106, 0.06); color: #c9b57a; border: 1px solid var(--gold-line-soft);
   text-transform: uppercase; transition: background 0.12s, border-color 0.12s, color 0.12s;
 }
-.ec-ab-btn:hover { background: rgba(227, 196, 106, 0.13); border-color: rgba(227, 196, 106, 0.5); color: #f0dfa6; }
+.ec-ab-btn:hover { background: var(--gold-14); border-color: rgba(227, 196, 106, 0.5); color: #f0dfa6; }
 .ec-ab-btn.active { background: rgba(227, 196, 106, 0.26); border-color: rgba(227, 196, 106, 0.75); color: #fff; }
 .ec-ab-btn.ec-ab-old { border-style: dashed; opacity: 0.85; }
 .ec-ab-btn[hidden] { display: none; }
@@ -204,7 +204,7 @@ h2.section.ec-ver a { color: #fff; text-decoration: none; }
 h2.section.ec-ver a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ec-date { font-family: var(--font-j25); font-size: 17px; letter-spacing: 1px; color: rgba(255, 255, 255, 0.72); }
 .ec-score {
-  margin-left: auto; padding: 3px 9px; border-radius: var(--r-s); background: rgba(0, 0, 0, 0.42);
+  margin-left: auto; padding: 3px 9px; border-radius: var(--r-s); background: var(--shadow-40);
   font: 600 13px/1 Radiance, "Segoe UI", Arial, sans-serif; letter-spacing: 0; text-shadow: none;
   font-variant-numeric: tabular-nums; text-transform: none;
 }
@@ -245,7 +245,7 @@ h2.section.ec-ver a:hover { text-decoration: underline; text-underline-offset: 4
 .ec-group-icon { width: 20px; height: 20px; }
 /* Index cards = plain icons, like the in-game hero picker / shop */
 .ec-card {
-  display: block; border: 1px solid rgba(0, 0, 0, 0.55); border-radius: var(--r-s); background: var(--bg-panel-3);
+  display: block; border: 1px solid var(--shadow-55); border-radius: var(--r-s); background: var(--bg-panel-3);
   overflow: hidden; color: inherit; text-decoration: none; transition: filter 0.12s ease, transform 0.12s ease, border-color 0.12s ease;
 }
 .ec-card[hidden] { display: none; }
@@ -257,7 +257,7 @@ h2.section.ec-ver a:hover { text-decoration: underline; text-underline-offset: 4
 .ec-card.ec-old:hover { opacity: 1; }
 /* item in the roster with no annotated change yet: greyed out, not a link */
 .ec-card.ec-nopage { opacity: 0.3; cursor: default; }
-.ec-card.ec-nopage:hover { border-color: rgba(0, 0, 0, 0.55); transform: none; }
+.ec-card.ec-nopage:hover { border-color: var(--shadow-55); transform: none; }
 /* hover: the icon comes forward a little (same move as the Hero Lab inventory) */
 .ec-card:hover { border-color: var(--gold-line); filter: brightness(1.18);
   transform: translateY(-3px) scale(1.06); position: relative; z-index: 5;
@@ -390,7 +390,7 @@ body.patch-page .cat-panel > .entity-block:last-child > ul.changes:last-child { 
   display: flex; align-items: center; padding: 3px 14px;
   border-bottom: 1px solid var(--line-soft); border-left: 1px solid var(--line-soft);
 }
-.camp-table .camp-name { color: var(--text-dim, #969289); padding-left: 0; border-left: 0; }
+.camp-table .camp-name { color: var(--text-dim, var(--text-dim)); padding-left: 0; border-left: 0; }
 /* the camp's size as its icon before the name (its words on hover), its side a column of its own (7.42 new camps,
    owner 2026-11-19: "новый столбец side … иконку этого типа кэмпа") */
 .camp-table .camp-name { gap: 8px; }
@@ -443,10 +443,10 @@ body.patch-page .cat-panel > .entity-block:last-child > ul.changes:last-child { 
 .camp-crew-gone img { filter: grayscale(1) brightness(0.7); opacity: 0.55; }
 .camp-table .camp-type-col { padding-right: 0; }
 .camp-table .camp-type img, .mech-abils .camp-type img { width: 22px; height: 22px; display: block; image-rendering: pixelated; }
-.camp-table .camp-label-cell { border-left: 0; padding-left: 8px; color: var(--text-dim, #969289); }
+.camp-table .camp-label-cell { border-left: 0; padding-left: 8px; color: var(--text-dim, var(--text-dim)); }
 .mech-abils .camp-type { display: inline-flex; flex: none; }
 /* a camp new in this patch: its name in gold, not Valve's "(new!)" */
-.camp-ref .camp-ref-new { color: var(--gold, #e3c46a); }
+.camp-ref .camp-ref-new { color: var(--gold, var(--gold)); }
 /* with the Side column and the icons 7.42's table was 36 px wider than its block at 1400 px: narrower cell padding */
 .camp-table-sided .camp-cell { padding: 3px 8px; }
 .camp-table .camp-side { justify-content: center; font-weight: var(--fw-semi); }
@@ -464,5 +464,5 @@ body.patch-page .cat-panel > .entity-block:last-child > ul.changes:last-child { 
 .ec-side .hs-attack-filter[data-ec-side="radiant"][aria-pressed="true"] { background-color: rgba(127, 208, 140, 0.16); }
 .ec-side .hs-attack-filter[data-ec-side="dire"][aria-pressed="true"] { background-color: rgba(207, 130, 141, 0.16); }
 .camp-table .camp-num { justify-content: center; font-variant-numeric: tabular-nums; font-weight: var(--fw-bold); }
-.camp-table .camp-head { color: var(--text-dim, #969289); font-size: var(--fs-s); font-weight: var(--fw-normal); }
+.camp-table .camp-head { color: var(--text-dim, var(--text-dim)); font-size: var(--fs-s); font-weight: var(--fw-normal); }
 

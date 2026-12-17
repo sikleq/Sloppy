@@ -73,7 +73,7 @@ ul.changes li.aghanim-shard.li-formula {
   margin-right: 0;
 }
 .formula-trigger:hover {
-  background: rgba(150, 146, 137, 0.16);
+  background: var(--line-soft);
   border-color: rgba(150, 146, 137, 0.50);
   color: var(--text-main);
 }
@@ -162,7 +162,7 @@ ul.changes li.aghanim-shard.li-formula {
 .formula-table.lv-values td { color: var(--text-dim); }
 .formula-table.lv-values td.lv-label { color: var(--text-main); }
 .formula-table.lv-values .lv-new { color: var(--gold); font-weight: var(--fw-bold); background: rgba(255, 212, 107, 0.08); }
-.formula-table.lv-values tr.lv-first > * { border-top: 1px solid rgba(254, 247, 232, 0.14); }
+.formula-table.lv-values tr.lv-first > * { border-top: 1px solid var(--line-bright); }
 /* a narrow row (a lone card beside it takes half the line) has no room for "-56%" in 18 level columns: the "%" goes, the
    row is called "Δ%" (audit 2026-11-08, 7.41 Break of Dawn; patch/badges.py pct_sign) */
 ul.changes li.li-formula { container-type: inline-size; }

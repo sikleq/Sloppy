@@ -105,6 +105,53 @@ def _declared():
     return names
 
 
+COLOUR = re.compile(r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b|rgba?\([^)]*\)")
+COLOUR_SKIP = ("tokens.css", "colorblind.generated.css", "fonts.css")
+HAIR_RGB, HAIR_ALPHA = 6, 0.02     # closer than this to a name = the same colour typed by hand
+
+
+def _rgba(c):
+    c = c.lower().replace(" ", "")
+    if c.startswith("#"):
+        h = c[1:]
+        h = "".join(ch * 2 for ch in h) if len(h) in (3, 4) else h
+        return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4)) + ((int(h[6:8], 16) / 255) if len(h) == 8 else 1.0,)
+    n = re.findall(r"[\d.]+%?", c)
+    if len(n) < 3 or any(x.endswith("%") for x in n):
+        return None
+    return tuple(int(float(x)) for x in n[:3]) + (float(n[3]) if len(n) > 3 else 1.0,)
+
+
+def test_colours_that_have_a_name_use_it():
+    """Colours: a typed colour equal to a tokens.css name, or within a hair of one, must be that name (2026-12-17).
+    Not counted: the tag rules the colour-blind generator recolours (it reads literal colours there) and url(...)."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts" / "gen"))
+    from gen_colorblind_css import tag_of
+    tok = (ROOT / "src" / "css" / "tokens.css").read_text(encoding="utf-8")
+    named = {}
+    for name, val in re.findall(r"(--[\w-]+):\s*(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))\s*;", tok):
+        named.setdefault(_rgba(val), name)
+    bad = []
+    for p in CSS:
+        if p.name in COLOUR_SKIP:
+            continue
+        t = re.sub(r"url\([^)]*\)", "", _text(p))
+        for m in re.finditer(r"([^{}]*)\{([^{}]*)\}", t):
+            sel = " ".join(m.group(1).split())
+            if sel.startswith("@") or tag_of(sel):
+                continue
+            for c in COLOUR.findall(m.group(2)):
+                v = _rgba(c)
+                if v is None:
+                    continue
+                for w, name in named.items():
+                    if sum((a - b) ** 2 for a, b in zip(v[:3], w[:3])) ** 0.5 <= HAIR_RGB and abs(v[3] - w[3]) <= HAIR_ALPHA:
+                        bad.append(f"{p.name}: {c} -> var({name})")
+                        break
+    assert not bad, "typed colours that have a name: " + ", ".join(bad[:20])
+
+
 def test_every_named_value_used_is_declared():
     names = _declared()
     missing = set()

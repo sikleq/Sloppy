@@ -169,7 +169,7 @@
 /* YEAR BLOCK (shared between modes, collapsible) */
 .cal-year-block {
   margin-bottom: 6px;
-  background: #191817;
+  background: var(--bg-panel-3);
   border: 1px solid var(--bg-panel-4);
   border-radius: var(--r-m);
   overflow: hidden;
@@ -200,7 +200,7 @@
 .cal-year-block.is-current {
   margin-left: -140px;
   margin-right: -140px;
-  border-color: rgba(213, 207, 195, 0.28);
+  border-color: var(--blue-30);
   box-shadow:
     inset 0 1px 0 var(--blue-cold-10),
     0 4px 18px var(--shadow-35);

@@ -30,7 +30,7 @@
   border: 2px solid var(--gold);
   border-radius: var(--r-m);
   overflow: hidden;
-  background: #11140f;
+  background: var(--bg-panel);
   box-shadow:
     inset 0 1px 0 rgba(222, 216, 203, 0.08),
     0 6px 22px var(--shadow-50);
@@ -110,7 +110,7 @@
   border: 2px solid var(--gold);
   background: linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(222, 216, 203, 0.12),
+    inset 0 1px 0 var(--blue-cold-10),
     0 4px 12px var(--shadow-55);
   display: flex;
   align-items: center;
@@ -140,7 +140,7 @@
 .tc-handle:focus-visible .tc-grip {
   box-shadow:
     0 0 0 3px var(--gold-line),
-    inset 0 1px 0 rgba(222, 216, 203, 0.12);
+    inset 0 1px 0 var(--blue-cold-10);
 }
 /* While actively dragging, hide the I-beam everywhere + brighten the grip. */
 .tc-stage.is-dragging { cursor: grabbing; }
@@ -162,7 +162,7 @@
   display: block !important;
   font-family: 'Jersey 25', monospace;
   font-size: 1rem;
-  color: #e3c46a;
+  color: var(--gold);
   letter-spacing: .06em;
   text-align: center;
   padding: 10px 0 4px !important;
@@ -212,7 +212,7 @@ a.tsp-label {
   text-decoration: underline dotted rgba(226, 216, 196, 0.45); text-decoration-thickness: 1px;
   text-underline-offset: 4px; transition: color 0.15s ease;
 }
-a.tsp-label:hover, a.tsp-label:focus-visible { color: #e3c46a; text-decoration-color: rgba(227, 196, 106, 0.8); }
+a.tsp-label:hover, a.tsp-label:focus-visible { color: var(--gold); text-decoration-color: rgba(227, 196, 106, 0.8); }
 .tsp-arrow {
   width: 16px; height: 24px; padding: 0; border: none;
   background: var(--shadow-28);
@@ -310,10 +310,10 @@ a.tsp-label:hover, a.tsp-label:focus-visible { color: #e3c46a; text-decoration-c
 /* the height switches are .tf-chip chips like "Changed in the map file" (the owner 2026-10-08); the swatch takes the
    icon's place and size */
 button.tf-hband { font: inherit; cursor: pointer; }
-button.tf-hband:hover { border-color: rgba(227, 196, 106, 0.45); }
+button.tf-hband:hover { border-color: var(--gold-line); }
 button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
 .tf-hband-sw { width: 13px; height: 13px; margin: 0 1px 0 2px; border-radius: var(--r-s); background: var(--c);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45); flex: none; }
+  box-shadow: inset 0 0 0 1px var(--shadow-45); flex: none; }
 .tc-fsp-chips .tf-hband-sw { width: 11px; height: 11px; }
 /* trees — ONE colour everywhere. The 7.40 layout (old side) and 7.41 layout
    (new side) are split by the slider, so sweeping reveals how the forest moved. */

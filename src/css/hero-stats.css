@@ -97,7 +97,7 @@
 .mr-table.hs-table thead tr.cat-row th.cat-head:first-child {
   z-index: var(--z-head-4);
 }
-.mr-table.hs-table tbody tr:hover td.hs-name { background: #1d1c1a; }   /* opaque, as Neutral Stats' sticky cell */
+.mr-table.hs-table tbody tr:hover td.hs-name { background: var(--bg-panel-3); }   /* opaque, as Neutral Stats' sticky cell */
 /* Selected-row gold frame on the STICKY Hero cell.
    The generic `.mr-row-selected > td(:first-child)` frame is an inset box-shadow,
    and Chromium renders box-shadow OFFSET on `position:sticky` cells (the same
@@ -128,7 +128,7 @@
     linear-gradient(var(--gold-95), var(--gold-95)) left   / 2px 100% no-repeat,
     linear-gradient(var(--gold-95), var(--gold-95)) top    / 100% 2px no-repeat,
     linear-gradient(var(--gold-95), var(--gold-95)) bottom / 100% 2px no-repeat,
-    linear-gradient(rgba(231, 196, 106, 0.16), rgba(231, 196, 106, 0.16)),
+    linear-gradient(var(--gold-14), var(--gold-14)),
     #21201e;
   background-origin: border-box;
 }

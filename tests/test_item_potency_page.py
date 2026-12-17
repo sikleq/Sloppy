@@ -217,7 +217,7 @@ def test_the_heads_follow_one_rule_on_every_materials_table():
     assert head.count('class="sortable"') == 1 and '<span class="th-label">Ability</span><span class="sort-ind">' in head
     assert 'data-sort="skadi"' in ip._name_cell("Skadi", "")
     css = read_css()
-    assert ".mr-table thead th.sortable:hover, .ts-table thead th.sortable:hover { background: #292825;" in css
+    assert ".mr-table thead th.sortable:hover, .ts-table thead th.sortable:hover { background: var(--bg-panel-4);" in css
     assert ".mr-table thead th:hover {" not in css
     # every head centred, whatever its cells do (owner 2026-11-22: "всегда выравниваем по центру названия заголовков
     # в таблицах") — the tables' thead and the mechanic tables' head row

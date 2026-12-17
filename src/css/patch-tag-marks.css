@@ -16,7 +16,7 @@
     background: color-mix(in srgb, currentColor 94%, #000); }
   .tag-marks ul.changes > li > .badge[data-tag]::before, .tag-marks .formula-change-title > .badge[data-tag]::before,
   .tag-marks .properties-change .property-tag .badge[data-tag]::before { content: ""; flex: none; width: 12px;
-    height: 12px; background: #15120f; -webkit-mask: var(--tm) center / contain no-repeat;
+    height: 12px; background: var(--bg-panel); -webkit-mask: var(--tm) center / contain no-repeat;
     mask: var(--tm) center / contain no-repeat; }
   /* a game formula's title tag is a tile too, its name where a row's text is (owner 2026-11-08, 7.40 Assist Gold
      Formula: "остался старый тег rework") */
@@ -83,7 +83,7 @@
   .tag-marks ul.changes > li > .row-text::before { width: 30px; }    /* the old word's wide column: the tile is narrow */
   .tag-marks ul.changes > li > .badge[data-tag]::before, .tag-marks .formula-change-title > .badge[data-tag]::before,
   .tag-marks .properties-change .property-tag .badge[data-tag]::before { content: ""; flex: none; width: 12px;
-    height: 12px; background: #15120f; -webkit-mask: var(--tm) center / contain no-repeat;
+    height: 12px; background: var(--bg-panel); -webkit-mask: var(--tm) center / contain no-repeat;
     mask: var(--tm) center / contain no-repeat; }
 }
 /* a phone's row is a grid with the tag word over the text: the small diamond goes on the text's first line instead */
@@ -126,7 +126,7 @@
 .tnum-dia.hidden-change::after, .tnum-dia.valve-error::after {
   content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 18px; transform: translate(-50%, -50%);
   border-radius: var(--r-s); pointer-events: none;
-  box-shadow: inset 0 0 0 1px #fff3d6, 0 0 0 2px #e3c46a, 0 0 10px 3px rgba(240, 205, 110, 0.85); }
+  box-shadow: inset 0 0 0 1px #fff3d6, 0 0 0 2px var(--gold), 0 0 10px 3px rgba(240, 205, 110, 0.85); }
 .tnum-dia.valve-error::after {
   box-shadow: inset 0 0 0 1px #ffd9d3, 0 0 0 2px #ff5a48, 0 0 10px 3px rgba(255, 80, 60, 0.85); }
 html.cb-mode .tnum-dia.valve-error::after {
