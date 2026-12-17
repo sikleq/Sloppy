@@ -64,7 +64,7 @@ ul.changes li.aghanim-shard.li-formula {
   text-transform: uppercase;
   color: var(--text-dimmer);
   margin: 0 4px 0 -2px;
-  font-weight: 500;
+  font-weight: var(--fw-normal);
 }
 /* Trailing 'end' label sits flush with the right edge of the badge column —
    the inherited 4px right margin would otherwise push the whole start/end
@@ -110,7 +110,7 @@ ul.changes li.aghanim-shard.li-formula {
 .formula-table thead th {
   background: rgba(54, 53, 50, 0.55);
   color: var(--gold);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   font-size: var(--fs-2xs);
   padding: 4px 0;
   text-align: center;
@@ -122,7 +122,7 @@ ul.changes li.aghanim-shard.li-formula {
   padding: 4px 8px;
   background: rgba(54, 53, 50, 0.5);
   color: var(--text-main);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   font-size: var(--fs-2xs);
   border-radius: var(--r-s);
   letter-spacing: 0.3px;
@@ -161,7 +161,7 @@ ul.changes li.aghanim-shard.li-formula {
 .formula-table.lv-values .lv-scale img { width: 16px; min-width: 16px; height: 16px; vertical-align: middle; border-radius: var(--r-round); }
 .formula-table.lv-values td { color: var(--text-dim); }
 .formula-table.lv-values td.lv-label { color: var(--text-main); }
-.formula-table.lv-values .lv-new { color: var(--gold); font-weight: 700; background: rgba(255, 212, 107, 0.08); }
+.formula-table.lv-values .lv-new { color: var(--gold); font-weight: var(--fw-bold); background: rgba(255, 212, 107, 0.08); }
 .formula-table.lv-values tr.lv-first > * { border-top: 1px solid rgba(254, 247, 232, 0.14); }
 /* a narrow row (a lone card beside it takes half the line) has no room for "-56%" in 18 level columns: the "%" goes, the
    row is called "Δ%" (audit 2026-11-08, 7.41 Break of Dawn; patch/badges.py pct_sign) */
@@ -198,7 +198,7 @@ ul.changes li.li-formula { container-type: inline-size; }
 }
 .legend-categories strong {
   color: var(--text-main);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.6px;

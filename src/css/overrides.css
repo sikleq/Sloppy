@@ -63,7 +63,7 @@
   gap: 12px;
 }
 .dyn-tip-score {
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
 }
 .dyn-tip-score.pos { color: rgb(88, 200, 118); }
@@ -210,7 +210,7 @@ h2.section.ec-ver a:hover { text-decoration: underline; text-underline-offset: 4
 }
 /* an item's score on a hero page (item slots): at the right of the item name line */
 .ec-item-inject > .entity > .ec-score { align-self: center; margin-left: auto; }
-.ec-score i { font-style: normal; font-weight: 400; color: rgba(255, 255, 255, 0.6); }
+.ec-score i { font-style: normal; font-weight: var(--fw-normal); color: rgba(255, 255, 255, 0.6); }
 .ec-score.pos { color: rgb(110, 220, 140); } .ec-score.neg { color: rgb(232, 143, 169); } .ec-score.zero { color: rgba(235, 228, 214, 0.85); }
 /* scope filter row (same look as the Group row on patch pages) */
 .ec-scope-btn {
@@ -223,11 +223,11 @@ h2.section.ec-ver a:hover { text-decoration: underline; text-underline-offset: 4
 .ec-scope-hide { display: none !important; }
 .ec-entity-note { margin: 0 0 6px; }
 /* a creep-hero folded into its hero's section (Spirit Bear under Lone Druid), as on the patch page */
-.ec-sub-entity { display: flex; align-items: center; gap: 6px; margin: 10px 0 4px; font-weight: 700;
+.ec-sub-entity { display: flex; align-items: center; gap: 6px; margin: 10px 0 4px; font-weight: var(--fw-bold);
   color: var(--gold); font-size: var(--fs-s); }
 .ec-sub-entity img { width: 20px; height: 20px; border-radius: var(--r-s); }
 .ec-ver .ec-ver-label .entity-new-type, .ec-ver .ec-ver-label .entity-changed-type {
-  margin-left: 12px; font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.4px;
+  margin-left: 12px; font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: var(--fw-semi); letter-spacing: 0.4px;
   text-transform: uppercase; color: #b08c5a; opacity: 0.85; vertical-align: middle;
 }
 /* index pages: in-game order — a titled block per attribute / shop category, heroes flow
@@ -271,13 +271,13 @@ h2.section.ec-ver a:hover { text-decoration: underline; text-underline-offset: 4
 .ec-hcol { display: flex; flex-direction: column; }
 .ec-hstats { margin-top: auto; padding-top: 14px; }               /* pinned to the bottom → all four line up */
 /* Group summary: plain rows; small icons and colour make the numbers readable (2026-09-26) */
-.ec-hs-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--fs-s); line-height: 1.35; }
+.ec-hs-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--fs-s); line-height: var(--lh-tight); }
 .ec-hs-table col.ec-hs-lab { width: 26%; }
 .ec-hs-table th, .ec-hs-table td { border: 1px solid rgba(255, 255, 255, 0.07); padding: 4px 5px; height: 26px;
   box-sizing: border-box; vertical-align: middle; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ec-hs-table tbody th { text-align: left; font-weight: 400; color: var(--text-dim); }
+.ec-hs-table tbody th { text-align: left; font-weight: var(--fw-normal); color: var(--text-dim); }
 .ec-hs-table td { text-align: center; color: var(--text-bright); }
-.ec-hs-table td b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ec-hs-table td b { font-weight: var(--fw-semi); font-variant-numeric: tabular-nums; }
 .ec-hs-table td.ec-hs-hp b { color: #6fce5c; }
 .ec-hs-table td.ec-hs-mp b { color: #6aa6f0; }
 .ec-hs-table td.ec-hs-str b { color: var(--attr-str); }
@@ -300,7 +300,7 @@ h2.section.ec-ver a:hover { text-decoration: underline; text-underline-offset: 4
 a.ec-hstat-who { text-decoration: none; }
 a.ec-hstat-who:hover { color: var(--gold); }
 .ec-hs-face { flex: none; width: 40px; height: 22px; object-fit: cover; }
-.ec-hstat-who { color: var(--text-dim); font-weight: 400; }
+.ec-hstat-who { color: var(--text-dim); font-weight: var(--fw-normal); }
 .ec-hcol-strength .ec-group-title { color: var(--attr-str); }
 .ec-hcol-agility .ec-group-title { color: var(--attr-agi); }
 .ec-hcol-intelligence .ec-group-title { color: var(--attr-int); }
@@ -379,7 +379,7 @@ body.patch-page .cat-panel > .entity-block:last-child > ul.changes:last-child { 
 /* a unit named inside a row (creep_ref): small portrait + bold name, capped to the line height */
 .creep-ref { white-space: nowrap; }
 .creep-ref img { width: 28px; height: 16px; object-fit: cover; border-radius: var(--r-s); vertical-align: -3px; margin: 0 4px 0 2px; }
-.creep-ref b { font-weight: 700; color: var(--text-bright); }
+.creep-ref b { font-weight: var(--fw-bold); color: var(--text-bright); }
 /* camp compositions (camp_table): a light table inside the row, creep names in columns */
 .camp-table {
   display: grid; grid-template-columns: max-content repeat(var(--camp-cols, 2), max-content);
@@ -439,7 +439,7 @@ body.patch-page .cat-panel > .entity-block:last-child > ul.changes:last-child { 
   box-shadow: 0 0 0 1px var(--muted-35), 0 4px 14px var(--shadow-55);
 }
 @media (prefers-reduced-motion: reduce) { .creep-ref img { transition: none; } }
-.creep-ref.camp-kind .camp-kind-name { margin-left: 6px; font-weight: 400; }
+.creep-ref.camp-kind .camp-kind-name { margin-left: 6px; font-weight: var(--fw-normal); }
 .camp-crew-gone img { filter: grayscale(1) brightness(0.7); opacity: 0.55; }
 .camp-table .camp-type-col { padding-right: 0; }
 .camp-table .camp-type img, .mech-abils .camp-type img { width: 22px; height: 22px; display: block; image-rendering: pixelated; }
@@ -449,20 +449,20 @@ body.patch-page .cat-panel > .entity-block:last-child > ul.changes:last-child { 
 .camp-ref .camp-ref-new { color: var(--gold, #e3c46a); }
 /* with the Side column and the icons 7.42's table was 36 px wider than its block at 1400 px: narrower cell padding */
 .camp-table-sided .camp-cell { padding: 3px 8px; }
-.camp-table .camp-side { justify-content: center; font-weight: 600; }
+.camp-table .camp-side { justify-content: center; font-weight: var(--fw-semi); }
 /* Radiant / Dire always in their colours (owner 2026-11-20), in camp_table and in mech_table cells */
 .camp-table .camp-side-radiant, .side-word.side-radiant { color: #7fd08c; }
 .camp-table .camp-side-dire, .side-word.side-dire { color: #cf828d; }
-.side-word { font-weight: 600; }
+.side-word { font-weight: var(--fw-semi); }
 /* Unit Changes' Side switch: the word in the middle (the filter button's padding leaves room for an icon on the left),
    and a pressed side a soft tint of its own colour with the gold edge — the filter's bright "on" fill hid the green /
    red word (owner 2026-11-22: "слишком ярко выделяется, текст не виден + текст не ровно в центре") */
 .ec-side .hs-attack-filter { padding: 0 9px 2px; justify-content: center; }
-.ec-side .hs-attack-filter .side-word { line-height: 1; }
+.ec-side .hs-attack-filter .side-word { line-height: var(--lh-none); }
 .ec-side .hs-attack-filter[aria-pressed="true"] { border-image-source: var(--px-edge-gold);
   box-shadow: inset 0 -3px 0 var(--px-press); }
 .ec-side .hs-attack-filter[data-ec-side="radiant"][aria-pressed="true"] { background-color: rgba(127, 208, 140, 0.16); }
 .ec-side .hs-attack-filter[data-ec-side="dire"][aria-pressed="true"] { background-color: rgba(207, 130, 141, 0.16); }
-.camp-table .camp-num { justify-content: center; font-variant-numeric: tabular-nums; font-weight: 700; }
-.camp-table .camp-head { color: var(--text-dim, #969289); font-size: var(--fs-s); font-weight: 400; }
+.camp-table .camp-num { justify-content: center; font-variant-numeric: tabular-nums; font-weight: var(--fw-bold); }
+.camp-table .camp-head { color: var(--text-dim, #969289); font-size: var(--fs-s); font-weight: var(--fw-normal); }
 

@@ -63,6 +63,16 @@
   --fs-2xl:           22px;
   --fs-3xl:           28px;
 
+  /* -- Text weight (owner 2026-12-17, variant B: 500 and 300 are regular, 800 / 900 bold). Pixel fonts keep their own. */
+  --fw-normal:        400;
+  --fw-semi:          600;
+  --fw-bold:          700;
+
+  /* -- Line height (owner 2026-12-17, variant B). A height in px, fitted to an icon or a box, stays a number. -- */
+  --lh-none:          1;
+  --lh-tight:         1.25;
+  --lh-normal:        1.5;
+
   /* -- Corners (owner 2026-12-17, variant A) -- */
   --r-s:              3px;       /* chips, icons, small boxes */
   --r-m:              6px;       /* cards, panels */

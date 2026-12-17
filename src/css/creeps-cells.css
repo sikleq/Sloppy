@@ -22,13 +22,13 @@
   gap: 13px;            /* room so the hover-zoomed icon doesn't cover the name */
   white-space: nowrap;
 }
-.unit-abilities-table .ua-ability-name { font-weight: 600; color: var(--text-bright); }
+.unit-abilities-table .ua-ability-name { font-weight: var(--fw-semi); color: var(--text-bright); }
 /* Neutral Creeps "Unit" name cell matches the Neutral Abilities ability-name:
    left-aligned, semibold, same colour, single line — so both Materials tables
    share one look AND the same row height (no wrap-induced tall creep rows). */
 .creeps-table td.col-name {
   text-align: left;
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   color: var(--text-bright);
   white-space: nowrap;
 }
@@ -116,7 +116,7 @@
 .unit-abilities-table.filter-auras td[data-col="effect3"] { min-width: 180px; }
 /* Flag glyphs (Stackable / Dispellable) — colours scoped to .ua-flag so the
    column headers (th.ua-dispel etc.) stay default-coloured. */
-.unit-abilities-table .ua-flag { font-size: var(--fs-l); font-weight: 700; line-height: 1; display: inline-block; }
+.unit-abilities-table .ua-flag { font-size: var(--fs-l); font-weight: var(--fw-bold); line-height: var(--lh-none); display: inline-block; }
 .unit-abilities-table .ua-flag.ua-yes  { color: #56d364; }            /* green check */
 .unit-abilities-table .ua-flag.ua-no   { color: #f85149; }            /* red x */
 .unit-abilities-table .ua-flag.ua-dispel        { color: #e3c14a; text-shadow: 0 0 4px rgba(227,193,74,0.6); }  /* yellow star */
@@ -129,7 +129,7 @@
 .unit-abilities-table th.ua-type,
 .unit-abilities-table td.ua-type { white-space: nowrap; }
 /* Coloured yes/no text for Aura, Aura Stack, Dispellable. */
-.unit-abilities-table .ua-yn { font-weight: 600; font-size: var(--fs-xs); }
+.unit-abilities-table .ua-yn { font-weight: var(--fw-semi); font-size: var(--fs-xs); }
 .unit-abilities-table .ua-yn-yes    { color: #6aa775; }   /* muted green */
 .unit-abilities-table .ua-yn-no     { color: #c97f78; }   /* muted red */
 .unit-abilities-table .ua-yn-strong { color: #c4ad5e; }   /* muted yellow (strong dispel) */
@@ -152,7 +152,7 @@
 .unit-abilities-table td.ua-damage .dmg-wrap,
 .unit-abilities-table .cell-wrap {
   display: inline-flex; align-items: center; flex-wrap: wrap;
-  justify-content: center; gap: 2px; line-height: 1.2;
+  justify-content: center; gap: 2px; line-height: var(--lh-tight);
 }
 /* Multiline damage: stack the two halves vertically (Mana Burn's flat +
    Int-multiplier tail) so the cell stays narrow. */
@@ -194,8 +194,8 @@
   background: rgba(255, 255, 255, 0.04);
   color: var(--gold);
   font-size: var(--fs-2xs);
-  font-weight: 700;
-  line-height: 1;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-none);
   cursor: help;
   user-select: none;
   position: relative;
@@ -224,7 +224,7 @@
   border: 1px solid var(--line);
   border-radius: var(--r-m);
   font-size: var(--fs-xs);
-  font-weight: 500;
+  font-weight: var(--fw-normal);
   box-shadow: 0 4px 12px var(--shadow-45);
   white-space: normal;
   text-align: center;
@@ -232,7 +232,7 @@
 .qhint-tip.is-visible { display: block; }
 /* a tooltip of changes: the name over a little table, the change left, its % right (owner 2026-11-20, 7.42 Spell
    Power Reduction) */
-.qhint-tip .tip-head { display: block; margin-bottom: 4px; color: var(--gold); font-size: var(--fs-s); font-weight: 700; }
+.qhint-tip .tip-head { display: block; margin-bottom: 4px; color: var(--gold); font-size: var(--fs-s); font-weight: var(--fw-bold); }
 .qhint-tip .tip-head:last-child { margin-bottom: 0; }      /* a tooltip of the name alone */
 .qhint-tip .tb-tip-table td:first-child { text-align: left; min-width: 240px; }
 /* wider than a plain tooltip: the change stays on a line or two, not four (owner 2026-11-20: "слишком сильно сдвиг
@@ -246,13 +246,13 @@
   /* Wrap long lines within the tooltip's max-width instead of overflowing. */
   white-space: normal;
   text-align: left;
-  line-height: 1.35;
+  line-height: var(--lh-tight);
 }
 /* Keep the colored Yes/No glyph + dash on the same line as the start of the
    description — only the trailing words flow onto a new line if needed. */
 .qhint-tip .qh-line .ua-yn { white-space: nowrap; }
 .qhint-tip .qh-line + .qh-line { border-top: 1px solid var(--line-soft); }
-.qhint-tip .ua-yn { font-weight: 600; font-size: var(--fs-xs); }
+.qhint-tip .ua-yn { font-weight: var(--fw-semi); font-size: var(--fs-xs); }
 .qhint-tip .ua-yn-yes    { color: #6aa775; }
 .qhint-tip .ua-yn-no     { color: #c97f78; }
 .qhint-tip .ua-yn-strong { color: #c4ad5e; }
@@ -261,13 +261,13 @@
 .qhint-tip .abil-var { color: var(--blue); }
 /* Damage-type colour swatches inside the Damage header tooltip — mirror the
    in-table `td.dt-*` palette so the words match the actual cell numbers. */
-.qhint-tip .dt-magical   { color: #5fb1ff; font-weight: 600; }
-.qhint-tip .dt-physical  { color: #e1716a; font-weight: 600; }
-.qhint-tip .dt-hpremoval { color: #8aab7a; font-weight: 600; }
-.qhint-tip .dt-pure      { color: #ead992; font-weight: 600; }
+.qhint-tip .dt-magical   { color: #5fb1ff; font-weight: var(--fw-semi); }
+.qhint-tip .dt-physical  { color: #e1716a; font-weight: var(--fw-semi); }
+.qhint-tip .dt-hpremoval { color: #8aab7a; font-weight: var(--fw-semi); }
+.qhint-tip .dt-pure      { color: #ead992; font-weight: var(--fw-semi); }
 /* "Aura" word inside the Through BKB header tooltip — same warm-yellow tone
    as the Aura cell type tag (.ua-type-aura) so the legend reads at a glance. */
-.qhint-tip .hint-aura { color: #f4e3b3; font-weight: 600; }
+.qhint-tip .hint-aura { color: #f4e3b3; font-weight: var(--fw-semi); }
 /* (Legacy `.show-upgrades` rule lived here — replaced by the segmented
     tier control + table[data-tier="all"] selector further below.) */
 /* Unit Abilities: duplicate (same-unit continuation) rows hide the repeated
@@ -357,7 +357,7 @@
 /* Ability name header inside the changelog tooltip (centered). */
 .stat-hist-tip .abil-tip-name {
   text-align: center;
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   color: var(--text-bright);
   padding-bottom: 3px;
   margin-bottom: 3px;
@@ -366,7 +366,7 @@
 /* Hero Stats STR/AGI/INT/Attr header tip: today's values, one per line under the title. */
 .stat-hist-tip .abil-tip-name .tip-now {
   display: block;
-  font-weight: 400;
+  font-weight: var(--fw-normal);
   color: var(--text-main);
 }
 /* Standard view hides Expanded-only columns. Super-category headers span all
@@ -391,7 +391,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted-blue);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   /* Same colour as the column-name row below (base thead th = var(--bg-panel-3)). A
      single uniform header colour means there's NO colour boundary between the
      two rows, so the zoom-dependent seam/gap is gone at every scale. The

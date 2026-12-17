@@ -126,7 +126,7 @@ ul.changes li.ability-row-end {
 .component-price {
   font-size: var(--fs-xs);
   color: var(--text-main);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   background: rgba(0, 0, 0, 0.30);
   padding: 1px 6px;
   border-radius: var(--r-s);
@@ -136,18 +136,18 @@ ul.changes li.ability-row-end {
 .components-plus {
   color: var(--text-dimmer);
   font-size: var(--fs-l);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   padding: 0 2px;
 }
 .components-total {
   color: var(--text-main);
   font-size: var(--fs-m);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   white-space: nowrap;
   flex-shrink: 0;
 }
 .components-total span {
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   color: #f0c674;
 }
 
@@ -177,7 +177,7 @@ body.patch-page .entity-block.enchant-list-head {
   border-radius: var(--r-m) var(--r-m) 0 0;
   color: var(--text-dim);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.6px;
   text-transform: uppercase;
 }
@@ -231,12 +231,12 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
 .ench-tiers-h { grid-column: 3; }
 .ench-tier-h, .ench-v { text-align: center; }
 .ench-stat { color: var(--text-main); overflow-wrap: anywhere; }
-.ench-v { color: var(--text-bright); font-weight: 600; }
-.ench-v.ench-zero { color: var(--text-dimmer); font-weight: 400; }
+.ench-v { color: var(--text-bright); font-weight: var(--fw-semi); }
+.ench-v.ench-zero { color: var(--text-dimmer); font-weight: var(--fw-normal); }
 .ench-v.ench-off { align-self: stretch; background: rgba(0, 0, 0, 0.12); border-radius: var(--r-s); }
 .ench-stat.ench-neg, .ench-v.ench-neg { color: #e3806e; }
 .ench-row-h { display: contents; }
-.ench-row-h .ench-tier-h { color: var(--text-dim); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+.ench-row-h .ench-tier-h { color: var(--text-dim); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: 0.6px; text-transform: uppercase; }
 .enchant-list-head ~ .enchant-list-row .ench-row-h { display: none; }   /* the table's own head row says it */
 /* AN ENCHANTMENT'S TIERS, BEFORE -> AFTER (owner 2026-10-17, 7.41 variant A): the 7.38 table under the block's
    header, framed like the item cards; a changed cell "was → now" (the new value coloured by what it does to the
@@ -272,10 +272,10 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
    as two sizes) */
 .ench-change .ench-was { color: var(--text-dimmer); font-weight: inherit; font-size: inherit; }
 .ench-change .ench-chg .iab-lv, .ench-change .ench-chg .iab-hint { font-weight: inherit; font-size: inherit; }
-.ench-change .ench-arrow { color: var(--text-dimmer); font-weight: 400; margin: 0 3px; }
+.ench-change .ench-arrow { color: var(--text-dimmer); font-weight: var(--fw-normal); margin: 0 3px; }
 /* the head row and the stats column a shade darker; "Stats" heads the column (owner 2026-10-21) */
 .ench-change .ench-row-h > *, .ench-change .ench-stat { background: rgba(0, 0, 0, 0.18); }
-.ench-change .ench-stat-h { color: var(--text-dim); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+.ench-change .ench-stat-h { color: var(--text-dim); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: 0.6px; text-transform: uppercase; }
 /* a removed bonus: grey (red read as a penalty, owner 2026-10-21), its name and old value struck through — no cross
    before the name, no "→ —" (owner 2026-10-26, 7.41 Mystical Cast Range, 7.39 Crude Slow Resistance) */
 .ench-change .ench-stat.ench-gone {
@@ -289,7 +289,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
 }
 .ench-change .ench-v.ench-col-gone { background: rgba(197, 82, 82, 0.06); }   /* that tier's column, shaded */
 .ench-tiers.ench-change .iab-lv.iab-del {      /* beats the colour-blind DEL rule */
-  color: var(--text-dimmer); font-weight: 400;
+  color: var(--text-dimmer); font-weight: var(--fw-normal);
   text-decoration: line-through; text-decoration-color: rgba(197, 82, 82, 0.85); text-decoration-thickness: 1.5px;
 }
 .iab-lv.iab-del { color: #c55252; text-decoration: line-through; }
@@ -318,7 +318,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   font-size: var(--fs-m);
 }
 .enchant-attr-ico {

@@ -21,7 +21,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted-blue);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   background: var(--bg-panel-3);
   padding: 3px 4px;
   box-shadow: 0 6px 0 0 var(--bg-panel-3);
@@ -55,7 +55,7 @@
   font-size: var(--fs-3xs);
   line-height: 0;
   color: var(--text-dim);
-  font-weight: 400;
+  font-weight: var(--fw-normal);
 }
 /* Sticky hero column (single frozen column → plain CSS sticky, no JS lefts).
    Solid backgrounds so scrolled columns disappear under it; header corner

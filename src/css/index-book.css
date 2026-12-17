@@ -135,7 +135,7 @@
    once lit, so they read as "special / legendary" against the gold wall. */
 .inv-sig-vip {
   color: rgba(140, 224, 255, 0.85);   /* azure */
-  font-weight: 600;
+  font-weight: var(--fw-semi);
 }
 .inv-sig-vip.is-lit {
   text-shadow:

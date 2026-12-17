@@ -59,7 +59,7 @@
 /* A terrain row: no tag, in its place the small solid diamond of the 06.11 mock "Ромбик цвета тега" (its ◆ glyph at
    8px), in gold, no number (owner 2026-11-07: "убери теги"; "буквально такие же, как ты показывал, только золотые. Без
    цифр"; "там были маленькие"; patch/tag_marks.py terrain_rows_tagged). A phone has it before the text. */
-.tnum-dia { display: inline-block; margin: 0 8px 0 4px; color: var(--gold); font-size: 8px; line-height: 1;
+.tnum-dia { display: inline-block; margin: 0 8px 0 4px; color: var(--gold); font-size: 8px; line-height: var(--lh-none);
   vertical-align: 2px; }
 .tnum-dia::before { content: "\25C6"; }
 /* a row with a % in its colour, an object taken off the map red (patch/tag_marks.py terrain_tone, owner 2026-11-07:

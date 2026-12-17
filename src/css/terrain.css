@@ -238,7 +238,7 @@ a.tsp-label:hover, a.tsp-label:focus-visible { color: #e3c46a; text-decoration-c
 .terrain-subgroup-head {
   display: block !important;
   font-size: var(--fs-s);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   color: var(--text-main);
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -394,7 +394,7 @@ button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
 .tc-fsp-head { display: flex; justify-content: space-between; gap: 6px; }
 .tc-fsp-body { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; }
 .tc-fsp-title {
-  margin-top: 4px; padding-bottom: 3px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.6px;
+  margin-top: 4px; padding-bottom: 3px; font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: 0.6px;
   text-transform: uppercase; color: var(--text-main); border-bottom: 1px solid var(--bg-panel-4);
 }
 .tc-fsp-layers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }

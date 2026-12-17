@@ -33,7 +33,7 @@
 }
 .hl-ds-head {
   font-size: var(--fs-m);
-  font-weight: bold;
+  font-weight: var(--fw-bold);
   letter-spacing: 2px;
   color: #656565;
   text-align: center;
@@ -52,7 +52,7 @@
 }
 .hl-ds-name {
   font-size: 13px;
-  font-weight: normal;
+  font-weight: var(--fw-normal);
   color: #a2a2a2;
   flex: 0 0 auto;
   white-space: nowrap;
@@ -107,7 +107,7 @@
 }
 .hl-da-base {
   font-size: var(--fs-xl);
-  font-weight: bold;
+  font-weight: var(--fw-bold);
   color: #fff;
   font-variant-numeric: tabular-nums;
 }
@@ -237,7 +237,7 @@
   color: #e3c46a;
   margin-bottom: 2px;
   font-size: var(--fs-2xs);
-  font-weight: 800;
+  font-weight: var(--fw-bold);
   text-transform: uppercase;
   letter-spacing: 0.11em;
 }
@@ -312,7 +312,7 @@
   border-color: #e3c46a;
 }
 .hl-tier-label {
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   font-size: var(--fs-s);
   white-space: nowrap;
   min-width: 42px;

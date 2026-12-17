@@ -53,7 +53,7 @@
 .hlt-name {
   color: #fff;
   font-size: var(--fs-xl);
-  font-weight: 600;            /* Radiance SemiBold */
+  font-weight: var(--fw-semi);            /* Radiance SemiBold */
   text-transform: uppercase;
   letter-spacing: 0.5px;       /* TitleFont (game uses 2px panorama-units → ~0.5px web) */
   text-shadow: 2px 2px 0 #000;
@@ -61,7 +61,7 @@
 .hlt-cost {
   color: #FFEDD2;              /* Gold1 */
   font-size: var(--fs-l);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   display: flex;
   align-items: center;
   gap: 4px;
@@ -90,7 +90,7 @@
 }
 .hlt-stat b {
   color: #CEDDF0;             /* TextColorLight — the bonus number */
-  font-weight: 600;
+  font-weight: var(--fw-semi);
 }
 .hlt-penalty, .hlt-penalty b {
   color: #F44336;
@@ -101,7 +101,7 @@
   align-items: center;
   padding: 5px 11px;
   font-size: var(--fs-s);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -126,7 +126,7 @@
   gap: 12px;
   align-items: center;
   font-size: var(--fs-m);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   color: #CEDDF0;
 }
 .hlt-cost-icon { display: flex; align-items: center; gap: 3px; }
@@ -168,7 +168,7 @@
   padding-left: 10px;
   color: #757e91;
   font-size: var(--fs-s);
-  line-height: 1.35;
+  line-height: var(--lh-tight);
 }
 .hlt-note::before {
   content: "\2022";
@@ -237,7 +237,7 @@
   color: var(--text-dim);
   /* Match the "View" label spec (the toolbar-label standard): 600 / 11px /
      0.6px tracking — was 700 / 12px, which read taller than its neighbours. */
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -318,7 +318,7 @@
 }
 .hd-dd-caret { flex: none; transition: transform 0.12s; }
 .hd-dd-btn[aria-expanded="true"] .hd-dd-caret { transform: rotate(180deg); color: var(--text-main); }
-.hd-dd-badge { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+.hd-dd-badge { color: var(--gold); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
 .hd-dd-badge:empty { display: none; }
 /* Popover is PORTALED to <body> + positioned `fixed` by JS (top/left), so it escapes
    .creeps-scroll's contain:paint clip and never pushes a scrollbar on an empty table. */
@@ -337,7 +337,7 @@
 }
 .hd-dd-opt:hover { background: var(--bg-panel-3); }
 .hd-dd-opt input { accent-color: var(--gold); width: 14px; height: 14px; cursor: pointer; flex: none; }
-.hd-dd-all { font-weight: 700; color: var(--gold); }   /* the "All" master row */
+.hd-dd-all { font-weight: var(--fw-bold); color: var(--gold); }   /* the "All" master row */
 .hd-dd-sep { height: 1px; margin: 3px 2px; }
 /* The dynamics toolbar must out-stack the table's sticky header/corner cells
    (z up to 52, hover-zoom 60) so an open dropdown popover isn't hidden under them.
@@ -353,7 +353,7 @@
   background: transparent; border-color: transparent;
 }
 .mr-price-label {
-  font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px;
+  font-size: var(--fs-xs); font-weight: var(--fw-semi); text-transform: uppercase; letter-spacing: 0.6px;
   color: var(--text-dim); padding-right: 4px; user-select: none;
 }
 .toolbar-panel .mr-price-clear { border-left: none; }
@@ -366,7 +366,7 @@
 .heroes-dyn-table td.hd-gsep { border-left: 2px solid rgba(213, 207, 195, 0.22); }
 /* Patch column header: just the version; release date shows in the hover tip. */
 .heroes-dyn-table th.hd-patch {
-  white-space: nowrap; padding: 4px 2px; font-weight: 600; font-size: var(--fs-s);
+  white-space: nowrap; padding: 4px 2px; font-weight: var(--fw-semi); font-size: var(--fs-s);
   color: var(--text-main); text-align: center; vertical-align: bottom; cursor: help;
   overflow: hidden;
 }

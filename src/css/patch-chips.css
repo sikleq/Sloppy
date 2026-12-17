@@ -39,7 +39,7 @@
   border-radius: var(--r-m);
   font-size: var(--fs-s);
   color: var(--text-main);
-  line-height: 1.2;
+  line-height: var(--lh-tight);
   transition: background 0.15s, border-color 0.15s;
   cursor: help;
 }
@@ -66,7 +66,7 @@
   background: var(--bg-deep-97);
   color: var(--text-main);
   font-size: var(--fs-s);
-  font-weight: 400;
+  font-weight: var(--fw-normal);
   padding: 7px 11px;
   border: 1px solid var(--muted-35);
   border-radius: var(--r-m);
@@ -76,7 +76,7 @@
   min-width: 180px;
   max-width: 280px;
   text-align: left;
-  line-height: 1.45;
+  line-height: var(--lh-normal);
   letter-spacing: 0.1px;
   transition: opacity 0.12s 0.05s;
   box-shadow: 0 4px 18px var(--shadow-45);
@@ -118,8 +118,8 @@
   background: rgba(255, 255, 255, 0.04);
   color: var(--gold);
   font-size: var(--fs-3xs);
-  font-weight: 700;
-  line-height: 1;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-none);
   cursor: help;
   user-select: none;
   position: relative;
@@ -154,7 +154,7 @@
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   font-size: var(--fs-s);
   font-style: normal;
-  font-weight: 400;
+  font-weight: var(--fw-normal);
   padding: 8px 12px;
   border: 1px solid var(--gold-glow);
   border-radius: var(--r-m);
@@ -166,7 +166,7 @@
   min-width: 150px;
   max-width: 340px;
   text-align: left;
-  line-height: 1.55;
+  line-height: var(--lh-normal);
   letter-spacing: 0.1px;
   /* Avoid orphan words/numbers on a line of their own — keeps stat ranges
      like "…100–110" intact rather than dropping "110" to the next line. */
@@ -194,7 +194,7 @@
   color: var(--text-main);
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   font-size: var(--fs-s);
-  font-weight: 400;
+  font-weight: var(--fw-normal);
   padding: 8px 12px;
   border: 1px solid var(--gold-glow);
   border-radius: var(--r-m);
@@ -203,7 +203,7 @@
   max-width: min(440px, calc(100vw - 16px));
   overflow-wrap: break-word;
   text-align: left;
-  line-height: 1.55;
+  line-height: var(--lh-normal);
   letter-spacing: 0.1px;
   text-wrap: pretty;
   box-shadow: 0 4px 18px var(--shadow-45);
@@ -232,7 +232,7 @@
 .pop-li.pop-head { color: var(--text-dim); padding-left: 0; }   /* "Compared to Blood Grenade:" over its rows */
 .pop-li.pop-head::before { content: none; }
 /* a % inside a popup's text, in the colour of its direction (owner 2026-11-08, 7.38 Lycan "-20% не окрашено") */
-.pop-pct { font-weight: 700; }
+.pop-pct { font-weight: var(--fw-bold); }
 .pop-pct-buff { color: #55cd73; }
 .pop-pct-nerf { color: #e0727a; }
 html.cb-mode .pop-pct-buff { color: #52b2e8; }
@@ -254,7 +254,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 .info-pop-h {
   display: block;
   margin-bottom: 5px;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   color: var(--gold);
 }
 /* Trailing cluster (Aghanim glyph + (i) tip) — kept on one line and bound to
@@ -275,7 +275,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
   margin: 4px 0;
 }
 .souvenir-group-label {
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   font-size: var(--fs-s);
   color: #87847c;
   margin-right: 2px;
@@ -311,8 +311,8 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
   box-shadow: 0 0 0 1px rgba(240, 198, 116, 0.45);
   color: #f0c674;
   font-size: var(--fs-xs);
-  font-weight: 700;
-  line-height: 1;
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-none);
   font-variant-numeric: tabular-nums;
 }
 .item-icon-cost::before {
@@ -334,7 +334,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 .ec-ver-label > .item-icon-cost { margin-left: 8px; }
 .provides-box .provides-row {
   padding: 2px 0;
-  line-height: 1.5;
+  line-height: var(--lh-normal);
 }
 
 /* a change the game files show and Valve's notes don't (patch/hidden_change.py, owner 2026-11-21 'Свечение 3'): the tag

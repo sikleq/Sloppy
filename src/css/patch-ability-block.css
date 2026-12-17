@@ -17,8 +17,8 @@
   padding: 0 0 4px 0;
   color: var(--text-main);            /* same as body text — not coloured */
   font-size: var(--fs-xl);
-  font-weight: 600;
-  line-height: 1;
+  font-weight: var(--fw-semi);
+  line-height: var(--lh-none);
   align-self: start;
 }
 /* Header-only block (empty changes ul, no li) — center title vertically against the icon */
@@ -132,7 +132,7 @@ ul.changes li {
   row-gap: 0;
   align-items: baseline;
   padding: 1px 0;
-  line-height: 1.5;
+  line-height: var(--lh-normal);
   color: var(--text-main);
   position: relative;
 }
@@ -166,7 +166,7 @@ ul.changes li > .row-tag-empty {
   display: inline-block;
   padding: 3px 7px;
   font-size: var(--fs-xs);
-  line-height: 1;
+  line-height: var(--lh-none);
   box-sizing: border-box;
   border: 1px solid transparent;
 }
@@ -180,7 +180,7 @@ ul.changes li > .row-text {
 /* The change that sums up a patch (li(major=True), 7.41 "Facets removed from the game"): only bolder and brighter —
    same size, padding and line as the other rows, so its tag stays in line (owner 2026-10-16: the rule and the
    bigger text put it out of line); its tag stays (filters, weights). */
-ul.changes li.li-major > .row-text { font-weight: 700; color: var(--text-bright); }
+ul.changes li.li-major > .row-text { font-weight: var(--fw-bold); color: var(--text-bright); }
 ul.changes li > .row-text::before {
   content: "";
   float: left;
@@ -224,10 +224,10 @@ ul.changes li.li-notext::before {
   padding: 3px 7px;
   border-radius: var(--r-s);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.4px;
   text-transform: uppercase;
-  line-height: 1;
+  line-height: var(--lh-none);
   width: 64px;
   text-align: center;
   white-space: nowrap;
@@ -276,7 +276,7 @@ ul.subnotes li {
   color: var(--text-dim);
   font-size: var(--fs-m);
   padding: 1px 0;
-  line-height: 1.4;
+  line-height: var(--lh-normal);
 }
 ul.subnotes li::before { content: "↳ "; color: var(--text-dimmer); }
 /* When the subnote is collapsible, drop the ↳ arrow — the rotating ▶ chevron

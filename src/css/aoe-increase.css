@@ -278,14 +278,14 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
 }
 .aoe-line {
   font-size: var(--fs-s);
-  line-height: 1.25;
+  line-height: var(--lh-tight);
   white-space: nowrap;
 }
 .aoe-line[hidden] { display: none; }
 .aoe-val {
   color: var(--text, #cfc9bd);
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   margin-right: 4px;
 }
 .aoe-val.aoe-val-up { color: #e3c46a; }        /* boosted by any item — gold */
@@ -307,11 +307,11 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
    scrolls sideways instead of five tall cards one under another */
 .ipot-rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
 .ipot-rule { padding: 7px 10px; }                 /* its frame and panel: pixel-skin.css, as the filter card's */
-.ipot-rule-h { color: var(--text-main); font-weight: 600; font-size: var(--fs-s); margin-bottom: 4px; }
+.ipot-rule-h { color: var(--text-main); font-weight: var(--fw-semi); font-size: var(--fs-s); margin-bottom: 4px; }
 .ipot-rule .formula-expr { display: block; font-size: var(--fs-s); margin-bottom: 4px; }
 .ipot-rule-ex { font-size: var(--fs-xs); color: var(--text-dim); }
 .ipot-ex-old { color: var(--text-dim); }
-.ipot-ex-new { color: var(--gold); font-weight: 700; }
+.ipot-ex-new { color: var(--gold); font-weight: var(--fw-bold); }
 .ipot-ex-what { margin-left: 8px; }
 .ipot-table { margin-bottom: 0; }
 table.mr-table.ipot-table { width: 100%; min-width: 0; }
@@ -336,9 +336,9 @@ table.mr-table.ipot-sources td.ipot-v { width: 1%; }
 table.mr-table.ipot-table th { white-space: nowrap; }
 table.mr-table.ipot-table td.ipot-text { white-space: normal; }
 table.mr-table.ipot-table td.ipot-v { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
-table.mr-table.ipot-table td.ipot-v-hero { color: var(--gold); font-weight: 700; }
+table.mr-table.ipot-table td.ipot-v-hero { color: var(--gold); font-weight: var(--fw-bold); }
 table.mr-table.ipot-table td.ipot-v-ill { color: var(--text-dim); }
-table.mr-table.ipot-table td.ipot-v-up { color: #6fd08a; font-weight: 700; }
+table.mr-table.ipot-table td.ipot-v-up { color: #6fd08a; font-weight: var(--fw-bold); }
 table.mr-table.ipot-table td.ipot-ab { color: var(--text-dim); white-space: nowrap; }
 table.mr-table.ipot-table tr.ipot-gone td { opacity: 0.45; }
 /* items removed from the game: hidden till "Show removed", then grey (owner 2026-11-19) */
@@ -371,9 +371,9 @@ table.mr-table.ipot-table thead tr.cat-row + tr.col-row th.ipot-ill-first { bord
 table.mr-table.ipot-table td.ipot-name .mr-ico.ipot-ico-sq { width: 26px; height: 26px; margin-left: 5px; margin-right: 21px; }
 table.mr-table.ipot-table td.ipot-name .mr-name-body { display: inline-flex; flex-direction: column; align-items: flex-start;
   gap: 0; }
-.ipot-owner { color: var(--text-dim); font-weight: 400; font-size: var(--fs-s); }
+.ipot-owner { color: var(--text-dim); font-weight: var(--fw-normal); font-size: var(--fs-s); }
 .ipot-prop.iab-hint { text-decoration: underline dotted rgba(150, 146, 137, 0.7); text-underline-offset: 3px; cursor: help; }
-.ipot-chip { display: inline-block; min-width: 46px; padding: 1px 8px; border-radius: var(--r-s); font-weight: 700;
+.ipot-chip { display: inline-block; min-width: 46px; padding: 1px 8px; border-radius: var(--r-s); font-weight: var(--fw-bold);
   background: rgba(255, 255, 255, 0.05); color: var(--text-main); }
 .ipot-chip.ipot-buff { background: rgba(85, 205, 115, 0.14); color: #6fd08a; }
 .ipot-chip.ipot-nerf { background: rgba(224, 114, 122, 0.14); color: #e98a91; }

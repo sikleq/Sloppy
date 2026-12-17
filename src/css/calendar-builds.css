@@ -79,7 +79,7 @@
   padding: 2px 6px;
   border-radius: var(--r-s);
   font-size: var(--fs-s);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -92,7 +92,7 @@
   padding: 2px 8px;
   border-radius: var(--r-m);
   font-size: var(--fs-s);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   text-align: center;
   color: #191410;
   font-variant-numeric: tabular-nums;
@@ -123,7 +123,7 @@
 /* The tooltips' counts: a row per server in its colour */
 .tb-tip-table { border-collapse: collapse; margin-top: 3px; min-width: 120px; }
 .tb-tip-table td { padding: 2px 6px; }
-.tb-tip-table td + td { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tb-tip-table td + td { text-align: right; font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
 .tb-tip-table tr + tr td { border-top: 1px solid rgba(213, 207, 195, 0.15); }
 .tb-tip-table tr.tb-tip-experimental td { color: #e8845e; }
 .tb-tip-table tr.tb-tip-staging td { color: #f0d58c; }
@@ -148,7 +148,7 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: 4px; }
 .tb-pr > * { padding: 7px 12px; }
 .tb-pr > * + * { border-left: 1px solid rgba(213, 207, 195, 0.14); }
 .tb-pr[data-patch]:hover, .tb-pr.is-on { background: rgba(255, 138, 26, 0.07); }
-.tb-pr-head { border-top: 0; border-bottom: 1px solid rgba(213, 207, 195, 0.22); font-size: var(--fs-s); font-weight: 600; color: var(--text-dim); }
+.tb-pr-head { border-top: 0; border-bottom: 1px solid rgba(213, 207, 195, 0.22); font-size: var(--fs-s); font-weight: var(--fw-semi); color: var(--text-dim); }
 .tb-pr-head > * { padding-bottom: 8px; }
 .tb-pr-head .is-key { color: #f0d58c; }
 /* Chip and date in two fixed columns, so every row's chip stands on one line whatever its date's length (owner
@@ -157,7 +157,7 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: 4px; }
 .tb-pr-head .tb-pr-name { display: flex; }
 .tb-pr-name .tb-sub { font-size: var(--fs-xs); color: var(--text-dimmer); white-space: nowrap; }
 .tb-pr-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; text-align: center; }
-.tb-pr-cell b { font-size: var(--fs-l); font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; }
+.tb-pr-cell b { font-size: var(--fs-l); font-weight: var(--fw-bold); color: var(--text-main); font-variant-numeric: tabular-nums; }
 .tb-pr-cell.is-key { background: rgba(240, 213, 140, 0.04); }
 .tb-pr-cell.is-key b { font-size: var(--fs-2xl); color: #f0d58c; }
 .tb-pr-bar { display: block; height: 4px; width: calc(100% * var(--p)); min-width: 2px; opacity: 0.8; }
@@ -186,14 +186,14 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: 4px; }
 /* Lines and text never catch the pointer: the week column or patch strip under them does */
 .tb-weekly line, .tb-weekly text { pointer-events: none; }
 .tb-weekly.is-focus .tb-bar.is-on { fill-opacity: 1; }
-.tb-bar-val { font-size: var(--fs-2xs); font-family: inherit; font-weight: 700; font-variant-numeric: tabular-nums; }
-.tb-half-name { font-size: var(--fs-s); font-family: inherit; font-weight: 600; }
+.tb-bar-val { font-size: var(--fs-2xs); font-family: inherit; font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
+.tb-half-name { font-size: var(--fs-s); font-family: inherit; font-weight: var(--fw-semi); }
 .tb-ytick { fill: var(--text-dim); font-size: var(--fs-xs); font-family: inherit; font-variant-numeric: tabular-nums; }
 .tb-patch-line { stroke: var(--gold); stroke-width: 1.2; stroke-opacity: 0.85; }
 .tb-patch-line.is-letter { stroke-width: 1; stroke-opacity: 0.45; stroke-dasharray: 2 3; }
-.tb-patch-lbl { fill: var(--gold); font-size: var(--fs-s); font-family: inherit; font-weight: 700; }
+.tb-patch-lbl { fill: var(--gold); font-size: var(--fs-s); font-family: inherit; font-weight: var(--fw-bold); }
 .tb-month-tick { stroke: var(--text-dimmer); stroke-width: 1; }
-.cal-ig-spark-lbl.is-year { fill: var(--text-main); font-weight: 700; }
+.cal-ig-spark-lbl.is-year { fill: var(--text-main); font-weight: var(--fw-bold); }
 .tb-today-line { stroke: var(--text-dimmer); stroke-width: 1; stroke-dasharray: 3 3; }
 .tb-today-lbl { fill: var(--text-dim); font-size: var(--fs-xs); font-family: inherit; }
 .tb-bars { display: block; width: 100%; height: auto; }

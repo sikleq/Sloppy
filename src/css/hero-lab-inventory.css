@@ -238,7 +238,7 @@
     inset 0 1px 0 rgba(255, 241, 200, 0.05),
     inset 0 -1px 0 rgba(0, 0, 0, 0.45);
   color: #e3c46a;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -260,17 +260,17 @@
 .hl-qs-label {
   color: rgba(200, 180, 140, 0.55);
   font-size: var(--fs-3xs);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   letter-spacing: 0.04em;
-  line-height: 1;
+  line-height: var(--lh-none);
   white-space: nowrap;
 }
 .hl-qs-value {
   color: #ddd;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;
-  line-height: 1.2;
+  line-height: var(--lh-tight);
 }
 .hl-slot-mode {
   position: absolute;
@@ -284,7 +284,7 @@
   background: linear-gradient(180deg, rgba(36, 39, 44, 0.95), rgba(12, 14, 17, 0.98));
   color: #d8c67d;
   font-size: var(--fs-3xs);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   line-height: 12px;
   text-align: center;
   cursor: pointer;
@@ -340,7 +340,7 @@
 .hl-cost-value {
   display: inline-block;
   min-width: 18px;
-  line-height: 1;
+  line-height: var(--lh-none);
 }
 .hl-bars {
   display: grid;
@@ -427,7 +427,7 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 1;
-  font-weight: 800;
+  font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
   text-shadow:
     0 1px 2px rgba(0, 0, 0, 0.95),
@@ -457,7 +457,7 @@
 .hl-custom summary {
   cursor: pointer;
   color: #d7c276;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: var(--fs-xs);
@@ -554,7 +554,7 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   white-space: nowrap;
-  line-height: 1;
+  line-height: var(--lh-none);
 }
 .hl-diff-center {
   display: grid;
@@ -579,7 +579,7 @@
 .hl-diff-mid {
   text-align: center;
   font-size: var(--fs-2xs);
-  line-height: 1;
+  line-height: var(--lh-none);
   padding: 2px 5px;
   border-radius: var(--r-pill);
   background: rgba(0, 0, 0, 0.24);

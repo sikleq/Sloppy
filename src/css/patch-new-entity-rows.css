@@ -7,7 +7,7 @@
   min-width: 0;
   color: var(--text-main);
   font-size: var(--fs-m);
-  line-height: 1.5;
+  line-height: var(--lh-normal);
 }
 /* ABILITY ORDER FLOW (Spirit Bear 7.40): bare square ability icons in one
    horizontal row, old group → arrow → new group. Hover an icon for its name
@@ -86,7 +86,7 @@
   background: var(--bg-deep-97);
   color: var(--text-main);
   font-size: var(--fs-s);
-  font-weight: 400;
+  font-weight: var(--fw-normal);
   padding: 6px 10px;
   border: 1px solid var(--muted-35);
   border-radius: var(--r-m);
@@ -120,7 +120,7 @@
 h4.subgroup {
   color: var(--text-main);
   font-size: var(--fs-m);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   margin: 16px 0 4px 0;      /* aligned with entity-block left edge */
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -270,7 +270,7 @@ h4.subgroup {
   /* the name in gold, as every tooltip's name over its lines (tip-head; owner 2026-11-20: "золотым тоже у многих не
      написано в разных таблицах") */
   color: var(--gold);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   font-size: var(--fs-s);
   padding: 5px 9px;
   border: 1px solid var(--muted-35);
@@ -364,7 +364,7 @@ h4.subgroup {
 }
 .mech-abil-text { display: flex; align-items: center; flex-wrap: wrap; column-gap: 5px; line-height: 21px; }
 .mech-abil-only > .mech-abil-icons,                     /* the names alone (7.41 "Affected spells") */
-.mech-abil-line { grid-column: 1 / -1; border-right: 0; line-height: 1.45; }  /* a list without abilities */
+.mech-abil-line { grid-column: 1 / -1; border-right: 0; line-height: var(--lh-normal); }  /* a list without abilities */
 .mech-abil-icons .ability-chip,
 .mech-icons .ability-chip { margin-right: 0; vertical-align: 0; }
 /* a list of abilities in columns: the sentence or the condition ("Always", "With Aghanim's Scepter") as the label,
@@ -480,7 +480,7 @@ h4.subgroup {
 .mech-abils.mech-cols-7.mech-change-grid { grid-template-columns: fit-content(30%) repeat(3, 1.6fr 0.6fr); }
 .mech-abils.mech-change-grid .mech-abil-row > span:nth-child(2n + 2) { border-left-color: var(--line-mid, rgba(227, 196, 106, 0.25)); }
 .mech-abils.mech-change-grid .mech-abil-row > span:nth-child(2n + 3) { border-left-color: transparent; }
-.mech-pct-cell { font-size: var(--fs-s); font-weight: 700; }
+.mech-pct-cell { font-size: var(--fs-s); font-weight: var(--fw-bold); }
 /* nothing on that side of a change (a tier gone): a small dim cross, not a long dash (owner 2026-11-20) */
 .mech-none-x { color: var(--text-dim, #969289); font-size: var(--fs-xs); }
 /* PIP HEALTH (mech_abilities.pip_rows, owner 2026-11-19): the unit's icon and name, its pips as thin rounded sticks
@@ -500,7 +500,7 @@ h4.subgroup {
 .pip-sticks { display: inline-flex; align-items: center; gap: 2px; }
 .pip-sticks > i { display: block; width: 3px; height: 14px; border-radius: var(--r-pill); background: #6fbf73; }
 .pip-sticks.pip-fragile > i { background: #e0a96a; }
-.pip-sep { margin: 0 9px; color: var(--text-dim); font-weight: 700; }
+.pip-sep { margin: 0 9px; color: var(--text-dim); font-weight: var(--fw-bold); }
 /* a bar over the table (owner 2026-11-19): the toggles at the table's left edge — a talent's / Aghanim's / Marci's
    extra pips — and what the sticks mean at its right edge, a short word each */
 .pip-block { display: block; }
@@ -532,7 +532,7 @@ h4.subgroup {
 .mech-abils.mech-levels .mech-abil-row > span + span { border-left: 1px solid var(--line-soft); }
 .mech-old { color: var(--text-dim); }
 .mech-pct { font-size: var(--fs-s); margin-left: 2px; }
-.mech-lv-changed { font-weight: 600; }      /* its colour: .iab-lv.iab-buff / .iab-nerf, as every changed value */
+.mech-lv-changed { font-weight: var(--fw-semi); }      /* its colour: .iab-lv.iab-buff / .iab-nerf, as every changed value */
 /* Valve's sentence under a table: a box of its own (owner 2026-11-19: the 7.42 experience approximation "стоит слишком
    кучно"); formula_approx keeps the words, the formula and what x is on one line, wrapping only when narrow (owner
    2026-11-19: the formula on a line of its own made the text "расползается на лишнюю строку") */
@@ -552,7 +552,7 @@ h4.subgroup {
   justify-content: center;
   gap: 4px;
   text-align: center;
-  line-height: 1.45;
+  line-height: var(--lh-normal);
   border-right: 1px solid var(--line-soft);
 }
 .mech-cell:last-child { border-right: 0; }

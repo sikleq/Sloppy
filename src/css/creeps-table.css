@@ -98,7 +98,7 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: 12px; }
    single cell shows the level number vertically centered against the
    group's full height. */
 .creeps-table .lvl-cell {
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   color: var(--gold);
   background: rgba(213, 207, 195, 0.05);
   border-right: 1px solid var(--blue-18);
@@ -323,7 +323,7 @@ nav.top-nav::after { background: rgba(227, 196, 106, 0.42); opacity: 1; }
   z-index: var(--z-subnav);
 }
 .nav-subtab {
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   text-decoration: none;
   padding: 7px 16px;
   border: 1px solid transparent;
@@ -383,7 +383,7 @@ nav.top-nav::after { background: rgba(227, 196, 106, 0.42); opacity: 1; }
 }
 .nav-subitem {
   font-size: var(--fs-s);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   color: var(--text-muted-blue);
   text-decoration: none;
   padding: 7px 12px;
@@ -426,7 +426,7 @@ nav.top-nav::after { background: rgba(227, 196, 106, 0.42); opacity: 1; }
   border: 1px solid rgba(227, 196, 106, 0.4);
   border-radius: var(--r-s);
   padding: 0 4px;
-  line-height: 1.4;
+  line-height: var(--lh-normal);
 }
 
 /* Upgrade N (neutral_upgrade, owner 2026-11-23): a number box like the View select, the game time beside it;
@@ -460,8 +460,8 @@ nav.top-nav::after { background: rgba(227, 196, 106, 0.42); opacity: 1; }
 .qhint-tip .tb-tip-table.nuke-tip td:first-child { min-width: 0; }
 .qhint-tip .tb-tip-table.nuke-tip td { text-align: right; }
 .qhint-tip .tb-tip-table.nuke-tip td:first-child { text-align: left; }
-.nuke-tip tr.nuke-tip-h td { color: var(--px-text-dim, #9a907d); font-weight: 400; }
-.nuke-tip tr.nuke-tip-sum td { font-weight: 700; }
+.nuke-tip tr.nuke-tip-h td { color: var(--px-text-dim, #9a907d); font-weight: var(--fw-normal); }
+.nuke-tip tr.nuke-tip-sum td { font-weight: var(--fw-bold); }
 .nuke-tip-unit { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .nuke-tip-unit img { width: 22px; height: 22px; max-width: none; object-fit: cover; border-radius: var(--r-s); }
 .nuke-tip-unit i { font-style: normal; color: var(--px-text-dim, #9a907d); }
@@ -499,7 +499,7 @@ body.view-waves .upg-group { display: none !important; }
 .waves-table .wv-unit b {
   position: absolute; right: 0; bottom: 0; min-width: 11px; padding: 1px 2px 0;
   background: rgba(10, 9, 8, 0.85); border-top-left-radius: var(--r-s);
-  font-weight: 700; font-size: var(--fs-xs); line-height: 11px; text-align: center; color: #f3ead6;
+  font-weight: var(--fw-bold); font-size: var(--fs-xs); line-height: 11px; text-align: center; color: #f3ead6;
 }
 /* any unit: a click greys it and takes it out of its row's sums (src/js/creeps-upgrade.js waves) */
 .waves-table .wv-unit { cursor: pointer; }

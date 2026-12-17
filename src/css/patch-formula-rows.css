@@ -67,10 +67,10 @@
   padding: 3px 7px;
   border-radius: var(--r-s);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.4px;
   text-transform: uppercase;
-  line-height: 1;
+  line-height: var(--lh-none);
   vertical-align: middle;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -91,10 +91,10 @@
   padding: 3px 7px 3px 14px;     /* more left pad pushes text toward dark side */
   border-radius: var(--r-s);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.4px;
   text-transform: uppercase;
-  line-height: 1;
+  line-height: var(--lh-none);
   vertical-align: middle;
   white-space: nowrap;
   min-width: 0;
@@ -125,7 +125,7 @@
   display: inline;
   vertical-align: baseline;
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   font-size: var(--fs-s);
 }
 /* Inside a li's right grid cell, the badge-group becomes a grid item (column 2).
@@ -152,13 +152,13 @@ ul.changes li > .badge-group {
 .badge-group .badge:not(:last-child)::after {
   content: ", ";
   color: var(--text-dimmer);
-  font-weight: 400;
+  font-weight: var(--fw-normal);
 }
 /* Slash separator for paired dimensions (e.g. daytime / nighttime). */
 .badge-group.slash-sep .badge:not(:last-child)::after { content: " / "; }
 /* 5+ levels shown as "first … last" (patch/badges.py RANGE_FROM_LEVELS): no comma before the ellipsis */
 .badge-group .badge.rng-start::after { content: none; }
-.badge-group .badge-range { color: var(--text-dimmer); font-weight: 400; margin: 0 0.3em; }
+.badge-group .badge-range { color: var(--text-dimmer); font-weight: var(--fw-normal); margin: 0 0.3em; }
 /* Extra leading space before 0% (neutral) — without +/- prefix it visually crowds the comma */
 .badge-group .badge.neutral:not(:first-child) {
   margin-left: 0.25em;
@@ -198,12 +198,12 @@ ul.changes li > .badge-group {
 }
 .badge.new {
   border: 1px solid rgba(220, 175, 95, 0.22);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.5px;
 }
 .badge.del {
   border: 1px solid rgba(179, 56, 56, 0.25);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.5px;
 }
 

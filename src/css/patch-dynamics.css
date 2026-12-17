@@ -223,7 +223,7 @@
   pointer-events: none;
   z-index: var(--z-menu);
   text-align: left;
-  line-height: 1.3;
+  line-height: var(--lh-tight);
   box-shadow: 0 4px 18px var(--shadow-45);
   display: none;
   flex-direction: column;
@@ -237,7 +237,7 @@
 .dyn-tip-header {
   font-size: var(--fs-s);
   color: var(--text-bright);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.4px;
   text-align: center;
@@ -267,7 +267,7 @@
 .dyn-tip-count {
   font-size: var(--fs-xs);
   color: var(--text-main);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   font-variant-numeric: tabular-nums;
 }
 .dyn-tip-note {

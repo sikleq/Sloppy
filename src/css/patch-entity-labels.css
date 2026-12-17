@@ -8,7 +8,7 @@ h4.subgroup .subgroup-new-type {
      ("NEW ARMAMENT ITEM", "Recipe changed") stay in the regular UI font. */
   font-family: var(--font-ui);
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   letter-spacing: 0.4px;
   text-transform: uppercase;
   color: #b08c5a;
@@ -33,7 +33,7 @@ h4.subgroup .subgroup-new-type {
   margin-left: 8px;
   font-family: var(--font-ui);
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   letter-spacing: 0.4px;
   text-transform: uppercase;
   color: #c55252;
@@ -52,7 +52,7 @@ h4.subgroup .subgroup-new-type {
   margin-left: 8px;
   font-family: var(--font-ui);
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   letter-spacing: 0.4px;
   text-transform: uppercase;
   color: var(--text-main);
@@ -88,7 +88,7 @@ h4.subgroup .subgroup-new-type {
   align-self: center;
   justify-self: center;
   font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   color: var(--text-main);
   opacity: 0.85;
   padding: 0 2px;
@@ -123,7 +123,7 @@ h4.subgroup .subgroup-new-type {
   align-self: center;
   justify-self: center;
   font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   color: var(--text-main);
   opacity: 0.85;
   padding: 0 2px;
@@ -183,7 +183,7 @@ h4.subgroup .subgroup-new-type {
 }
 .ability-change-name {
   font-size: var(--fs-m);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   letter-spacing: 0.2px;
   color: var(--text-main);
 }
@@ -192,11 +192,11 @@ h4.subgroup .subgroup-new-type {
   flex-direction: column;
   gap: 4px;                 /* rows closer: 14px between two lines read as an empty line (owner 2026-11-05) */
   font-size: var(--fs-l);          /* as an item ability card's text (owner 2026-09-30: 13.5px "very small" next to them) */
-  line-height: 1.5;
+  line-height: var(--lh-normal);
   color: var(--text-main);
   min-width: 0;
 }
-.ability-change-row { padding: 1px 0; line-height: 1.45; }
+.ability-change-row { padding: 1px 0; line-height: var(--lh-normal); }
 /* a text of named parts (Drunken Brawler's stances) folds: its first lines fade out, a click opens it (owner
    2026-10-30: "нижняя часть блока полупрозрачная и если её нажать, то она развернётся") */
 /* its rows 4px apart as the card's own (.ability-change-body): a head and its row sit alike folded or not (owner
@@ -283,7 +283,7 @@ h4.subgroup .subgroup-new-type {
   opacity: 0.55;
 }
 .ability-title-arrow {
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   opacity: 0.7;
   padding: 0 1px;
 }

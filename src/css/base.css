@@ -36,7 +36,7 @@ body {
   background-attachment: fixed;
   color: var(--text-main);
   font-family: var(--font-ui);
-  line-height: 1.55;
+  line-height: var(--lh-normal);
   font-size: var(--fs-l);
   min-height: 100vh;
 }

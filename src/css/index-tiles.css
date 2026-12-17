@@ -331,7 +331,7 @@
 
 .nav-tab {
   cursor: pointer;
-  font-weight: 500;
+  font-weight: var(--fw-normal);
   border-bottom: 2px solid transparent;
   margin-bottom: -2px;
 }

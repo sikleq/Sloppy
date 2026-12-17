@@ -82,9 +82,9 @@
 /* Facts under the change list (builders/terrain.py _facts_html), in the list's own look (the owner: the tables
    "aren't harmonious"): headings as the list's subgroup heads, five tiles for what's on the map, then the changes as
    rows of chips under a small verb — one gold-outline language for tiles and chips, left-aligned like the list. */
-.terrain-facts { margin: 6px 0 0; font-size: var(--fs-s); line-height: 1.4; }
+.terrain-facts { margin: 6px 0 0; font-size: var(--fs-s); line-height: var(--lh-normal); }
 .tf-head {
-  font-size: var(--fs-s); font-weight: 700; color: var(--text-main); letter-spacing: 0.6px; text-transform: uppercase;
+  font-size: var(--fs-s); font-weight: var(--fw-bold); color: var(--text-main); letter-spacing: 0.6px; text-transform: uppercase;
   padding: 12px 0 4px; margin-bottom: 8px;
   border-bottom: 1px solid;
   border-image: linear-gradient(to right, var(--bg-panel-4) 0%, var(--bg-panel-4) 61%, transparent 71%) 1;
@@ -111,10 +111,10 @@
 @media (prefers-reduced-motion: reduce) { .tf-tile, .tf-tile:hover { transition: none; transform: none; } }
 .tf-num {
   display: flex; align-items: center; justify-content: center; gap: 5px;
-  font-size: var(--fs-l); font-weight: 700; color: var(--text-bright); line-height: 1.15;
+  font-size: var(--fs-l); font-weight: var(--fw-bold); color: var(--text-bright); line-height: var(--lh-tight);
 }
 .tf-num img, .tf-chip img { width: 16px; height: 16px; flex: none; }
-.tf-name { margin-top: 2px; font-size: var(--fs-xs); line-height: 1.2; color: var(--text-dim); }
+.tf-name { margin-top: 2px; font-size: var(--fs-xs); line-height: var(--lh-tight); color: var(--text-dim); }
 .tf-name .tm-add-text, .tf-name .tm-rem-text { font-size: var(--fs-xs); white-space: nowrap; }
 /* a phone: the tiles stay five a row, a long name ("wisdom shrines") takes two lines instead of running into the next
    tile (the owner 2026-12-04), and the longest single word ("Tormentors") fits its tile */
@@ -128,13 +128,13 @@
 .tf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .tf-chip {
   display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 6px;
-  white-space: nowrap; color: var(--text-dim); line-height: 1.35;
+  white-space: nowrap; color: var(--text-dim); line-height: var(--lh-tight);
 }
 /* the chips of a row share its width: no free space at the right end (the owner 2026-11-19: "по ширине тоже
    выровняй, есть место свободное") */
 .tf-chips > .tf-chip { flex: 1 1 auto; justify-content: center; }
-.tf-chip b { color: var(--text-bright); font-weight: 600; }
-.tf-chip .tf-chip-zero { color: var(--text-main); font-weight: 600; }    /* as many added as removed */
+.tf-chip b { color: var(--text-bright); font-weight: var(--fw-semi); }
+.tf-chip .tf-chip-zero { color: var(--text-main); font-weight: var(--fw-semi); }    /* as many added as removed */
 /* one object, several kinds of change: side by side in the same chip, a thin line between them (the owner
    2026-11-18: one chip per object; 2026-11-19: stacked kinds made those chips two-three times taller than the rest) */
 .tf-chip-lines { display: inline-flex; flex-direction: row; align-items: center; flex-wrap: nowrap; }
@@ -153,7 +153,7 @@ button.tf-chip-btn[aria-pressed="true"] { border-color: var(--gold); background:
 .tf-head .tf-kinds { float: right; display: inline-flex; gap: 4px; text-transform: none; letter-spacing: 0; }
 button.tf-kind {
   display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px; font: inherit; font-size: var(--fs-xs);
-  font-weight: 600; color: var(--text-dim); background: none; cursor: pointer;
+  font-weight: var(--fw-semi); color: var(--text-dim); background: none; cursor: pointer;
   border: 1px solid rgba(227, 196, 106, 0.18); border-radius: var(--r-s);
 }
 button.tf-kind:hover { border-color: rgba(227, 196, 106, 0.45); }
@@ -169,8 +169,8 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 .tf-chip-name { color: var(--text-main); }
 /* plain text under a head: "Nothing" (Changed in the map file) */
 .tf-none { color: var(--text-dim); }
-.tm-add-text { color: #6fe089; font-weight: 600; }
-.tm-rem-text { color: #ff7a7a; font-weight: 600; }
+.tm-add-text { color: #6fe089; font-weight: var(--fw-semi); }
+.tm-rem-text { color: #ff7a7a; font-weight: var(--fw-semi); }
 /* ---- Terrain Stats (builders/terrain_stats.py): the map history 7.08 → now under Materials ▸ Terrain (the owner
    2026-10-04: "carefully, not breaking the Terrain page — a sub-tab, Terrain Stats, with more info"). Every rule is
    under .terrain-stats-page, so the Terrain pages never see them. ---- */
@@ -203,7 +203,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 .ts-chart .ts-hit { fill: transparent; cursor: default; }
 .ts-chart .ts-tip { opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
 .ts-chart .ts-tip rect { fill: #1d1914; stroke: rgba(227, 196, 106, 0.7); stroke-width: 1; }
-.ts-chart .ts-tip text { font-size: var(--fs-xs); font-weight: 600; fill: #fff3d6; text-anchor: middle; }
+.ts-chart .ts-tip text { font-size: var(--fs-xs); font-weight: var(--fw-semi); fill: #fff3d6; text-anchor: middle; }
 .ts-chart .ts-pt:hover .ts-tip { opacity: 1; }
 .ts-chart .ts-pt:hover .ts-dot { r: 5; fill: #fff3d6; }
 /* the wrap scrolls nothing, so the head sticks to the top of the page's scroll box as on the other tables (audit
@@ -221,7 +221,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   border-bottom: 1px solid var(--tbl-row-line); border-right: 1px solid var(--tbl-col-line); }
 .ts-table th:last-child, .ts-table td:last-child { border-right: 0; }
 .ts-table thead th { position: sticky; top: 0; z-index: 1; background: #17140f; color: var(--text-dim);
-  font-size: var(--fs-2xs); font-weight: 600; line-height: 1.2; }
+  font-size: var(--fs-2xs); font-weight: var(--fw-semi); line-height: var(--lh-tight); }
 .ts-table thead th img { display: block; margin: 0 auto 3px; width: 16px; height: 16px; }
 .ts-table thead th span { display: block; white-space: nowrap; }
 .ts-table tbody tr:hover td { background: rgba(227, 196, 106, 0.08); }   /* as Neutral Stats (2026-11-22) */
@@ -234,12 +234,12 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   box-shadow: inset 2px 0 0 var(--gold-95), inset 0 2px 0 var(--gold-95), inset 0 -2px 0 var(--gold-95); }
 .ts-table tbody tr.ts-row-selected > td:last-child {
   box-shadow: inset -2px 0 0 var(--gold-95), inset 0 2px 0 var(--gold-95), inset 0 -2px 0 var(--gold-95); }
-.ts-table td.ts-file { white-space: nowrap; font-weight: 700; color: var(--text-bright); }
+.ts-table td.ts-file { white-space: nowrap; font-weight: var(--fw-bold); color: var(--text-bright); }
 .ts-table td.ts-file a { color: inherit; text-decoration: underline dotted rgba(227, 196, 106, 0.5); text-underline-offset: 3px; }
 .ts-table .ts-range { white-space: nowrap; }                       /* "7.35 – 7.37e": the versions one row covers */
 .ts-table td.ts-date { white-space: nowrap; color: var(--text-dim); }
-.ts-table td.ts-changed { color: var(--text-bright); font-weight: 700; }
-.ts-table .ts-delta { display: block; font-size: var(--fs-2xs); font-weight: 600; line-height: 1.25; }
+.ts-table td.ts-changed { color: var(--text-bright); font-weight: var(--fw-bold); }
+.ts-table .ts-delta { display: block; font-size: var(--fs-2xs); font-weight: var(--fw-semi); line-height: var(--lh-tight); }
 .ts-table .ts-up { color: #6fe089; }
 .ts-table .ts-down { color: #ff7a7a; }
 .ts-table .ts-zero { color: var(--text-main); }

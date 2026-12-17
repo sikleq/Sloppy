@@ -73,6 +73,25 @@ def test_text_sizes_are_named_outside_the_pixel_fonts():
     assert not code, "font-size in JS / Python must be a --fs-* name: " + ", ".join(code)
 
 
+def test_weights_and_line_heights_are_named_outside_the_pixel_fonts():
+    """Weight --fw-* (400 / 600 / 700) and line height --lh-* (1 / 1.25 / 1.5), owner 2026-12-17, variant B both. A
+    line height in px (fitted to an icon or a box) and 0 stay numbers; pixel-font rules keep their own values."""
+    bad = []
+    for p in CSS:
+        if p.name in ("tokens.css", "colorblind.generated.css", "fonts.css", "pixel-skin.css", "pixel-skin-filters.css"):
+            continue
+        for m in re.finditer(r"([^{}]*)\{([^{}]*)\}", _text(p)):
+            body = m.group(2)
+            if PIXEL_RULE.search(body):
+                continue
+            for v in re.findall(r"(?<![\w-])font-weight\s*:\s*(\d+|bold|normal|lighter|bolder)\b", body):
+                bad.append(f"{p.name}: {' '.join(m.group(1).split())[:40]} font-weight {v}")
+            for v in re.findall(r"(?<![\w-])line-height\s*:\s*(\d+(?:\.\d+)?)\s*(?:!important)?\s*(?:;|$)", body):
+                if float(v):
+                    bad.append(f"{p.name}: {' '.join(m.group(1).split())[:40]} line-height {v}")
+    assert not bad, "use a --fw-* / --lh-* name: " + ", ".join(bad)
+
+
 def _declared():
     names = set()
     for p in CSS:

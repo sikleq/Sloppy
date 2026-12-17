@@ -350,7 +350,7 @@
    где новая, а где старая"); gold for this patch, grey for the one before */
 .deck-tab { position: absolute; right: -1px; bottom: 100%; margin: 0; padding: 1px 7px 0; border: 1px solid var(--line-soft);
   border-bottom: 0; border-radius: 0; background: #151413; font: inherit; font-size: var(--fs-xs); line-height: 15px;
-  font-weight: 700; letter-spacing: 0.4px; font-variant-numeric: tabular-nums; cursor: pointer; }
+  font-weight: var(--fw-bold); letter-spacing: 0.4px; font-variant-numeric: tabular-nums; cursor: pointer; }
 .deck-tab:focus-visible { outline: 1px solid #e3c46a; outline-offset: 1px; }   /* a button: reached by the keyboard */
 .deck-tab-new { color: #e3c46a; }
 .deck-tab-old { color: #a59f93; }
@@ -461,7 +461,7 @@ body.patch-page .entity-block.item-block:not(.is-new) ul.changes li.ability-box-
 .vt-side > .value-table { margin: 0; border-top: 0; --px: 10px; }
 /* a value for creeps under the same value for heroes, one row for the two (owner 2026-11-10, 7.36c Astral Spirit:
    "можно как-то лучше creeps/heroes значения записать"; patch/deck_text.merge_unit_pairs) */
-.value-table .vt-sub { display: block; font-size: var(--fs-xs); font-weight: 400; color: var(--text-dim); }
+.value-table .vt-sub { display: block; font-size: var(--fs-xs); font-weight: var(--fw-normal); color: var(--text-dim); }
 .ability-change.unified-panes.is-single-new > .vt-side { grid-column: 3; grid-row: 1; }
 .card-pair .ability-change.unified-panes.is-single-new > .vt-side { grid-column: 1; grid-row: auto; margin-top: 8px; }
 /* Rows each led by an ability's icon stand like a table's rows: a line over each, edge to edge of the card (owner
@@ -536,16 +536,16 @@ ul.changes li.unit-sheet::before { content: none; display: none; }
 .us-regen { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: var(--fs-s); opacity: 0.85; }
 .us-bar .us-v { color: #fff; }
 /* a summon's number that grows with the hero's level: "+2 per level" small under it (7.41f Chen's Zealot) */
-.us-per-lvl { display: block; font-size: var(--fs-2xs); font-weight: 400; color: var(--text-dim, #969289); }
+.us-per-lvl { display: block; font-size: var(--fs-2xs); font-weight: var(--fw-normal); color: var(--text-dim, #969289); }
 .us-bar .us-v.iab-buff, .us-bar .us-v.iab-nerf { padding: 0 6px; background: rgba(0, 0, 0, 0.6); border-radius: var(--r-s); text-shadow: none; }
 .us-tiles { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .us-tile {
   display: flex; flex-direction: column; align-items: center; justify-content: center; row-gap: 3px; min-width: 0;
-  padding: 5px 2px; text-align: center; line-height: 1.25;
+  padding: 5px 2px; text-align: center; line-height: var(--lh-tight);
   background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line-soft); border-radius: var(--r-s);
 }
 .us-k { color: var(--text-dim, #969289); font-size: var(--fs-s); }
-.us-v { color: var(--text-main); font-size: var(--fs-m); font-weight: 700; font-variant-numeric: tabular-nums; }
+.us-v { color: var(--text-main); font-size: var(--fs-m); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) {
   ul.changes li.unit-sheet { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
   .us-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -591,7 +591,7 @@ ul.changes li.mech-desc.mech-last {
 }
 /* A mechanic as one paragraph with its map in sight (owner 2026-11-04, patch/mech_abilities.mech_story): one picture
    beside the text, more under it; the pictures a word in the text opens stay in the usual box under the row. */
-ul.changes li.mech-story { line-height: 1.6; grid-template-columns: minmax(0, 1fr); }
+ul.changes li.mech-story { line-height: var(--lh-normal); grid-template-columns: minmax(0, 1fr); }
 ul.changes li.mech-story .mech-story-p { display: block; }
 ul.changes li.mech-story .mech-story-p + .mech-story-p { margin-top: 6px; }
 ul.changes li.mech-story > .mech-story-table { display: block; grid-column: 1 / -1; min-width: 0; }

@@ -65,7 +65,7 @@
    icon box + fixed line-height so the text sits centred against the portrait,
    and every name starts at the SAME x (icon width + gap). The 22px gap leaves
    room for the hover-zoom (below) so the popped icon never reaches the name. */
-.hd-hero-inner { display: inline-flex; align-items: center; gap: 22px; line-height: 1; }
+.hd-hero-inner { display: inline-flex; align-items: center; gap: 22px; line-height: var(--lh-none); }
 .hd-hero-inner img {
   width: 40px; height: 23px; object-fit: cover; border-radius: var(--r-s);
   border: 1px solid var(--blue-18); flex: 0 0 auto;
@@ -78,13 +78,13 @@
    hero box (40×23) crops them top/bottom. Size the box to the item aspect (40×29)
    so cover fills it without cropping (mirrors mana_items' .mr-ico approach). */
 .items-dyn-table .hd-hero-inner img { height: 29px; }
-.hd-hero-name { font-weight: 600; color: var(--text-bright); }
+.hd-hero-name { font-weight: var(--fw-semi); color: var(--text-bright); }
 /* matrix / Hero Stats row names link to the entity's Changes page */
 a.ec-name-link { color: inherit; text-decoration: none; }
 a.ec-name-link:hover { color: #e3c46a; text-decoration: underline; text-underline-offset: 3px; }   /* as Neutral Stats' names */
 /* main-attribute change row (attr_change): the attribute names in the row's own font,
    bold, in the site attribute palette (--attr-*) */
-.attr-chip { font-weight: 700; }
+.attr-chip { font-weight: var(--fw-bold); }
 .attr-chip.is-str { color: var(--attr-str); }
 .attr-chip.is-agi { color: var(--attr-agi); }
 .attr-chip.is-int { color: var(--attr-int); }

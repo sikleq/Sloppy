@@ -139,9 +139,9 @@
 .nav-context .version-chev {
   font-size: var(--fs-m);
   color: var(--text-muted-blue-2);
-  line-height: 1;
+  line-height: var(--lh-none);
   margin-top: 2px;
-  font-weight: 600;
+  font-weight: var(--fw-semi);
 }
 
 /* VERSION DROPDOWN MENU */
@@ -191,7 +191,7 @@
   pointer-events: none;
 }
 .version-item .vi-name {
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.3px;
 }
 .version-item .vi-date {

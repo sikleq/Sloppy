@@ -170,7 +170,7 @@
 }
 .hl-level-input {
   font-size: var(--fs-s);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   outline: none;
   caret-color: #E7D291;
 }

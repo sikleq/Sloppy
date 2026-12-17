@@ -48,7 +48,7 @@
   font-family: var(--font-j10); font-size: 17px; line-height: 1.15; letter-spacing: 0.3px; color: #d8b9a6; }
 .pinfo-card[hidden] { display: none; }
 .pinfo-card .pi-row { display: flex; justify-content: space-between; gap: 8px; }
-.pinfo-card b { color: var(--text-bright); font-weight: 400; }
+.pinfo-card b { color: var(--text-bright); font-weight: var(--fw-normal); }
 .pinfo-card .pi-official { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 8px 4px;
   margin-bottom: 2px; color: #1a0f08; background: var(--gold); text-decoration: none; }
 .pinfo-card .pi-official:hover { background: var(--px-hi); }
@@ -80,7 +80,7 @@
 }
 .legend-tags strong {
   color: var(--text-main);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -185,7 +185,7 @@
    шрифтом") */
 /* its gap from the name is a margin: the space written before it in the script is lost when the script is minified
    (owner 2026-11-10: "Side Gunner(Gyrocopter)", "пропущен пробел перед (") */
-.search-results .result-item .result-owner { font-size: var(--fs-xs); line-height: 1.2; color: var(--text-dim); white-space: nowrap; margin-left: 4px; }
+.search-results .result-item .result-owner { font-size: var(--fs-xs); line-height: var(--lh-tight); color: var(--text-dim); white-space: nowrap; margin-left: 4px; }
 /* a long name with its owner keeps one line, whole: the list grows wider than the field instead (owner 2026-11-20:
    "Summon Ancient Thunderhide в поиске на 2 строчки переползает", then "а может не обрезать?") */
 .search-results .result-item .result-name { white-space: nowrap; }
@@ -293,7 +293,7 @@ h2.section {
   border: 1px solid var(--gold);
   color: var(--gold);
   font-size: var(--fs-s);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   text-decoration: none;
   white-space: nowrap;
   transition: filter 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;

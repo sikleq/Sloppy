@@ -133,7 +133,7 @@
   margin-left: 4px;
   display: inline-block;
   vertical-align: middle;
-  line-height: 1;
+  line-height: var(--lh-none);
   position: relative;
   /* Centered against the cap-height of large table headers. */
   top: -0.04em;
@@ -219,7 +219,7 @@
   padding: 1px 0 6px;
   margin-bottom: 5px;
   border-bottom: 1px solid var(--blue-30);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   white-space: nowrap;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -231,7 +231,7 @@
   letter-spacing: 0.6px;
   margin-right: 5px;
 }
-.stat-hist-tip .chg-patch { font-weight: 600; color: var(--gold); }
+.stat-hist-tip .chg-patch { font-weight: var(--fw-semi); color: var(--gold); }
 .stat-hist-tip .chg-date { color: var(--text-dim); font-size: var(--fs-2xs); }
 .stat-hist-tip .stat-chg-line {
   font-variant-numeric: tabular-nums;
@@ -245,7 +245,7 @@
   align-items: stretch; font-variant-numeric: tabular-nums; }
 .stat-hist-tip .stat-chg-grid > span { padding: 2px 7px; }
 .stat-hist-tip .stat-chg-grid > .chg-patch { padding-left: 0; }
-.stat-hist-tip .stat-chg-grid > .chg-date { padding-right: 0; line-height: 1.6; }
+.stat-hist-tip .stat-chg-grid > .chg-date { padding-right: 0; line-height: var(--lh-normal); }
 .stat-hist-tip .stat-chg-grid > .stat-chg-line,
 .stat-hist-tip .stat-chg-grid > .chg-date { border-left: 1px solid rgba(150, 146, 137, 0.12); }
 .stat-hist-tip .stat-chg-grid > .grp-start { border-top: 1px solid rgba(150, 146, 137, 0.14); }
@@ -260,7 +260,7 @@
   margin-left: 6px;
   padding: 1px;
   font-size: var(--fs-3xs);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.04em;
   border: 1px solid;
   border-radius: var(--r-s);
@@ -272,7 +272,7 @@
 /* % delta — muted green for an increase (stat up = buff), muted red for
    a decrease. Less saturated than the changelog badges to read softer in
    the tooltip. */
-.stat-hist-tip .stat-pct { font-weight: 600; margin-left: 7px; }
+.stat-hist-tip .stat-pct { font-weight: var(--fw-semi); margin-left: 7px; }
 .stat-hist-tip .stat-pct.up   { color: #7fb88c; }
 .stat-hist-tip .stat-pct.down { color: #cf8b8b; }
 .stat-hist-tip .stat-pct.flat { color: var(--text-dim); }
@@ -305,7 +305,7 @@
   pointer-events: none;
   padding: 4px 10px;
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   color: var(--text-bright);
   background: rgba(17, 16, 16, 0.92);
   border: 1px solid var(--blue-35);
@@ -326,19 +326,19 @@
                             paints over the pinned header */
   background: var(--bg-panel-3);
   color: var(--text-bright);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   text-align: center;
   padding: 6px 4px;      /* 4px / 6px sides: Standard fits a 1600 px window (owner 2026-11-27, was 65 px wider) */
   border-bottom: 1px solid var(--muted-35);
   white-space: nowrap;
-  line-height: 1.2;
+  line-height: var(--lh-tight);
 }
 /* Subscript header sub-label (EHP "phys"/"mag") — small dim text set to
    the bottom-right of the main word, like a formula subscript, so the
    column stays narrow without a full second line. */
 .creeps-table thead th .th-sub {
   font-size: var(--fs-3xs);
-  font-weight: 400;
+  font-weight: var(--fw-normal);
   color: var(--text-dim);
   margin-left: 1px;
   /* Nudge down like a subscript via relative offset + zero line-height so the
@@ -359,7 +359,7 @@
      browser picks ideal widths and nothing wraps awkwardly. */
   white-space: nowrap;
   vertical-align: middle;
-  line-height: 1.3;
+  line-height: var(--lh-tight);
 }
 /* Row hover tint on the <tr> (not the <td>) so cell-specific colours — Damage
    Type tints, etc. — paint on top and stay visible; the hover shows through

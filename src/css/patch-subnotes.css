@@ -20,7 +20,7 @@
 .subnote-collapse > summary:hover { color: var(--text-main); }
 .subnote-count {
   color: var(--text-dimmer);
-  font-weight: 500;
+  font-weight: var(--fw-normal);
   font-size: var(--fs-s);
 }
 ul.subnote-items {
@@ -29,7 +29,7 @@ ul.subnote-items {
 }
 ul.subnote-items > li {
   padding: 1px 0;
-  line-height: 1.45;
+  line-height: var(--lh-normal);
   color: var(--text-dim);
   font-size: var(--fs-s);
 }
@@ -86,7 +86,7 @@ ul.subnote-items > li::before {
   padding: 1px 0;
   color: var(--text-dim);
   font-size: var(--fs-s);
-  line-height: 1.45;
+  line-height: var(--lh-normal);
 }
 .show-list-inline > .show-list-body > .show-list-item::before {
   content: "•  ";
@@ -104,7 +104,7 @@ ul.subnote-items > li::before {
   margin-top: 4px;
   font-size: var(--fs-s);
   color: var(--text-dim);
-  line-height: 1.45;
+  line-height: var(--lh-normal);
   /* ↳ pseudo is absolute-positioned so the note's body content (including
      wrapping lines and <br>-separated entries) all share the same left
      indent — first line isn't offset by the arrow's inline width. */
@@ -127,7 +127,7 @@ ul.subnote-items > li::before {
   padding: 8px 14px;
   font-size: var(--fs-s);
   font-style: italic;
-  line-height: 1.5;
+  line-height: var(--lh-normal);
   color: #a7a298;
   border-left: 2px solid var(--gold-line);
   background: rgba(227, 196, 106, 0.05);
@@ -141,7 +141,7 @@ ul.subnote-items > li::before {
   gap: 12px;
   margin-bottom: 9px;
   font-size: var(--fs-l);
-  font-weight: 400;
+  font-weight: var(--fw-normal);
   color: var(--text-main);
 }
 /* the title's tag as wide as every row's (owner 2026-10-27, 7.40 Assist Gold Formula: REWORK 60px beside 64px) */
@@ -206,12 +206,12 @@ ul.subnote-items > li::before {
   text-align: center;
   font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   font-size: var(--fs-s);
-  line-height: 1.6;
+  line-height: var(--lh-normal);
   color: #9a968d;               /* parentheses / operators — muted */
   overflow-wrap: anywhere;
 }
 .formula-expr .f-var { color: #9fc1e3; }              /* variables  */
-.formula-expr .f-num { color: #e0b87a; font-weight: 600; }  /* numbers */
+.formula-expr .f-num { color: #e0b87a; font-weight: var(--fw-semi); }  /* numbers */
 /* Worked-example table — faint grid lines, offset below the formula. */
 .formula-ex {
   border-collapse: collapse;
@@ -225,14 +225,14 @@ ul.subnote-items > li::before {
 }
 .formula-ex th {
   font-size: var(--fs-3xs);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   letter-spacing: 0.4px;
   text-transform: uppercase;
   color: #8c8880;
   text-align: center;
 }
 .formula-ex .fx-k    { color: #d0cabe; text-align: center; }
-.formula-ex .fx-gold { color: #e0b87a; font-weight: 600; text-align: right; }
+.formula-ex .fx-gold { color: #e0b87a; font-weight: var(--fw-semi); text-align: right; }
 .formula-ex .fx-pct  { text-align: right; }
 /* Live formula (formula_change inputs= + chart=, 7.42 Hero kill bounty): a field per variable,
    the result under each formula, a chart of both. The old curve and the old result share the
@@ -244,7 +244,7 @@ ul.subnote-items > li::before {
   font-family: inherit; color: #e0b87a; }
 /* Item Potency's table: each potency over a bar of its strength (owner 2026-11-20, 7.42) */
 .pot-bar { display: block; width: 100%; padding: 1px 0; border-radius: var(--r-s); color: var(--gold-strong);
-  font-weight: 600; background: linear-gradient(90deg, var(--gold-line-soft) var(--pot), transparent var(--pot)); }
+  font-weight: var(--fw-semi); background: linear-gradient(90deg, var(--gold-line-soft) var(--pot), transparent var(--pot)); }
 /* the second pane's copy of a field: the same value, shown, not typed into (owner 2026-11-20) */
 .formula-live .fx-var-in .fx-mirror { min-width: 20px; font-size: var(--fs-s); text-align: center; color: #e0b87a; }
 .fx-result {
@@ -253,7 +253,7 @@ ul.subnote-items > li::before {
   gap: 6px;
   font-variant-numeric: tabular-nums;
 }
-.fx-val { font-size: var(--fs-xl); font-weight: 700; }
+.fx-val { font-size: var(--fs-xl); font-weight: var(--fw-bold); }
 .fx-val-old { color: #a8a397; }
 .fx-val-new { color: #e0b87a; }
 .fx-unit { font-size: var(--fs-xs); color: #8c8880; }
@@ -288,7 +288,7 @@ html.cb-mode .fx-svg .fx-loss { fill: rgba(238, 135, 57, 0.28); }
 .fx-svg .fx-line { fill: none; stroke-width: 2; stroke-linejoin: miter; }
 .fx-svg .fx-line-old { stroke: #a8a397; stroke-dasharray: 5 4; }
 .fx-svg .fx-line-new { stroke: #e0b87a; stroke-width: 2.5; }
-.fx-svg .fx-mark { font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums;
+.fx-svg .fx-mark { font-size: var(--fs-xs); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums;
   paint-order: stroke; stroke: #17140f; stroke-width: 3px; stroke-linejoin: round; }
 .fx-svg .fx-mark-old { fill: #a8a397; }
 .fx-svg .fx-mark-new { fill: #e0b87a; }
@@ -327,7 +327,7 @@ html.cb-mode .fx-svg .fx-loss { fill: rgba(238, 135, 57, 0.28); }
   flex: none;
   align-self: center;
   font-size: var(--fs-2xl);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   color: var(--text-main);
   opacity: 0.85;
   padding: 0 2px;
@@ -348,7 +348,7 @@ html.cb-mode .fx-svg .fx-loss { fill: rgba(238, 135, 57, 0.28); }
   text-align: center;
   white-space: nowrap;           /* "Second pick" stays on one line */
   font-size: var(--fs-3xs);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   letter-spacing: 0;
   text-transform: uppercase;
   color: #bcb7ac;
@@ -359,7 +359,7 @@ html.cb-mode .fx-svg .fx-loss { fill: rgba(238, 135, 57, 0.28); }
   position: relative;
   text-align: center;
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   color: #8c8880;
   font-variant-numeric: tabular-nums;
 }

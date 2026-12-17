@@ -60,7 +60,7 @@
 }
 .cal-toggle-bar strong {
   color: var(--text-main);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -182,7 +182,7 @@
 .cal-year-label {
   color: var(--text-main);
   font-size: var(--fs-l);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   letter-spacing: 0.5px;
   user-select: none;
   padding: 10px 16px;
@@ -257,7 +257,7 @@
 .cal-year-current-val { font-variant-numeric: tabular-nums; }
 .cal-year-caret {
   font-size: 10px;
-  line-height: 1;
+  line-height: var(--lh-none);
   transition: transform 0.15s;
 }
 .cal-year-current:hover { border-color: rgba(213, 207, 195, 0.6); }
@@ -310,7 +310,7 @@
 }
 .cal-year-summary-right { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .cal-year-summary-key { color: var(--text-dimmer); text-transform: uppercase; letter-spacing: 0.4px; font-size: var(--fs-2xs); }
-.cal-year-summary-val { color: var(--text-main); font-weight: 600; }
+.cal-year-summary-val { color: var(--text-main); font-weight: var(--fw-semi); }
 .cal-year-summary-meta { color: var(--text-dimmer); font-size: var(--fs-xs); }
 .cal-year-block[data-collapsed="true"] .cal-year-summary { display: none; }
 .cal-year-block[data-collapsed="true"] .cal-mode-full,

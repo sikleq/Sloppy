@@ -10,10 +10,10 @@
      padding-top below handles the gap to the View / Price controls. */
   margin: 4px 0 0;
   font-size: var(--fs-s);
-  line-height: 1.55;
+  line-height: var(--lh-normal);
   color: var(--text-dim);
 }
-.mr-blurb strong { color: var(--text-main); font-weight: 600; }
+.mr-blurb strong { color: var(--text-main); font-weight: var(--fw-semi); }
 .mr-blurb code {
   background: rgba(120, 117, 110, 0.12);
   padding: 1px 5px;
@@ -59,10 +59,10 @@
      line-height so all three tables share one header design. */
   background: var(--bg-panel-3);
   color: var(--text-bright);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   text-align: center;
   padding: 6px 6px;
-  line-height: 1.2;
+  line-height: var(--lh-tight);
   /* Cyan bottom rim + drop shadow drawn via box-shadow, NOT border-bottom:
      Chrome drops collapsed borders on sticky cells mid-scroll (the line
      vanished). An inset box-shadow repaints reliably while stuck. */
@@ -146,7 +146,7 @@
   text-align: left;
   white-space: nowrap;
 }
-.mr-name-text { color: var(--text-bright); font-weight: 500; }
+.mr-name-text { color: var(--text-bright); font-weight: var(--fw-normal); }
 
 /* Engine-constant inline chip (+12 max mana, +0.05 mana regen per Int).
    Visually it's just a bold value with the same dotted-underline cue used
@@ -155,7 +155,7 @@
    /Intelligence/Changelogs (hardcoded engine constants are not in our
    scraped patchnotes_english.txt). */
 .mr-const {
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   color: var(--text-main);
 }
 .mr-const.has-history {

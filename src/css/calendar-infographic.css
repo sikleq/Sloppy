@@ -28,14 +28,14 @@
 }
 .cal-ig-panel + .cal-ig-panel { border-left: 1px solid var(--bg-panel-4); }
 .cal-ig-lead { flex: 0 0 auto; gap: 1px; }
-.cal-ig-title { font-size: var(--fs-l); font-weight: 700; color: var(--text-bright); letter-spacing: 0.3px; }
+.cal-ig-title { font-size: var(--fs-l); font-weight: var(--fw-bold); color: var(--text-bright); letter-spacing: 0.3px; }
 .cal-ig-sub {
   font-size: var(--fs-2xs); color: var(--text-dimmer); text-transform: uppercase;
   letter-spacing: 0.5px; margin-bottom: 9px;
 }
 .cal-ig-statline { display: flex; flex-direction: column; gap: 3px; font-size: var(--fs-s); color: var(--text-dim); }
 .cal-ig-statline b {
-  color: var(--gold); font-size: var(--fs-m); font-weight: 700; font-variant-numeric: tabular-nums;
+  color: var(--gold); font-size: var(--fs-m); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums;
 }
 /* Major-patch count in the calendar's blue (matches .cal-*.major cells + chart). */
 .cal-ig-statline b.cal-ig-major { color: var(--gold); }
@@ -47,7 +47,7 @@
   background: rgba(213, 207, 195, 0.14);
 }
 .cal-ig-h {
-  font-size: var(--fs-2xs); font-weight: 600; color: var(--text-muted-blue); text-transform: uppercase;
+  font-size: var(--fs-2xs); font-weight: var(--fw-semi); color: var(--text-muted-blue); text-transform: uppercase;
   letter-spacing: 0.6px; margin-bottom: 8px; text-align: center;
 }
 /* Sparkline (SVG) — smooth line + gradient area + point dots. */
@@ -81,7 +81,7 @@
 .cal-ig-pt-val {
   fill: var(--text-bright);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   font-family: inherit;
   font-variant-numeric: tabular-nums;
   opacity: 0;
@@ -146,9 +146,9 @@
 }
 .cal-patch .cal-version {
   font-size: var(--fs-3xs);
-  font-weight: 500;
+  font-weight: var(--fw-normal);
   color: #b8b8b8;
-  line-height: 1.1;
+  line-height: var(--lh-none);
   margin-bottom: 2px;
   white-space: nowrap;
   text-decoration: underline;
@@ -158,9 +158,9 @@
 }
 .cal-patch .cal-day {
   font-size: var(--fs-s);
-  font-weight: 600;
+  font-weight: var(--fw-semi);
   color: var(--text-main);
-  line-height: 1;
+  line-height: var(--lh-none);
 }
 .cal-patch.sub {
   background: rgba(120, 117, 110, 0.22);
@@ -172,12 +172,12 @@
 }
 .cal-patch.major .cal-day {
   color: #fff;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   text-shadow: 0 1px 2px var(--shadow-35);
 }
 .cal-patch.major .cal-version {
   color: rgba(255, 255, 255, 0.82);
-  font-weight: 500;
+  font-weight: var(--fw-normal);
   text-decoration-color: rgba(255, 255, 255, 0.40);
 }
 
@@ -218,7 +218,7 @@ span.cal-patch {
   font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  font-weight: 500;
+  font-weight: var(--fw-normal);
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -283,7 +283,7 @@ table tr.cross-row > td.cross-col {
   background: transparent;
 }
 .cal-full-day.has-patch {
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   font-size: var(--fs-2xs);
   letter-spacing: -0.2px;
   cursor: pointer;
@@ -302,7 +302,7 @@ table tr.cross-row > td.cross-col {
 .cal-full-day.has-patch.major {
   background: rgba(222, 150, 62, 0.70);
   color: #fff;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.30);
 }
 
