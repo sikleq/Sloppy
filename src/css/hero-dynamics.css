@@ -96,6 +96,6 @@ a.ec-name-link:hover { color: #e3c46a; text-decoration: underline; text-underlin
 .heroes-dyn-table td.hd-hero:hover .hd-hero-inner img {
   /* 1.5× from the left edge → grows 20px right, clearing the 22px gap so it
      stops short of the name; z-index lifts it ABOVE the name text. */
-  transform: scale(1.5); position: relative; z-index: 41;
+  transform: scale(1.5); position: relative; z-index: var(--z-cell-pop-3);
   box-shadow: 0 3px 8px var(--shadow-60), 0 0 0 1px var(--blue-40);
 }

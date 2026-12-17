@@ -7,7 +7,7 @@
      Magical #7C81FF  Physical #DF5454  Pure #BE934E                       */
 .hl-tooltip {
   position: fixed;
-  z-index: 9999;
+  z-index: var(--z-top);
   width: 360px;                /* AbilityContents width */
   background: linear-gradient(to bottom, #1c2024fd, #000000fd);
   border: 2px solid #000;
@@ -323,7 +323,7 @@
 /* Popover is PORTALED to <body> + positioned `fixed` by JS (top/left), so it escapes
    .creeps-scroll's contain:paint clip and never pushes a scrollbar on an empty table. */
 .hd-dd-menu {
-  position: fixed; z-index: 1000;
+  position: fixed; z-index: var(--z-menu);
   min-width: 150px; white-space: nowrap; max-height: 70vh; overflow: auto;
   background: var(--bg-panel); border: 1px solid var(--line); border-radius: 6px;
   padding: 5px; box-shadow: 0 6px 22px var(--shadow-50);
@@ -342,7 +342,7 @@
 /* The dynamics toolbar must out-stack the table's sticky header/corner cells
    (z up to 52, hover-zoom 60) so an open dropdown popover isn't hidden under them.
    Overrides the z-index:6 from `.creeps-scroll > .inbox-bar`. */
-.creeps-scroll > .cal-toggle-bar.hd-toolbar { z-index: 62; }
+.creeps-scroll > .cal-toggle-bar.hd-toolbar { z-index: var(--z-over-head-3); }
 /* Price filter (items_dyn + mana_items, both use .toolbar-panel): FLAT — the range
    has no box, inputs read as underlined fields, label is muted. Same height as the
    rest. The 12px inner left padding keeps the "Price" label off the focus-ring border

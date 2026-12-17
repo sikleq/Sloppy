@@ -51,16 +51,32 @@
   /* Dota 2 UI font (Radiance) — used by the in-game-style item tooltip. */
   --font-dota:        'Radiance', 'Segoe UI', sans-serif;
 
-  /* -- Z-index ladder --
-     Keep every z-index in the file anchored to one of these layers.     */
-  --z-content:        1;      /* regular stacked content                 */
-  --z-tooltip:        30;     /* floating tooltips, history popups       */
-  --z-subnav:         50;     /* subnav dropdown panels                  */
-  --z-picker:         60;     /* version/date pickers                    */
-  --z-toolbar:        80;     /* sticky toolbars, .tc-picker.is-open     */
-  --z-nav:            100;    /* top nav bar                             */
-  --z-modal:          1000;   /* modal overlays                          */
-  --z-modal-top:      1100;   /* above modal (e.g. inner dropdowns)      */
+  /* -- Layers (z-index), lowest first (2026-12-17: every page-level z-index is one of these names; the numbers are
+     the ones the site had, so nothing moved). Small numbers 1-10 that only order the parts of ONE element (a stack
+     of icons, a table's sticky cells among themselves) stay plain numbers. tests/test_design_tokens.py keeps it so. */
+  --z-cell-pop:       30;     /* an icon in a table cell grown on hover    */
+  --z-head-low:       35;     /* Mana Items' sticky table head             */
+  --z-cell-pop-2:     40;     /* a unit icon cell on hover                 */
+  --z-cell-pop-3:     41;     /* Hero Dynamics' hero icon on hover         */
+  --z-head:           50;     /* sticky table heads, the search results    */
+  --z-head-2:         51;     /* the head cell over the sticky name column */
+  --z-head-3:         52;     /* the group row of a two-floor head         */
+  --z-head-4:         53;     /* its first (corner) cell                   */
+  --z-over-head:      60;     /* a toolbar or a hovered cell over the head */
+  --z-over-head-2:    61;
+  --z-over-head-3:    62;
+  --z-toolbar:        80;     /* the patch page toolbar, level popovers    */
+  --z-filter-pop:     95;     /* the filters card                          */
+  --z-float:          100;    /* top nav, corner buttons, chip tooltips    */
+  --z-float-2:        101;    /* hovered chips and icons, the search card  */
+  --z-subnav:         120;    /* Materials' sub-navigation                 */
+  --z-subnav-menu:    125;    /* its drop-down menus                       */
+  --z-overlay:        260;    /* Hero Lab's picker overlay                 */
+  --z-lens:           900;    /* the Dynamics lens                         */
+  --z-menu:           1000;   /* drop-down menus, the Dynamics tooltip     */
+  --z-menu-2:         1100;   /* info pop-ups, history tips, the toast     */
+  --z-lightbox:       1200;   /* the Terrain picture viewer, hint tips     */
+  --z-top:            9999;   /* Hero Lab's item tooltip                   */
 
   /* -- Alpha overlays & tints -- */
   --gold-95:          rgba(231, 196, 106, 0.95);

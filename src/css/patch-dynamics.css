@@ -221,7 +221,7 @@
   border: 1px solid var(--muted-35);
   border-radius: 6px;
   pointer-events: none;
-  z-index: 1000;
+  z-index: var(--z-menu);
   text-align: left;
   line-height: 1.3;
   box-shadow: 0 4px 18px var(--shadow-45);

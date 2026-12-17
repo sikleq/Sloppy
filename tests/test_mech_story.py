@@ -372,7 +372,8 @@ def test_an_icon_named_in_a_text_grows_on_hover_as_the_others():
     css = read_css()
     rule = re.search(r"\.ac-sub:hover > \.ac-sub-ico \{[^}]*\}", css).group(0)
     assert "transform: scale(2.6)" in rule
-    assert ".ac-sub:hover { position: relative; z-index: 101; }" in css           # above the words next to it
+    assert ".ac-sub:hover { position: relative; z-index: var(--z-float-2); }" in css   # above the words next to it
+    assert re.search(r"--z-float-2:\s*101;", css)
 
 
 def test_an_icon_in_a_text_keeps_its_proportions():

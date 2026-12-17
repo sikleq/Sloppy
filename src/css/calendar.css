@@ -275,7 +275,7 @@
   top: calc(100% + 6px);
   left: 50%;
   transform: translateX(-50%);
-  z-index: 60;
+  z-index: var(--z-over-head);
   margin: 0;
   padding: 5px;
   list-style: none;

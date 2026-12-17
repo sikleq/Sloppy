@@ -77,7 +77,7 @@
      The subnav, blurb and toolbar scroll away above it (they're in-flow /
      sticky-left only). */
   top: 0;
-  z-index: 35;           /* above the hover-zoomed item icon (z 30) so a
+  z-index: var(--z-head-low);           /* above the hover-zoomed item icon (z 30) so a
                             top-row icon pop-out never paints over the header,
                             but below toolbar/subnav/nav (z 80/90/100) */
   white-space: nowrap;
@@ -180,7 +180,7 @@
 .mr-ico:hover {
   transform: scale(1.8);
   position: relative;
-  z-index: 30;
+  z-index: var(--z-cell-pop);
   box-shadow:
     0 3px 8px var(--shadow-60),
     0 0 0 1px var(--blue-40);

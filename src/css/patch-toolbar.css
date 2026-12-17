@@ -14,7 +14,7 @@
   color: var(--text-dim);
   position: sticky;
   top: var(--site-nav-h, 44px);
-  z-index: 80;
+  z-index: var(--z-toolbar);
 }
 .toolbar-inner {
   display: flex;
@@ -137,7 +137,7 @@
   max-height: 320px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  z-index: 50;
+  z-index: var(--z-head);
   box-shadow: 0 6px 18px var(--shadow-50);
 }
 .search-results.show { display: block; }

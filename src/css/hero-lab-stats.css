@@ -139,7 +139,7 @@
 .hl-overlay {
   position: fixed;
   inset: 0;
-  z-index: 260;
+  z-index: var(--z-overlay);
   background: rgba(9, 9, 8, 0.84);
   backdrop-filter: blur(6px);
 }

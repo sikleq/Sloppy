@@ -72,7 +72,7 @@
   border-radius: 6px;
   opacity: 0;
   pointer-events: none;
-  z-index: 100;
+  z-index: var(--z-float);
   min-width: 180px;
   max-width: 280px;
   text-align: left;
@@ -161,7 +161,7 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  z-index: 100;
+  z-index: var(--z-float);
   width: max-content;
   min-width: 150px;
   max-width: 340px;
@@ -187,7 +187,7 @@
    stays inside the viewport even when the badge is near an edge. */
 .info-pop-body {
   position: fixed;
-  z-index: 1100;
+  z-index: var(--z-menu-2);
   pointer-events: none;
   display: none;
   background: rgba(17, 16, 16, 0.98);

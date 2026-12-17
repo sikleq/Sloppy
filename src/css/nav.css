@@ -34,7 +34,7 @@ nav.top-nav {
      site nav (z 100) → subnav (z 90) → toolbar (z 80) → table thead. */
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: var(--z-float);
   overflow: visible;
 }
 nav.top-nav::before {

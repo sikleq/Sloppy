@@ -92,7 +92,7 @@
   border-radius: 6px;
   opacity: 0;
   pointer-events: none;
-  z-index: 100;
+  z-index: var(--z-float);
   transition: opacity 0.12s 0.05s;
   box-shadow: 0 4px 18px var(--shadow-45);
 }
@@ -175,7 +175,7 @@ h4.subgroup {
   transform-origin: center;
 }
 .ability-icon-stack > .stack-icon > .stack-facet-tile > img { display: block; width: 100%; height: 100%; }
-.ability-icon-stack > .stack-icon:hover { z-index: 101 !important; }
+.ability-icon-stack > .stack-icon:hover { z-index: var(--z-float-2) !important; }
 .ability-icon-stack > .stack-icon:hover > .ability-icon-img,
 .ability-icon-stack > .stack-icon:hover > .stack-facet-tile {
   transform: scale(2);
@@ -277,7 +277,7 @@ h4.subgroup {
   border-radius: 6px;
   opacity: 0;
   pointer-events: none;
-  z-index: 100;
+  z-index: var(--z-float);
   transition: opacity 0.12s 0.05s;
   box-shadow: 0 4px 18px var(--shadow-45);
 }
@@ -408,7 +408,7 @@ h4.subgroup {
 .mech-abils.mech-cols-5.pool-table { grid-template-columns: fit-content(14%) repeat(4, minmax(0, 1fr)); }
 /* a facet's chip grows on hover with its name above, as an ability's (owner 2026-10-30) */
 .mech-abils .facet-chip { position: relative; transition: transform 0.12s ease; }
-.mech-abils .facet-chip:hover { z-index: 101; transform: scale(2.6);
+.mech-abils .facet-chip:hover { z-index: var(--z-float-2); transform: scale(2.6);
   box-shadow: 0 0 0 1px var(--muted-35), 0 4px 14px var(--shadow-55); }
 .mech-abils .facet-chip[data-tooltip]:hover::after { transform: translateX(-50%) scale(0.385); transform-origin: bottom center; }
 @media (prefers-reduced-motion: reduce) { .mech-abils .facet-chip { transition: none; } }
@@ -493,7 +493,7 @@ h4.subgroup {
   transition: transform 0.12s ease; transform-origin: center; }
 /* the unit's icon grows on hover, as every icon of a table (.ability-chip:hover, owner 2026-11-20: "при наведении на
    иконку она не поднимается") */
-.mech-abils.pip-table .pip-name img:hover { position: relative; z-index: 101; transform: scale(2.6);
+.mech-abils.pip-table .pip-name img:hover { position: relative; z-index: var(--z-float-2); transform: scale(2.6);
   box-shadow: 0 0 0 1px var(--muted-35), 0 4px 14px var(--shadow-55); }
 .mech-abils.pip-table .pip-cell { flex-wrap: nowrap; white-space: nowrap; }     /* a row's levels on one line */
 .mech-abils.pip-table .pip-unsure .mech-cell { opacity: 0.6; }
@@ -578,7 +578,7 @@ ul.changes li.mech-desc.mech-first + li.mech-desc.mech-first,
 ul.changes li.mech-desc.mech-last + li.mech-desc.mech-first { margin-top: 10px; }
 /* an ability's square grows on hover to be made out (owner 2026-10-28); its name moves up above the grown icon */
 .ability-chip > img { transition: transform 0.12s ease; transform-origin: center; }
-.ability-chip:hover { z-index: 101; }
+.ability-chip:hover { z-index: var(--z-float-2); }
 .ability-chip:hover > img {
   position: relative;
   z-index: 1;
@@ -589,7 +589,7 @@ ul.changes li.mech-desc.mech-last + li.mech-desc.mech-first { margin-top: 10px; 
 /* from its centre, as every icon that grows: it may cover a bit of the text (owner 2026-11-06: "Убрать анимацию
    выдвигающихся иконок … откати. Пусть закрывает часть текста") */
 .ac-sub > .ac-sub-ico { transition: transform 0.12s ease; transform-origin: center; }
-.ac-sub:hover { position: relative; z-index: 101; }
+.ac-sub:hover { position: relative; z-index: var(--z-float-2); }
 .ac-sub:hover > .ac-sub-ico {
   position: relative;
   z-index: 1;

@@ -105,7 +105,10 @@ def test_the_filters_open_from_a_button_of_the_corner_stack():
     assert ".filter-rail .legend-tags .badge.filter-btn.active::after {" in css
     assert "mask: var(--tm) center / contain no-repeat; }" in css.split(".filter-btn.active::after {", 1)[1]
     # the middle of the screen's height ("центрировано на странице"), the button above the search, in its look
-    assert "position: fixed; right: 10px; top: 50%; transform: translateY(-50%); z-index: 95; width: 168px;" in css
+    assert ("position: fixed; right: 10px; top: 50%; transform: translateY(-50%); z-index: var(--z-filter-pop); "
+            "width: 168px;") in css
+    tokens = (ROOT / "src" / "css" / "tokens.css").read_text(encoding="utf-8")
+    assert re.search(r"--z-filter-pop:\s*95;", tokens)                      # under the top nav and the corner dock
     assert "background: url('icons/ui/gothic/icon_filter.png') center / 22px 22px no-repeat," in css
     # the corner buttons in one framed panel, always bottom right (mock "Вариант A")
     assert ".corner-dock {\n  position: fixed; right: 10px; bottom: 14px;" in css

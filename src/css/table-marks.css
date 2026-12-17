@@ -35,7 +35,7 @@
    never behind it. The wrap is position:relative; bumping its z-index over the
    header (z:50) inside the .creeps-scroll stacking context lifts the 2.5× pop and
    its tooltip clear of the pinned header for top rows. */
-.heroes-dyn-table .dyn-cell-wrap:hover { z-index: 60; }
+.heroes-dyn-table .dyn-cell-wrap:hover { z-index: var(--z-over-head); }
 /* Reserve room below the grid for the bottom row's 2.5× hover-pop. A scaled
    element's box counts toward the scroll container's scrollable overflow, so
    when the list is filtered short (no scrollbar) the bottom-row pop extends
@@ -81,7 +81,7 @@
 .creeps-table .creep-icon-cell img:hover {
   transform: scale(1.6);
   position: relative;
-  z-index: 30;            /* above sticky header + neighbours */
+  z-index: var(--z-cell-pop);            /* above sticky header + neighbours */
   background: #111110;    /* opaque under the portrait */
   box-shadow:
     0 3px 8px var(--shadow-60),
@@ -194,7 +194,7 @@
    font-size matches the table cells (11.5px). */
 .stat-hist-tip {
   position: fixed;
-  z-index: 1100;
+  z-index: var(--z-menu-2);
   pointer-events: none;
   display: none;
   min-width: 180px;
@@ -301,7 +301,7 @@
 .copy-toast {
   position: fixed;
   transform: translate(-50%, -100%) translateY(4px);
-  z-index: 1100;
+  z-index: var(--z-menu-2);
   pointer-events: none;
   padding: 4px 10px;
   font-size: 11.5px;
@@ -321,7 +321,7 @@
 .creeps-table thead th {
   position: sticky;
   top: 0;                /* sticky to the scroll box (which pins under the nav) */
-  z-index: 50;           /* above body cells AND the hover-zoomed icon/ability
+  z-index: var(--z-head);           /* above body cells AND the hover-zoomed icon/ability
                             (z 30/40 below), so a hovered row near the top never
                             paints over the pinned header */
   background: var(--bg-panel-3);

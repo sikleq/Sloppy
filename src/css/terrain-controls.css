@@ -377,7 +377,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 }
 
 /* Terrain note pictures (scripts.js): a click on one grows it over the page; a click or Esc closes */
-.tshot-lightbox { position: fixed; inset: 0; z-index: 1200; display: none; align-items: center; justify-content: center;
+.tshot-lightbox { position: fixed; inset: 0; z-index: var(--z-lightbox); display: none; align-items: center; justify-content: center;
   background: rgba(7, 7, 6,.86); cursor: zoom-out; padding: 24px; }
 .tshot-lightbox.is-open { display: flex; }
 .tshot-lightbox img { max-width: min(96vw, 1700px); max-height: 92vh; width: auto; height: auto;

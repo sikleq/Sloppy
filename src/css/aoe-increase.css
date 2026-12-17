@@ -10,7 +10,7 @@
    toolbar's height). */
 .aoe-toolbar.inbox-bar {
   top: 0;
-  z-index: 60;
+  z-index: var(--z-over-head);
   background: var(--bg-panel);
   box-shadow: 0 1px 0 var(--line);
 }
@@ -82,7 +82,7 @@
    beats the sticky header (z:35) so the scaled icon paints above it. */
 .mr-table.aoe-table td.aoe-cell:has(.aoe-ico-wrap:hover) {
   position: relative;
-  z-index: 60;
+  z-index: var(--z-over-head);
 }
 /* On edge cases like a single filtered hero row, raising only the hovered TD is
    not enough: neighbouring cells / the row painting order can still cover the
@@ -90,7 +90,7 @@
    itself above that row. */
 .mr-table.aoe-table tbody tr:has(.aoe-ico-wrap:hover) {
   position: relative;
-  z-index: 61;
+  z-index: var(--z-over-head-2);
 }
 /* no background of its own: a `background` here dropped the row / column hover shade on every empty cell, so the hover
    lit cells "будто рандомно" (owner 2026-11-21); empty cells are a dash, as on Item Potency */
@@ -223,7 +223,7 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
    via :has(.aoe-ico-wrap:hover) — the TD's stacking context beats the header. */
 .aoe-ico-wrap:hover {
   transform: scale(1.8);
-  z-index: 62;
+  z-index: var(--z-over-head-3);
 }
 /* Top/bottom edge steering is assigned from JS based on the VISIBLE rows after
    search/filter, not raw DOM order. A single visible row gets both classes; the
@@ -357,9 +357,9 @@ table.mr-table.ipot-table thead tr.cat-row th.cat-head,
    ячейке поставить, а не в нижнюю часть"): the column row's look — panel, gold line under it — pinned with the groups */
 table.mr-table.ipot-table thead tr.cat-row th.th-tall,
 .mr-table.aoe-table thead tr.cat-row th.th-tall {
-  position: sticky; top: 0; z-index: 52; vertical-align: middle; border-bottom: none;
+  position: sticky; top: 0; z-index: var(--z-head-3); vertical-align: middle; border-bottom: none;
   background: var(--bg-panel-3); box-shadow: inset 0 -2px 0 var(--blue-bright-85); }
-.mr-table.aoe-table thead tr.cat-row th.th-tall.hs-name { left: 0; z-index: 53; }
+.mr-table.aoe-table thead tr.cat-row th.th-tall.hs-name { left: 0; z-index: var(--z-head-4); }
 /* every line of the header one strength, the body's (owner 2026-11-21: "линии в таблице где заголовки не равноценно
    сделаны"): 1px between all heads of both floors; only the illusions' line is 2px, from the top of the header down */
 table.mr-table.ipot-table thead tr.cat-row th + th, table.mr-table.ipot-table thead tr.cat-row + tr.col-row th,

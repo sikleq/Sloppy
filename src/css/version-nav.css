@@ -160,7 +160,7 @@
   box-shadow: 0 8px 24px var(--shadow-40);
   padding: 6px;
   display: none;
-  z-index: 100;
+  z-index: var(--z-float);
   max-height: 320px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -253,7 +253,7 @@
   display: none;
   cursor: pointer;
   text-decoration: none;
-  z-index: 100;
+  z-index: var(--z-float);
   transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
 .nav-back-arrow {

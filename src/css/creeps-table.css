@@ -116,7 +116,7 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: 12px; }
   box-shadow: inset 0 0 0 9999px var(--sticky-bg);
 }
 .creeps-table thead .sticky-col {
-  z-index: 51;           /* corner cells: above both sticky axes + hover-zoom */
+  z-index: var(--z-head-2);           /* corner cells: above both sticky axes + hover-zoom */
 }
 .creeps-table tbody tr:hover .sticky-col {
   --sticky-bg: #1d1c1a;   /* match the row-hover tint, stay opaque */
@@ -320,7 +320,7 @@ nav.top-nav::after { background: rgba(227, 196, 106, 0.42); opacity: 1; }
   left: 0;
   /* Above sticky headers and hovered dynamics cells. The bar scrolls up out of
      view before the header pins, so the higher z doesn't cause lasting overlap. */
-  z-index: 120;
+  z-index: var(--z-subnav);
 }
 .nav-subtab {
   font-weight: 600;
@@ -362,7 +362,7 @@ nav.top-nav::after { background: rgba(227, 196, 106, 0.42); opacity: 1; }
   gap: 2px;
   /* Above the submenu's own stacking context; the bar is lifted so this paints
      over the table, sticky header and dynamics cells. */
-  z-index: 125;
+  z-index: var(--z-subnav-menu);
   box-shadow: 0 10px 22px var(--shadow-55);
   opacity: 0;
   visibility: hidden;

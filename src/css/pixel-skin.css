@@ -320,7 +320,7 @@
 .heroes-dyn-table .dyn-cell,
 .heroes-dyn-table .dyn-cell-wrap:not(.empty):hover .dyn-cell { transition: none; transform: none; }
 .dyn-lens {
-  position: fixed; left: 0; top: 0; z-index: 900; width: 28px; height: 28px;
+  position: fixed; left: 0; top: 0; z-index: var(--z-lens); width: 28px; height: 28px;
   pointer-events: none; opacity: 0; transform-origin: 50% 50%;
   transition: transform 0.12s cubic-bezier(.2, .7, .3, 1), opacity 0.12s ease;
 }
@@ -396,7 +396,7 @@
   background: url('icons/ui/gothic/icon_loupe.png') center / 22px 22px no-repeat,
               linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
   image-rendering: pixelated;
-  cursor: pointer; z-index: 100;
+  cursor: pointer; z-index: var(--z-float);
   transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
 .search-fab:hover { transform: translateY(-2px); filter: brightness(1.12); }
@@ -412,7 +412,7 @@
   background: url('icons/ui/gothic/icon_filter.png') center / 22px 22px no-repeat,
               linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
   image-rendering: pixelated;
-  cursor: pointer; z-index: 100;
+  cursor: pointer; z-index: var(--z-float);
   transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
 .filter-fab:hover { transform: translateY(-2px); filter: brightness(1.12); }
@@ -425,7 +425,7 @@
 /* four a row at most, a fifth starts a second row under the last column (owner 2026-11-08: "панель в 4 иконки и тогда
    надо 2 ряд делать") */
 .corner-dock {
-  position: fixed; right: 10px; bottom: 14px; z-index: 100; display: grid; grid-template-columns: repeat(4, 34px);
+  position: fixed; right: 10px; bottom: 14px; z-index: var(--z-float); display: grid; grid-template-columns: repeat(4, 34px);
   gap: 4px; padding: 6px;
   background: var(--px-panel); border: 2px solid #6d5c3a;
   box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), 0 6px 16px var(--shadow-55);
@@ -458,7 +458,7 @@
    filter_pop_html, src/js/filter-fab.js). A box to tick before each word: a tag's box in its colour, a section's in
    gold, below a dashed line; a ticked box fills. The words stand on one line. */
 .filter-pop {   /* at the right edge, in the middle of the screen's height (owner 2026-11-07: "центрировано на странице") */
-  position: fixed; right: 10px; top: 50%; transform: translateY(-50%); z-index: 95; width: 168px;
+  position: fixed; right: 10px; top: 50%; transform: translateY(-50%); z-index: var(--z-filter-pop); width: 168px;
 }
 .filter-pop[hidden] { display: none; }
 .filter-rail {
@@ -500,7 +500,7 @@
 .filter-rail .filter-btn.active .fp-word, .filter-rail .cat-filter-btn.active .fp-word { color: var(--px-hi); }
 .search-pop {
   position: fixed; right: 74px; bottom: 76px; width: min(360px, calc(100vw - 110px));
-  z-index: 101;
+  z-index: var(--z-float-2);
 }
 .search-pop[hidden] { display: none; }
 .search-pop .search-box { flex: none; min-width: 0; width: 100%; }
