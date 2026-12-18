@@ -44,7 +44,7 @@ h4.subgroup .subgroup-new-type {
    (dyn-cells) keep their colours: they say what happened */
 .entity-block.is-removed .entity-icon img { filter: grayscale(1) brightness(0.7); opacity: 0.55; }
 .entity-block.is-removed .entity-name > .entity-link,
-.entity-block.is-removed .entity-name .ability-title-rename { color: #8a8478; opacity: 0.75; }
+.entity-block.is-removed .entity-name .ability-title-rename { color: var(--text-dim); opacity: 0.75; }
 
 /* Same position/style as new-type, but neutral colour — used for
    'Recipe changed' on items whose components changed in this patch. */
@@ -202,13 +202,13 @@ h4.subgroup .subgroup-new-type {
 /* its rows 4px apart as the card's own (.ability-change-body): a head and its row sit alike folded or not (owner
    2026-11-06, 7.38 Sun Strike "между шапкой … и текстом снова отступ") */
 .acr-fold-body { display: flex; flex-direction: column; gap: var(--sp-4); max-height: 4.4em; overflow: hidden; cursor: pointer;
-  -webkit-mask-image: linear-gradient(to bottom, #000 15%, transparent);
-  mask-image: linear-gradient(to bottom, #000 15%, transparent); }
+  -webkit-mask-image: linear-gradient(to bottom, var(--black) 15%, transparent);
+  mask-image: linear-gradient(to bottom, var(--black) 15%, transparent); }
 /* a side folded from its first line (no short intro above, 7.38 Nothl Projection): twice the lines, it reads as a start */
-.acr-fold-whole > .acr-fold-body { max-height: 8.8em; -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
-  mask-image: linear-gradient(to bottom, #000 45%, transparent); }
-.acr-fold:not(.is-open) .acr-fold-body:hover { -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
-  mask-image: linear-gradient(to bottom, #000 35%, transparent); }
+.acr-fold-whole > .acr-fold-body { max-height: 8.8em; -webkit-mask-image: linear-gradient(to bottom, var(--black) 45%, transparent);
+  mask-image: linear-gradient(to bottom, var(--black) 45%, transparent); }
+.acr-fold:not(.is-open) .acr-fold-body:hover { -webkit-mask-image: linear-gradient(to bottom, var(--black) 35%, transparent);
+  mask-image: linear-gradient(to bottom, var(--black) 35%, transparent); }
 /* open, nothing is cut: a hovered icon grows past the text's edge (owner 2026-10-30, 7.38 Mind of Tornarus' Wex) */
 .acr-fold.is-open .acr-fold-body { max-height: none; overflow: visible; cursor: auto; -webkit-mask-image: none;
   mask-image: none; }
@@ -222,11 +222,11 @@ h4.subgroup .subgroup-new-type {
   border: 0; cursor: pointer;
   background: linear-gradient(to bottom, var(--gold-0), var(--gold-14));
   -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--shadow-35) 35%, #000 85%),
-    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, var(--shadow-35) 35%, var(--black) 85%),
+    linear-gradient(to right, transparent, var(--black) 18%, var(--black) 82%, transparent);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, transparent, var(--shadow-35) 35%, #000 85%),
-    linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, var(--shadow-35) 35%, var(--black) 85%),
+    linear-gradient(to right, transparent, var(--black) 18%, var(--black) 82%, transparent);
   mask-composite: intersect;
   transition: background-color 0.15s ease-out; }
 .acr-fold-toggle::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 1px;

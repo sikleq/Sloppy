@@ -6,30 +6,30 @@
 .hl-dota-combat {
   display: flex;
   gap: 0;
-  background: #000;
+  background: var(--black);
 }
 .hl-dota-stat-panel {
   flex: 1 1 50%;
   min-width: 0;
   padding: var(--sp-8);
-  background: linear-gradient(to top, var(--bg-panel-3), #000);
+  background: linear-gradient(to top, var(--bg-panel-3), var(--black));
 }
 .hl-diff-panel {
   min-width: 0;
   padding: var(--sp-8);
-  background: linear-gradient(to top, var(--bg-panel-3), #000);
+  background: linear-gradient(to top, var(--bg-panel-3), var(--black));
 }
 .hl-dota-attack {
-  border-top: 4px solid #000;
-  border-right: var(--bw-3) solid #000;
-  border-bottom: 5px solid #000;
-  border-left: 6px solid #000;
+  border-top: 4px solid var(--black);
+  border-right: var(--bw-3) solid var(--black);
+  border-bottom: 5px solid var(--black);
+  border-left: 6px solid var(--black);
 }
 .hl-dota-defense {
-  border-top: 4px solid #000;
-  border-right: 6px solid #000;
-  border-bottom: 5px solid #000;
-  border-left: var(--bw-3) solid #000;
+  border-top: 4px solid var(--black);
+  border-right: 6px solid var(--black);
+  border-bottom: 5px solid var(--black);
+  border-left: var(--bw-3) solid var(--black);
 }
 .hl-ds-head {
   font-size: var(--fs-m);
@@ -46,7 +46,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: var(--sp-6);
-  border-top: var(--bw-1) solid rgba(255, 255, 255, 0.012);
+  border-top: var(--bw-1) solid rgb(var(--white-rgb) / 0.06);
   min-height: 19px;
   padding: var(--sp-2) 0;
 }
@@ -59,7 +59,7 @@
 }
 .hl-ds-val {
   font-size: 13px;
-  color: #fff;
+  color: var(--white);
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
@@ -74,7 +74,7 @@
 }
 /* Attribute rows */
 .hl-dota-attributes {
-  background: #000;
+  background: var(--black);
   width: 100%;
   padding: 0;
 }
@@ -108,7 +108,7 @@
 .hl-da-base {
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
-  color: #fff;
+  color: var(--white);
   font-variant-numeric: tabular-nums;
 }
 .hl-da-gain {
@@ -132,7 +132,7 @@
   .hl-dota-attack,
   .hl-dota-defense {
     border: none;
-    border-bottom: 4px solid #000;
+    border-bottom: 4px solid var(--black);
   }
 }
 
@@ -140,7 +140,7 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-overlay);
-  background: rgba(9, 9, 8, 0.84);
+  background: rgb(var(--bg-page-rgb) / 0.75);
   backdrop-filter: blur(6px);
 }
 .hl-overlay.is-open {
@@ -163,7 +163,7 @@
     var(--bg-panel-3);
   box-shadow:
     inset 0 1px 0 rgba(255, 244, 205, 0.08),
-    0 22px 48px rgba(0, 0, 0, 0.48);
+    0 22px 48px rgb(var(--black-rgb) / 0.5);
 }
 .hl-picker-head {
   display: flex;
@@ -171,7 +171,7 @@
   align-items: center;
   gap: var(--sp-16);
   padding: var(--sp-14) var(--sp-16) var(--sp-10);
-  border-bottom: var(--bw-1) solid rgba(255, 255, 255, 0.06);
+  border-bottom: var(--bw-1) solid rgb(var(--white-rgb) / 0.06);
 }
 .hl-picker-actions {
   display: inline-flex;
@@ -181,10 +181,10 @@
 .hl-picker-close,
 .hl-picker-back {
   border: var(--bw-1) solid rgba(121, 109, 81, 0.6);
-  background: linear-gradient(180deg, rgba(49, 48, 45, 0.9), rgb(var(--bg-panel-2-rgb) / 0.95));
+  background: linear-gradient(180deg, rgb(var(--line-rgb) / 0.95), rgb(var(--bg-panel-2-rgb) / 0.95));
   color: rgba(210, 200, 175, 0.8);
   border-radius: var(--r-s);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / 0.06);
   width: 28px;
   height: 28px;
   padding: 0;
@@ -247,7 +247,7 @@
   overflow: hidden;
   position: relative;
   background: var(--bg-page);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / 0.06);
   transition:
     filter 0.12s ease,
     border-color 0.16s ease,
@@ -271,8 +271,8 @@
   z-index: 6;
   box-shadow:
     inset 0 0 0 1px rgba(255, 244, 205, 0.55),
-    0 0 0 2px #f1d27b,
-    0 0 10px 2px rgba(241, 210, 123, 0.55);
+    0 0 0 2px var(--gold),
+    0 0 10px 2px rgb(var(--gold-rgb) / 0.5);
 }
 .hl-item-tile {
   width: 56px;
@@ -299,12 +299,12 @@
   align-items: center;
   gap: var(--sp-10);
   padding: var(--sp-8) var(--sp-10);
-  background: rgba(255,255,255,0.04);
+  background: rgb(var(--white-rgb) / 0.06);
   border: var(--bw-1) solid var(--white-12);
   border-radius: var(--r-s);
   cursor: pointer;
   font-family: inherit;
-  color: rgba(255,255,255,0.85);
+  color: rgb(var(--white-rgb) / 0.75);
   text-align: left;
 }
 .hl-tier-option:hover {
@@ -319,5 +319,5 @@
 }
 .hl-tier-stats {
   font-size: var(--fs-xs);
-  color: rgba(255,255,255,0.55);
+  color: rgb(var(--white-rgb) / 0.5);
 }

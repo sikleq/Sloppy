@@ -50,7 +50,7 @@
   border-color: var(--gold);
 }
 .tc-btn[aria-pressed="false"] {
-  border-color: rgba(120, 120, 120, 0.5);
+  border-color: rgb(var(--text-dimmer-rgb) / 0.5);
   box-shadow: inset 0 2px 3px var(--shadow-55);
 }
 .tc-btn[aria-pressed="false"] img { filter: grayscale(0.85) brightness(0.85); }
@@ -68,12 +68,12 @@
   padding: 1px var(--sp-8);
   border-radius: var(--r-s);
   border: var(--bw-1) solid rgb(var(--gold-rgb) / 0.5);
-  background: rgba(20, 16, 9, 0.78);
+  background: rgb(var(--bg-panel-2-rgb) / 0.75);
   color: #f4e6bf;
   font-family: 'Jersey 10', monospace;
   font-size: 17px;
   letter-spacing: 0.5px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 1px 2px rgb(var(--black-rgb) / 0.75);
   pointer-events: none;
 }
 .tc-ver.is-shown { visibility: visible; }
@@ -103,7 +103,7 @@
     border-color 0.18s ease, z-index 0s linear 0.18s;
 }
 .tf-tile:hover {
-  z-index: 2; transform: scale(1.12); background-color: rgb(32, 29, 22); border-color: rgb(var(--gold-rgb) / 0.5);
+  z-index: 2; transform: scale(1.12); background-color: var(--bg-panel-3); border-color: rgb(var(--gold-rgb) / 0.5);
   box-shadow: 0 3px 8px var(--shadow-60), 0 0 10px var(--gold-14), inset 0 1px 0 var(--white-12);
   transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease, background-color 0.18s ease,
     border-color 0.18s ease, z-index 0s linear 0s;
@@ -188,8 +188,8 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 .terrain-stats-page a.ts-tile-link .tf-name { text-decoration: underline dotted rgb(var(--gold-rgb) / 0.5);
   text-underline-offset: 3px; }
 .terrain-stats-page .ts-chart { display: block; width: 100%; height: auto; margin: var(--sp-4) 0 var(--sp-8); overflow: visible; }
-.ts-chart .ts-grid { stroke: rgba(255, 255, 255, 0.045); stroke-width: 1; }
-.ts-chart .ts-grid-major { stroke: rgba(255, 255, 255, 0.09); }
+.ts-chart .ts-grid { stroke: rgb(var(--white-rgb) / 0.06); stroke-width: 1; }
+.ts-chart .ts-grid-major { stroke: rgb(var(--white-rgb) / 0.06); }
 .ts-chart .ts-axis { stroke: var(--gold-glow); stroke-width: 1; }
 .ts-chart .ts-ylab, .ts-chart .ts-xlab { fill: var(--text-dim); font-size: var(--fs-xs); font-family: var(--font-ui, sans-serif); }
 .ts-chart .ts-ylab { text-anchor: end; }
@@ -272,7 +272,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   border-radius: var(--r-m);
   overflow: hidden;
   background: var(--bg-panel);
-  box-shadow: inset 0 1px 0 rgba(222, 216, 203, 0.08),
+  box-shadow: inset 0 1px 0 rgb(var(--text-main-rgb) / 0.06),
               0 6px 22px var(--shadow-50);
 }
 .tc-fallback-img {
@@ -288,7 +288,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at 50% 45%,
-              rgba(17, 20, 15, 0.35), rgba(8, 8, 8, 0.78));
+              rgb(var(--bg-panel-2-rgb) / 0.25), rgb(var(--bg-page-rgb) / 0.75));
 }
 .tc-fallback-msg {
   position: absolute;
@@ -306,19 +306,19 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   font-size: 26px;
   letter-spacing: 0.5px;
   color: #f4e6bf;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 2px 5px rgb(var(--black-rgb) / 0.75);
 }
 .tc-fallback-sub {
   font-family: 'Jersey 25', 'Jersey 10', sans-serif;
   font-size: 20px;
   color: var(--gold);
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 2px 5px rgb(var(--black-rgb) / 0.75);
 }
 .tc-fallback-note {
   margin-top: var(--sp-8);
   font-size: var(--fs-s);
-  color: #c4bfb3;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  color: var(--text-muted-blue-2);
+  text-shadow: 0 1px 3px rgb(var(--black-rgb) / 0.75);
 }
 
 /* ---- magnifier lens (Loupe MODE) ---- */
@@ -343,7 +343,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   overflow: hidden;
   border: var(--bw-3) solid var(--gold);
   box-shadow:
-    0 0 0 2px rgba(8, 8, 8, 0.7),
+    0 0 0 2px rgb(var(--bg-page-rgb) / 0.75),
     0 6px 18px var(--shadow-60);
   pointer-events: none;        /* clicks pass through to the stage */
   display: none;
@@ -353,8 +353,8 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 .tc-lens.visible { display: block; }
 .tc-stage.lens-pinned .tc-lens {
   box-shadow:
-    0 0 0 2px rgba(8, 8, 8, 0.7),
-    0 8px 24px rgba(0, 0, 0, 0.72);
+    0 0 0 2px rgb(var(--bg-page-rgb) / 0.75),
+    0 8px 24px rgb(var(--black-rgb) / 0.75);
 }
 .tc-lens-img,
 .tc-lens-markers {
@@ -378,7 +378,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 
 /* Terrain note pictures (scripts.js): a click on one grows it over the page; a click or Esc closes */
 .tshot-lightbox { position: fixed; inset: 0; z-index: var(--z-lightbox); display: none; align-items: center; justify-content: center;
-  background: rgba(7, 7, 6,.86); cursor: zoom-out; padding: var(--sp-24); }
+  background: rgb(var(--bg-page-rgb) / 0.95); cursor: zoom-out; padding: var(--sp-24); }
 .tshot-lightbox.is-open { display: flex; }
 .tshot-lightbox img { max-width: min(96vw, 1700px); max-height: 92vh; width: auto; height: auto;
   border: var(--bw-1) solid var(--gold-dim); border-radius: var(--r-m); box-shadow: 0 10px 40px var(--shadow-60);

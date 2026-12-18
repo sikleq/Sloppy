@@ -204,6 +204,52 @@ def test_colours_that_have_a_name_use_it():
     assert not bad, "typed colours that have a name: " + ", ".join(bad[:20])
 
 
+NEAR_DE = 6     # owner 2026-12-18, variant B: a colour this close (Lab dE76) to a name is that name
+
+
+def _lab(c):
+    def lin(u):
+        u /= 255
+        return ((u + 0.055) / 1.055) ** 2.4 if u > 0.04045 else u / 12.92
+    r, g, b = map(lin, c)
+    x = (r * .4124 + g * .3576 + b * .1805) / .95047
+    y = r * .2126 + g * .7152 + b * .0722
+    z = (r * .0193 + g * .1192 + b * .9505) / 1.08883
+    f = lambda t: t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116   # noqa: E731
+    return 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
+
+
+def test_colours_near_a_name_use_it():
+    """Colours step 4 (owner 2026-12-18, variant B): a solid colour within dE 6 of a solid tokens.css colour, or a
+    see-through one within dE 6 of a --x-rgb base, is that name (black and white too: --black / --white). Tag rules
+    (read by the colour-blind generator) and url(...) are not counted."""
+    import math
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts" / "gen"))
+    from gen_colorblind_css import tag_of
+    tok, bases = _bases()
+    solid = {n: _rgba(v)[:3] for n, v in re.findall(r"(--[\w-]+):\s*(#[0-9a-fA-F]{3,8})\s*;", tok) if _rgba(v)[3] == 1}
+    pools = {True: {n: _lab(c) for n, c in solid.items()}, False: {n: _lab(c) for n, c in bases.items()}}
+    bad = []
+    for p in CSS:
+        if p.name in COLOUR_SKIP:
+            continue
+        t = re.sub(r"url\([^)]*\)", "", _text(p))
+        for m in re.finditer(r"([^{}]*)\{([^{}]*)\}", t):
+            sel = " ".join(m.group(1).split())
+            if sel.startswith("@") or ":root" in sel or tag_of(sel):
+                continue
+            for c in COLOUR.findall(m.group(2)):
+                v = _rgba(c)
+                if v is None or v[3] == 0 or 0.97 <= v[3] < 1:
+                    continue
+                lv = _lab(v[:3])
+                name, d = min(((n, math.dist(lv, x)) for n, x in pools[v[3] == 1].items()), key=lambda t: t[1])
+                if d <= NEAR_DE:
+                    bad.append(f"{p.name}: {c} -> {name}")
+    assert not bad, "a colour this close to a name must be that name: " + ", ".join(bad[:20])
+
+
 def _bases():
     tok = (ROOT / "src" / "css" / "tokens.css").read_text(encoding="utf-8")
     return tok, {n: tuple(int(x) for x in v.split()) for n, v in re.findall(r"(--[\w-]+)-rgb:\s*(\d+ \d+ \d+);", tok)}

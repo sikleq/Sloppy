@@ -292,9 +292,9 @@
 .dyn-w-fab.active {
   background-image:
     url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 18" shape-rendering="crispEdges"><g fill="%231a1408"><rect x="9" y="0" width="2" height="14"/><rect x="2" y="3" width="16" height="2"/><rect x="2" y="5" width="2" height="4"/><rect x="16" y="5" width="2" height="4"/><rect x="0" y="9" width="6" height="2"/><rect x="14" y="9" width="6" height="2"/><rect x="6" y="14" width="8" height="2"/><rect x="4" y="16" width="12" height="2"/></g></svg>'),
-    linear-gradient(180deg, #e9cd74 0%, #c9a648 100%);
+    linear-gradient(180deg, var(--gold) 0%, #c9a648 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 1px 0 rgb(var(--white-rgb) / 0.25),
     0 5px 16px var(--shadow-55),
     0 0 0 3px rgb(var(--gold-rgb) / 0.25);
 }
@@ -304,7 +304,7 @@
   transform: translateY(-3px);
   filter: brightness(1.18);
   box-shadow:
-    inset 0 1px 0 rgba(222, 216, 203, 0.14),
+    inset 0 1px 0 rgb(var(--text-main-rgb) / 0.12),
     0 8px 20px var(--shadow-60);
 }
 

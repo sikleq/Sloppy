@@ -283,7 +283,7 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
 }
 .aoe-line[hidden] { display: none; }
 .aoe-val {
-  color: var(--text, #cfc9bd);
+  color: var(--text, var(--text-main));
   font-variant-numeric: tabular-nums;
   font-weight: var(--fw-semi);
   margin-right: var(--sp-4);
@@ -374,7 +374,7 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { display: inline-flex; fle
 .ipot-owner { color: var(--text-dim); font-weight: var(--fw-normal); font-size: var(--fs-s); }
 .ipot-prop.iab-hint { text-decoration: underline dotted rgb(var(--text-dim-rgb) / 0.75); text-underline-offset: 3px; cursor: help; }
 .ipot-chip { display: inline-block; min-width: 46px; padding: 1px var(--sp-8); border-radius: var(--r-s); font-weight: var(--fw-bold);
-  background: rgba(255, 255, 255, 0.05); color: var(--text-main); }
+  background: rgb(var(--white-rgb) / 0.06); color: var(--text-main); }
 .ipot-chip.ipot-buff { background: rgba(85, 205, 115, 0.14); color: #6fd08a; }
 .ipot-chip.ipot-nerf { background: rgba(224, 114, 122, 0.14); color: #e98a91; }
 /* design review 2026-11-19: headers as AoE Increase (the first bright, the others dim; text columns left), the

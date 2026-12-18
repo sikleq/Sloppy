@@ -9,9 +9,9 @@
   position: fixed;
   z-index: var(--z-top);
   width: 360px;                /* AbilityContents width */
-  background: linear-gradient(to bottom, #1c2024fd, #000000fd);
-  border: var(--bw-2) solid #000;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.7);
+  background: linear-gradient(to bottom, #1c2024fd, var(--black));
+  border: var(--bw-2) solid var(--black);
+  box-shadow: 0 4px 24px rgb(var(--black-rgb) / 0.75);
   font-family: var(--font-dota);
   font-size: 15px;
   color: #B9CCE5;              /* TextColor */
@@ -44,19 +44,19 @@
 .hlt-icon {
   width: 58px;
   height: 42px;
-  border: var(--bw-1) solid #000;
+  border: var(--bw-1) solid var(--black);
   box-shadow: 0 1px 6px var(--shadow-45);
   flex-shrink: 0;
   object-fit: cover;
 }
 .hlt-title { display: flex; flex-direction: column; gap: var(--sp-2); }
 .hlt-name {
-  color: #fff;
+  color: var(--white);
   font-size: var(--fs-xl);
   font-weight: var(--fw-semi);            /* Radiance SemiBold */
   text-transform: uppercase;
   letter-spacing: 0.5px;       /* TitleFont (game uses 2px panorama-units → ~0.5px web) */
-  text-shadow: 2px 2px 0 #000;
+  text-shadow: 2px 2px 0 var(--black);
 }
 .hlt-cost {
   color: #FFEDD2;              /* Gold1 */
@@ -160,7 +160,7 @@
 .hlt-desc.is-use .GameplayVariable { color: #95c07a; }
 .hlt-notes {
   padding: var(--sp-6) var(--sp-12) var(--sp-8);
-  border-top: var(--bw-1) solid rgba(255,255,255,0.035);
+  border-top: var(--bw-1) solid rgb(var(--white-rgb) / 0.06);
   background: #111820;
 }
 .hlt-note {
@@ -377,7 +377,7 @@
    dynRecomputeSupercats() re-spans these to the visible columns after fit. */
 .heroes-dyn-table thead tr.cat-row th.hd-supercat {
   font-size: var(--fs-s); text-transform: none; letter-spacing: 0.02em;
-  color: #bcb7ac; text-align: center;
+  color: var(--text-muted-blue-2); text-align: center;
 }
 /* The cell over the frozen Hero column continues the hero divider (0.30) up
    through the super-category row. (Beats the shared .cat-head:first-child 0.22
@@ -425,7 +425,7 @@
 .heroes-dyn-table td.hd-cell.hd-absent::after,
 .heroes-dyn-table td.ha::after {
   content: ''; display: inline-block; width: 5px; height: 5px; border-radius: var(--r-round);
-  background: rgba(138, 134, 126, 0.16);
+  background: rgb(var(--text-dim-rgb) / 0.12);
 }
 /* three panels side by side but each under ~500px (1280-1500px screens): the 6 slots and the two circles don't fit
    beside the portrait and ran under the middle column (audit 2026-11-08: slots to x=549, the bauble to 1324) — they go

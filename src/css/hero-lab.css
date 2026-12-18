@@ -19,7 +19,7 @@
 .hl-panel,
 .hl-diff-panel {
   background:
-    linear-gradient(180deg, rgb(var(--line-rgb) / 0.95), rgba(30, 30, 28, 0.96)),
+    linear-gradient(180deg, rgb(var(--line-rgb) / 0.95), rgb(var(--bg-panel-4-rgb) / 0.95)),
     var(--bg-panel-3);
   border: var(--bw-1) solid rgba(122, 111, 88, 0.55);
   box-shadow:
@@ -103,7 +103,7 @@
   border-radius: var(--r-s);
   display: block;
   border: var(--bw-1) solid var(--beige-18);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 2px 8px rgb(var(--black-rgb) / 0.25);
   background: var(--bg-panel);
 }
 .hl-hero-trigger {
@@ -135,12 +135,12 @@
 }
 .hl-level-ring-bg {
   fill: var(--bg-panel);
-  stroke: #393939;
+  stroke: var(--line);
   stroke-width: 2.5;
 }
 .hl-level-ring-fg {
   fill: none;
-  stroke: #E7D291;
+  stroke: var(--gold-strong);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 0 113.1;
@@ -156,7 +156,7 @@
   border: none;
   border-radius: var(--r-round);
   background: transparent;
-  color: #E7D291;
+  color: var(--gold-strong);
   font: inherit;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -172,11 +172,11 @@
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
   outline: none;
-  caret-color: #E7D291;
+  caret-color: var(--gold-strong);
 }
 .hl-level-input::selection {
-  background: rgba(231, 210, 145, 0.25);
-  color: #E7D291;
+  background: rgb(var(--gold-strong-rgb) / 0.25);
+  color: var(--gold-strong);
 }
 .hl-custom input {
   height: 30px;

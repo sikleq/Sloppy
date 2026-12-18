@@ -50,7 +50,7 @@
 .pinfo-card .pi-row { display: flex; justify-content: space-between; gap: var(--sp-8); }
 .pinfo-card b { color: var(--text-bright); font-weight: var(--fw-normal); }
 .pinfo-card .pi-official { display: flex; align-items: center; justify-content: center; gap: var(--sp-6); padding: var(--sp-4) var(--sp-8) var(--sp-4);
-  margin-bottom: var(--sp-2); color: #1a0f08; background: var(--gold); text-decoration: none; }
+  margin-bottom: var(--sp-2); color: var(--bg-panel-2); background: var(--gold); text-decoration: none; }
 .pinfo-card .pi-official:hover { background: var(--px-hi); }
 /* a pixel arrow out of a box: the link leaves the site */
 .pinfo-card .pi-out { width: 11px; height: 11px; background: currentColor;
@@ -161,7 +161,7 @@
 .search-results .result-item:hover,
 .search-results .result-item.active {
   background: rgb(var(--gold-rgb) / 0.12);
-  color: #fff;
+  color: var(--white);
 }
 .search-results .result-item img {
   width: 32px;
@@ -204,7 +204,7 @@
   font-size: var(--fs-s);
 }
 .search-results mark {
-  background: rgba(240, 198, 116, 0.25);
+  background: rgb(var(--gold-rgb) / 0.25);
   color: inherit;
   padding: 0 1px;
   border-radius: var(--r-s);
@@ -215,7 +215,7 @@ h2.section {
   background:
     linear-gradient(90deg, var(--shadow-45) 0%, transparent 18%, transparent 82%, var(--shadow-45) 100%),
     linear-gradient(180deg, #b53528 0%, #4a120c 100%);
-  color: #fff;
+  color: var(--white);
   font-family: var(--font-j25);
   font-size: 25px;
   font-weight: 400;
@@ -225,7 +225,7 @@ h2.section {
   text-transform: uppercase;
   letter-spacing: 1.2px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgb(var(--white-rgb) / 0.06),
     inset 0 -1px 0 var(--shadow-40),
     0 2px 8px var(--shadow-40);
   text-shadow:
@@ -240,13 +240,13 @@ h2.section {
   display: flex;
   align-items: center;
   gap: var(--sp-14);
-  background: linear-gradient(90deg, #201f1d 0%, var(--bg-panel-3) 100%);
+  background: linear-gradient(90deg, var(--bg-panel-3) 0%, var(--bg-panel-3) 100%);
   border-radius: var(--r-s);
   padding: var(--sp-8) var(--sp-14);
   margin: var(--sp-20) 0 var(--sp-8);
 }
 .entity-name {
-  color: #f0c674;
+  color: var(--gold);
   /* Site pixel font (same family as the brand/nav). Jersey renders narrow
      and has a single weight — bigger size + slight tracking compensate. */
   font-family: var(--font-j25);

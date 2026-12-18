@@ -57,6 +57,11 @@
   --bg-page-rgb:      13 13 12;
   --bg-panel-2-rgb:   22 21 20;
   --bg-panel-4-rgb:   38 37 35;
+  /* black and white: shadows, dimming, highlights (owner 2026-12-18) */
+  --black:            #000000;
+  --white:            #ffffff;
+  --black-rgb:        0 0 0;
+  --white-rgb:        255 255 255;
 
   /* -- Typography -- */
   --font-ui:          'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;

@@ -15,7 +15,7 @@
   .tag-marks .formula-change-title > .badge[data-tag] {
     width: 22px; min-width: 0; height: 18px; padding: 0; display: flex; align-items: center; justify-content: center;
     border: 0; border-radius: var(--r-s); font-size: 0; line-height: 0; letter-spacing: 0;
-    background: color-mix(in srgb, currentColor 94%, #000); }
+    background: color-mix(in srgb, currentColor 94%, var(--black)); }
   .tag-marks ul.changes > li > .badge[data-tag]::before, .tag-marks .formula-change-title > .badge[data-tag]::before,
   .tag-marks .properties-change .property-tag .badge[data-tag]::before { content: ""; flex: none; width: 12px;
     height: 12px; background: var(--bg-panel); -webkit-mask: var(--tm) center / contain no-repeat;
@@ -79,7 +79,7 @@
   .tag-marks .formula-change-title > .badge[data-tag] {
     width: 22px; min-width: 22px; height: 18px; padding: 0; align-items: center; justify-content: center;
     border: 0; border-radius: var(--r-s); font-size: 0; line-height: 0; letter-spacing: 0;
-    background: color-mix(in srgb, currentColor 94%, #000); }
+    background: color-mix(in srgb, currentColor 94%, var(--black)); }
   .tag-marks ul.changes > li > .badge[data-tag]:not([hidden]), .tag-marks .formula-change-title > .badge[data-tag],
   .tag-marks .properties-change .property-tag .badge[data-tag] { display: inline-flex; }
   .tag-marks ul.changes > li > .row-text::before { width: 30px; }    /* the old word's wide column: the tile is narrow */
@@ -119,7 +119,7 @@
 }
 /* a map row's diamond glows as a tag would (patch/tag_glow.py, owner 2026-11-21): gold for a hidden change, red for a
    mistake in Valve's notes */
-.tnum-dia.hidden-change { text-shadow: 0 0 3px #fff3d6, 0 0 6px #f0cd6e, 0 0 12px rgba(240, 205, 110, 0.95); }
+.tnum-dia.hidden-change { text-shadow: 0 0 3px #fff3d6, 0 0 6px var(--gold), 0 0 12px rgb(var(--gold-rgb) / 0.95); }
 .tnum-dia.valve-error { text-shadow: 0 0 3px #ffd9d3, 0 0 6px #ff5a48, 0 0 12px rgba(255, 80, 60, 0.95); }
 /* and the tag's own ring around it, the tag's size (22 x 18, corners 3 px) and the same shadows as .badge.hidden-change /
    .valve-error (owner 2026-11-21: "тут нет обводки, потому что это ромбик", then "не совпадает с обводкой у тега по
@@ -128,8 +128,8 @@
 .tnum-dia.hidden-change::after, .tnum-dia.valve-error::after {
   content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 18px; transform: translate(-50%, -50%);
   border-radius: var(--r-s); pointer-events: none;
-  box-shadow: inset 0 0 0 1px #fff3d6, 0 0 0 2px var(--gold), 0 0 10px 3px rgba(240, 205, 110, 0.85); }
+  box-shadow: inset 0 0 0 1px #fff3d6, 0 0 0 2px var(--gold), 0 0 10px 3px rgb(var(--gold-rgb) / 0.75); }
 .tnum-dia.valve-error::after {
   box-shadow: inset 0 0 0 1px #ffd9d3, 0 0 0 2px #ff5a48, 0 0 10px 3px rgba(255, 80, 60, 0.85); }
 html.cb-mode .tnum-dia.valve-error::after {
-  box-shadow: inset 0 0 0 1px #ffffff, 0 0 0 2px #2b9be0, 0 0 10px 3px rgba(43, 155, 224, 0.9); }
+  box-shadow: inset 0 0 0 1px var(--white), 0 0 0 2px #2b9be0, 0 0 10px 3px rgba(43, 155, 224, 0.9); }

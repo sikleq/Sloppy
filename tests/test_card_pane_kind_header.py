@@ -138,7 +138,7 @@ def test_highlighter_is_the_whole_site_not_a_preview():
     assert "hl-marker" not in el.hero_header("Dragon Knight")
     css = read_css()
     assert ".hl-marker" not in css
-    assert ".iab-hl-new { --hl-bg: rgba(224, 189, 98, 0.15); }" in css
+    assert ".iab-hl-new { --hl-bg: rgb(var(--gold-rgb) / 0.12); }" in css
 
 
 def test_radius_sentence_followed_by_a_tag_goes_to_the_header():

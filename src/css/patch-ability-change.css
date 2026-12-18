@@ -353,7 +353,7 @@
   font-weight: var(--fw-bold); letter-spacing: 0.4px; font-variant-numeric: tabular-nums; cursor: pointer; }
 .deck-tab:focus-visible { outline: var(--bw-1) solid var(--gold); outline-offset: 1px; }   /* a button: reached by the keyboard */
 .deck-tab-new { color: var(--gold); }
-.deck-tab-old { color: #a59f93; }
+.deck-tab-old { color: var(--text-muted-blue); }
 /* When discrete change rows follow an ability_change card (numerical
    tweaks that complement the prose swap), give the ul.changes the same
    left indent the ability-block's content column would have — otherwise
@@ -527,14 +527,14 @@ ul.changes li.unit-sheet::before { content: none; display: none; }
 .us-bar {
   position: relative; display: flex; align-items: center; justify-content: center; min-height: 26px;
   padding: var(--sp-2) var(--sp-28) var(--sp-2) var(--sp-8); border: var(--bw-1) solid var(--shadow-60); border-radius: var(--r-s);
-  color: #fff; font-size: var(--fs-m); text-shadow: 0 1px 1px #000; font-variant-numeric: tabular-nums;
+  color: var(--white); font-size: var(--fs-m); text-shadow: 0 1px 1px var(--black); font-variant-numeric: tabular-nums;
 }
 /* a unit without mana (7.42 Eimermole) has the health bar alone: one tile row high, not stretched over both */
 .us-bar:only-child { align-self: start; height: calc(50% - 2px); }
 .us-hp { background: linear-gradient(#3f8f3a, #2a6a27); }
 .us-mp { background: linear-gradient(#3a6fc0, #27518f); }
 .us-regen { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: var(--fs-s); opacity: 0.85; }
-.us-bar .us-v { color: #fff; }
+.us-bar .us-v { color: var(--white); }
 /* a summon's number that grows with the hero's level: "+2 per level" small under it (7.41f Chen's Zealot) */
 .us-per-lvl { display: block; font-size: var(--fs-2xs); font-weight: var(--fw-normal); color: var(--text-dim, var(--text-dim)); }
 .us-bar .us-v.iab-buff, .us-bar .us-v.iab-nerf { padding: 0 var(--sp-6); background: var(--shadow-60); border-radius: var(--r-s); text-shadow: none; }
@@ -542,7 +542,7 @@ ul.changes li.unit-sheet::before { content: none; display: none; }
 .us-tile {
   display: flex; flex-direction: column; align-items: center; justify-content: center; row-gap: var(--sp-2); min-width: 0;
   padding: var(--sp-4) var(--sp-2); text-align: center; line-height: var(--lh-tight);
-  background: rgba(255, 255, 255, 0.03); border: var(--bw-1) solid var(--line-soft); border-radius: var(--r-s);
+  background: rgb(var(--white-rgb) / 0.06); border: var(--bw-1) solid var(--line-soft); border-radius: var(--r-s);
 }
 .us-k { color: var(--text-dim, var(--text-dim)); font-size: var(--fs-s); }
 .us-v { color: var(--text-main); font-size: var(--fs-m); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
@@ -606,7 +606,7 @@ ul.changes li.mech-story > .mech-story-maps {
 }
 ul.changes li.mech-story.mech-story-side > .mech-story-maps {
   grid-column: 2; grid-row: 1; align-self: stretch; align-items: center; margin: var(--sp-2) 0;
-  background: #080b06; border-radius: var(--r-s);
+  background: var(--bg-page); border-radius: var(--r-s);
 }
 ul.changes li.mech-story > .mech-story-maps img,
 ul.changes li.mech-story > .tshots[data-part] img { width: calc(50% - 3px); }   /* two pictures fill the block's width */

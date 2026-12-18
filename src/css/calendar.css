@@ -242,7 +242,7 @@
   gap: var(--sp-8);
   min-width: 90px;             /* symmetric slot keeps the value optically centred */
   background:
-    linear-gradient(180deg, rgba(46, 45, 42, 0.95) 0%, rgba(34, 33, 29, 0.95) 100%);
+    linear-gradient(180deg, rgb(var(--line-rgb) / 0.95) 0%, rgb(var(--bg-panel-4-rgb) / 0.95) 100%);
   border: var(--bw-1) solid var(--beige-35);
   border-radius: var(--r-m);
   font: inherit;
@@ -266,7 +266,7 @@
   outline: none;
   border-color: rgb(var(--text-main-rgb) / 0.75);
   box-shadow:
-    inset 0 1px 0 rgba(222, 216, 203, 0.14),
+    inset 0 1px 0 rgb(var(--text-main-rgb) / 0.12),
     0 0 0 3px rgb(var(--gold-rgb) / 0.12);
 }
 .cal-year-picker.is-open .cal-year-caret { transform: rotate(180deg); }

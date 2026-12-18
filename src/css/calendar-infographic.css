@@ -154,7 +154,7 @@
   text-decoration: underline;
   text-underline-offset: 2px;
   text-decoration-thickness: 1px;
-  text-decoration-color: rgba(255, 255, 255, 0.30);
+  text-decoration-color: rgb(var(--white-rgb) / 0.25);
 }
 .cal-patch .cal-day {
   font-size: var(--fs-s);
@@ -171,14 +171,14 @@
   border-color: rgba(222, 150, 62, 0.65);
 }
 .cal-patch.major .cal-day {
-  color: #fff;
+  color: var(--white);
   font-weight: var(--fw-bold);
   text-shadow: 0 1px 2px var(--shadow-35);
 }
 .cal-patch.major .cal-version {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgb(var(--white-rgb) / 0.75);
   font-weight: var(--fw-normal);
-  text-decoration-color: rgba(255, 255, 255, 0.40);
+  text-decoration-color: rgb(var(--white-rgb) / 0.5);
 }
 
 /* CURRENT patch (compact mode) — emphasised via shadow only, no scale */
@@ -241,7 +241,7 @@ span.cal-patch {
 }
 .cal-full-day.no-day { background: transparent; }
 /* today (set by the calendar page's script from the visitor's clock): a light warm frame, the number brighter */
-.cal-full-day.is-today { box-shadow: inset 0 0 0 1px rgba(224, 189, 98, 0.6); color: var(--text-bright); }
+.cal-full-day.is-today { box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb) / 0.5); color: var(--text-bright); }
 /* Cross-highlight: when hovering any day cell, JS marks all cells sharing the
    same data-day (column) and data-month (row) so a vertical + horizontal band
    lights up around the cursor. */
@@ -301,7 +301,7 @@ table tr.cross-row > td.cross-col {
 /* Major patches — unified solid blue (full grid), matches the cadence chart */
 .cal-full-day.has-patch.major {
   background: rgba(222, 150, 62, 0.70);
-  color: #fff;
+  color: var(--white);
   font-weight: var(--fw-bold);
   text-shadow: 0 1px 2px var(--shadow-28);
 }

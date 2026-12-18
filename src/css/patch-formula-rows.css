@@ -7,7 +7,7 @@
   top: 50%;
   width: 20px;
   height: 1px;
-  background: rgba(163, 159, 149, 0.4);
+  background: rgb(var(--text-dim-rgb) / 0.5);
 }
 .cm-vnum.cm-to-left::before  { right: 100%; }
 .cm-vnum.cm-to-right::after  { left: 100%; }
@@ -18,8 +18,8 @@
   position: relative;
   align-self: stretch;            /* fill the row(s) the slot spans */
   border-radius: var(--r-s);
-  border: 1.5px solid rgba(154, 150, 141, 0.42);
-  background: rgba(17, 16, 16, 0.85);
+  border: 1.5px solid rgb(var(--text-dim-rgb) / 0.5);
+  background: rgb(var(--bg-page-rgb) / 0.75);
 }
 .cm-token.ban  { width: 42px; }
 .cm-token.ban.cm-left  { justify-self: end; }    /* left lane → inner (right) edge by the number */
@@ -40,7 +40,7 @@
 }
 .cm-token.pick {
   border-color: rgba(175, 170, 160, 0.55);   /* picks span 2 rows → naturally taller than bans */
-  background: rgba(28, 27, 25, 0.92);
+  background: rgb(var(--bg-panel-2-rgb) / 0.95);
 }
 
 /* Tarot-card sub-list entries (Oracle Diviner's Deck): small icon + bold card
@@ -99,7 +99,7 @@
   white-space: nowrap;
   min-width: 0;
   text-align: right;
-  color: #ffffff;
+  color: var(--white);
   text-shadow: 0 1px 1px var(--shadow-60);
   /* Transparent 1px border keeps total height (19px) matching the
      adjacent tag-badges which carry their own 1px colored border.
@@ -108,7 +108,7 @@
      `padding-box`, and the gradient would end 1px short of the right
      edge, exposing a thin strip of the LIGHT (left) end of the gradient
      via the default `background-repeat: repeat` wrap. */
-  border: var(--bw-1) solid rgba(255, 255, 255, 0.08);
+  border: var(--bw-1) solid rgb(var(--white-rgb) / 0.06);
   background-origin: border-box;
   background-repeat: no-repeat;
   box-shadow: 0 1px 1px var(--shadow-35);

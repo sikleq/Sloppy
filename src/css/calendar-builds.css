@@ -62,11 +62,11 @@
 .tb-ig-num.is-key span { color: var(--text-main); }
 .tb-ig-num.is-key { box-shadow: inset 0 -2px 0 rgba(255, 224, 138, 0.55); padding-bottom: var(--sp-10); }
 .tb-ig-num.tb-experimental-t b { color: #d0603a; }
-.tb-ig-num.tb-staging-t b { color: #f0d58c; }
+.tb-ig-num.tb-staging-t b { color: var(--gold-strong); }
 
 /* Server colours: Experimental ember red (apart from the calendar's orange patches), Staging pale gold */
 .tb-experimental { fill: #d0603a; background: #d0603a; }
-.tb-staging { fill: #f0d58c; background: #f0d58c; }
+.tb-staging { fill: var(--gold-strong); background: var(--gold-strong); }
 .tb-bar { fill-opacity: 0.85; }
 .tb-keys { display: flex; justify-content: center; align-items: center; gap: var(--sp-16); margin-top: var(--sp-8); font-size: var(--fs-s); color: var(--text-dim); }
 .tb-key { display: inline-flex; align-items: center; gap: var(--sp-6); }
@@ -83,7 +83,7 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-.tb-chip.is-major { background: rgba(222, 150, 62, 0.70); color: #fff; text-shadow: 0 1px 2px var(--shadow-28); }
+.tb-chip.is-major { background: rgba(222, 150, 62, 0.70); color: var(--white); text-shadow: 0 1px 2px var(--shadow-28); }
 .tb-chip.is-sub { background: rgb(var(--text-dimmer-rgb) / 0.5); color: var(--text-main); }
 /* A count of builds: a small pill in its server's colour */
 .tb-count {
@@ -106,18 +106,18 @@
 .tb-cal-right { display: flex; align-items: center; gap: var(--sp-24); }
 .tb-sum-gap { display: inline-block; width: 18px; }
 .tb-sum-experimental { color: #d0603a; }
-.tb-sum-staging { color: #f0d58c; }
+.tb-sum-staging { color: var(--gold-strong); }
 /* A day with builds: a dot per server under its number, Experimental then Staging, bigger for 2 and 3+ builds (owner
    2026-11-10 chose "Dots" of nine variants). A patch day keeps the Patches chip, its dots under the version */
 .tb-day { flex-direction: column; gap: var(--sp-2); }
 .tb-dots { display: flex; align-items: center; gap: var(--sp-4); height: 8px; }
 .tb-dot-e, .tb-dot-s { display: block; border-radius: var(--r-round); flex: 0 0 auto; }
 .tb-dot-e { background: #d0603a; }
-.tb-dot-s { background: #f0d58c; }
+.tb-dot-s { background: var(--gold-strong); }
 .tb-d1 { width: 4px; height: 4px; }
 .tb-d2 { width: 6px; height: 6px; }
 .tb-d3 { width: 8px; height: 8px; }
-.tb-day:is(.tb-e1, .tb-e2, .tb-e3, .tb-s1, .tb-s2, .tb-s3):not(.has-patch) { color: #e2d9c4; }
+.tb-day:is(.tb-e1, .tb-e2, .tb-e3, .tb-s1, .tb-s2, .tb-s3):not(.has-patch) { color: var(--text-main); }
 .tb-cal-key .tb-key i { display: inline-block; }
 
 /* The tooltips' counts: a row per server in its colour */
@@ -126,12 +126,12 @@
 .tb-tip-table td + td { text-align: right; font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
 .tb-tip-table tr + tr td { border-top: var(--bw-1) solid rgb(var(--text-main-rgb) / 0.12); }
 .tb-tip-table tr.tb-tip-experimental td { color: #e8845e; }
-.tb-tip-table tr.tb-tip-staging td { color: #f0d58c; }
+.tb-tip-table tr.tb-tip-staging td { color: var(--gold-strong); }
 b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: var(--sp-4); }
 .tb-tip-sub { margin-left: var(--sp-8); color: var(--text-dimmer); font-size: var(--fs-xs); }
 .tb-tip-table tr.tb-tip-key td { color: #ffe08a; }
 /* A patch day stands out from the coloured days around it: a ring in its own colour, above its neighbours */
-.tb-calblock .cal-full-day.has-patch { z-index: 2; box-shadow: 0 0 0 2px var(--bg-panel-3), 0 0 0 3px rgba(226, 217, 196, 0.75); }
+.tb-calblock .cal-full-day.has-patch { z-index: 2; box-shadow: 0 0 0 2px var(--bg-panel-3), 0 0 0 3px rgb(var(--text-main-rgb) / 0.75); }
 .tb-calblock .cal-full-day.has-patch.major { box-shadow: 0 0 0 2px var(--bg-panel-3), 0 0 0 4px var(--gold); }
 
 /* Each patch: a table (the site's rule: centred, vertical lines between cells, a line between rows). The gold column
@@ -150,7 +150,7 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: var(--sp-4); }
 .tb-pr[data-patch]:hover, .tb-pr.is-on { background: rgba(255, 138, 26, 0.07); }
 .tb-pr-head { border-top: 0; border-bottom: var(--bw-1) solid rgb(var(--text-main-rgb) / 0.25); font-size: var(--fs-s); font-weight: var(--fw-semi); color: var(--text-dim); }
 .tb-pr-head > * { padding-bottom: var(--sp-8); }
-.tb-pr-head .is-key { color: #f0d58c; }
+.tb-pr-head .is-key { color: var(--gold-strong); }
 /* Chip and date in two fixed columns, so every row's chip stands on one line whatever its date's length (owner
    2026-11-10: "не ровно стоят") */
 .tb-pr-name { display: grid; grid-template-columns: 56px 80px; justify-content: center; align-items: center; gap: var(--sp-10); }
@@ -158,8 +158,8 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: var(--sp-4); }
 .tb-pr-name .tb-sub { font-size: var(--fs-xs); color: var(--text-dimmer); white-space: nowrap; }
 .tb-pr-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-4); min-width: 0; text-align: center; }
 .tb-pr-cell b { font-size: var(--fs-l); font-weight: var(--fw-bold); color: var(--text-main); font-variant-numeric: tabular-nums; }
-.tb-pr-cell.is-key { background: rgba(240, 213, 140, 0.04); }
-.tb-pr-cell.is-key b { font-size: var(--fs-2xl); color: #f0d58c; }
+.tb-pr-cell.is-key { background: rgb(var(--gold-strong-rgb) / 0.06); }
+.tb-pr-cell.is-key b { font-size: var(--fs-2xl); color: var(--gold-strong); }
 .tb-pr-bar { display: block; height: 4px; width: calc(100% * var(--p)); min-width: 2px; opacity: 0.8; }
 /* Longer than the 48 h scale: the bar ends in a cut */
 .tb-pr-bar.is-over { clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%); }

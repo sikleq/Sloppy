@@ -215,7 +215,7 @@ ul.changes li.li-formula { container-type: inline-size; }
   padding: var(--sp-2) var(--sp-8);
   border-radius: var(--r-s);
   background: rgb(var(--gold-rgb) / 0.06);
-  color: #a29e94;
+  color: var(--text-dim);
   border: var(--bw-1) solid rgb(var(--gold-rgb) / 0.25);
   text-transform: uppercase;
   letter-spacing: 0.4px;

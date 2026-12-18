@@ -129,7 +129,7 @@
     linear-gradient(var(--gold-95), var(--gold-95)) top    / 100% 2px no-repeat,
     linear-gradient(var(--gold-95), var(--gold-95)) bottom / 100% 2px no-repeat,
     linear-gradient(var(--gold-14), var(--gold-14)),
-    #21201e;
+    var(--bg-panel-4);
   background-origin: border-box;
 }
 /* Hero portrait (16:9) in the name cell — same slot the item icon uses. */

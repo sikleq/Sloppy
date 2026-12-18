@@ -32,7 +32,7 @@
 body.ec-items-off .ec-item-inject, body.ec-items-off section.ec-item-only, .ec-items-btn[hidden] { display: none; }
 /* Shard / Scepter chips: the Aghanim blue (owner 2026-09-26 — tried gold, asked for the blue back) */
 .ec-scope-btn.ec-aghs-btn {
-  color: #8fc3ff; background: rgba(80, 150, 235, 0.14); border-color: rgba(110, 170, 240, 0.5);
+  color: var(--blue); background: rgba(80, 150, 235, 0.14); border-color: rgba(110, 170, 240, 0.5);
 }
 .ec-scope-btn.ec-aghs-btn:hover { background: rgba(80, 150, 235, 0.24); border-color: rgba(140, 190, 250, 0.8); }
 .ec-scope-btn.ec-aghs-btn img { width: 13px; height: 13px; object-fit: contain; display: block; }
@@ -51,7 +51,7 @@ body.ec-items-off .ec-item-inject, body.ec-items-off section.ec-item-only, .ec-i
 .ability-block.talents-block svg.ttree .ttree-on { --tt: #ffd23c; fill: var(--tt); filter: drop-shadow(0 0 1.6px var(--tt)); }
 .ability-block.talents-block svg.ttree .ttree-on[data-tag="buff"]   { --tt: #5ccf5c; }
 .ability-block.talents-block svg.ttree .ttree-on[data-tag="nerf"]   { --tt: #e0707e; }
-.ability-block.talents-block svg.ttree .ttree-on[data-tag="del"]    { --tt: #e05555; }
+.ability-block.talents-block svg.ttree .ttree-on[data-tag="del"]    { --tt: var(--attr-str); }
 .ability-block.talents-block svg.ttree .ttree-on[data-tag="swap"]   { --tt: #48d0e8; }
 .ability-block.talents-block svg.ttree .ttree-on[data-tag="rework"] { --tt: #b89be8; }
 .ability-block.talents-block svg.ttree .ttree-on[data-tag="misc"]   { --tt: #c8c8c8; }
@@ -68,7 +68,7 @@ html.cb-mode .ability-block.talents-block svg.ttree .ttree-on[data-tag="swap"] {
 ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 .iab-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-8);
   margin: -6px -12px var(--sp-4); padding: var(--sp-2) var(--sp-12); min-height: 22px; box-sizing: border-box;
-  background: rgba(255, 255, 255, 0.035); border-bottom: var(--bw-1) solid var(--line-soft);
+  background: rgb(var(--white-rgb) / 0.06); border-bottom: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m) var(--r-m) 0 0; line-height: 18px; flex-wrap: nowrap; row-gap: 0; }
 /* the values never leave the first line (owner 2026-11-06, 7.38 Demonic Cleanse: "shares level with Demonic Purge
    заставляет перезарядку … съезжать на другую строку. Этого в шапках не допускаем"): the title gives way, its kind and
@@ -149,7 +149,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
    in its hover tip */
 .iab-hl { padding: 0 var(--sp-2); margin: 0 -1px; border-radius: var(--r-s);
   -webkit-box-decoration-break: clone; box-decoration-break: clone; background: var(--hl-bg); }
-.iab-hl-new { --hl-bg: rgba(224, 189, 98, 0.15); }
+.iab-hl-new { --hl-bg: rgb(var(--gold-rgb) / 0.12); }
 .iab-hl-buff { --hl-bg: rgba(127, 208, 140, 0.14); }
 .iab-hl-nerf { --hl-bg: rgba(207, 130, 141, 0.15); }
 .iab-hl-del { --hl-bg: rgba(207, 107, 107, 0.16); }
@@ -164,7 +164,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
   background: none; padding: 0; margin: 0; border-radius: 0; font-weight: 700;
   border-bottom: var(--bw-1) dotted currentColor; }
 .iab-hl.iab-hl-num .iab-hint { border-bottom: 0; }
-.iab-hl-num.iab-hl-new { color: #e0bd62; }
+.iab-hl-num.iab-hl-new { color: var(--gold); }
 .iab-hl-num.iab-hl-buff { color: #7fd08c; }
 .iab-hl-num.iab-hl-nerf { color: #cf828d; }
 .iab-hl-num.iab-hl-del { color: #cf6b6b; }
@@ -195,7 +195,7 @@ h4.subgroup.all-covered, .ability-block.other-block.all-covered { display: none 
 /* the numbers those rows change, coloured by the row's tag */
 .iab-num.iab-buff, .iab-m.iab-buff, .iab-lv.iab-buff, .us-v.iab-buff, .us-bar .us-v.iab-buff, .camp-v.iab-buff, .mech-pct-cell.iab-buff { color: #7fd08c; }
 .iab-num.iab-nerf, .iab-m.iab-nerf, .iab-lv.iab-nerf, .us-v.iab-nerf, .us-bar .us-v.iab-nerf, .camp-v.iab-nerf, .mech-pct-cell.iab-nerf { color: #cf828d; }
-.iab-num.iab-new, .iab-m.iab-new, .iab-lv.iab-new { color: #e0bd62; }
+.iab-num.iab-new, .iab-m.iab-new, .iab-lv.iab-new { color: var(--gold); }
 .iab-num.iab-misc, .iab-m.iab-misc, .iab-lv.iab-misc { color: var(--text-dimmer); }
 .iab-num.iab-rework, .iab-m.iab-rework, .iab-lv.iab-rework { color: #b99ae6; }   /* Orb of Venom 7.38: a cooldown where there was none */
 /* A changed value painted with its %'s own shade class ("badge nerf3 tone", _tone_cls): the colour of the

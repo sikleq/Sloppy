@@ -51,7 +51,7 @@
 .unit-abilities-table td.dt-hpremoval .dmg-num,
 .unit-abilities-table td.dt-hpremoval .lvl-toggle { color: #8aab7a; }   /* dull green */
 .unit-abilities-table td.dt-pure      .dmg-num,
-.unit-abilities-table td.dt-pure      .lvl-toggle { color: #ead992; }
+.unit-abilities-table td.dt-pure      .lvl-toggle { color: var(--gold-strong); }
 /* Collapsed upgrade value ("40…26"): a clickable button that keeps the column
    narrow; the full per-tier list opens in a floating popover (scripts.js
    positions it as `fixed`, so the column width never changes). */
@@ -132,7 +132,7 @@
 .unit-abilities-table .ua-yn { font-weight: var(--fw-semi); font-size: var(--fs-xs); }
 .unit-abilities-table .ua-yn-yes    { color: #6aa775; }   /* muted green */
 .unit-abilities-table .ua-yn-no     { color: #c97f78; }   /* muted red */
-.unit-abilities-table .ua-yn-strong { color: #c4ad5e; }   /* muted yellow (strong dispel) */
+.unit-abilities-table .ua-yn-strong { color: var(--gold-dim); }   /* muted yellow (strong dispel) */
 /* Continuation rows of a multi-ability unit: no top border so the Lvl + Unit
    cells read as one merged cell (icon shown only on the first row). */
 .unit-abilities-table td.ua-merge { border-top: none; }
@@ -191,7 +191,7 @@
   margin-left: var(--sp-6);
   border: var(--bw-1) solid var(--text-dimmer);
   border-radius: var(--r-s);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--white-rgb) / 0.06);
   color: var(--gold);
   font-size: var(--fs-2xs);
   font-weight: var(--fw-bold);
@@ -219,7 +219,7 @@
   display: none;
   max-width: 320px;
   padding: var(--sp-4) var(--sp-8);
-  background: #21201e;
+  background: var(--bg-panel-4);
   color: var(--text-bright);
   border: var(--bw-1) solid var(--line);
   border-radius: var(--r-m);
@@ -255,7 +255,7 @@
 .qhint-tip .ua-yn { font-weight: var(--fw-semi); font-size: var(--fs-xs); }
 .qhint-tip .ua-yn-yes    { color: #6aa775; }
 .qhint-tip .ua-yn-no     { color: #c97f78; }
-.qhint-tip .ua-yn-strong { color: #c4ad5e; }
+.qhint-tip .ua-yn-strong { color: var(--gold-dim); }
 /* Valve description variables (%hero_stun_duration% etc.) — values aren't
    resolved here, so just colour the placeholder name to mark it as "variable". */
 .qhint-tip .abil-var { color: var(--blue); }
@@ -264,7 +264,7 @@
 .qhint-tip .dt-magical   { color: #5fb1ff; font-weight: var(--fw-semi); }
 .qhint-tip .dt-physical  { color: #e1716a; font-weight: var(--fw-semi); }
 .qhint-tip .dt-hpremoval { color: #8aab7a; font-weight: var(--fw-semi); }
-.qhint-tip .dt-pure      { color: #ead992; font-weight: var(--fw-semi); }
+.qhint-tip .dt-pure      { color: var(--gold-strong); font-weight: var(--fw-semi); }
 /* "Aura" word inside the Through BKB header tooltip — same warm-yellow tone
    as the Aura cell type tag (.ua-type-aura) so the legend reads at a glance. */
 .qhint-tip .hint-aura { color: #f4e3b3; font-weight: var(--fw-semi); }

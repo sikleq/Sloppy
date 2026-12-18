@@ -114,10 +114,10 @@
   padding: 0 var(--sp-28) var(--sp-2) var(--sp-10);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23e3c46a' d='M0 0h10v2H0zM2 2h6v2H2zM4 4h2v2H4z'/%3E%3C/svg%3E");
 }
-.cal-mode-select option { background: var(--px-menu); color: #e2d9c4; }
+.cal-mode-select option { background: var(--px-menu); color: var(--text-main); }
 
 /* Search: warm field, gold loupe, a gold frame instead of the blue focus ring */
-.search-box input { color: #e2d9c4; }
+.search-box input { color: var(--text-main); }
 .search-box input::placeholder { color: #766b58; }
 .search-box input:focus {
   border-image-source: var(--px-edge-gold);
@@ -146,7 +146,7 @@
 }
 .ua-upgrades-toggle .ua-switch-input:checked + .ua-switch {
   background: var(--px-on);
-  box-shadow: inset 0 0 0 2px #f0d58c;
+  box-shadow: inset 0 0 0 2px var(--gold-strong);
 }
 .ua-upgrades-toggle .ua-switch-input:checked + .ua-switch::after { background: var(--px-on-text); }
 
@@ -154,7 +154,7 @@
 .hd-dd-label { color: var(--px-text); }
 .hd-dd-caret { color: var(--px-text-dim); }
 .hd-dd-btn:hover .hd-dd-label, .hd-dd-btn[aria-expanded="true"] .hd-dd-label { color: var(--px-hi); }
-.toolbar-panel .mr-price-input { border-bottom-color: var(--px-line); color: #e2d9c4; }
+.toolbar-panel .mr-price-input { border-bottom-color: var(--px-line); color: var(--text-main); }
 .toolbar-panel .mr-price-input:focus { border-bottom-color: var(--gold); }
 
 /* Level field (Hero Stats), calendar year picker, calendar view tabs — same skin */
@@ -167,14 +167,14 @@
   background-clip: padding-box;
   box-shadow: inset 0 -3px 0 var(--px-press);
 }
-.hs-level-group input { color: #e2d9c4; }
+.hs-level-group input { color: var(--text-main); }
 .hs-level-group input:focus, .cal-year-current:hover, .cal-year-picker.is-open .cal-year-current,
 .cal-year-current:focus-visible, .cal-view-tab:hover, .cal-view-tab.is-active {
   border-image-source: var(--px-edge-gold);
   box-shadow: inset 0 -3px 0 var(--px-press);
 }
 .hs-level-group > span { font-family: var(--font-j10); font-size: 18px; letter-spacing: 1px; color: var(--px-text-dim); }
-.cal-year-current, .cal-view-tab { font-family: var(--font-j10); font-size: 20px; font-weight: 400; color: #e2d9c4; }
+.cal-year-current, .cal-view-tab { font-family: var(--font-j10); font-size: 20px; font-weight: 400; color: var(--text-main); }
 .cal-view-tab.is-active { color: var(--px-hi); }
 .cal-year-caret { color: var(--gold-dim); }
 .cal-year-menu {
@@ -226,11 +226,11 @@
 }
 .hd-dd-opt input[type="checkbox"]:checked {
   background: var(--px-on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%23191410' d='M3 7h2v2H3zM5 9h2v2H5zM7 7h2v2H7zM9 5h2v2H9z'/%3E%3C/svg%3E") center / 14px no-repeat;
-  box-shadow: inset 0 0 0 2px #f0d58c;
+  box-shadow: inset 0 0 0 2px var(--gold-strong);
 }
 .hd-dd-opt input[type="checkbox"]:indeterminate {
   background: var(--px-on) linear-gradient(var(--px-on-text), var(--px-on-text)) center / 6px 2px no-repeat;
-  box-shadow: inset 0 0 0 2px #f0d58c;
+  box-shadow: inset 0 0 0 2px var(--gold-strong);
 }
 /* Tag chips (BUFF / NERF / NEW / DEL / REWORK / MISC / QOL, the GROUP / scope chips) in the pixel font.
    Same box as before (11px line box + 3px padding) so rows and toolbars don't grow; value badges
@@ -289,7 +289,7 @@
   padding: 0;
   max-height: none;
   overflow: visible;
-  background-color: #2e2619;
+  background-color: var(--bg-warm-darker);
 }
 .hd-dd-menu[data-dd="diffstat"][hidden] { display: none; }
 /* a phone: two columns, as wide as the screen at most (audit 2026-11-08: 567px wide on a 390px screen) */
@@ -333,7 +333,7 @@
 }
 .dyn-lens.current .dyn-cell {
   box-shadow: 0 2px 4px var(--shadow-60), inset 0 0 0 1px var(--white-12), 0 0 8px var(--white-22),
-    0 0 0 1.5px var(--gold-95), 0 0 0 2.5px rgba(0, 0, 0, 0.85);
+    0 0 0 1.5px var(--gold-95), 0 0 0 2.5px rgb(var(--black-rgb) / 0.75);
 }
 /* Patch-page toolbar: tags and group chips in ONE row, no "Tags:" / "Group:" labels — a thin
    vertical line parts them, like the hero / item / unit pages. */
@@ -491,7 +491,7 @@
   height: 14px; }
 /* Hidden: the rows whose tag glows (owner 2026-11-21) — a gold box with the tags' gold glow, an eye when ticked */
 .filter-rail .legend-tags .badge.filter-btn.hidden-filter { color: var(--gold); }
-.filter-rail .legend-tags .badge.filter-btn.hidden-filter::before { box-shadow: 0 0 6px 1px rgba(240, 205, 110, 0.75); }
+.filter-rail .legend-tags .badge.filter-btn.hidden-filter::before { box-shadow: 0 0 6px 1px rgb(var(--gold-rgb) / 0.75); }
 .filter-btn[data-filter="hidden"] { --tm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.2 7C3 3.8 5 2.8 7 2.8S11 3.8 12.8 7C11 10.2 9 11.2 7 11.2S3 10.2 1.2 7z'/%3E%3Ccircle cx='7' cy='7' r='1.8' fill='black'/%3E%3C/svg%3E"); }
 .filter-rail .fp-word {
   font-family: var(--font-j10); font-size: 18px; font-weight: 400; line-height: 1; letter-spacing: 0.3px;

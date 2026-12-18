@@ -2,7 +2,7 @@
    didn't exist in those patches), unlike the decorative empty diamonds (below)
    which drop out. Bump the alpha a touch so the faint dot reads on the gold band. */
 .heroes-dyn-table tbody tr.row-marked td.hd-cell.hd-absent::after,
-.heroes-dyn-table tbody tr.row-marked td.ha::after { background: rgba(164, 159, 149, 0.42); }
+.heroes-dyn-table tbody tr.row-marked td.ha::after { background: rgb(var(--text-dim-rgb) / 0.5); }
 /* Short-alias sizing: td.he / td.ha need the same width/box-sizing as td.hd-cell
    (defined earlier at ~5963) so the column grid stays consistent. */
 .heroes-dyn-table th.hd-patch,
@@ -85,7 +85,7 @@
   background: var(--bg-panel);    /* opaque under the portrait */
   box-shadow:
     0 3px 8px var(--shadow-60),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgb(var(--white-rgb) / 0.12),
     0 0 0 1px var(--beige-40);
 }
 /* Last row: grow the zoom UPWARD so the enlarged portrait isn't clipped by the
@@ -252,7 +252,7 @@
 .stat-hist-tip .stat-chg-grid > .chg-patch { text-align: left; }
 .stat-hist-tip .stat-chg-grid > .chg-date { text-align: right; }
 .stat-hist-tip .stat-chg-grid > .stat-chg-line { margin-top: 0; }
-.stat-hist-tip .chg-label { color: #bdb8ad; }
+.stat-hist-tip .chg-label { color: var(--text-muted-blue-2); }
 .stat-hist-tip .chg-cycle { color: var(--text-main); padding: 0 var(--sp-2); }
 /* Ability tags — same palette as the changelog NEW/DEL badges. */
 .stat-hist-tip .chg-tag {
@@ -307,7 +307,7 @@
   font-size: var(--fs-xs);
   font-weight: var(--fw-semi);
   color: var(--text-bright);
-  background: rgba(17, 16, 16, 0.92);
+  background: rgb(var(--bg-page-rgb) / 0.95);
   border: var(--bw-1) solid var(--beige-35);
   border-radius: var(--r-m);
   box-shadow: 0 4px 14px var(--shadow-50);
@@ -391,8 +391,8 @@
 }
 /* Sticky identity cells inside a marked row pick up the same tint without
    the inset frame (the frame would double-paint through the sticky cell). */
-.creeps-table tbody tr.row-marked .sticky-col { --sticky-bg: #2b251a; }
-.creeps-table tbody tr.row-marked:hover .sticky-col { --sticky-bg: #34291e; }
+.creeps-table tbody tr.row-marked .sticky-col { --sticky-bg: var(--bg-warm-darker); }
+.creeps-table tbody tr.row-marked:hover .sticky-col { --sticky-bg: var(--bg-warm-darker); }
 /* A marked row's sticky identity cell must keep its opaque fill UNDERNEATH the
    gold frame. The generic `.row-marked > td:first-child/:last-child` frame is a
    box-shadow, and box-shadow is a single property — so it REPLACES the sticky

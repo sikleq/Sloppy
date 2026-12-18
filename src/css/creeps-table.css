@@ -148,11 +148,11 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: var(--sp
 }
 .sticky-frame {
   border-left: var(--bw-2) solid var(--gold-85);
-  box-shadow: 6px 0 12px -2px rgba(0, 0, 0, 0.7);
+  box-shadow: 6px 0 12px -2px rgb(var(--black-rgb) / 0.75);
 }
 .sticky-frame-top {
   border-top: var(--bw-2) solid var(--gold-85);
-  box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 6px 12px -2px rgb(var(--black-rgb) / 0.75);
 }
 .sticky-frame.visible, .sticky-frame-top.visible { display: block; }
 /* Dedicated icon column — fixed-size portrait, centered. Vertical-align
@@ -198,8 +198,8 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: var(--sp
   border-radius: var(--r-m);
   /* Frosted glass without backdrop-filter (blur is GPU-heavy ×40 cells and
      caused scroll jank) — a soft translucent gradient instead. */
-  background: linear-gradient(var(--white-12), rgba(255, 255, 255, 0.04));
-  border: var(--bw-1) solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(var(--white-12), rgb(var(--white-rgb) / 0.06));
+  border: var(--bw-1) solid rgb(var(--white-rgb) / 0.12);
   vertical-align: middle;
 }
 .creeps-table .atk-badge img,
@@ -259,7 +259,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
   clip-path: none;
   border-color: transparent;
 }
-.nav-tab { position: relative; padding: 0 var(--sp-12); color: #a6a197; }
+.nav-tab { position: relative; padding: 0 var(--sp-12); color: var(--text-muted-blue); }
 .nav-tab:hover { color: var(--text-bright); }
 .nav-tab.active { color: #ffe08a; text-shadow: 0 0 10px rgba(255, 170, 60, 0.25); }
 .nav-tab.active::after {
@@ -343,7 +343,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
   border-color: transparent;
 }
 /* plain labels, like the main buttons above (no tab pills / blue borders) */
-.nav-subtab { color: #9a968d; border-color: transparent; border-radius: 0; }
+.nav-subtab { color: var(--text-dim); border-color: transparent; border-radius: 0; }
 .nav-subtab-label { color: inherit; }
 /* ---- Grouped sub-nav dropdowns (Creeps ▾ / Items ▾ / Heroes ▾) ---- */
 .nav-subgroup { position: relative; display: inline-flex; align-items: flex-end; }
@@ -454,8 +454,8 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
 .nuke-input::placeholder { color: var(--px-text-dim); }
 .nuke-input.nuke-mag { color: #5fb1ff; }    /* magic: blue, as the damage type on Unit Abilities */
 .nuke-input.nuke-phys { color: #e1716a; }   /* physical: red */
-.nuke-input.nuke-pure { color: #ead992; }   /* pure: pale gold, as on Unit Abilities */
-.nuke-input.nuke-armor { width: 64px; color: #c9c2b3; }   /* armor reduction: armor's own grey */
+.nuke-input.nuke-pure { color: var(--gold-strong); }   /* pure: pale gold, as on Unit Abilities */
+.nuke-input.nuke-armor { width: 64px; color: var(--text-main); }   /* armor reduction: armor's own grey */
 /* Nuke's tooltip table (src/js/creeps-upgrade.js unitTip / waves): narrow first column, creeps as icons */
 .qhint-tip .tb-tip-table.nuke-tip td:first-child { min-width: 0; }
 .qhint-tip .tb-tip-table.nuke-tip td { text-align: right; }
@@ -469,7 +469,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
 .nuke-tip-live { color: #8fd17d; }
 .nuke-tip-phys { color: #e1716a; }
 .nuke-tip-mag { color: #5fb1ff; }
-.nuke-tip-pure { color: #ead992; }
+.nuke-tip-pure { color: var(--gold-strong); }
 .creeps-table td.nuke-live { background: rgba(126, 201, 107, 0.16); }
 .creeps-table td.nuke-dead { background: rgba(224, 103, 90, 0.30); }
 
@@ -498,8 +498,8 @@ body.view-waves .upg-group { display: none !important; }
 /* the count on a dark plate, so it reads on any portrait (owner 2026-11-26: "цифры не видны, нужна подложка") */
 .waves-table .wv-unit b {
   position: absolute; right: 0; bottom: 0; min-width: 11px; padding: 1px var(--sp-2) 0;
-  background: rgba(10, 9, 8, 0.85); border-top-left-radius: var(--r-s);
-  font-weight: var(--fw-bold); font-size: var(--fs-xs); line-height: 11px; text-align: center; color: #f3ead6;
+  background: rgb(var(--bg-page-rgb) / 0.75); border-top-left-radius: var(--r-s);
+  font-weight: var(--fw-bold); font-size: var(--fs-xs); line-height: 11px; text-align: center; color: var(--text-bright);
 }
 /* any unit: a click greys it and takes it out of its row's sums (src/js/creeps-upgrade.js waves) */
 .waves-table .wv-unit { cursor: pointer; }

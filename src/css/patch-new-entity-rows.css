@@ -507,12 +507,12 @@ h4.subgroup {
 .pip-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--sp-8);
   margin: var(--sp-2) 0 var(--sp-8); }
 .pip-panel { display: inline-flex; align-items: center; gap: var(--sp-6); padding: var(--sp-4) var(--sp-6);
-  border: var(--bw-1) solid var(--line-soft); border-radius: var(--r-m); background: rgba(0, 0, 0, 0.25); }
+  border: var(--bw-1) solid var(--line-soft); border-radius: var(--r-m); background: rgb(var(--black-rgb) / 0.25); }
 .pip-panel.pip-keys { margin-left: auto; gap: var(--sp-14);   /* wrapped on a phone it still keeps the right edge */ padding: var(--sp-4) var(--sp-10); min-height: 28px; box-sizing: border-box; }
 .pip-key { display: inline-flex; align-items: center; gap: var(--sp-6); }
 .pip-key-word { font-size: var(--fs-s); color: var(--text-dim); white-space: nowrap; }
 .pip-toggle { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
-  border-radius: var(--r-m); border: var(--bw-1) solid transparent; background: rgba(255, 255, 255, 0.03); cursor: pointer; }
+  border-radius: var(--r-m); border: var(--bw-1) solid transparent; background: rgb(var(--white-rgb) / 0.06); cursor: pointer; }
 .pip-toggle img { width: 20px; height: 20px; border-radius: var(--r-s); opacity: 0.45; filter: grayscale(0.6); }
 .pip-toggle:hover img { opacity: 0.8; }
 .pip-toggle[aria-pressed="true"] { border-color: var(--gold); background: rgb(var(--gold-rgb) / 0.12); }
@@ -538,7 +538,7 @@ h4.subgroup {
    2026-11-19: the formula on a line of its own made the text "расползается на лишнюю строку") */
 .mech-levels-note, .formula-approx {
   display: block; margin-top: var(--sp-8); padding: var(--sp-6) var(--sp-10); color: var(--text-dim);
-  border: var(--bw-1) solid var(--line-soft); border-radius: var(--r-m); background: rgba(255, 255, 255, 0.02);
+  border: var(--bw-1) solid var(--line-soft); border-radius: var(--r-m); background: rgb(var(--white-rgb) / 0.06);
 }
 .mech-levels-note > .formula-expr { display: block; margin: var(--sp-4) 0; white-space: normal; }
 .formula-approx { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--sp-10); row-gap: var(--sp-2);

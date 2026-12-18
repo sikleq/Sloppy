@@ -180,7 +180,7 @@
   font-family: 'Jersey 10', monospace;
   font-size: 11px;
   letter-spacing: 0.5px;
-  color: #14100a;
+  color: var(--bg-panel);
   background: var(--gold);
   border-radius: var(--r-s);
   text-transform: lowercase;
@@ -194,7 +194,7 @@
   font-family: 'Jersey 10', monospace;
   font-size: 11px;
   letter-spacing: 0.5px;
-  color: #14100a;
+  color: var(--bg-panel);
   border-radius: var(--r-s);
   text-transform: uppercase;
 }

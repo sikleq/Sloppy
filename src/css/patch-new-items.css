@@ -148,7 +148,7 @@ ul.changes li.ability-row-end {
 }
 .components-total span {
   font-weight: var(--fw-bold);
-  color: #f0c674;
+  color: var(--gold);
 }
 
 /* ENCHANT-BY-ATTRIBUTE GRID — 7.41 Tier-X enchantment selection box.
@@ -233,7 +233,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: var(--
 .ench-stat { color: var(--text-main); overflow-wrap: anywhere; }
 .ench-v { color: var(--text-bright); font-weight: var(--fw-semi); }
 .ench-v.ench-zero { color: var(--text-dimmer); font-weight: var(--fw-normal); }
-.ench-v.ench-off { align-self: stretch; background: rgba(0, 0, 0, 0.12); border-radius: var(--r-s); }
+.ench-v.ench-off { align-self: stretch; background: rgb(var(--black-rgb) / 0.12); border-radius: var(--r-s); }
 .ench-stat.ench-neg, .ench-v.ench-neg { color: #e3806e; }
 .ench-row-h { display: contents; }
 .ench-row-h .ench-tier-h { color: var(--text-dim); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: 0.6px; text-transform: uppercase; }
@@ -274,7 +274,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: var(--
 .ench-change .ench-chg .iab-lv, .ench-change .ench-chg .iab-hint { font-weight: inherit; font-size: inherit; }
 .ench-change .ench-arrow { color: var(--text-dimmer); font-weight: var(--fw-normal); margin: 0 var(--sp-2); }
 /* the head row and the stats column a shade darker; "Stats" heads the column (owner 2026-10-21) */
-.ench-change .ench-row-h > *, .ench-change .ench-stat { background: rgba(0, 0, 0, 0.18); }
+.ench-change .ench-row-h > *, .ench-change .ench-stat { background: rgb(var(--black-rgb) / 0.12); }
 .ench-change .ench-stat-h { color: var(--text-dim); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: 0.6px; text-transform: uppercase; }
 /* a removed bonus: grey (red read as a penalty, owner 2026-10-21), its name and old value struck through — no cross
    before the name, no "→ —" (owner 2026-10-26, 7.41 Mystical Cast Range, 7.39 Crude Slow Resistance) */

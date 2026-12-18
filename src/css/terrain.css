@@ -32,7 +32,7 @@
   overflow: hidden;
   background: var(--bg-panel);
   box-shadow:
-    inset 0 1px 0 rgba(222, 216, 203, 0.08),
+    inset 0 1px 0 rgb(var(--text-main-rgb) / 0.06),
     0 6px 22px var(--shadow-50);
   touch-action: none;          /* JS owns the pointer drag — no scroll hijack */
   user-select: none;
@@ -209,7 +209,7 @@ li.tsp-hidden { display: none !important; }
 /* the version links to its patch page's terrain notes (the owner 2026-10-03), underlined dotted like the notes'
    picture buttons */
 a.tsp-label {
-  text-decoration: underline dotted rgba(226, 216, 196, 0.45); text-decoration-thickness: 1px;
+  text-decoration: underline dotted rgb(var(--text-main-rgb) / 0.5); text-decoration-thickness: 1px;
   text-underline-offset: 4px; transition: color 0.15s ease;
 }
 a.tsp-label:hover, a.tsp-label:focus-visible { color: var(--gold); text-decoration-color: rgb(var(--gold-rgb) / 0.75); }
@@ -351,7 +351,7 @@ button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
 
 /* JS adds .tc-fs-active on the pane when entering fullscreen */
 .terrain-map-pane.tc-fs-active {
-  background: #080b06;
+  background: var(--bg-page);
 }
 .tc-fs-active .terrain-compare {
   display: flex;
@@ -388,7 +388,7 @@ button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
   width: 236px;
   padding: var(--sp-10);
   overflow-y: auto;
-  background: rgba(6, 8, 5, 0.96);
+  background: rgb(var(--bg-page-rgb) / 0.95);
   border-right: var(--bw-1) solid rgb(var(--gold-rgb) / 0.12);
 }
 .tc-fsp-head { display: flex; justify-content: space-between; gap: var(--sp-6); }

@@ -34,7 +34,7 @@
   align-items: center;
   gap: var(--sp-6);
   padding: var(--sp-2) var(--sp-8) var(--sp-2) var(--sp-4);
-  background: rgba(0, 0, 0, 0.22);
+  background: rgb(var(--black-rgb) / 0.25);
   border: var(--bw-1) solid rgb(var(--text-dim-rgb) / 0.25);
   border-radius: var(--r-m);
   font-size: var(--fs-s);
@@ -115,7 +115,7 @@
   margin-left: var(--sp-4);
   border: var(--bw-1) solid var(--text-dimmer);
   border-radius: var(--r-s);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--white-rgb) / 0.06);
   color: var(--gold);
   font-size: var(--fs-3xs);
   font-weight: var(--fw-bold);
@@ -277,7 +277,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 .souvenir-group-label {
   font-weight: var(--fw-semi);
   font-size: var(--fs-s);
-  color: #87847c;
+  color: var(--text-dim);
   margin-right: var(--sp-2);
 }
 @media (max-width: 640px) {
@@ -308,8 +308,8 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
   padding: 0 var(--sp-4) 0 var(--sp-2);
   border-radius: var(--r-s);
   background: var(--bg-deep-97);
-  box-shadow: 0 0 0 1px rgba(240, 198, 116, 0.45);
-  color: #f0c674;
+  box-shadow: 0 0 0 1px rgb(var(--gold-rgb) / 0.5);
+  color: var(--gold);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
   line-height: var(--lh-none);
@@ -328,7 +328,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 .ability-icon-wrap > .item-marks { position: absolute; right: -6px; top: -6px; display: flex; flex-direction: column; }
 .entity-icon > .item-marks { position: absolute; right: -6px; top: -6px; display: flex; flex-direction: column; gap: var(--sp-2); }
 .item-marks > .info-tip.item-mark { width: 19px; height: 19px; margin: 0; padding: 0; border-radius: var(--r-s);
-  background: var(--bg-deep-97); box-shadow: 0 0 0 1px rgba(200, 196, 186, 0.5); border: 0; }
+  background: var(--bg-deep-97); box-shadow: 0 0 0 1px rgb(var(--text-main-rgb) / 0.5); border: 0; }
 .item-marks > .item-mark-curio { box-shadow: 0 0 0 1px rgba(214, 120, 200, 0.6); }
 .item-marks > .info-tip.item-mark > img { width: 14px; height: 14px; display: block; }
 .ec-ver-label > .item-icon-cost { margin-left: var(--sp-8); }
@@ -340,10 +340,10 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 /* a change the game files show and Valve's notes don't (patch/hidden_change.py, owner 2026-11-21 'Свечение 3'): the tag
    in a gold ring with a soft glow, 'Hidden change' on hover */
 /* stronger since owner 2026-11-21 "светящиеся теги надо сделать заметнее": a 2px ring and a wider glow */
-.badge.hidden-change { box-shadow: inset 0 0 0 1px #fff3d6, 0 0 0 2px var(--gold), 0 0 10px 3px rgba(240, 205, 110, 0.85); }
+.badge.hidden-change { box-shadow: inset 0 0 0 1px #fff3d6, 0 0 0 2px var(--gold), 0 0 10px 3px rgb(var(--gold-rgb) / 0.75); }
 /* a mistake in Valve's notes (patch/valve_error.py, owner 2026-11-21): the same ring and glow in red, the real change
    on hover */
 .badge.valve-error { box-shadow: inset 0 0 0 1px #ffd9d3, 0 0 0 2px #ff5a48, 0 0 10px 3px rgba(255, 80, 60, 0.85); }
 /* colour-blind mode: gold and red glows look alike to red-green blind eyes, so the mistake's ring is blue there
    (Okabe-Ito blue; advisor review 2026-11-21) */
-html.cb-mode .badge.valve-error { box-shadow: inset 0 0 0 1px #ffffff, 0 0 0 2px #2b9be0, 0 0 10px 3px rgba(43, 155, 224, 0.9); }
+html.cb-mode .badge.valve-error { box-shadow: inset 0 0 0 1px var(--white), 0 0 0 2px #2b9be0, 0 0 10px 3px rgba(43, 155, 224, 0.9); }
