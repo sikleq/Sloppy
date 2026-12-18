@@ -601,6 +601,8 @@
       // Column widths + horizontal overflow just changed → tell the sticky-frame
       // divider (a separate IIFE) to re-anchor after this layout pass.
       window.dispatchEvent(new CustomEvent('mr:filter-changed'));
+      // dyn-offscreen.js freezes the column widths for its row skipping: only now are they final
+      table.dispatchEvent(new CustomEvent('dyn:laid-out'));
     };
     if (elW && dynWeightsStored()) {
       elW.classList.add('active'); elW.setAttribute('aria-pressed', 'true'); table.classList.add('w-mode');

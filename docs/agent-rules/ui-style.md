@@ -317,6 +317,11 @@ For `HP/sec` and `MP/sec` columns in both `heroes_stats.html` and `units_stats.h
 - The vertical blue sticky-divider line must clamp to the real visible table bottom, not the full scroll-box bottom. This prevents the line from hanging below short filtered result sets.
 - Divider visibility must depend on real horizontal overflow plus `scrollLeft > 0`, not just `scrollLeft > 0` in isolation.
 - In `heroes_dyn.html`, turning `Hide old` on resets `scrollLeft` to `0` before re-anchoring the divider. Anchor the divider from the sticky `Hero` header cell, not from a body row.
+- Hero / Item Dynamics (2026-12-18): `dyn-offscreen.js` freezes column widths for row skipping only on the
+  `dyn:laid-out` event that `patch-dynamics.js` sends after each layout (data loaded, `Hide old`, resize), clears the
+  old freeze first and keeps widths exact. Frozen 60 ms after load it caught all 120 columns before `Hide old` in about
+  half the loads (table 5034px, 30 columns ~160px wide); rounded widths put Hero Dynamics 7px past its box.
+  Guard `tests/test_dyn_offscreen.py`.
 
 ## Навигационные стрелки (ПРАВИЛО)
 
