@@ -38,7 +38,7 @@
 /* Placeholder slots — filled for the inventory look but not links. */
 .inv-ph { cursor: default; }
 .inv-ph .inv-icon { filter: brightness(0.95) saturate(0.9); opacity: 0.7; }
-.inv-ph .inv-cap { color: #9c8550; }
+.inv-ph .inv-cap { color: var(--amber-10); }
 /* Filled cells are clickable; lift + brighten on hover. */
 .inv-filled .inv-slot,
 .inv-filled .inv-icon,
@@ -47,7 +47,7 @@
 }
 .inv-filled:hover .inv-slot { transform: translateY(-3px); filter: brightness(1.22); }
 .inv-filled:hover .inv-icon { transform: translateY(-3px) scale(1.06); }
-.inv-filled:hover .inv-cap { color: #fff5dc; }
+.inv-filled:hover .inv-cap { color: var(--amber-3); }
 
 /* TERRAIN tile: the earth block levitates + bobs on hover and sheds occasional
    pixel "dirt" from its underside (rare, uneven). */
@@ -70,8 +70,8 @@
   position: absolute;
   width: 2px;                               /* half the old 3x4 footprint */
   height: 2px;
-  background: #d8a850;                       /* warm soil — bright enough to read */
-  box-shadow: 0 0 0 0.5px rgba(34, 20, 9, 0.9);
+  background: var(--amber-7);                       /* warm soil — bright enough to read */
+  box-shadow: 0 0 0 0.5px rgb(var(--dusk-2-rgb) / 0.95);
   image-rendering: pixelated;
   opacity: 0;
 }
@@ -97,7 +97,7 @@
 .dirt:nth-child(4) { left: 47px; top: 53px; animation-duration: 5.1s; animation-delay: 3.4s; }
 .dirt:nth-child(5) { left: 54px; top: 49px; animation-duration: 4.6s; animation-delay: 1.9s; }
 .inv-filled:focus-visible .inv-slot {
-  outline: var(--bw-2) solid #eccb7e;
+  outline: var(--bw-2) solid var(--amber-2);
   outline-offset: 3px;
 }
 
@@ -166,9 +166,9 @@
 }
 .support-btn:hover .inv-slot { transform: translateY(-3px); filter: brightness(1.22); }
 .support-btn:hover .inv-icon { transform: translateY(-3px) scale(1.06); }
-.support-btn:hover .inv-cap { color: #fff5dc; }
+.support-btn:hover .inv-cap { color: var(--amber-3); }
 .support-btn:focus-visible { outline: none; }
-.support-btn:focus-visible .inv-slot { outline: var(--bw-2) solid #eccb7e; outline-offset: 3px; }
+.support-btn:focus-visible .inv-slot { outline: var(--bw-2) solid var(--amber-2); outline-offset: 3px; }
 /* Donation isn't wired up yet — keep it full-colour + alive (the jar animates),
    just non-clickable with a "soon" ribbon. */
 .support-soon { cursor: default; }

@@ -66,7 +66,7 @@
   font-weight: var(--fw-bold);
   font-variant-numeric: tabular-nums;
 }
-.dyn-tip-score.pos { color: rgb(88, 200, 118); }
+.dyn-tip-score.pos { color: var(--green-7); }
 .dyn-tip-score.neg { color: var(--attr-str); }
 .dyn-tip-score.zero { color: rgb(var(--text-main-rgb) / 0.75); }
 
@@ -101,7 +101,7 @@ body.patch-page .cat-panel.ec-head-panel .entity-block.ec-head > .entity { paddi
 .ec-curve-hit { fill: transparent; cursor: pointer; }
 .ec-curve-dot { fill: var(--text-dim); stroke: var(--bg-panel); stroke-width: 1.5; transition: r .12s; }
 .ec-curve-pt.is-buff .ec-curve-dot { fill: var(--attr-agi); }
-.ec-curve-pt.is-nerf .ec-curve-dot { fill: rgb(190, 79, 79); }
+.ec-curve-pt.is-nerf .ec-curve-dot { fill: var(--red-11); }
 .ec-curve-pt:hover .ec-curve-dot, .ec-curve-pt.is-cur .ec-curve-dot { r: 6; stroke: var(--gold-strong); }
 .ec-curve-lbl { font-family: var(--font-j10); font-size: 13px; fill: var(--text-dimmer); text-anchor: middle; cursor: pointer; }
 .ec-curve-pt:hover .ec-curve-lbl, .ec-curve-pt.is-cur .ec-curve-lbl { fill: var(--gold); }
@@ -126,7 +126,7 @@ body.patch-page .cat-panel.ec-head-panel .entity-block.ec-head > .entity { paddi
   transition: box-shadow 0.14s ease, filter 0.14s ease;
 }
 .ec-islot:hover { box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb) / 0.5); filter: brightness(1.25); }
-.ec-islot:focus-visible { outline: var(--bw-1) solid rgba(213, 173, 95, 0.85); outline-offset: 1px; }
+.ec-islot:focus-visible { outline: var(--bw-1) solid rgb(var(--amber-7-rgb) / 0.75); outline-offset: 1px; }
 /* empty slot: a small solid plus drawn from two 2px bars (crisp at any zoom, no font) */
 .ec-islot.is-empty::before, .ec-islot.is-empty::after {
   content: ""; position: absolute; left: 50%; top: 50%; background: rgb(var(--gold-rgb) / 0.5); border-radius: var(--r-s);
@@ -134,7 +134,7 @@ body.patch-page .cat-panel.ec-head-panel .entity-block.ec-head > .entity { paddi
 }
 .ec-islot.is-empty::before { width: 8px; height: 2px; }
 .ec-islot.is-empty::after { width: 2px; height: 8px; }
-.ec-islot.is-empty:hover::before, .ec-islot.is-empty:hover::after { background: #f0dfa6; }
+.ec-islot.is-empty:hover::before, .ec-islot.is-empty:hover::after { background: var(--amber-1); }
 .ec-islot img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: var(--r-s);
   box-shadow: 0 1px 2px var(--shadow-55), inset 0 1px 0 var(--white-22);
@@ -166,7 +166,7 @@ body.patch-page .cat-panel.ec-head-panel .entity-block.ec-head > .entity { paddi
 .hl-item-picker-card.ec-shop-card.is-wide { width: min(1176px, calc(100vw - 40px)); }
 /* the hero picker is the Hero Changes grid: its tiles keep .hl-hero-tile only for search / keys */
 .hl-hero-grid-wrap .hl-hero-tile { padding: 0; }
-.hl-hero-grid-wrap .hl-hero-tile.is-selected { border-color: #ffe08a; position: relative; z-index: 6;
+.hl-hero-grid-wrap .hl-hero-tile.is-selected { border-color: var(--amber-2); position: relative; z-index: 6;
   box-shadow: 0 0 0 2px var(--gold), 0 0 10px 2px rgb(var(--gold-rgb) / 0.5); }
 /* Pickers (hero-page item slots, Hero Lab shop + enchantments) = the Item Changes index:
    same panels, Jersey titles and icon cards. Tiles keep .hl-item-tile for the pickers'
@@ -182,7 +182,7 @@ body.patch-page .cat-panel.ec-head-panel .entity-block.ec-head > .entity { paddi
   border-radius: var(--r-s); background: var(--bg-panel-3); box-shadow: none; overflow: hidden;
 }
 .ec-shop .hl-item-tile img { transform: none; }
-.ec-shop .hl-item-tile.is-selected { border-color: #ffe08a; box-shadow: 0 0 0 2px var(--gold), 0 0 10px 2px rgb(var(--gold-rgb) / 0.5); }
+.ec-shop .hl-item-tile.is-selected { border-color: var(--amber-2); box-shadow: 0 0 0 2px var(--gold), 0 0 10px 2px rgb(var(--gold-rgb) / 0.5); }
 /* an item's changes inside a hero patch section: separated from the hero's own block */
 section.ec-patch .entity-block.ec-item-inject { margin-top: var(--sp-14); padding-top: var(--sp-12); border-top: var(--bw-1) solid rgb(var(--gold-rgb) / 0.12); }
 /* one filter row: Tags | Show | Ability */
@@ -191,10 +191,10 @@ section.ec-patch .entity-block.ec-item-inject { margin-top: var(--sp-14); paddin
 /* ability chips: gold, so they do not blend with the blue Show filters */
 .ec-ab-btn {
   cursor: pointer; user-select: none; padding: var(--sp-2) var(--sp-8); border-radius: var(--r-s);
-  background: rgb(var(--gold-rgb) / 0.06); color: #c9b57a; border: var(--bw-1) solid var(--gold-line-soft);
+  background: rgb(var(--gold-rgb) / 0.06); color: var(--amber-6); border: var(--bw-1) solid var(--gold-line-soft);
   text-transform: uppercase; transition: background 0.12s, border-color 0.12s, color 0.12s;
 }
-.ec-ab-btn:hover { background: var(--gold-14); border-color: rgb(var(--gold-rgb) / 0.5); color: #f0dfa6; }
+.ec-ab-btn:hover { background: var(--gold-14); border-color: rgb(var(--gold-rgb) / 0.5); color: var(--amber-1); }
 .ec-ab-btn.active { background: rgb(var(--gold-rgb) / 0.25); border-color: rgb(var(--gold-rgb) / 0.75); color: var(--white); }
 .ec-ab-btn.ec-ab-old { border-style: dashed; opacity: 0.85; }
 .ec-ab-btn[hidden] { display: none; }
@@ -211,7 +211,7 @@ h2.section.ec-ver a:hover { text-decoration: underline; text-underline-offset: 4
 /* an item's score on a hero page (item slots): at the right of the item name line */
 .ec-item-inject > .entity > .ec-score { align-self: center; margin-left: auto; }
 .ec-score i { font-style: normal; font-weight: var(--fw-normal); color: rgb(var(--white-rgb) / 0.5); }
-.ec-score.pos { color: rgb(110, 220, 140); } .ec-score.neg { color: rgb(232, 143, 169); } .ec-score.zero { color: rgba(235, 228, 214, 0.85); }
+.ec-score.pos { color: rgb(110, 220, 140); } .ec-score.neg { color: rgb(232, 143, 169); } .ec-score.zero { color: rgb(var(--amber-3-rgb) / 0.75); }
 /* scope filter row (same look as the Group row on patch pages) */
 .ec-scope-btn {
   cursor: pointer; user-select: none; font-family: inherit; font-size: var(--fs-xs); padding: var(--sp-2) var(--sp-8); border-radius: var(--r-s);
@@ -228,7 +228,7 @@ h2.section.ec-ver a:hover { text-decoration: underline; text-underline-offset: 4
 .ec-sub-entity img { width: 20px; height: 20px; border-radius: var(--r-s); }
 .ec-ver .ec-ver-label .entity-new-type, .ec-ver .ec-ver-label .entity-changed-type {
   margin-left: var(--sp-12); font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: var(--fw-semi); letter-spacing: 0.4px;
-  text-transform: uppercase; color: #b08c5a; opacity: 0.85; vertical-align: middle;
+  text-transform: uppercase; color: var(--orange-8); opacity: 0.85; vertical-align: middle;
 }
 /* index pages: in-game order — a titled block per attribute / shop category, heroes flow
    alphabetically TOP-TO-BOTTOM through CSS columns; no extra info on the tiles */
@@ -278,8 +278,8 @@ h2.section.ec-ver a:hover { text-decoration: underline; text-underline-offset: 4
 .ec-hs-table tbody th { text-align: left; font-weight: var(--fw-normal); color: var(--text-dim); }
 .ec-hs-table td { text-align: center; color: var(--text-bright); }
 .ec-hs-table td b { font-weight: var(--fw-semi); font-variant-numeric: tabular-nums; }
-.ec-hs-table td.ec-hs-hp b { color: #6fce5c; }
-.ec-hs-table td.ec-hs-mp b { color: #6aa6f0; }
+.ec-hs-table td.ec-hs-hp b { color: var(--green-5); }
+.ec-hs-table td.ec-hs-mp b { color: var(--blue-7); }
 .ec-hs-table td.ec-hs-str b { color: var(--attr-str); }
 .ec-hs-table td.ec-hs-agi b { color: var(--attr-agi); }
 .ec-hs-table td.ec-hs-int b { color: var(--attr-int); }
@@ -451,8 +451,8 @@ body.patch-page .cat-panel > .entity-block:last-child > ul.changes:last-child { 
 .camp-table-sided .camp-cell { padding: var(--sp-2) var(--sp-8); }
 .camp-table .camp-side { justify-content: center; font-weight: var(--fw-semi); }
 /* Radiant / Dire always in their colours (owner 2026-11-20), in camp_table and in mech_table cells */
-.camp-table .camp-side-radiant, .side-word.side-radiant { color: #7fd08c; }
-.camp-table .camp-side-dire, .side-word.side-dire { color: #cf828d; }
+.camp-table .camp-side-radiant, .side-word.side-radiant { color: var(--green-3); }
+.camp-table .camp-side-dire, .side-word.side-dire { color: var(--red-3); }
 .side-word { font-weight: var(--fw-semi); }
 /* Unit Changes' Side switch: the word in the middle (the filter button's padding leaves room for an icon on the left),
    and a pressed side a soft tint of its own colour with the gold edge — the filter's bright "on" fill hid the green /
@@ -461,8 +461,8 @@ body.patch-page .cat-panel > .entity-block:last-child > ul.changes:last-child { 
 .ec-side .hs-attack-filter .side-word { line-height: var(--lh-none); }
 .ec-side .hs-attack-filter[aria-pressed="true"] { border-image-source: var(--px-edge-gold);
   box-shadow: inset 0 -3px 0 var(--px-press); }
-.ec-side .hs-attack-filter[data-ec-side="radiant"][aria-pressed="true"] { background-color: rgba(127, 208, 140, 0.16); }
-.ec-side .hs-attack-filter[data-ec-side="dire"][aria-pressed="true"] { background-color: rgba(207, 130, 141, 0.16); }
+.ec-side .hs-attack-filter[data-ec-side="radiant"][aria-pressed="true"] { background-color: rgb(var(--green-3-rgb) / 0.12); }
+.ec-side .hs-attack-filter[data-ec-side="dire"][aria-pressed="true"] { background-color: rgb(var(--red-3-rgb) / 0.12); }
 .camp-table .camp-num { justify-content: center; font-variant-numeric: tabular-nums; font-weight: var(--fw-bold); }
 .camp-table .camp-head { color: var(--text-dim, var(--text-dim)); font-size: var(--fs-s); font-weight: var(--fw-normal); }
 

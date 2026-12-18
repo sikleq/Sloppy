@@ -94,7 +94,7 @@
      as an underlay when the old ability had no real icon) still render as
      a proper square with border instead of looking see-through. */
   background: var(--bg-panel);
-  box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18), 0 2px 6px var(--shadow-40);
+  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), 0 2px 6px var(--shadow-40);
   display: block;
   transition: transform 0.32s cubic-bezier(0.42, 0, 0.16, 1.1),
               opacity 0.22s ease,
@@ -217,9 +217,9 @@
      30% across, fully transparent before the right edge. */
   /* a band at the top that fades down, not the whole box (owner 2026-11-05: with a table under it "иначе всё синее") */
   background: linear-gradient(180deg,
-    rgba(72, 148, 255, 0.22) 0,
-    rgba(72, 148, 255, 0.09) 24px,
-    rgba(72, 148, 255, 0) 46px);
+    rgb(var(--blue-11-rgb) / 0.25) 0,
+    rgb(var(--blue-11-rgb) / 0.06) 24px,
+    transparent 46px);
   border-radius: var(--r-s);
   padding: var(--sp-4) var(--sp-8) var(--sp-4) var(--sp-6);
 }
@@ -531,8 +531,8 @@ ul.changes li.unit-sheet::before { content: none; display: none; }
 }
 /* a unit without mana (7.42 Eimermole) has the health bar alone: one tile row high, not stretched over both */
 .us-bar:only-child { align-self: start; height: calc(50% - 2px); }
-.us-hp { background: linear-gradient(#3f8f3a, #2a6a27); }
-.us-mp { background: linear-gradient(#3a6fc0, #27518f); }
+.us-hp { background: linear-gradient(var(--green-10), var(--green-11)); }
+.us-mp { background: linear-gradient(var(--blue-12), var(--blue-13)); }
 .us-regen { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: var(--fs-s); opacity: 0.85; }
 .us-bar .us-v { color: var(--white); }
 /* a summon's number that grows with the hero's level: "+2 per level" small under it (7.41f Chen's Zealot) */

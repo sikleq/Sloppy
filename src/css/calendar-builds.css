@@ -58,14 +58,14 @@
   white-space: nowrap;
 }
 .tb-ig-num span { font-size: var(--fs-s); color: var(--text-dim); }
-.tb-ig-num.is-key b { color: #ffe08a; }
+.tb-ig-num.is-key b { color: var(--amber-2); }
 .tb-ig-num.is-key span { color: var(--text-main); }
-.tb-ig-num.is-key { box-shadow: inset 0 -2px 0 rgba(255, 224, 138, 0.55); padding-bottom: var(--sp-10); }
-.tb-ig-num.tb-experimental-t b { color: #d0603a; }
+.tb-ig-num.is-key { box-shadow: inset 0 -2px 0 rgb(var(--amber-2-rgb) / 0.5); padding-bottom: var(--sp-10); }
+.tb-ig-num.tb-experimental-t b { color: var(--orange-10); }
 .tb-ig-num.tb-staging-t b { color: var(--gold-strong); }
 
 /* Server colours: Experimental ember red (apart from the calendar's orange patches), Staging pale gold */
-.tb-experimental { fill: #d0603a; background: #d0603a; }
+.tb-experimental { fill: var(--orange-10); background: var(--orange-10); }
 .tb-staging { fill: var(--gold-strong); background: var(--gold-strong); }
 .tb-bar { fill-opacity: 0.85; }
 .tb-keys { display: flex; justify-content: center; align-items: center; gap: var(--sp-16); margin-top: var(--sp-8); font-size: var(--fs-s); color: var(--text-dim); }
@@ -83,7 +83,7 @@
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
-.tb-chip.is-major { background: rgba(222, 150, 62, 0.70); color: var(--white); text-shadow: 0 1px 2px var(--shadow-28); }
+.tb-chip.is-major { background: rgb(var(--orange-5-rgb) / 0.75); color: var(--white); text-shadow: 0 1px 2px var(--shadow-28); }
 .tb-chip.is-sub { background: rgb(var(--text-dimmer-rgb) / 0.5); color: var(--text-main); }
 /* A count of builds: a small pill in its server's colour */
 .tb-count {
@@ -105,14 +105,14 @@
 /* The header's right corner: the key, then the Hide Staging fixes switch (where Patches has Compact) */
 .tb-cal-right { display: flex; align-items: center; gap: var(--sp-24); }
 .tb-sum-gap { display: inline-block; width: 18px; }
-.tb-sum-experimental { color: #d0603a; }
+.tb-sum-experimental { color: var(--orange-10); }
 .tb-sum-staging { color: var(--gold-strong); }
 /* A day with builds: a dot per server under its number, Experimental then Staging, bigger for 2 and 3+ builds (owner
    2026-11-10 chose "Dots" of nine variants). A patch day keeps the Patches chip, its dots under the version */
 .tb-day { flex-direction: column; gap: var(--sp-2); }
 .tb-dots { display: flex; align-items: center; gap: var(--sp-4); height: 8px; }
 .tb-dot-e, .tb-dot-s { display: block; border-radius: var(--r-round); flex: 0 0 auto; }
-.tb-dot-e { background: #d0603a; }
+.tb-dot-e { background: var(--orange-10); }
 .tb-dot-s { background: var(--gold-strong); }
 .tb-d1 { width: 4px; height: 4px; }
 .tb-d2 { width: 6px; height: 6px; }
@@ -125,11 +125,11 @@
 .tb-tip-table td { padding: var(--sp-2) var(--sp-6); }
 .tb-tip-table td + td { text-align: right; font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
 .tb-tip-table tr + tr td { border-top: var(--bw-1) solid rgb(var(--text-main-rgb) / 0.12); }
-.tb-tip-table tr.tb-tip-experimental td { color: #e8845e; }
+.tb-tip-table tr.tb-tip-experimental td { color: var(--orange-7); }
 .tb-tip-table tr.tb-tip-staging td { color: var(--gold-strong); }
 b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: var(--sp-4); }
 .tb-tip-sub { margin-left: var(--sp-8); color: var(--text-dimmer); font-size: var(--fs-xs); }
-.tb-tip-table tr.tb-tip-key td { color: #ffe08a; }
+.tb-tip-table tr.tb-tip-key td { color: var(--amber-2); }
 /* A patch day stands out from the coloured days around it: a ring in its own colour, above its neighbours */
 .tb-calblock .cal-full-day.has-patch { z-index: 2; box-shadow: 0 0 0 2px var(--bg-panel-3), 0 0 0 3px rgb(var(--text-main-rgb) / 0.75); }
 .tb-calblock .cal-full-day.has-patch.major { box-shadow: 0 0 0 2px var(--bg-panel-3), 0 0 0 4px var(--gold); }
@@ -147,7 +147,7 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: var(--sp-4); }
 .tb-pr[hidden] { display: none; }
 .tb-pr > * { padding: var(--sp-6) var(--sp-12); }
 .tb-pr > * + * { border-left: var(--bw-1) solid rgb(var(--text-main-rgb) / 0.12); }
-.tb-pr[data-patch]:hover, .tb-pr.is-on { background: rgba(255, 138, 26, 0.07); }
+.tb-pr[data-patch]:hover, .tb-pr.is-on { background: rgb(var(--orange-4-rgb) / 0.06); }
 .tb-pr-head { border-top: 0; border-bottom: var(--bw-1) solid rgb(var(--text-main-rgb) / 0.25); font-size: var(--fs-s); font-weight: var(--fw-semi); color: var(--text-dim); }
 .tb-pr-head > * { padding-bottom: var(--sp-8); }
 .tb-pr-head .is-key { color: var(--gold-strong); }
@@ -178,7 +178,7 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: var(--sp-4); }
 .tb-series { display: flex; gap: var(--sp-6); }
 /* Hover targets: a week's whole column, a strip around each patch line */
 .tb-hit { fill: transparent; pointer-events: all; }
-.tb-hit:hover { fill: rgba(255, 224, 138, 0.07); }
+.tb-hit:hover { fill: rgb(var(--amber-2-rgb) / 0.06); }
 .tb-patch-hit { cursor: default; }
 .tb-patch-hit.is-on { fill: rgb(var(--gold-rgb) / 0.12); }
 /* A patch pointed at: its run-up weeks stay bright, the rest fade */

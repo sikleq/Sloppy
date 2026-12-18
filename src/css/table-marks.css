@@ -266,31 +266,31 @@
   border-radius: var(--r-s);
   vertical-align: 1px;
 }
-.stat-hist-tip .chg-tag.added    { color: #9a7f4d; background: rgba(220,175,95,0.06); border-color: rgba(220,175,95,0.22); }
-.stat-hist-tip .chg-tag.removed  { color: #a86060; background: rgba(180,70,70,0.07); border-color: rgba(180,70,70,0.25); }
-.stat-hist-tip .chg-tag.replaced { color: #7f9cc4; background: rgba(120,150,200,0.07); border-color: rgba(120,150,200,0.25); }
+.stat-hist-tip .chg-tag.added    { color: var(--amber-10); background: rgb(var(--amber-7-rgb) / 0.06); border-color: rgb(var(--amber-7-rgb) / 0.25); }
+.stat-hist-tip .chg-tag.removed  { color: var(--red-10); background: rgb(var(--red-11-rgb) / 0.06); border-color: rgb(var(--red-11-rgb) / 0.25); }
+.stat-hist-tip .chg-tag.replaced { color: var(--blue-10); background: rgb(var(--blue-10-rgb) / 0.06); border-color: rgb(var(--blue-10-rgb) / 0.25); }
 /* % delta — muted green for an increase (stat up = buff), muted red for
    a decrease. Less saturated than the changelog badges to read softer in
    the tooltip. */
 .stat-hist-tip .stat-pct { font-weight: var(--fw-semi); margin-left: var(--sp-6); }
-.stat-hist-tip .stat-pct.up   { color: #7fb88c; }
-.stat-hist-tip .stat-pct.down { color: #cf8b8b; }
+.stat-hist-tip .stat-pct.up   { color: var(--green-4); }
+.stat-hist-tip .stat-pct.down { color: var(--red-5); }
 .stat-hist-tip .stat-pct.flat { color: var(--text-dim); }
 .stat-hist-tip .stat-pct.mixed { color: var(--gold, var(--gold)); white-space: nowrap; }   /* levels moved both ways, mean flat */
 /* Per-column value tints. */
-.creeps-table td.col-hp_regen { color: #9ae66e; }   /* light green (салатовый) */
-.creeps-table td.col-mp_regen { color: #6fc3ec; }   /* light blue (голубоватый) */
-.mr-table.hs-table td.hs-col-hpr { color: #9ae66e; }
-.mr-table.hs-table td.hs-col-mpr { color: #6fc3ec; }
+.creeps-table td.col-hp_regen { color: var(--green-2); }   /* light green (салатовый) */
+.creeps-table td.col-mp_regen { color: var(--blue-8); }   /* light blue (голубоватый) */
+.mr-table.hs-table td.hs-col-hpr { color: var(--green-2); }
+.mr-table.hs-table td.hs-col-mpr { color: var(--blue-8); }
 .creeps-table td.col-hp_regen.regen-zero,
-.mr-table.hs-table td.hs-col-hpr.regen-zero { color: rgba(154, 230, 110, 0.42); }
+.mr-table.hs-table td.hs-col-hpr.regen-zero { color: rgb(var(--green-2-rgb) / 0.5); }
 .creeps-table td.col-mp_regen.regen-zero,
-.mr-table.hs-table td.hs-col-mpr.regen-zero { color: rgba(111, 195, 236, 0.42); }
-.creeps-table td.col-gold, .us-gold .us-v, .camp-table .camp-gold { color: #e3b341; }   /* gold (золотой) */
-.creeps-table td.col-xp, .us-xp .us-v, .camp-table .camp-xp { color: #8bb8d6; }   /* dusty blue (пыльно-голубой) */
+.mr-table.hs-table td.hs-col-mpr.regen-zero { color: rgb(var(--blue-8-rgb) / 0.5); }
+.creeps-table td.col-gold, .us-gold .us-v, .camp-table .camp-gold { color: var(--amber-5); }   /* gold (золотой) */
+.creeps-table td.col-xp, .us-xp .us-v, .camp-table .camp-xp { color: var(--blue-5); }   /* dusty blue (пыльно-голубой) */
 /* Attack-type value colors. */
-.creeps-table td.atk-basic    { color: #56d364; }   /* "Обычный" — green */
-.creeps-table td.atk-pierce   { color: #b18cd9; }   /* "Проникающий" — muted purple */
+.creeps-table td.atk-basic    { color: var(--green-5); }   /* "Обычный" — green */
+.creeps-table td.atk-pierce   { color: var(--purple-5); }   /* "Проникающий" — muted purple */
 /* Tier-break: thicker top border between level groups (Ур. changes). */
 .creeps-table tr.tier-break td {
   border-top: var(--bw-2) solid rgb(var(--text-main-rgb) / 0.5);
@@ -432,9 +432,9 @@
   white-space: normal;
 }
 /* Per-tier row tint — lighter for top picks, darker for fallback. */
-.creeps-table tr.tier-1 td:first-child { color: #56d364; }   /* best pick — green */
-.creeps-table tr.tier-2 td:first-child { color: #d29922; }   /* situational — amber */
-.creeps-table tr.tier-3 td:first-child { color: #db6d28; }   /* rare/early — orange */
-.creeps-table tr.tier-4 td:first-child { color: #f85149; }   /* worst — red */
+.creeps-table tr.tier-1 td:first-child { color: var(--green-5); }   /* best pick — green */
+.creeps-table tr.tier-2 td:first-child { color: var(--amber-8); }   /* situational — amber */
+.creeps-table tr.tier-3 td:first-child { color: var(--orange-6); }   /* rare/early — orange */
+.creeps-table tr.tier-4 td:first-child { color: var(--red-7); }   /* worst — red */
 /* Tier legend footer rows (no data, just label in column 3). */
 

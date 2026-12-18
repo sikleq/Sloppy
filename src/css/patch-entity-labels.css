@@ -11,7 +11,7 @@ h4.subgroup .subgroup-new-type {
   font-weight: var(--fw-semi);
   letter-spacing: 0.4px;
   text-transform: uppercase;
-  color: #b08c5a;
+  color: var(--orange-8);
   opacity: 0.85;
   vertical-align: middle;
 }
@@ -96,13 +96,13 @@ h4.subgroup .subgroup-new-type {
 /* added (gold) / removed (red) components: a 2px frame that reads at a glance (owner 2026-09-27: 1.5px was
    barely visible); padding shrinks by the same amount so the chip keeps its size */
 .component.component-added {
-  border: var(--bw-2) solid rgba(226, 178, 52, 0.95);
+  border: var(--bw-2) solid rgb(var(--amber-8-rgb) / 0.95);
   border-radius: var(--r-m);
   padding: 1px;
-  box-shadow: 0 0 8px rgba(218, 165, 32, 0.35);
+  box-shadow: 0 0 8px rgb(var(--amber-8-rgb) / 0.25);
 }
 .component.component-removed {
-  border: var(--bw-2) solid rgba(226, 88, 88, 0.85);
+  border: var(--bw-2) solid rgb(var(--red-8-rgb) / 0.75);
   border-radius: var(--r-m);
   padding: 1px;
   opacity: 0.85;
@@ -177,7 +177,7 @@ h4.subgroup .subgroup-new-type {
   border-radius: var(--r-round);
   background: var(--bg-page);
   padding: 1px;
-  box-shadow: 0 0 0 1px rgba(220, 175, 95, 0.45);
+  box-shadow: 0 0 0 1px rgb(var(--amber-7-rgb) / 0.5);
   pointer-events: none;
   box-sizing: border-box;
 }

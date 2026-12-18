@@ -37,19 +37,19 @@
 .creeps-table tr[data-removed] td { opacity: 0.45; }
 .creeps-table tr[data-removed] img { filter: grayscale(1); }
 /* Type — plain coloured fills (no glass effect). */
-.unit-abilities-table td.ua-type-active  { background: rgba(80, 155, 230, 0.22); color: #d2e6ff; }
-.unit-abilities-table td.ua-type-passive { background: rgba(170, 110, 215, 0.22); color: #e8d3f5; }
-.unit-abilities-table td.ua-type-aura    { background: rgba(225, 180, 80, 0.22); color: #f4e3b3; }
+.unit-abilities-table td.ua-type-active  { background: rgb(var(--blue-7-rgb) / 0.25); color: var(--blue-1); }
+.unit-abilities-table td.ua-type-passive { background: rgb(var(--purple-7-rgb) / 0.25); color: var(--purple-1); }
+.unit-abilities-table td.ua-type-aura    { background: rgb(var(--amber-7-rgb) / 0.25); color: var(--amber-1); }
 /* Damage Type — colour-coded text. */
 /* Damage-type colour paints ONLY the numeric runs (.dmg-num) inside the
    Damage cell — words like "в сек." or "+ N% Int" keep the default text
    colour. The standalone Damage Type column was replaced by this scheme. */
 .unit-abilities-table td.dt-magical   .dmg-num,
-.unit-abilities-table td.dt-magical   .lvl-toggle { color: #5fb1ff; }   /* blue */
+.unit-abilities-table td.dt-magical   .lvl-toggle { color: var(--blue-7); }   /* blue */
 .unit-abilities-table td.dt-physical  .dmg-num,
-.unit-abilities-table td.dt-physical  .lvl-toggle { color: #e1716a; }   /* bordeaux */
+.unit-abilities-table td.dt-physical  .lvl-toggle { color: var(--red-6); }   /* bordeaux */
 .unit-abilities-table td.dt-hpremoval .dmg-num,
-.unit-abilities-table td.dt-hpremoval .lvl-toggle { color: #8aab7a; }   /* dull green */
+.unit-abilities-table td.dt-hpremoval .lvl-toggle { color: var(--green-9); }   /* dull green */
 .unit-abilities-table td.dt-pure      .dmg-num,
 .unit-abilities-table td.dt-pure      .lvl-toggle { color: var(--gold-strong); }
 /* Collapsed upgrade value ("40…26"): a clickable button that keeps the column
@@ -117,9 +117,9 @@
 /* Flag glyphs (Stackable / Dispellable) — colours scoped to .ua-flag so the
    column headers (th.ua-dispel etc.) stay default-coloured. */
 .unit-abilities-table .ua-flag { font-size: var(--fs-l); font-weight: var(--fw-bold); line-height: var(--lh-none); display: inline-block; }
-.unit-abilities-table .ua-flag.ua-yes  { color: #56d364; }            /* green check */
-.unit-abilities-table .ua-flag.ua-no   { color: #f85149; }            /* red x */
-.unit-abilities-table .ua-flag.ua-dispel        { color: #e3c14a; text-shadow: 0 0 4px rgba(227,193,74,0.6); }  /* yellow star */
+.unit-abilities-table .ua-flag.ua-yes  { color: var(--green-5); }            /* green check */
+.unit-abilities-table .ua-flag.ua-no   { color: var(--red-7); }            /* red x */
+.unit-abilities-table .ua-flag.ua-dispel        { color: var(--amber-5); text-shadow: 0 0 4px rgb(var(--amber-5-rgb) / 0.5); }  /* yellow star */
 /* Cell dashes — half size. */
 .unit-abilities-table .ua-dash,
 .creeps-table .ua-dash,
@@ -130,8 +130,8 @@
 .unit-abilities-table td.ua-type { white-space: nowrap; }
 /* Coloured yes/no text for Aura, Aura Stack, Dispellable. */
 .unit-abilities-table .ua-yn { font-weight: var(--fw-semi); font-size: var(--fs-xs); }
-.unit-abilities-table .ua-yn-yes    { color: #6aa775; }   /* muted green */
-.unit-abilities-table .ua-yn-no     { color: #c97f78; }   /* muted red */
+.unit-abilities-table .ua-yn-yes    { color: var(--green-9); }   /* muted green */
+.unit-abilities-table .ua-yn-no     { color: var(--red-5); }   /* muted red */
 .unit-abilities-table .ua-yn-strong { color: var(--gold-dim); }   /* muted yellow (strong dispel) */
 /* Continuation rows of a multi-ability unit: no top border so the Lvl + Unit
    cells read as one merged cell (icon shown only on the first row). */
@@ -203,7 +203,7 @@
 }
 .qhint:hover,
 .qhint:focus-visible {
-  color: #f4e3b3;
+  color: var(--amber-1);
   border-color: var(--gold);
   background: var(--gold-14);
   outline: none;
@@ -253,21 +253,21 @@
 .qhint-tip .qh-line .ua-yn { white-space: nowrap; }
 .qhint-tip .qh-line + .qh-line { border-top: var(--bw-1) solid var(--line-soft); }
 .qhint-tip .ua-yn { font-weight: var(--fw-semi); font-size: var(--fs-xs); }
-.qhint-tip .ua-yn-yes    { color: #6aa775; }
-.qhint-tip .ua-yn-no     { color: #c97f78; }
+.qhint-tip .ua-yn-yes    { color: var(--green-9); }
+.qhint-tip .ua-yn-no     { color: var(--red-5); }
 .qhint-tip .ua-yn-strong { color: var(--gold-dim); }
 /* Valve description variables (%hero_stun_duration% etc.) — values aren't
    resolved here, so just colour the placeholder name to mark it as "variable". */
 .qhint-tip .abil-var { color: var(--blue); }
 /* Damage-type colour swatches inside the Damage header tooltip — mirror the
    in-table `td.dt-*` palette so the words match the actual cell numbers. */
-.qhint-tip .dt-magical   { color: #5fb1ff; font-weight: var(--fw-semi); }
-.qhint-tip .dt-physical  { color: #e1716a; font-weight: var(--fw-semi); }
-.qhint-tip .dt-hpremoval { color: #8aab7a; font-weight: var(--fw-semi); }
+.qhint-tip .dt-magical   { color: var(--blue-7); font-weight: var(--fw-semi); }
+.qhint-tip .dt-physical  { color: var(--red-6); font-weight: var(--fw-semi); }
+.qhint-tip .dt-hpremoval { color: var(--green-9); font-weight: var(--fw-semi); }
 .qhint-tip .dt-pure      { color: var(--gold-strong); font-weight: var(--fw-semi); }
 /* "Aura" word inside the Through BKB header tooltip — same warm-yellow tone
    as the Aura cell type tag (.ua-type-aura) so the legend reads at a glance. */
-.qhint-tip .hint-aura { color: #f4e3b3; font-weight: var(--fw-semi); }
+.qhint-tip .hint-aura { color: var(--amber-1); font-weight: var(--fw-semi); }
 /* (Legacy `.show-upgrades` rule lived here — replaced by the segmented
     tier control + table[data-tier="all"] selector further below.) */
 /* Unit Abilities: duplicate (same-unit continuation) rows hide the repeated

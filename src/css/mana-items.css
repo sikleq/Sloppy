@@ -242,7 +242,7 @@
   transition: color 0.12s;
   border-left: var(--bw-1) solid var(--line);
 }
-.mr-price-clear:hover { color: #f85149; }
+.mr-price-clear:hover { color: var(--red-7); }
 .mr-price-clear[hidden] { display: none; }
 .mr-table tbody tr.mr-filtered-out { display: none; }
 .mr-table tbody tr.mr-search-out { display: none; }
@@ -277,7 +277,7 @@
     inset  0    2px 0 var(--gold-95),
     inset  0   -2px 0 var(--gold-95);
 }
-.mr-table tbody tr.mr-row-selected .mr-name-text { color: #fff8e0; }
+.mr-table tbody tr.mr-row-selected .mr-name-text { color: var(--amber-3); }
 /* ... and a selected item of several rows (its name cell spans them, Item Potency, owner 2026-11-19): one frame round
    the group — the top on its first row, the bottom on its last, the right side on every row, the left on the name */
 .mr-table tbody tr.mr-row-selected.mr-sel-grp > td,

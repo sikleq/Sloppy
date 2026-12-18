@@ -9,7 +9,7 @@
   border-radius: var(--r-round);
   background: var(--bg-page);
   padding: 1px;
-  box-shadow: 0 0 0 1px rgba(220, 175, 95, 0.45);
+  box-shadow: 0 0 0 1px rgb(var(--amber-7-rgb) / 0.5);
 }
 .ability-block > .ability-title {
   grid-column: 2;
@@ -41,9 +41,9 @@
 }
 /* Talents-block: same .ability-block layout, but talents.svg gets translucent framing */
 .ability-block.talents-block > .ability-icon-wrap > .ability-icon-img {
-  background: rgba(121, 192, 255, 0.05);
+  background: rgb(var(--blue-6-rgb) / 0.06);
   padding: var(--sp-6);
-  box-shadow: 0 0 0 1px rgba(121, 192, 255, 0.18), 0 2px 6px var(--shadow-40);
+  box-shadow: 0 0 0 1px rgb(var(--blue-6-rgb) / 0.12), 0 2px 6px var(--shadow-40);
 }
 /* Other-block: neutral grey framing for the inline-SVG sliders icon */
 .ability-block.other-block > .ability-icon-wrap > .ability-icon-img {
@@ -96,7 +96,7 @@ ul.changes {
    where it is; a click on a picture opens its large copy (scripts.js "Terrain note pictures"). */
 .tshots-btn {
   appearance: none; display: inline; margin: 0; padding: 0; border: 0; background: none; font: inherit;
-  letter-spacing: inherit; text-transform: inherit; text-align: inherit; color: #efe3c6; cursor: pointer;
+  letter-spacing: inherit; text-transform: inherit; text-align: inherit; color: var(--amber-3); cursor: pointer;
   text-decoration: underline dotted rgb(var(--text-main-rgb) / 0.5); text-decoration-thickness: 1px;
   text-underline-offset: 3px; transition: color 0.15s ease;
 }

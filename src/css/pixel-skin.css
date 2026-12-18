@@ -13,13 +13,13 @@
   --px-text: #c6bba3;
   --px-text-soft: #b2a893;
   --px-text-dim: #877b65;
-  --px-hi: #ffe08a;
+  --px-hi: var(--amber-2);
   --px-press: var(--bg-page);
   --px-on: #d9b25a;
   --px-on-text: var(--bg-panel-2);
   --px-on-press: #9a7424;
   --px-line: #393127;
-  --px-ember: linear-gradient(90deg, rgba(255, 138, 26, 0.22), transparent 85%);
+  --px-ember: linear-gradient(90deg, rgb(var(--orange-4-rgb) / 0.25), transparent 85%);
   --px-edge:      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23524532' d='M2 0h2v2H2zM0 2h2v2H0zM4 2h2v2H4zM2 4h2v2H2z'/%3E%3C/svg%3E");
   --px-edge-dim:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23393127' d='M2 0h2v2H2zM0 2h2v2H0zM4 2h2v2H4zM2 4h2v2H2z'/%3E%3C/svg%3E");
   --px-edge-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23e3c46a' d='M2 0h2v2H2zM0 2h2v2H0zM4 2h2v2H4zM2 4h2v2H2z'/%3E%3C/svg%3E");
@@ -65,14 +65,14 @@
 .nav-subgroup-nested:hover > .nav-subitem-parent,
 .search-results .result-item:hover {
   color: var(--px-hi);
-  background: rgba(255, 138, 26, 0.08);
+  background: rgb(var(--orange-4-rgb) / 0.06);
 }
 .nav-subitem.active, .search-results .result-item.active {
   color: var(--px-hi);
   background: var(--px-ember);
   box-shadow: inset 2px 0 0 var(--gold);
 }
-.nav-subitem-soon, .nav-subitem-soon:hover { color: #5a5248; background: none; }
+.nav-subitem-soon, .nav-subitem-soon:hover { color: var(--stone-3); background: none; }
 .hd-dd-sep { background: var(--px-line); }
 .search-results .result-item { border-bottom-color: var(--px-line); }
 
@@ -118,7 +118,7 @@
 
 /* Search: warm field, gold loupe, a gold frame instead of the blue focus ring */
 .search-box input { color: var(--text-main); }
-.search-box input::placeholder { color: #766b58; }
+.search-box input::placeholder { color: var(--stone-3); }
 .search-box input:focus {
   border-image-source: var(--px-edge-gold);
   box-shadow: inset 0 -3px 0 var(--px-press);
@@ -137,7 +137,7 @@
 .ua-upgrades-toggle .ua-switch {
   border-radius: 0;
   background: var(--px-press);
-  box-shadow: inset 0 0 0 2px #524532;
+  box-shadow: inset 0 0 0 2px var(--amber-13);
 }
 .ua-upgrades-toggle .ua-switch::after {
   top: 4px; left: 4px; width: 8px; height: 8px;
@@ -185,14 +185,14 @@
   background-clip: padding-box;
 }
 .cal-year-opt { font-family: var(--font-j10); font-size: 19px; font-weight: 400; color: var(--px-text-soft); border-radius: 0; }
-.cal-year-opt:hover { background: rgba(255, 138, 26, 0.08); color: var(--px-hi); }
+.cal-year-opt:hover { background: rgb(var(--orange-4-rgb) / 0.06); color: var(--px-hi); }
 .cal-year-opt.is-selected { background: var(--px-ember); color: var(--px-hi); box-shadow: inset 2px 0 0 var(--gold); }
 /* Group / scope filter chips (patch pages, entity pages): same size as the TAG badges next to
    them (1px border, regular font), warm instead of blue */
 .cat-filter-btn, .ec-scope-btn {
   background: var(--px-field);
   color: var(--px-text-soft);
-  border-color: #524532;
+  border-color: var(--amber-13);
   border-radius: 0;
 }
 .cat-filter-btn:hover, .ec-scope-btn:hover { background: var(--px-field); border-color: var(--gold-dim); color: var(--px-hi); }
@@ -215,13 +215,13 @@
 /* Upgrade values ("40…26") and their per-tier popover */
 .lvl-toggle { text-decoration-color: var(--gold-line); }
 .lvl-toggle:hover, .lvl-toggle[aria-expanded="true"] { color: var(--px-hi); }
-.lvl-popover { background: var(--px-menu); border-color: #524532; border-radius: 0; }
+.lvl-popover { background: var(--px-menu); border-color: var(--amber-13); border-radius: 0; }
 /* Checkboxes in the dropdown menus: square pixel boxes, gold when ticked */
 .hd-dd-opt input[type="checkbox"] {
   appearance: none; -webkit-appearance: none;
   width: 14px; height: 14px; margin: 0;
   background: var(--px-press);
-  box-shadow: inset 0 0 0 2px #524532;
+  box-shadow: inset 0 0 0 2px var(--amber-13);
   border-radius: 0;
 }
 .hd-dd-opt input[type="checkbox"]:checked {
@@ -306,7 +306,7 @@
    (weights, talent). Text buttons (Melee / Ranged) keep the solid gold "pressed" look. */
 .hs-attr-filter.active, .hs-attr-filter[aria-pressed="true"] {
   background-color: var(--px-field);
-  background-image: radial-gradient(ellipse 70% 70% at 50% 60%, rgba(255, 150, 40, 0.28), transparent 75%);
+  background-image: radial-gradient(ellipse 70% 70% at 50% 60%, rgb(var(--orange-4-rgb) / 0.25), transparent 75%);
   border-image-source: var(--px-edge-on);
   box-shadow: inset 0 -3px 0 var(--px-press);
 }
@@ -351,8 +351,8 @@
 .badge.tnum   { font-family: var(--font-j10); font-size: 15px; font-weight: 400; line-height: 11px; text-align: center;
   color: var(--gold-dim); background: rgb(var(--gold-rgb) / 0.06); border-color: var(--gold-line-soft); }
 /* ... a row with a % lightly in its colour, as the text BUFF / NERF chips (owner 2026-10-27, 7.40 Watcher rows) */
-.badge.tnum.tnum-buff { color: #6da375; background: rgba(85, 205, 115, 0.10); border-color: rgba(85, 205, 115, 0.28); }
-.badge.tnum.tnum-nerf { color: #9a666d; background: rgba(199, 101, 115, 0.10); border-color: rgba(199, 101, 115, 0.28); }
+.badge.tnum.tnum-buff { color: var(--green-9); background: rgb(var(--green-7-rgb) / 0.12); border-color: rgb(var(--green-7-rgb) / 0.25); }
+.badge.tnum.tnum-nerf { color: var(--red-10); background: rgb(var(--red-9-rgb) / 0.12); border-color: rgb(var(--red-9-rgb) / 0.25); }
 /* Pressed filter chip = a neon sign: the letters glow in the chip's own colour and the frame
    lights up with a soft halo of the same colour (no plain outline ring). */
 .legend-tags .badge.filter-btn.active,
@@ -400,7 +400,7 @@
   transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
 .search-fab:hover { transform: translateY(-2px); filter: brightness(1.12); }
-.search-fab[aria-expanded="true"] { box-shadow: 0 0 10px rgba(255, 150, 40, 0.45), 0 5px 16px var(--shadow-55); }
+.search-fab[aria-expanded="true"] { box-shadow: 0 0 10px rgb(var(--orange-4-rgb) / 0.5), 0 5px 16px var(--shadow-55); }
 /* the filters' round button above it, in its look, the pixel sliders in gold (owner 2026-11-07: "иконку фильтров всё
    же вынеси сюда и адаптируй"); the card open: the search's glow; a filter on: a gold ring that glows */
 .filter-fab {
@@ -416,8 +416,8 @@
   transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
 .filter-fab:hover { transform: translateY(-2px); filter: brightness(1.12); }
-.filter-fab[aria-expanded="true"] { box-shadow: 0 0 10px rgba(255, 150, 40, 0.45), 0 5px 16px var(--shadow-55); }
-.filter-fab.has-active { box-shadow: 0 0 0 2px #ff9a2a, 0 0 12px rgba(255, 150, 40, 0.7), 0 5px 16px var(--shadow-55); }
+.filter-fab[aria-expanded="true"] { box-shadow: 0 0 10px rgb(var(--orange-4-rgb) / 0.5), 0 5px 16px var(--shadow-55); }
+.filter-fab.has-active { box-shadow: 0 0 0 2px var(--orange-4), 0 0 12px rgb(var(--orange-4-rgb) / 0.75), 0 5px 16px var(--shadow-55); }
 /* Patch pages: the four corner buttons in one panel in the filters' frame, always in the bottom-right corner, filters
    open or not; square cells, no round rings (owner 2026-11-07, mock "Вариант A": "панель этих кнопок всегда справа
    внизу, даже если открыты фильтры-теги", "круглую рамку может можно и убрать"). Left to right: top, filters,
@@ -427,7 +427,7 @@
 .corner-dock {
   position: fixed; right: 10px; bottom: 14px; z-index: var(--z-float); display: grid; grid-template-columns: repeat(4, 34px);
   gap: var(--sp-4); padding: var(--sp-6);
-  background: var(--px-panel); border: var(--bw-2) solid #6d5c3a;
+  background: var(--px-panel); border: var(--bw-2) solid var(--amber-12);
   box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), 0 6px 16px var(--shadow-55);
 }
 .corner-dock > button {
@@ -437,7 +437,7 @@
 .corner-dock > button:hover { transform: none; filter: brightness(1.25); }
 .corner-dock > .filter-fab[aria-expanded="true"],
 .corner-dock > .search-fab[aria-expanded="true"] { box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb) / 0.5); }
-.corner-dock > .filter-fab.has-active { box-shadow: inset 0 0 0 2px #ff9a2a, 0 0 8px rgba(255, 150, 40, 0.6); }
+.corner-dock > .filter-fab.has-active { box-shadow: inset 0 0 0 2px var(--orange-4), 0 0 8px rgb(var(--orange-4-rgb) / 0.5); }
 /* weights ON: the dark cell and gold scales of OFF, a gold frame — as the filters' and search's open state, not the
    whole cell lit gold (owner 2026-11-08: "она загорается полностью, а не рамку") */
 .corner-dock > .dyn-w-fab.active {
@@ -463,7 +463,7 @@
 .filter-pop[hidden] { display: none; }
 .filter-rail {
   display: flex; flex-direction: column; box-sizing: border-box; padding: var(--sp-12) var(--sp-14);
-  background: var(--px-panel); border: var(--bw-2) solid #6d5c3a;
+  background: var(--px-panel); border: var(--bw-2) solid var(--amber-12);
   box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), 0 6px 16px var(--shadow-55);
 }
 .filter-rail .legend-tags, .filter-rail .legend-categories { display: flex; flex-direction: column; gap: var(--sp-2); }
@@ -532,8 +532,8 @@
   background: var(--px-field) url('icons/ui/gothic/icon_loupe.png') 10px center / 16px 16px no-repeat;
   background-clip: padding-box;
   box-shadow: inset 0 -3px 0 var(--px-press);
-  font-family: var(--font-j10); font-size: 19px; letter-spacing: 0.4px; color: #e8d9b5;
+  font-family: var(--font-j10); font-size: 19px; letter-spacing: 0.4px; color: var(--amber-1);
 }
-.hl-picker-search::placeholder { color: #7d6a4a; }
+.hl-picker-search::placeholder { color: var(--amber-12); }
 .hl-picker-search:focus { border-image-source: var(--px-edge-gold); box-shadow: inset 0 -3px 0 var(--px-press); }
 

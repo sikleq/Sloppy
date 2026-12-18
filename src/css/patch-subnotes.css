@@ -161,7 +161,7 @@ ul.subnote-items > li::before {
 .formula-input-label { color: var(--text-muted-blue); }   /* "Set" = normal text */
 .formula-input-label .fx-vname {            /* the variable name keeps the var colour */
   font-family: ui-monospace, Menlo, Consolas, monospace;
-  color: #9fc1e3;
+  color: var(--blue-5);
 }
 /* the site's pixel frame, like every other input (the owner 2026-12-17, variant B: frame unified, text font kept) */
 .formula-input {
@@ -210,8 +210,8 @@ ul.subnote-items > li::before {
   color: var(--text-dim);               /* parentheses / operators — muted */
   overflow-wrap: anywhere;
 }
-.formula-expr .f-var { color: #9fc1e3; }              /* variables  */
-.formula-expr .f-num { color: #e0b87a; font-weight: var(--fw-semi); }  /* numbers */
+.formula-expr .f-var { color: var(--blue-5); }              /* variables  */
+.formula-expr .f-num { color: var(--amber-6); font-weight: var(--fw-semi); }  /* numbers */
 /* Worked-example table — faint grid lines, offset below the formula. */
 .formula-ex {
   border-collapse: collapse;
@@ -232,7 +232,7 @@ ul.subnote-items > li::before {
   text-align: center;
 }
 .formula-ex .fx-k    { color: var(--text-main); text-align: center; }
-.formula-ex .fx-gold { color: #e0b87a; font-weight: var(--fw-semi); text-align: right; }
+.formula-ex .fx-gold { color: var(--amber-6); font-weight: var(--fw-semi); text-align: right; }
 .formula-ex .fx-pct  { text-align: right; }
 /* Live formula (formula_change inputs= + chart=, 7.42 Hero kill bounty): a field per variable,
    the result under each formula, a chart of both. The old curve and the old result share the
@@ -241,12 +241,12 @@ ul.subnote-items > li::before {
    окнами, можно прям в блоках с формулами сделать поле ввода") */
 .fx-var-in { display: inline-flex; align-items: baseline; gap: var(--sp-4); }
 .formula-live .fx-var-in .formula-input { width: 50px; height: 22px; padding: 0 var(--sp-4); font-size: var(--fs-s); text-align: center;
-  font-family: inherit; color: #e0b87a; }
+  font-family: inherit; color: var(--amber-6); }
 /* Item Potency's table: each potency over a bar of its strength (owner 2026-11-20, 7.42) */
 .pot-bar { display: block; width: 100%; padding: 1px 0; border-radius: var(--r-s); color: var(--gold-strong);
   font-weight: var(--fw-semi); background: linear-gradient(90deg, var(--gold-line-soft) var(--pot), transparent var(--pot)); }
 /* the second pane's copy of a field: the same value, shown, not typed into (owner 2026-11-20) */
-.formula-live .fx-var-in .fx-mirror { min-width: 20px; font-size: var(--fs-s); text-align: center; color: #e0b87a; }
+.formula-live .fx-var-in .fx-mirror { min-width: 20px; font-size: var(--fs-s); text-align: center; color: var(--amber-6); }
 .fx-result {
   display: flex;
   align-items: baseline;
@@ -255,7 +255,7 @@ ul.subnote-items > li::before {
 }
 .fx-val { font-size: var(--fs-xl); font-weight: var(--fw-bold); }
 .fx-val-old { color: var(--text-muted-blue); }
-.fx-val-new { color: #e0b87a; }
+.fx-val-new { color: var(--amber-6); }
 .fx-unit { font-size: var(--fs-xs); color: var(--text-dim); }
 .fx-chart {                     /* the chart sits in a box like the two formula panes above it */
   margin-top: var(--sp-12);
@@ -281,21 +281,21 @@ ul.subnote-items > li::before {
 .fx-svg .fx-axis { fill: var(--text-muted-blue); font-size: var(--fs-2xs); text-anchor: middle; }
 .fx-svg .fx-axis-y { text-anchor: end; }
 /* the gap between the curves: green where the new formula is better, red where worse (BUFF / NERF colours) */
-.fx-svg .fx-gain { fill: rgba(85, 205, 115, 0.16); }
-.fx-svg .fx-loss { fill: rgba(199, 101, 115, 0.32); }   /* red reads fainter on the dark ground than green */
-html.cb-mode .fx-svg .fx-gain { fill: rgba(117, 194, 237, 0.16); }
-html.cb-mode .fx-svg .fx-loss { fill: rgba(238, 135, 57, 0.28); }
+.fx-svg .fx-gain { fill: rgb(var(--green-7-rgb) / 0.12); }
+.fx-svg .fx-loss { fill: rgb(var(--red-9-rgb) / 0.25); }   /* red reads fainter on the dark ground than green */
+html.cb-mode .fx-svg .fx-gain { fill: rgb(var(--blue-8-rgb) / 0.12); }
+html.cb-mode .fx-svg .fx-loss { fill: rgb(var(--orange-6-rgb) / 0.25); }
 .fx-svg .fx-line { fill: none; stroke-width: 2; stroke-linejoin: miter; }
 .fx-svg .fx-line-old { stroke: var(--text-muted-blue); stroke-dasharray: 5 4; }
-.fx-svg .fx-line-new { stroke: #e0b87a; stroke-width: 2.5; }
+.fx-svg .fx-line-new { stroke: var(--amber-6); stroke-width: 2.5; }
 .fx-svg .fx-mark { font-size: var(--fs-xs); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums;
   paint-order: stroke; stroke: var(--bg-panel-2); stroke-width: 3px; stroke-linejoin: round; }
 .fx-svg .fx-mark-old { fill: var(--text-muted-blue); }
-.fx-svg .fx-mark-new { fill: #e0b87a; }
-.fx-svg .fx-ruler { stroke: rgba(182, 177, 166, 0.45); stroke-dasharray: 2 3; shape-rendering: crispEdges; }
+.fx-svg .fx-mark-new { fill: var(--amber-6); }
+.fx-svg .fx-ruler { stroke: rgb(var(--stone-1-rgb) / 0.5); stroke-dasharray: 2 3; shape-rendering: crispEdges; }
 .fx-svg .fx-dot { shape-rendering: crispEdges; }
 .fx-svg .fx-dot-old { fill: var(--text-muted-blue); }
-.fx-svg .fx-dot-new { fill: #e0b87a; }
+.fx-svg .fx-dot-new { fill: var(--amber-6); }
 
 /* ---- Captains Mode draft board (cm_draft) ----
    The WHOLE draft as a VERTICAL in-game-style pick/ban screen: step numbers run

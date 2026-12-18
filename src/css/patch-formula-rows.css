@@ -35,11 +35,11 @@
   height: 9px;
   transform: translate(-50%, -50%);
   background-image:
-    linear-gradient(45deg,  transparent 42%, rgba(150, 46, 58, 0.5) 42%, rgba(150, 46, 58, 0.5) 58%, transparent 58%),
-    linear-gradient(-45deg, transparent 42%, rgba(150, 46, 58, 0.5) 42%, rgba(150, 46, 58, 0.5) 58%, transparent 58%);
+    linear-gradient(45deg,  transparent 42%, rgb(var(--red-13-rgb) / 0.5) 42%, rgb(var(--red-13-rgb) / 0.5) 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, rgb(var(--red-13-rgb) / 0.5) 42%, rgb(var(--red-13-rgb) / 0.5) 58%, transparent 58%);
 }
 .cm-token.pick {
-  border-color: rgba(175, 170, 160, 0.55);   /* picks span 2 rows → naturally taller than bans */
+  border-color: rgb(var(--stone-1-rgb) / 0.5);   /* picks span 2 rows → naturally taller than bans */
   background: rgb(var(--bg-panel-2-rgb) / 0.95);
 }
 
@@ -190,9 +190,9 @@ ul.changes li > .badge-group {
 /* TEASER (owner 2026-11-19): Valve's wink at a coming event, no change of the game ("Y'ai 'ng'ngah, Shuggoth h'ee",
    7.42) — a look of its own, a dashed violet frame and italic; never in the filters, the change cells or the weights */
 .badge.teaser {
-  background: rgba(140, 90, 200, 0.08);
-  color: #b597e0;
-  border: var(--bw-1) dashed rgba(170, 120, 230, 0.45);
+  background: rgb(var(--purple-7-rgb) / 0.06);
+  color: var(--purple-5);
+  border: var(--bw-1) dashed rgb(var(--purple-7-rgb) / 0.5);
   font-style: italic;
   letter-spacing: 0.5px;
 }
@@ -282,8 +282,8 @@ ul.changes li.aghanim-shard {
        2) lines 2+ (from 22px down): blue starts at the left edge.
      For single-line rows layer 2 collapses to zero height (nothing below). */
   background:
-    linear-gradient(90deg, transparent 0 70px, rgba(72, 148, 255, 0.20) 70px, rgba(72, 148, 255, 0.10) 60%, transparent 100%) no-repeat 0 3px / 100% 22px,
-    linear-gradient(90deg, rgba(72, 148, 255, 0.20) 0, rgba(72, 148, 255, 0.10) 60%, transparent 100%) no-repeat 0 25px / 100% calc(100% - 28px);
+    linear-gradient(90deg, transparent 0 70px, rgb(var(--blue-11-rgb) / 0.25) 70px, rgb(var(--blue-11-rgb) / 0.12) 60%, transparent 100%) no-repeat 0 3px / 100% 22px,
+    linear-gradient(90deg, rgb(var(--blue-11-rgb) / 0.25) 0, rgb(var(--blue-11-rgb) / 0.12) 60%, transparent 100%) no-repeat 0 25px / 100% calc(100% - 28px);
   border-radius: var(--r-s);
 }
 /* Chip-less rows (bulleted description rows, rows of a NEW entity card) have no
@@ -292,24 +292,24 @@ ul.changes li.aghanim-scepter.li-notag:not([class*="ability-row"]),
 ul.changes li.aghanim-shard.li-notag:not([class*="ability-row"]),
 .entity-block.is-new ul.changes li.aghanim-scepter:not([class*="ability-row"]),
 .entity-block.is-new ul.changes li.aghanim-shard:not([class*="ability-row"]) {
-  background: linear-gradient(90deg, rgba(72, 148, 255, 0.20) 0, rgba(72, 148, 255, 0.10) 60%, transparent 100%);
+  background: linear-gradient(90deg, rgb(var(--blue-11-rgb) / 0.25) 0, rgb(var(--blue-11-rgb) / 0.12) 60%, transparent 100%);
 }
 /* ITEM POTENCY ROWS — the same stripe in grey (owner 2026-11-19: "чуть подсвеченную (допустим серым) строчку"; more
    item / hero values will be scaled by it) */
 ul.changes li.item-potency {
   background:
-    linear-gradient(90deg, transparent 0 70px, rgba(196, 190, 178, 0.10) 70px, rgba(196, 190, 178, 0.04) 60%, transparent 100%) no-repeat 0 3px / 100% 22px,
-    linear-gradient(90deg, rgba(196, 190, 178, 0.10) 0, rgba(196, 190, 178, 0.04) 60%, transparent 100%) no-repeat 0 25px / 100% calc(100% - 28px);
+    linear-gradient(90deg, transparent 0 70px, rgb(var(--stone-1-rgb) / 0.12) 70px, rgb(var(--stone-1-rgb) / 0.06) 60%, transparent 100%) no-repeat 0 3px / 100% 22px,
+    linear-gradient(90deg, rgb(var(--stone-1-rgb) / 0.12) 0, rgb(var(--stone-1-rgb) / 0.06) 60%, transparent 100%) no-repeat 0 25px / 100% calc(100% - 28px);
   border-radius: var(--r-s);
 }
 ul.changes li.item-potency.li-notag:not([class*="ability-row"]),
 .entity-block.is-new ul.changes li.item-potency:not([class*="ability-row"]) {
-  background: linear-gradient(90deg, rgba(196, 190, 178, 0.10) 0, rgba(196, 190, 178, 0.04) 60%, transparent 100%);
+  background: linear-gradient(90deg, rgb(var(--stone-1-rgb) / 0.12) 0, rgb(var(--stone-1-rgb) / 0.06) 60%, transparent 100%);
 }
 /* DORMANT CURIO ROWS — the same stripe, violet-pink, as light (owner 2026-11-19) */
 ul.changes li.curio-row {
   background:
-    linear-gradient(90deg, transparent 0 70px, rgba(214, 120, 200, 0.10) 70px, rgba(214, 120, 200, 0.04) 60%, transparent 100%) no-repeat 0 3px / 100% 22px,
-    linear-gradient(90deg, rgba(214, 120, 200, 0.10) 0, rgba(214, 120, 200, 0.04) 60%, transparent 100%) no-repeat 0 25px / 100% calc(100% - 28px);
+    linear-gradient(90deg, transparent 0 70px, rgb(var(--purple-4-rgb) / 0.12) 70px, rgb(var(--purple-4-rgb) / 0.06) 60%, transparent 100%) no-repeat 0 3px / 100% 22px,
+    linear-gradient(90deg, rgb(var(--purple-4-rgb) / 0.12) 0, rgb(var(--purple-4-rgb) / 0.06) 60%, transparent 100%) no-repeat 0 25px / 100% calc(100% - 28px);
   border-radius: var(--r-s);
 }

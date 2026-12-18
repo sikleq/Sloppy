@@ -21,7 +21,7 @@
   border-top: var(--bw-1) dashed var(--px-line); margin-top: var(--sp-8); padding-top: var(--sp-10); }
 .ec-ab-old-label { font: 12px var(--font-j10); color: var(--px-text-soft); margin-top: var(--sp-8); }
 .ec-ab-old-label + .ec-ab-grid { border-top: 0; margin-top: var(--sp-2); padding-top: var(--sp-4); }
-.ec-ab-grid .ec-ab-btn.ec-ab-icon { width: 24px; height: 24px; border: var(--bw-1) solid #5a4b30; box-sizing: border-box; }
+.ec-ab-grid .ec-ab-btn.ec-ab-icon { width: 24px; height: 24px; border: var(--bw-1) solid var(--amber-13); box-sizing: border-box; }
 .ec-ab-grid .ec-ab-btn.ec-ab-icon img { filter: grayscale(.45) brightness(.8); }
 .ec-ab-grid .ec-ab-btn.ec-ab-icon:hover img, .ec-ab-grid .ec-ab-btn.ec-ab-icon.active img { filter: none; }
 .ec-ab-grid .ec-ab-btn:not(.ec-ab-icon) { grid-column: 1 / -1; justify-self: stretch; }
@@ -32,9 +32,9 @@
 body.ec-items-off .ec-item-inject, body.ec-items-off section.ec-item-only, .ec-items-btn[hidden] { display: none; }
 /* Shard / Scepter chips: the Aghanim blue (owner 2026-09-26 — tried gold, asked for the blue back) */
 .ec-scope-btn.ec-aghs-btn {
-  color: var(--blue); background: rgba(80, 150, 235, 0.14); border-color: rgba(110, 170, 240, 0.5);
+  color: var(--blue); background: rgb(var(--blue-9-rgb) / 0.12); border-color: rgb(var(--blue-7-rgb) / 0.5);
 }
-.ec-scope-btn.ec-aghs-btn:hover { background: rgba(80, 150, 235, 0.24); border-color: rgba(140, 190, 250, 0.8); }
+.ec-scope-btn.ec-aghs-btn:hover { background: rgb(var(--blue-9-rgb) / 0.25); border-color: rgb(var(--blue-6-rgb) / 0.75); }
 .ec-scope-btn.ec-aghs-btn img { width: 13px; height: 13px; object-fit: contain; display: block; }
 .ec-ab-icon[data-tooltip]::after, .ec-aghs-btn[data-tooltip]::after {
   content: attr(data-tooltip); position: absolute; top: calc(100% + 6px); left: 50%;
@@ -48,17 +48,17 @@ body.ec-items-off .ec-item-inject, body.ec-items-off section.ec-item-only, .ec-i
 /* Talent tree: the changed twigs (patch/talent_tree.py) glow a little, like the lit branch in game */
 .ability-block.talents-block svg.ttree.ttree-lit .ttree-base { opacity: .42; }   /* unlit twigs recede */
 /* each twig in its row's tag colour (owner 2026-10-22); twigs whose rows disagree stay gold */
-.ability-block.talents-block svg.ttree .ttree-on { --tt: #ffd23c; fill: var(--tt); filter: drop-shadow(0 0 1.6px var(--tt)); }
-.ability-block.talents-block svg.ttree .ttree-on[data-tag="buff"]   { --tt: #5ccf5c; }
-.ability-block.talents-block svg.ttree .ttree-on[data-tag="nerf"]   { --tt: #e0707e; }
+.ability-block.talents-block svg.ttree .ttree-on { --tt: var(--amber-4); fill: var(--tt); filter: drop-shadow(0 0 1.6px var(--tt)); }
+.ability-block.talents-block svg.ttree .ttree-on[data-tag="buff"]   { --tt: var(--green-5); }
+.ability-block.talents-block svg.ttree .ttree-on[data-tag="nerf"]   { --tt: var(--red-9); }
 .ability-block.talents-block svg.ttree .ttree-on[data-tag="del"]    { --tt: var(--attr-str); }
-.ability-block.talents-block svg.ttree .ttree-on[data-tag="swap"]   { --tt: #48d0e8; }
-.ability-block.talents-block svg.ttree .ttree-on[data-tag="rework"] { --tt: #b89be8; }
-.ability-block.talents-block svg.ttree .ttree-on[data-tag="misc"]   { --tt: #c8c8c8; }
-.ability-block.talents-block svg.ttree .ttree-on[data-tag="qol"]    { --tt: #7a9ce4; }
-html.cb-mode .ability-block.talents-block svg.ttree .ttree-on[data-tag="buff"] { --tt: #5ab8ee; }
-html.cb-mode .ability-block.talents-block svg.ttree .ttree-on[data-tag="nerf"] { --tt: #f08a3c; }
-html.cb-mode .ability-block.talents-block svg.ttree .ttree-on[data-tag="swap"] { --tt: #31b994; }
+.ability-block.talents-block svg.ttree .ttree-on[data-tag="swap"]   { --tt: var(--blue-3); }
+.ability-block.talents-block svg.ttree .ttree-on[data-tag="rework"] { --tt: var(--purple-5); }
+.ability-block.talents-block svg.ttree .ttree-on[data-tag="misc"]   { --tt: var(--stone-1); }
+.ability-block.talents-block svg.ttree .ttree-on[data-tag="qol"]    { --tt: var(--blue-9); }
+html.cb-mode .ability-block.talents-block svg.ttree .ttree-on[data-tag="buff"] { --tt: var(--blue-8); }
+html.cb-mode .ability-block.talents-block svg.ttree .ttree-on[data-tag="nerf"] { --tt: var(--orange-6); }
+html.cb-mode .ability-block.talents-block svg.ttree .ttree-on[data-tag="swap"] { --tt: var(--green-8); }
 /* Item before/after card: stats the patch did not change (patch/elements.py _prop_layout) — shown on
    both sides, a step dimmer so the eye goes to the changes */
 .properties-change .property-text.property-same { color: var(--text-dim); }
@@ -136,8 +136,8 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 /* ...and no frame at all since 2026-09-30: the ability that is alone says it itself — added: a light green dashed
    frame on the new side, removed: a light red one on the old side (Heaven's Halberd / Gleipnir 7.38) */
 .iab-none { border: 0; }
-.iab-card.iab-added { border: var(--bw-1) dashed rgba(110, 170, 118, 0.42); }   /* a step darker (owner 2026-09-30) */
-.iab-card.iab-removed { border: var(--bw-1) dashed rgba(227, 128, 110, 0.5); }
+.iab-card.iab-added { border: var(--bw-1) dashed rgb(var(--green-9-rgb) / 0.5); }   /* a step darker (owner 2026-09-30) */
+.iab-card.iab-removed { border: var(--bw-1) dashed rgb(var(--red-6-rgb) / 0.5); }
 /* another ability named inside a card's text: a small icon + its name (sub_ability, 7.41 Overclocking) */
 /* inline, not inline-flex: the name stays on the baseline of the words around it (owner 2026-11-04, 7.39 Sange) */
 .ac-sub { white-space: nowrap; margin-right: var(--sp-2); }
@@ -154,9 +154,9 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 .iab-hl-nerf { --hl-bg: rgba(207, 130, 141, 0.15); }
 .iab-hl-del { --hl-bg: rgba(207, 107, 107, 0.16); }
 .iab-hl-rework,
-.iab-hl-swap { --hl-bg: rgba(128, 84, 214, 0.26); }   /* a darker, deeper purple (owner 2026-10-24) */
+.iab-hl-swap { --hl-bg: rgb(var(--purple-8-rgb) / 0.25); }   /* a darker, deeper purple (owner 2026-10-24) */
 .iab-hl-qol,
-.iab-hl-misc { --hl-bg: rgba(160, 150, 130, 0.12); }
+.iab-hl-misc { --hl-bg: rgb(var(--stone-2-rgb) / 0.12); }
 .iab-hl .iab-num { color: inherit; }          /* a number inside the highlighted phrase: the phrase's text colour */
 /* a changed NUMBER (patch/elements.py mark_number_highlights): the text's colour and a dotted underline, as the item
    cards' values (its % on hover where the pair is known) — words keep the strip (owner 2026-10-25) */
@@ -168,7 +168,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 .iab-hl-num.iab-hl-buff { color: #7fd08c; }
 .iab-hl-num.iab-hl-nerf { color: #cf828d; }
 .iab-hl-num.iab-hl-del { color: #cf6b6b; }
-.iab-hl-num.iab-hl-rework, .iab-hl-num.iab-hl-swap { color: #b99ae6; }
+.iab-hl-num.iab-hl-rework, .iab-hl-num.iab-hl-swap { color: var(--purple-5); }
 .iab-hl-num.iab-hl-qol, .iab-hl-num.iab-hl-misc { color: var(--text-dimmer); }
 /* on an Aghanim line's blue strip the same see-through highlighter as anywhere (owner 2026-10-25: "не разграничивать
    правила"; the three-layer one on the card's dark colour of 10-24 is gone) */
@@ -197,7 +197,7 @@ h4.subgroup.all-covered, .ability-block.other-block.all-covered { display: none 
 .iab-num.iab-nerf, .iab-m.iab-nerf, .iab-lv.iab-nerf, .us-v.iab-nerf, .us-bar .us-v.iab-nerf, .camp-v.iab-nerf, .mech-pct-cell.iab-nerf { color: #cf828d; }
 .iab-num.iab-new, .iab-m.iab-new, .iab-lv.iab-new { color: var(--gold); }
 .iab-num.iab-misc, .iab-m.iab-misc, .iab-lv.iab-misc { color: var(--text-dimmer); }
-.iab-num.iab-rework, .iab-m.iab-rework, .iab-lv.iab-rework { color: #b99ae6; }   /* Orb of Venom 7.38: a cooldown where there was none */
+.iab-num.iab-rework, .iab-m.iab-rework, .iab-lv.iab-rework { color: var(--purple-5); }   /* Orb of Venom 7.38: a cooldown where there was none */
 /* A changed value painted with its %'s own shade class ("badge nerf3 tone", _tone_cls): the colour of the
    .badge.nerfN rule, none of the chip's box (owner 2026-09-28: "1000" and "+14%" in two different reds) */
 .badge.tone { background: none !important; border: none !important; padding: 0 !important; text-shadow: none !important;
@@ -234,8 +234,8 @@ h4.subgroup.all-covered, .ability-block.other-block.all-covered { display: none 
                 letter-spacing: 0.5px; }
 .sc-field { font-family: 'Courier New', monospace; color: var(--text-dim);
              max-width: 280px; word-break: break-all; }
-.sc-old { background: rgba(248, 81, 73, 0.08); color: #f8a39e; }
-.sc-new { background: rgba(86, 211, 100, 0.08); color: #92e3a3; }
+.sc-old { background: rgb(var(--red-7-rgb) / 0.06); color: var(--red-2); }
+.sc-new { background: rgb(var(--green-5-rgb) / 0.06); color: var(--green-3); }
 .sc-absent { color: var(--text-dimmer); font-style: italic; }
 .sc-flag { display: inline-block; padding: 1px var(--sp-6); margin: var(--sp-2) var(--sp-4) var(--sp-2) 0;
             background: rgb(var(--gold-rgb) / 0.12); color: var(--gold);

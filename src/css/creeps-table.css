@@ -261,7 +261,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
 }
 .nav-tab { position: relative; padding: 0 var(--sp-12); color: var(--text-muted-blue); }
 .nav-tab:hover { color: var(--text-bright); }
-.nav-tab.active { color: #ffe08a; text-shadow: 0 0 10px rgba(255, 170, 60, 0.25); }
+.nav-tab.active { color: var(--amber-2); text-shadow: 0 0 10px rgb(var(--orange-2-rgb) / 0.25); }
 .nav-tab.active::after {
   content: "";
   position: absolute;
@@ -270,15 +270,15 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
   bottom: 5px;
   height: 2px;
   background: var(--gold);
-  box-shadow: 0 0 6px #ff9a2a;
+  box-shadow: 0 0 6px var(--orange-4);
 }
 .nav-ember {
   position: absolute;
   bottom: 6px;
   width: 2px;
   height: 2px;
-  background: #ffcf6a;
-  box-shadow: 0 0 3px #ff8a1a;
+  background: var(--amber-5);
+  box-shadow: 0 0 3px var(--orange-4);
   opacity: 0;
   pointer-events: none;
   animation: nav-ember 1.6s linear infinite;
@@ -339,7 +339,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
 .nav-subtab.active {
   color: var(--gold);
   /* warm glow from below — the coals under the main button's embers */
-  background: radial-gradient(ellipse 60% 75% at 50% 100%, rgba(255, 138, 26, 0.22), transparent 70%);
+  background: radial-gradient(ellipse 60% 75% at 50% 100%, rgb(var(--orange-4-rgb) / 0.25), transparent 70%);
   border-color: transparent;
 }
 /* plain labels, like the main buttons above (no tab pills / blue borders) */
@@ -400,11 +400,11 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
   color: var(--text-bright);
   background: rgb(var(--gold-rgb) / 0.12);
 }
-.nav-subitem-soon { color: #67645e; cursor: default; }
+.nav-subitem-soon { color: var(--stone-3); cursor: default; }
 .nav-subitem-soon:hover { background: none; }
 /* Top-level Materials tab with no page yet (e.g. Structures). */
-.nav-subtab-soon { color: #67645e; cursor: default; display: inline-flex; align-items: center; gap: var(--sp-6); }
-.nav-subtab-soon:hover { background: none; border-color: transparent; color: #67645e; }
+.nav-subtab-soon { color: var(--stone-3); cursor: default; display: inline-flex; align-items: center; gap: var(--sp-6); }
+.nav-subtab-soon:hover { background: none; border-color: transparent; color: var(--stone-3); }
 /* Nested flyout (Neutral Abilities under Neutral Stats): the parent item opens
    a second menu to its RIGHT on hover — a classic cascading menu. */
 .nav-subgroup-nested { position: relative; display: block; }
@@ -422,7 +422,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
   font-size: 8.5px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #b59a48;
+  color: var(--amber-9);
   border: var(--bw-1) solid rgb(var(--gold-rgb) / 0.5);
   border-radius: var(--r-s);
   padding: 0 var(--sp-4);
@@ -452,26 +452,26 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
 .nuke-group { display: inline-flex; align-items: center; gap: var(--sp-6); }
 .nuke-input { width: 52px; }
 .nuke-input::placeholder { color: var(--px-text-dim); }
-.nuke-input.nuke-mag { color: #5fb1ff; }    /* magic: blue, as the damage type on Unit Abilities */
-.nuke-input.nuke-phys { color: #e1716a; }   /* physical: red */
+.nuke-input.nuke-mag { color: var(--blue-7); }    /* magic: blue, as the damage type on Unit Abilities */
+.nuke-input.nuke-phys { color: var(--red-6); }   /* physical: red */
 .nuke-input.nuke-pure { color: var(--gold-strong); }   /* pure: pale gold, as on Unit Abilities */
 .nuke-input.nuke-armor { width: 64px; color: var(--text-main); }   /* armor reduction: armor's own grey */
 /* Nuke's tooltip table (src/js/creeps-upgrade.js unitTip / waves): narrow first column, creeps as icons */
 .qhint-tip .tb-tip-table.nuke-tip td:first-child { min-width: 0; }
 .qhint-tip .tb-tip-table.nuke-tip td { text-align: right; }
 .qhint-tip .tb-tip-table.nuke-tip td:first-child { text-align: left; }
-.nuke-tip tr.nuke-tip-h td { color: var(--px-text-dim, #9a907d); font-weight: var(--fw-normal); }
+.nuke-tip tr.nuke-tip-h td { color: var(--px-text-dim, var(--stone-2)); font-weight: var(--fw-normal); }
 .nuke-tip tr.nuke-tip-sum td { font-weight: var(--fw-bold); }
 .nuke-tip-unit { display: inline-flex; align-items: center; gap: var(--sp-6); white-space: nowrap; }
 .nuke-tip-unit img { width: 22px; height: 22px; max-width: none; object-fit: cover; border-radius: var(--r-s); }
-.nuke-tip-unit i { font-style: normal; color: var(--px-text-dim, #9a907d); }
-.nuke-tip-dead { color: #e8806f; }
-.nuke-tip-live { color: #8fd17d; }
-.nuke-tip-phys { color: #e1716a; }
-.nuke-tip-mag { color: #5fb1ff; }
+.nuke-tip-unit i { font-style: normal; color: var(--px-text-dim, var(--stone-2)); }
+.nuke-tip-dead { color: var(--red-6); }
+.nuke-tip-live { color: var(--green-6); }
+.nuke-tip-phys { color: var(--red-6); }
+.nuke-tip-mag { color: var(--blue-7); }
 .nuke-tip-pure { color: var(--gold-strong); }
-.creeps-table td.nuke-live { background: rgba(126, 201, 107, 0.16); }
-.creeps-table td.nuke-dead { background: rgba(224, 103, 90, 0.30); }
+.creeps-table td.nuke-live { background: rgb(var(--green-6-rgb) / 0.12); }
+.creeps-table td.nuke-dead { background: rgb(var(--red-6-rgb) / 0.25); }
 
 /* "Type" field: the Creeps select's look, the ticked groups as its text (builders/creeps_common.py GROUP_SWITCHES) */
 .unit-type-btn { text-align: left; white-space: nowrap; height: 28px; }
@@ -489,7 +489,7 @@ body.view-waves .unit-type-group,
 /* no Upgrade box: every step is a column already (owner 2026-11-26, tried and taken out again) */
 body.view-waves .upg-group { display: none !important; }
 .waves-table td.wv-units { text-align: left; }
-.waves-table .wv-count { color: var(--text-dim, #8a8170); }
+.waves-table .wv-count { color: var(--text-dim, var(--stone-2)); }
 /* the count sits ON the icon, bottom-right (owner 2026-11-26: "цифры … лучше на иконке"); a flex row of fixed
    icons, max-width:none — the site's img max-width:100% let the column shrink under its icons */
 .waves-table .wv-units-in { display: flex; gap: var(--sp-4); }
@@ -509,7 +509,7 @@ body.view-waves .upg-group { display: none !important; }
 /* a step when this make-up never leaves: dimmed */
 .waves-table td.wv-none { opacity: 0.35; }
 /* part of the wave dies: a clear amber, not a pale beige that read as red on the dark rows (owner 2026-11-26) */
-.waves-table td.nuke-part { background: rgba(240, 190, 60, 0.38); }
+.waves-table td.nuke-part { background: rgb(var(--amber-5-rgb) / 0.5); }
 
 /* Unit Stats toolbar on a phone: 4 lines, not 6 (owner 2026-11-27, the Fable check). Selects as wide as their words,
    tighter sides, Melee / Ranged as their icons only (the title still names them). */

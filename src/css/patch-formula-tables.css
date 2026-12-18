@@ -3,7 +3,7 @@
 ul.changes li.aghanim-scepter.li-formula,
 ul.changes li.aghanim-shard.li-formula {
   background:
-    linear-gradient(90deg, transparent 0 70px, rgba(72, 148, 255, 0.20) 70px, rgba(72, 148, 255, 0.10) 60%, transparent 100%) no-repeat 0 3px / 100% 22px;
+    linear-gradient(90deg, transparent 0 70px, rgb(var(--blue-11-rgb) / 0.25) 70px, rgb(var(--blue-11-rgb) / 0.12) 60%, transparent 100%) no-repeat 0 3px / 100% 22px;
 }
 /* Aghanim marker — inline icon appended to the change-text inside .row-text,
    so it sits right after the last character of the change description and
@@ -161,7 +161,7 @@ ul.changes li.aghanim-shard.li-formula {
 .formula-table.lv-values .lv-scale img { width: 16px; min-width: 16px; height: 16px; vertical-align: middle; border-radius: var(--r-round); }
 .formula-table.lv-values td { color: var(--text-dim); }
 .formula-table.lv-values td.lv-label { color: var(--text-main); }
-.formula-table.lv-values .lv-new { color: var(--gold); font-weight: var(--fw-bold); background: rgba(255, 212, 107, 0.08); }
+.formula-table.lv-values .lv-new { color: var(--gold); font-weight: var(--fw-bold); background: rgb(var(--amber-5-rgb) / 0.06); }
 .formula-table.lv-values tr.lv-first > * { border-top: var(--bw-1) solid var(--line-bright); }
 /* a narrow row (a lone card beside it takes half the line) has no room for "-56%" in 18 level columns: the "%" goes, the
    row is called "Δ%" (audit 2026-11-08, 7.41 Break of Dawn; patch/badges.py pct_sign) */
@@ -170,8 +170,8 @@ ul.changes li.li-formula { container-type: inline-size; }
   .formula-table.lvl-default .fx-pc { display: none; }
   .formula-table.lvl-default .lvl-jump { border-left-width: 0; }   /* the gap before L20 took 6 of its 23px */
 }
-.formula-table .row-label-old { color: #ff9a8c; }
-.formula-table .row-label-new { color: #92c89e; }
+.formula-table .row-label-old { color: var(--red-2); }
+.formula-table .row-label-new { color: var(--green-4); }
 /* The break before L20 (after L1-15 sequential block): a firmer line, not an empty 6px strip — in a card's narrow table
    it read as a hole (owner 2026-11-20: "между 15 и 20 уровнем сильный зазор") */
 .formula-table .lvl-jump {

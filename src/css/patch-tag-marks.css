@@ -44,13 +44,13 @@
   /* what stood after the old 76px tag column starts after the tile now */
   .tag-marks ul.changes li.li-bg:hover::after { left: 0; }                         /* the hover ruler */
   .tag-marks ul.changes li.aghanim-scepter, .tag-marks ul.changes li.aghanim-shard {
-    background: linear-gradient(90deg, rgba(72, 148, 255, 0.20) 0, rgba(72, 148, 255, 0.10) 60%, transparent 100%); }
+    background: linear-gradient(90deg, rgb(var(--blue-11-rgb) / 0.25) 0, rgb(var(--blue-11-rgb) / 0.12) 60%, transparent 100%); }
   .tag-marks ul.changes li.item-potency {
-    background: linear-gradient(90deg, rgba(196, 190, 178, 0.10) 0, rgba(196, 190, 178, 0.04) 60%, transparent 100%); }
+    background: linear-gradient(90deg, rgb(var(--stone-1-rgb) / 0.12) 0, rgb(var(--stone-1-rgb) / 0.06) 60%, transparent 100%); }
   .tag-marks ul.changes li.curio-row {
-    background: linear-gradient(90deg, rgba(214, 120, 200, 0.10) 0, rgba(214, 120, 200, 0.04) 60%, transparent 100%); }
+    background: linear-gradient(90deg, rgb(var(--purple-4-rgb) / 0.12) 0, rgb(var(--purple-4-rgb) / 0.06) 60%, transparent 100%); }
   .tag-marks ul.changes li.aghanim-scepter.li-formula, .tag-marks ul.changes li.aghanim-shard.li-formula {
-    background: linear-gradient(90deg, rgba(72, 148, 255, 0.20) 0, rgba(72, 148, 255, 0.10) 60%, transparent 100%)
+    background: linear-gradient(90deg, rgb(var(--blue-11-rgb) / 0.25) 0, rgb(var(--blue-11-rgb) / 0.12) 60%, transparent 100%)
       no-repeat 0 3px / 100% 22px; }
   .tag-marks ul.changes li.li-notext { padding-left: var(--mark-gutter); }
   .tag-marks ul.changes li.li-notext::before { content: none; }
@@ -68,10 +68,10 @@
    "Corner outposts … красим ромбик в красный", "Watcher night vision range decreased … ромбик красный") */
 /* a TEASER row: the TEASER tentacle (--tm, scripts/gen/gen_tag_marks_css.py) where the diamond stands, violet, no frame
    (owner 2026-11-19) */
-.tnum-dia.tnum-teaser::before { content: ""; display: inline-block; width: 11px; height: 11px; background: #a98ad8;
+.tnum-dia.tnum-teaser::before { content: ""; display: inline-block; width: 11px; height: 11px; background: var(--purple-5);
   vertical-align: -3px; -webkit-mask: var(--tm) center / contain no-repeat; mask: var(--tm) center / contain no-repeat; }
-.tnum-dia.tnum-buff { color: #55cd73; }
-.tnum-dia.tnum-nerf { color: #c55252; }
+.tnum-dia.tnum-buff { color: var(--green-7); }
+.tnum-dia.tnum-nerf { color: var(--red-11); }
 /* a phone shows the tiles too, not the tag words (owner 2026-11-20: "на телефоне отображаются старые теги вместо
    новых"; till then "a phone keeps its tags as words"): the same tile, where the word stood */
 @media (max-width: 760px) {
@@ -114,13 +114,13 @@
 /* TEASER (owner 2026-11-19): Valve's wink at a coming event — its tile violet with a dashed edge (its icon above, from
    scripts/gen/gen_tag_marks_css.py); no filter button has it, it is in no filter */
 @media (min-width: 761px) {
-  .tag-marks ul.changes > li > .badge.teaser[data-tag] { color: #a98ad8; outline: var(--bw-1) dashed rgba(200, 160, 255, 0.7);
+  .tag-marks ul.changes > li > .badge.teaser[data-tag] { color: var(--purple-5); outline: var(--bw-1) dashed rgb(var(--purple-2-rgb) / 0.75);
     outline-offset: -1px; }
 }
 /* a map row's diamond glows as a tag would (patch/tag_glow.py, owner 2026-11-21): gold for a hidden change, red for a
    mistake in Valve's notes */
-.tnum-dia.hidden-change { text-shadow: 0 0 3px #fff3d6, 0 0 6px var(--gold), 0 0 12px rgb(var(--gold-rgb) / 0.95); }
-.tnum-dia.valve-error { text-shadow: 0 0 3px #ffd9d3, 0 0 6px #ff5a48, 0 0 12px rgba(255, 80, 60, 0.95); }
+.tnum-dia.hidden-change { text-shadow: 0 0 3px var(--amber-3), 0 0 6px var(--gold), 0 0 12px rgb(var(--gold-rgb) / 0.95); }
+.tnum-dia.valve-error { text-shadow: 0 0 3px var(--red-1), 0 0 6px var(--red-7), 0 0 12px rgb(var(--red-7-rgb) / 0.95); }
 /* and the tag's own ring around it, the tag's size (22 x 18, corners 3 px) and the same shadows as .badge.hidden-change /
    .valve-error (owner 2026-11-21: "тут нет обводки, потому что это ромбик", then "не совпадает с обводкой у тега по
    размеру"): a box centred on the glyph */
@@ -128,8 +128,8 @@
 .tnum-dia.hidden-change::after, .tnum-dia.valve-error::after {
   content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 18px; transform: translate(-50%, -50%);
   border-radius: var(--r-s); pointer-events: none;
-  box-shadow: inset 0 0 0 1px #fff3d6, 0 0 0 2px var(--gold), 0 0 10px 3px rgb(var(--gold-rgb) / 0.75); }
+  box-shadow: inset 0 0 0 1px var(--amber-3), 0 0 0 2px var(--gold), 0 0 10px 3px rgb(var(--gold-rgb) / 0.75); }
 .tnum-dia.valve-error::after {
-  box-shadow: inset 0 0 0 1px #ffd9d3, 0 0 0 2px #ff5a48, 0 0 10px 3px rgba(255, 80, 60, 0.85); }
+  box-shadow: inset 0 0 0 1px var(--red-1), 0 0 0 2px var(--red-7), 0 0 10px 3px rgb(var(--red-7-rgb) / 0.75); }
 html.cb-mode .tnum-dia.valve-error::after {
-  box-shadow: inset 0 0 0 1px var(--white), 0 0 0 2px #2b9be0, 0 0 10px 3px rgba(43, 155, 224, 0.9); }
+  box-shadow: inset 0 0 0 1px var(--white), 0 0 0 2px var(--blue-7), 0 0 10px 3px rgb(var(--blue-7-rgb) / 0.95); }

@@ -338,7 +338,7 @@ table.mr-table.ipot-table td.ipot-text { white-space: normal; }
 table.mr-table.ipot-table td.ipot-v { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 table.mr-table.ipot-table td.ipot-v-hero { color: var(--gold); font-weight: var(--fw-bold); }
 table.mr-table.ipot-table td.ipot-v-ill { color: var(--text-dim); }
-table.mr-table.ipot-table td.ipot-v-up { color: #6fd08a; font-weight: var(--fw-bold); }
+table.mr-table.ipot-table td.ipot-v-up { color: var(--green-3); font-weight: var(--fw-bold); }
 table.mr-table.ipot-table td.ipot-ab { color: var(--text-dim); white-space: nowrap; }
 table.mr-table.ipot-table tr.ipot-gone td { opacity: 0.45; }
 /* items removed from the game: hidden till "Show removed", then grey (owner 2026-11-19) */
@@ -375,8 +375,8 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { display: inline-flex; fle
 .ipot-prop.iab-hint { text-decoration: underline dotted rgb(var(--text-dim-rgb) / 0.75); text-underline-offset: 3px; cursor: help; }
 .ipot-chip { display: inline-block; min-width: 46px; padding: 1px var(--sp-8); border-radius: var(--r-s); font-weight: var(--fw-bold);
   background: rgb(var(--white-rgb) / 0.06); color: var(--text-main); }
-.ipot-chip.ipot-buff { background: rgba(85, 205, 115, 0.14); color: #6fd08a; }
-.ipot-chip.ipot-nerf { background: rgba(224, 114, 122, 0.14); color: #e98a91; }
+.ipot-chip.ipot-buff { background: rgb(var(--green-7-rgb) / 0.12); color: var(--green-3); }
+.ipot-chip.ipot-nerf { background: rgb(var(--red-6-rgb) / 0.12); color: var(--red-3); }
 /* design review 2026-11-19: headers as AoE Increase (the first bright, the others dim; text columns left), the
    illusions' values brighter with their potency, names wrapping on a phone; Dormant Curio's page (dormant_curio.py)
    uses the same table look */

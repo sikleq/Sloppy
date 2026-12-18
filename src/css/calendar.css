@@ -133,15 +133,15 @@
    should jump to its row. Subtle cyan tone + dotted underline so it reads
    as interactive without screaming. */
 .unit-abilities-table .ua-inline-link {
-  color: #79d6cf;
-  text-decoration: underline dotted rgba(121, 214, 207, 0.55);
+  color: var(--blue-4);
+  text-decoration: underline dotted rgb(var(--blue-4-rgb) / 0.5);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
   cursor: pointer;
 }
 .unit-abilities-table .ua-inline-link:hover {
-  color: #a6f2ec;
-  text-decoration-color: #a6f2ec;
+  color: var(--blue-4);
+  text-decoration-color: var(--blue-4);
 }
 /* Marker for leveled cells when Upgrades is ON:
    - faint sky-blue fill (almost translucent) so the cell stands out from the

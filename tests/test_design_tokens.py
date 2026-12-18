@@ -198,6 +198,8 @@ def test_colours_that_have_a_name_use_it():
                 if v is None:
                     continue
                 for w, name in named.items():
+                    if _own_colours(p) and PALETTE_NAME.match(name):
+                        continue
                     if sum((a - b) ** 2 for a, b in zip(v[:3], w[:3])) ** 0.5 <= HAIR_RGB and abs(v[3] - w[3]) <= HAIR_ALPHA:
                         bad.append(f"{p.name}: {c} -> var({name})")
                         break
@@ -205,6 +207,13 @@ def test_colours_that_have_a_name_use_it():
 
 
 NEAR_DE = 6     # owner 2026-12-18, variant B: a colour this close (Lab dE76) to a name is that name
+# the palette of colours with a meaning (owner 2026-12-18, palette B); Hero Lab (game colours) and Terrain (map layers)
+# keep their own colours, so the palette names are not asked of them
+PALETTE_NAME = re.compile(r"--(?:green|red|blue|orange|purple|amber|stone|dusk)-\d+$")
+
+
+def _own_colours(p):
+    return p.name.startswith(("hero-lab", "terrain"))
 
 
 def _lab(c):
@@ -244,10 +253,33 @@ def test_colours_near_a_name_use_it():
                 if v is None or v[3] == 0 or 0.97 <= v[3] < 1:
                     continue
                 lv = _lab(v[:3])
-                name, d = min(((n, math.dist(lv, x)) for n, x in pools[v[3] == 1].items()), key=lambda t: t[1])
+                pool = {n: x for n, x in pools[v[3] == 1].items() if not (_own_colours(p) and PALETTE_NAME.match(n))}
+                name, d = min(((n, math.dist(lv, x)) for n, x in pool.items()), key=lambda t: t[1])
                 if d <= NEAR_DE:
                     bad.append(f"{p.name}: {c} -> {name}")
     assert not bad, "a colour this close to a name must be that name: " + ", ".join(bad[:20])
+
+
+def test_colours_outside_hero_lab_and_terrain_are_named():
+    """Colours step 5 (owner 2026-12-18, palette B): outside Hero Lab (game colours), Terrain (map layers) and the tag
+    rules (colour-blind generator) a colour is a tokens.css name; a nearly solid 0.97-0.99 shade may stay typed."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts" / "gen"))
+    from gen_colorblind_css import tag_of
+    bad = []
+    for p in CSS:
+        if p.name in COLOUR_SKIP or p.name.startswith(("hero-lab", "terrain")):
+            continue
+        t = re.sub(r"url\([^)]*\)", "", _text(p))
+        for m in re.finditer(r"([^{}]*)\{([^{}]*)\}", t):
+            sel = " ".join(m.group(1).split())
+            if sel.startswith("@") or ":root" in sel or tag_of(sel):
+                continue
+            for c in COLOUR.findall(m.group(2)):
+                v = _rgba(c)
+                if v is not None and v[3] != 0 and not 0.97 <= v[3] < 1:
+                    bad.append(f"{p.name}: {c}")
+    assert not bad, "a colour must be a tokens.css name (take the nearest palette shade): " + ", ".join(bad[:20])
 
 
 def _bases():
@@ -284,6 +316,8 @@ def test_see_through_colours_use_their_base_name():
                 if v is None or v[3] >= 1:
                     continue
                 for name, rgb in bases.items():
+                    if _own_colours(p) and PALETTE_NAME.match(name):
+                        continue
                     if sum((a - b) ** 2 for a, b in zip(v[:3], rgb)) ** 0.5 <= HAIR_RGB:
                         bad.append(f"{p.name}: {c} -> rgb(var({name}-rgb) / {v[3]:g})")
                         break

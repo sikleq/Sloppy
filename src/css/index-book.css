@@ -19,12 +19,12 @@
   z-index: 2;                          /* above the signature wall (z 1) */
   padding: var(--sp-24) var(--sp-32) var(--sp-32);
   background:
-    radial-gradient(120% 90% at 50% 0%, rgba(120, 92, 48, 0.20), transparent 60%),
+    radial-gradient(120% 90% at 50% 0%, rgb(var(--amber-11-rgb) / 0.25), transparent 60%),
     linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
   border: var(--bw-3) solid var(--gold);          /* "sikle" gold */
   border-radius: var(--r-m);
   box-shadow:
-    inset 0 0 0 2px #7a5c28,
+    inset 0 0 0 2px var(--amber-11),
     inset 0 0 40px var(--shadow-45),
     0 12px 44px var(--shadow-55);
 }
@@ -44,7 +44,7 @@
   line-height: 1;
   letter-spacing: 2px;
   color: var(--gold);                     /* "sikle" gold */
-  text-shadow: 2px 2px 0 #1a1206, 0 0 14px rgb(var(--gold-rgb) / 0.25);
+  text-shadow: 2px 2px 0 var(--dusk-2), 0 0 14px rgb(var(--gold-rgb) / 0.25);
 }
 
 /* WALL OF SIGNATURES — faint pixel-font usernames scattered around the book,
@@ -113,10 +113,10 @@
   transform-origin: 0 50%;
   background: linear-gradient(90deg,
     rgba(255, 240, 190, 0) 0%,
-    rgba(255, 226, 150, 0.6) 45%,
-    rgba(255, 243, 205, 0.8) 100%);
+    rgb(var(--amber-2-rgb) / 0.5) 45%,
+    rgb(var(--amber-1-rgb) / 0.75) 100%);
   box-shadow:
-    0 0 6px 1px rgba(255, 225, 150, 0.6),
+    0 0 6px 1px rgb(var(--amber-2-rgb) / 0.5),
     0 0 13px 2px var(--gold-glow);
   will-change: transform, opacity;
 }
@@ -134,13 +134,13 @@
 /* VIP names — azure instead of gold, with a touch more weight + a stronger glow
    once lit, so they read as "special / legendary" against the gold wall. */
 .inv-sig-vip {
-  color: rgba(140, 224, 255, 0.85);   /* azure */
+  color: rgb(var(--blue-2-rgb) / 0.75);   /* azure */
   font-weight: var(--fw-semi);
 }
 .inv-sig-vip.is-lit {
   text-shadow:
-    0 0 8px rgba(120, 214, 255, 0.6),
-    0 0 16px rgba(90, 190, 255, 0.35);
+    0 0 8px rgb(var(--blue-2-rgb) / 0.5),
+    0 0 16px rgb(var(--blue-8-rgb) / 0.25);
 }
 /* Pixel "forge spark" thrown off a VIP name as a beam lights it — same azure as
    the name, crisp little squares like the stars/dust. JS sizes/positions/animates. */
@@ -148,15 +148,15 @@
   position: absolute;
   width: 2px;
   height: 2px;
-  background: #8ce0ff;                  /* azure (matches .inv-sig-vip) */
-  box-shadow: 0 0 4px 1px rgba(120, 214, 255, 0.7);
+  background: var(--blue-2);                  /* azure (matches .inv-sig-vip) */
+  box-shadow: 0 0 4px 1px rgb(var(--blue-2-rgb) / 0.75);
   image-rendering: pixelated;
   will-change: transform, opacity;
 }
 /* Azure dust when a VIP name is clicked apart (overrides the gold .sig-dust). */
 .sig-dust.sig-dust-vip {
-  background: #8ce0ff;
-  box-shadow: 0 0 3px 1px rgba(120, 214, 255, 0.5);
+  background: var(--blue-2);
+  box-shadow: 0 0 3px 1px rgb(var(--blue-2-rgb) / 0.5);
 }
 /* Collapsed sign for members without a public @username. */
 .inv-sig-hidden {
@@ -165,7 +165,7 @@
   color: rgb(var(--text-main-rgb) / 0.5);    /* cool-grey, not gold (shown only once lit) */
 }
 .inv-sig-hidden.is-lit {
-  text-shadow: 0 0 8px rgba(168, 163, 153, 0.4);
+  text-shadow: 0 0 8px rgb(var(--stone-2-rgb) / 0.5);
 }
 /* Star sky: a few dim pixel stars behind everything; each twinkles on its own
    slow cadence (JS sets per-star duration/delay). They never overlap names. */
@@ -178,7 +178,7 @@
 }
 .star {
   position: absolute;
-  background: rgba(232, 224, 200, 0.85);   /* dim warm-white */
+  background: rgb(var(--amber-3-rgb) / 0.75);   /* dim warm-white */
   opacity: 0.28;                            /* very faint at rest */
   image-rendering: pixelated;
 }
@@ -301,7 +301,7 @@
   width: 2px;
   height: 2px;
   background: var(--text-bright);                 /* pale warm white — soft, not bright/colourful */
-  box-shadow: 0 0 3px 1px rgba(232, 224, 200, 0.6);
+  box-shadow: 0 0 3px 1px rgb(var(--amber-3-rgb) / 0.5);
   opacity: 0;
   animation-name: sparkDrift;
   animation-timing-function: ease-out;

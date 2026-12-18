@@ -61,8 +61,8 @@
 }
 /* New-in-this-patch ability — purple NEW ring */
 .ability-order-flow .ao-icon.is-new {
-  border-color: rgba(184, 127, 255, 0.85);
-  box-shadow: 0 0 6px rgba(184, 127, 255, 0.35);
+  border-color: rgb(var(--purple-3-rgb) / 0.75);
+  box-shadow: 0 0 6px rgb(var(--purple-3-rgb) / 0.25);
 }
 /* Hidden/innate slot — dimmed icon, tooltip stays full-strength */
 .ability-order-flow .ao-icon.is-dim img {
@@ -156,7 +156,7 @@ h4.subgroup {
   height: 48px;
   border-radius: var(--r-m);
   object-fit: cover;
-  box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18), 0 2px 6px var(--shadow-40);
+  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), 0 2px 6px var(--shadow-40);
 }
 /* Several abilities with the same change in one block (owner 2026-10-30, 7.37b Quas/Wex/Exort/Invoke): the icons
    share the usual 48px square (positions inline, patch/ability_group.py) so the rows keep their place; each grows on
@@ -170,7 +170,7 @@ h4.subgroup {
   border-radius: var(--r-s);
   object-fit: cover;
   background: var(--bg-panel);
-  box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18), 0 1px 4px var(--shadow-40);
+  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), 0 1px 4px var(--shadow-40);
   transition: transform 0.12s ease;
   transform-origin: center;
 }
@@ -212,7 +212,7 @@ h4.subgroup {
   height: 48px;
   border-radius: var(--r-m);
   background-size: cover;
-  box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18), 0 2px 6px var(--shadow-40);
+  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), 0 2px 6px var(--shadow-40);
 }
 .facet-ability-icon > img {
   width: 36px;
@@ -231,7 +231,7 @@ h4.subgroup {
   border-radius: var(--r-m);
   background-size: cover;
   background-repeat: no-repeat;
-  box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18), 0 2px 6px var(--shadow-40);
+  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), 0 2px 6px var(--shadow-40);
   position: relative;
   display: flex;
   align-items: center;
@@ -250,7 +250,7 @@ h4.subgroup {
   border-radius: var(--r-s);
   background-size: cover;
   vertical-align: -2px;               /* the same top and height as the row's tag chip (owner 2026-10-27) */
-  box-shadow: 0 0 0 1px rgba(210, 168, 255, 0.18);
+  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12);
 }
 .facet-chip > img {
   width: 15px;
@@ -498,8 +498,8 @@ h4.subgroup {
 .mech-abils.pip-table .pip-cell { flex-wrap: nowrap; white-space: nowrap; }     /* a row's levels on one line */
 .mech-abils.pip-table .pip-unsure .mech-cell { opacity: 0.6; }
 .pip-sticks { display: inline-flex; align-items: center; gap: var(--sp-2); }
-.pip-sticks > i { display: block; width: 3px; height: 14px; border-radius: var(--r-pill); background: #6fbf73; }
-.pip-sticks.pip-fragile > i { background: #e0a96a; }
+.pip-sticks > i { display: block; width: 3px; height: 14px; border-radius: var(--r-pill); background: var(--green-3); }
+.pip-sticks.pip-fragile > i { background: var(--orange-3); }
 .pip-sep { margin: 0 var(--sp-8); color: var(--text-dim); font-weight: var(--fw-bold); }
 /* a bar over the table (owner 2026-11-19): the toggles at the table's left edge — a talent's / Aghanim's / Marci's
    extra pips — and what the sticks mean at its right edge, a short word each */
@@ -517,7 +517,7 @@ h4.subgroup {
 .pip-toggle:hover img { opacity: 0.8; }
 .pip-toggle[aria-pressed="true"] { border-color: var(--gold); background: rgb(var(--gold-rgb) / 0.12); }
 .pip-toggle[aria-pressed="true"] img { opacity: 1; filter: none; }
-.pip-sticks > i.pip-x { display: none; background: #d9f2c9; box-shadow: 0 0 0 1px rgba(111, 191, 115, 0.9); }
+.pip-sticks > i.pip-x { display: none; background: var(--green-1); box-shadow: 0 0 0 1px rgb(var(--green-3-rgb) / 0.95); }
 .pip-sticks > i.pip-x-shown { display: block; }
 .pip-block.pip-on-talent .pip-x[data-src="talent"], .pip-block.pip-on-scepter .pip-x[data-src="scepter"],
 .pip-block.pip-on-shard .pip-x[data-src="shard"], .pip-block.pip-on-marci .pip-x[data-src="marci"] { display: block; }

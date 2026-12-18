@@ -134,8 +134,8 @@ def test_a_tile_that_does_not_exist_stops_the_build():
 
 def test_gold_and_xp_have_the_colours_of_the_creeps_table():
     css = read_css()
-    gold = re.search(r"([^{}]*\.creeps-table td\.col-gold[^{]*)\{ color: #e3b341; \}", css).group(1)
-    xp = re.search(r"([^{}]*\.creeps-table td\.col-xp[^{]*)\{ color: #8bb8d6; \}", css).group(1)
+    gold = re.search(r"([^{}]*\.creeps-table td\.col-gold[^{]*)\{ color: var\(--amber-5\); \}", css).group(1)
+    xp = re.search(r"([^{}]*\.creeps-table td\.col-xp[^{]*)\{ color: var\(--blue-5\); \}", css).group(1)
     assert ".us-gold .us-v" in gold and ".camp-table .camp-gold" in gold
     assert ".us-xp .us-v" in xp and ".camp-table .camp-xp" in xp
 
