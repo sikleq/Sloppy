@@ -96,13 +96,13 @@ h4.subgroup .subgroup-new-type {
 /* added (gold) / removed (red) components: a 2px frame that reads at a glance (owner 2026-09-27: 1.5px was
    barely visible); padding shrinks by the same amount so the chip keeps its size */
 .component.component-added {
-  border: 2px solid rgba(226, 178, 52, 0.95);
+  border: var(--bw-2) solid rgba(226, 178, 52, 0.95);
   border-radius: var(--r-m);
   padding: 1px;
   box-shadow: 0 0 8px rgba(218, 165, 32, 0.35);
 }
 .component.component-removed {
-  border: 2px solid rgba(226, 88, 88, 0.85);
+  border: var(--bw-2) solid rgba(226, 88, 88, 0.85);
   border-radius: var(--r-m);
   padding: 1px;
   opacity: 0.85;
@@ -135,7 +135,7 @@ h4.subgroup .subgroup-new-type {
   padding: var(--sp-10) var(--sp-14);
   --pt: 10px; --px: 14px;   /* the header strip (.pane-head) spans the pane edge to edge */
   background: var(--muted-04);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m);
   min-width: 0;
 }
@@ -144,7 +144,7 @@ h4.subgroup .subgroup-new-type {
   align-items: center;
   gap: var(--sp-10);
   padding-bottom: var(--sp-6);
-  border-bottom: 1px dashed rgb(var(--text-dim-rgb) / 0.25);
+  border-bottom: var(--bw-1) dashed rgb(var(--text-dim-rgb) / 0.25);
 }
 /* Placeholder head — same layout footprint (~47px) as a real head, but
    visually hidden. Used in is-in-place mode on the new pane so the new
@@ -244,7 +244,7 @@ h4.subgroup .subgroup-new-type {
 .acr-fold.is-open .acr-fold-toggle:hover { background-color: transparent; }
 /* a fold that hides under two lines stays open, no strip (src/js/fold-small.js) */
 .acr-fold.fold-off > .acr-fold-toggle { display: none; }
-.acr-fold-toggle:focus-visible { outline: 1px solid var(--gold-line); outline-offset: 2px; }
+.acr-fold-toggle:focus-visible { outline: var(--bw-1) solid var(--gold-line); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .acr-fold-toggle { transition: none; } }
 /* Dense stat-list mode — used by per-unit comparison cards (e.g. Brewmaster
    brewlings) where each row is a single short stat line. Tightens vertical

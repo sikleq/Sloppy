@@ -36,16 +36,16 @@
   z-index: var(--z-head);
   border-bottom: none;
   box-shadow:
-    inset 0 -2px 0 var(--blue-bright-85),
+    inset 0 -2px 0 var(--gold-85),
     0 4px 10px var(--shadow-45),
     0 -14px 0 0 var(--bg-panel-3);
 }
 .mr-table.hs-table thead tr.cat-row .cat-head + .cat-head {
-  border-left: 2px solid rgb(var(--text-main-rgb) / 0.25);
+  border-left: var(--bw-2) solid rgb(var(--text-main-rgb) / 0.25);
 }
 .mr-table.hs-table th.col-sep,
 .mr-table.hs-table td.col-sep {
-  border-left: 2px solid var(--blue-30);
+  border-left: var(--bw-2) solid var(--beige-30);
 }
 .mr-table.hs-table thead th .th-sub {
   display: inline-block;

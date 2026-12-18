@@ -35,7 +35,7 @@
   gap: var(--sp-6);
   padding: var(--sp-2) var(--sp-8) var(--sp-2) var(--sp-4);
   background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgb(var(--text-dim-rgb) / 0.25);
+  border: var(--bw-1) solid rgb(var(--text-dim-rgb) / 0.25);
   border-radius: var(--r-m);
   font-size: var(--fs-s);
   color: var(--text-main);
@@ -68,7 +68,7 @@
   font-size: var(--fs-s);
   font-weight: var(--fw-normal);
   padding: var(--sp-6) var(--sp-10);
-  border: 1px solid var(--muted-35);
+  border: var(--bw-1) solid var(--muted-35);
   border-radius: var(--r-m);
   opacity: 0;
   pointer-events: none;
@@ -113,7 +113,7 @@
   width: 13px;
   height: 13px;            /* ~cap height of the row text so it fits the line */
   margin-left: var(--sp-4);
-  border: 1px solid var(--text-dimmer);
+  border: var(--bw-1) solid var(--text-dimmer);
   border-radius: var(--r-s);
   background: rgba(255, 255, 255, 0.04);
   color: var(--gold);
@@ -156,7 +156,7 @@
   font-style: normal;
   font-weight: var(--fw-normal);
   padding: var(--sp-8) var(--sp-12);
-  border: 1px solid var(--gold-glow);
+  border: var(--bw-1) solid var(--gold-glow);
   border-radius: var(--r-m);
   opacity: 0;
   visibility: hidden;
@@ -196,7 +196,7 @@
   font-size: var(--fs-s);
   font-weight: var(--fw-normal);
   padding: var(--sp-8) var(--sp-12);
-  border: 1px solid var(--gold-glow);
+  border: var(--bw-1) solid var(--gold-glow);
   border-radius: var(--r-m);
   width: max-content;
   min-width: 150px;
@@ -218,7 +218,7 @@
    ромбик"; "без длинной черточки") */
 .pop-li::before { content: ""; position: absolute; left: 1px; top: calc(3px + 0.62em); width: 4px; height: 4px;
   background: var(--gold); opacity: 0.6; transform: rotate(45deg); }
-.pop-li + .pop-li { border-top: 1px solid var(--line-soft); }
+.pop-li + .pop-li { border-top: var(--bw-1) solid var(--line-soft); }
 .pop-li > .pop-t { flex: 1 1 auto; text-align: left; }
 /* a changed value in a "?" as a card's: dotted, its % in its own hover (patch/elements.value_hint; owner
    2026-11-19: "как везде на сайте в карточках - при наведении на значение всплывает") */
@@ -240,7 +240,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 /* a talent swap's "?" as a small table (patch/talent_marks.py moves_table; owner 2026-11-07: "слишком подряд цифры
    идут без каких-то разделений"): talent | level | value, a quiet head, lines between the rows, the cells apart */
 .tal-moves { display: grid; grid-template-columns: auto auto auto; column-gap: var(--sp-14); }
-.tal-moves > span { padding: var(--sp-2) 0; border-top: 1px solid var(--line-soft); white-space: nowrap; }
+.tal-moves > span { padding: var(--sp-2) 0; border-top: var(--bw-1) solid var(--line-soft); white-space: nowrap; }
 .tal-moves > .tm-h { border-top: 0; padding-top: 0; color: var(--text-dim); font-size: var(--fs-s); }
 /* the talent's name keeps a readable width; a long value wraps instead of squeezing it to a word a line (owner
    2026-11-20, 7.42 Elder Titan's "+3.5% Astral Spirit Bonus Move Speed per Hero" in six lines) */
@@ -249,7 +249,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 .tal-moves .tm-pct, .tal-moves .tm-same { color: var(--text-dim); font-size: var(--fs-s); }
 /* one "?" holding several notes of a row (patch/elements.py merge_tips): a thin line between them */
 .pop-part { display: block; }
-.pop-part + .pop-part { margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid rgb(var(--gold-rgb) / 0.12); }
+.pop-part + .pop-part { margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: var(--bw-1) solid rgb(var(--gold-rgb) / 0.12); }
 .pop-note { color: var(--text-dim, var(--text-dim)); }
 .info-pop-h {
   display: block;
@@ -293,7 +293,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
   margin: var(--sp-4) 0;
   padding: var(--sp-6) var(--sp-14);
   background: var(--muted-04);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m);
   color: var(--text-main);
   font-size: var(--fs-m);

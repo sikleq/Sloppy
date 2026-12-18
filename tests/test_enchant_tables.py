@@ -106,7 +106,7 @@ def test_tables_have_lines_between_cells_and_centred_values():
     # стоят центрировано"
     css = read_css()
     rule = css.split(".ench-change .ench-v, .ench-change .ench-tier-h {", 1)[1].split("}", 1)[0]
-    assert "border-left: 1px solid" in rule and "justify-content: center" in rule
+    assert "border-left: var(--bw-1) solid" in rule and "justify-content: center" in rule
     assert "row-gap: 0" in css.split(".ench-tiers.ench-change {", 1)[1].split("}", 1)[0]
 
 

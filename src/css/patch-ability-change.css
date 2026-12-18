@@ -316,7 +316,7 @@
 .ability-change.unified-panes.is-deck > .ability-change-pane.has-vals:not(.deck-hid) { grid-column: 1 / -1; display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 47px; align-items: start; padding: 0; border: 0;
   background: none; box-shadow: none; }
-.has-vals > .deck-card, .has-vals > .deck-vals { min-width: 0; border: 1px solid var(--line-soft); border-radius: 0;
+.has-vals > .deck-card, .has-vals > .deck-vals { min-width: 0; border: var(--bw-1) solid var(--line-soft); border-radius: 0;
   background-color: var(--bg-panel); background-image: linear-gradient(var(--muted-04), var(--muted-04));
   box-shadow: var(--deck-glow), var(--deck-under); transition: box-shadow 0.15s cubic-bezier(0.2, 0, 0, 1); }
 .has-vals > .deck-card { display: flex; flex-direction: column; row-gap: var(--sp-8); padding: var(--pt, 0px) var(--px, 0px);
@@ -326,9 +326,9 @@
   .ability-change.unified-panes.is-deck > .ability-change-pane.has-vals:not(.deck-hid) { grid-template-columns: minmax(0, 1fr);
     row-gap: var(--sp-10); } }
 /* ... a card of several abilities' values: each table under its ability's name, as in the text (7.40 Clinkz) */
-.deck-vals-head { padding: var(--sp-4) var(--sp-10); border-bottom: 1px solid var(--line-soft); background: var(--muted-04);
+.deck-vals-head { padding: var(--sp-4) var(--sp-10); border-bottom: var(--bw-1) solid var(--line-soft); background: var(--muted-04);
   font-size: var(--fs-s); }
-.deck-vals > .value-table + .deck-vals-head { border-top: 1px solid var(--line-soft); }
+.deck-vals > .value-table + .deck-vals-head { border-top: var(--bw-1) solid var(--line-soft); }
 /* a header value's icon before its name in the values card, a space between (owner 2026-11-09: "иконка слишком близко
    к надписи mana cost / cooldown"; patch/deck_extra.py) */
 .value-table > .vt-l > .iab-ico:first-child { margin-right: var(--sp-6); top: 0; }
@@ -348,10 +348,10 @@
 .ability-change.unified-panes.is-deck.deck-moving > .has-vals > .deck-vals { transition: none; }
 /* which card is on top: its patch on a tab over its top right corner, joined to the card (owner 2026-11-09: "непонятно,
    где новая, а где старая"); gold for this patch, grey for the one before */
-.deck-tab { position: absolute; right: -1px; bottom: 100%; margin: 0; padding: 1px var(--sp-6) 0; border: 1px solid var(--line-soft);
+.deck-tab { position: absolute; right: -1px; bottom: 100%; margin: 0; padding: 1px var(--sp-6) 0; border: var(--bw-1) solid var(--line-soft);
   border-bottom: 0; border-radius: 0; background: var(--bg-panel-2); font: inherit; font-size: var(--fs-xs); line-height: 15px;
   font-weight: var(--fw-bold); letter-spacing: 0.4px; font-variant-numeric: tabular-nums; cursor: pointer; }
-.deck-tab:focus-visible { outline: 1px solid var(--gold); outline-offset: 1px; }   /* a button: reached by the keyboard */
+.deck-tab:focus-visible { outline: var(--bw-1) solid var(--gold); outline-offset: 1px; }   /* a button: reached by the keyboard */
 .deck-tab-new { color: var(--gold); }
 .deck-tab-old { color: #a59f93; }
 /* When discrete change rows follow an ability_change card (numerical
@@ -396,7 +396,7 @@
   align-items: center;
   padding: var(--sp-8) var(--sp-14);
   background: var(--muted-04);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m);
 }
 /* Chips inside the panes = the page's chips: same 64px width. */
@@ -444,19 +444,19 @@ body.patch-page .entity-block.item-block:not(.is-new) ul.changes li.ability-box-
    value centred; a formula's level table opens under its own row. The table runs to the card's own edges with no frame of
    its own: a frame inside the card's frame read as two lines side by side (owner 2026-11-06) */
 .value-table { display: grid; grid-template-columns: minmax(max-content, 42%) 1fr; box-sizing: border-box;
-  margin: var(--sp-8) calc(-1 * var(--px, 0px)) 0; border-top: 1px solid var(--line-soft); }
-.value-table > .vt-l, .value-table > .vt-v { padding: var(--sp-2) var(--sp-10); border-top: 1px solid var(--line-soft); }
+  margin: var(--sp-8) calc(-1 * var(--px, 0px)) 0; border-top: var(--bw-1) solid var(--line-soft); }
+.value-table > .vt-l, .value-table > .vt-v { padding: var(--sp-2) var(--sp-10); border-top: var(--bw-1) solid var(--line-soft); }
 .value-table > .vt-first { border-top: 0; }
 .value-table > .vt-l { color: var(--text-dim); font-size: var(--fs-s); display: flex; align-items: center;
   padding-left: max(var(--px, 0px), var(--sp-4)); }
-.value-table > .vt-v { border-left: 1px solid var(--line-soft); text-align: center; }
+.value-table > .vt-v { border-left: var(--bw-1) solid var(--line-soft); text-align: center; }
 .value-table > .vt-f { grid-column: 1 / -1; }
 .value-table > .vt-f .formula-table-wrap { margin: 0; }
-.value-table > .vt-f .formula-table:not([hidden]) { margin: 0; border-top: 1px solid var(--line-soft); }
+.value-table > .vt-f .formula-table:not([hidden]) { margin: 0; border-top: var(--bw-1) solid var(--line-soft); }
 .vt-after { display: block; margin-top: var(--sp-6); }
 /* a one-sided card's many values as a block of their own in its empty half, framed like the card (owner 2026-11-07,
    7.38 Throw, variant A; patch/value_tables.py tables_beside_single_cards); where the card has one column, under it */
-.vt-side { align-self: start; min-width: 0; background: var(--muted-04); border: 1px solid var(--line-soft);
+.vt-side { align-self: start; min-width: 0; background: var(--muted-04); border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m); overflow: hidden; }
 .vt-side > .value-table { margin: 0; border-top: 0; --px: 10px; }
 /* a value for creeps under the same value for heroes, one row for the two (owner 2026-11-10, 7.36c Astral Spirit:
@@ -466,9 +466,9 @@ body.patch-page .entity-block.item-block:not(.is-new) ul.changes li.ability-box-
 .card-pair .ability-change.unified-panes.is-single-new > .vt-side { grid-column: 1; grid-row: auto; margin-top: var(--sp-8); }
 /* Rows each led by an ability's icon stand like a table's rows: a line over each, edge to edge of the card (owner
    2026-11-06, patch/card_sections.py); a facet changing two abilities gives each its head: icon, Active / Passive, name */
-.ability-change-row.acr-sec { border-top: 1px solid var(--line-soft); margin: 0 calc(-1 * var(--px, 0px));
+.ability-change-row.acr-sec { border-top: var(--bw-1) solid var(--line-soft); margin: 0 calc(-1 * var(--px, 0px));
   padding: var(--sp-4) var(--px, 0px) var(--sp-2); }
-.ability-change-row.acr-sec + .ability-change-row:not(.acr-sec) { border-top: 1px solid var(--line-soft);
+.ability-change-row.acr-sec + .ability-change-row:not(.acr-sec) { border-top: var(--bw-1) solid var(--line-soft);
   margin: 0 calc(-1 * var(--px, 0px)); padding: var(--sp-4) var(--px, 0px) 0; }
 /* a section's own head: the strip of a card's head (.iab-head), edge to edge; the first one sits on the pane's top */
 .ability-change-row > .acr-sec-head { margin: -4px calc(-1 * var(--px, 0px)) var(--sp-4); padding: var(--sp-2) var(--px, var(--sp-12));
@@ -484,14 +484,14 @@ body.patch-page .entity-block.item-block:not(.is-new) ul.changes li.ability-box-
 .ability-change-row.acr-sec.acr-sec-only + .ability-change-row { border-top: 0; }
 /* an Aghanim's row of a side with heads: edge to edge, a line over it, folded or not (patch/card_sections.py; 7.38
    Quas' Scepter row had a gap on its right where the fold parted it from its head) */
-.ability-change-row.acr-aghs.acr-wide { border-top: 1px solid var(--line-soft); margin: 0 calc(-1 * var(--px, 0px));
+.ability-change-row.acr-aghs.acr-wide { border-top: var(--bw-1) solid var(--line-soft); margin: 0 calc(-1 * var(--px, 0px));
   padding: var(--sp-4) var(--px, 0px) 0; }
 .acr-sec-top > .acr-sec-head { border-radius: var(--r-m) var(--r-m) 0 0; }
 /* Arc Warden's two selves: the same columns for both (patch/two_selves.py) */
 .selves-table { display: grid; grid-template-columns: auto repeat(var(--cols), auto); align-items: stretch;
-  margin: var(--sp-8) calc(-1 * var(--px, 0px)) 0; border-top: 1px solid var(--line-soft); }   /* no frame of its own, as .value-table */
+  margin: var(--sp-8) calc(-1 * var(--px, 0px)) 0; border-top: var(--bw-1) solid var(--line-soft); }   /* no frame of its own, as .value-table */
 .selves-table > span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-4); padding: var(--sp-4) var(--sp-8);
-  text-align: center; border-left: 1px solid var(--line-soft); border-top: 1px solid var(--line-soft); }
+  text-align: center; border-left: var(--bw-1) solid var(--line-soft); border-top: var(--bw-1) solid var(--line-soft); }
 .selves-table > .selves-corner, .selves-table > .selves-chips { border-left: 0; }
 .selves-table > .selves-corner, .selves-table > .selves-head { border-top: 0; }
 .selves-table > .selves-head { color: var(--text-dim); font-size: var(--fs-s); }
@@ -512,7 +512,7 @@ body.patch-page .entity-block.item-block:not(.is-new) ul.changes li.ability-box-
   align-items: center;
   padding: var(--sp-8) var(--sp-14);
   background: var(--muted-04);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m);
 }
 /* A unit's numbers as the game shows them (owner 2026-11-04, patch/unit_numbers.py): no tag chips, short health and mana bars
@@ -526,7 +526,7 @@ ul.changes li.unit-sheet::before { content: none; display: none; }
 .us-bars { display: grid; grid-auto-rows: minmax(26px, 1fr); row-gap: var(--sp-4); }     /* level with the two rows of tiles */
 .us-bar {
   position: relative; display: flex; align-items: center; justify-content: center; min-height: 26px;
-  padding: var(--sp-2) var(--sp-28) var(--sp-2) var(--sp-8); border: 1px solid var(--shadow-60); border-radius: var(--r-s);
+  padding: var(--sp-2) var(--sp-28) var(--sp-2) var(--sp-8); border: var(--bw-1) solid var(--shadow-60); border-radius: var(--r-s);
   color: #fff; font-size: var(--fs-m); text-shadow: 0 1px 1px #000; font-variant-numeric: tabular-nums;
 }
 /* a unit without mana (7.42 Eimermole) has the health bar alone: one tile row high, not stretched over both */
@@ -542,7 +542,7 @@ ul.changes li.unit-sheet::before { content: none; display: none; }
 .us-tile {
   display: flex; flex-direction: column; align-items: center; justify-content: center; row-gap: var(--sp-2); min-width: 0;
   padding: var(--sp-4) var(--sp-2); text-align: center; line-height: var(--lh-tight);
-  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line-soft); border-radius: var(--r-s);
+  background: rgba(255, 255, 255, 0.03); border: var(--bw-1) solid var(--line-soft); border-radius: var(--r-s);
 }
 .us-k { color: var(--text-dim, var(--text-dim)); font-size: var(--fs-s); }
 .us-v { color: var(--text-main); font-size: var(--fs-m); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
@@ -573,19 +573,19 @@ ul.changes li.mech-desc {
   grid-template-columns: 1fr auto;
   padding: var(--sp-2) var(--sp-14);
   background: var(--muted-04);
-  border-left: 1px solid var(--line-soft);
-  border-right: 1px solid var(--line-soft);
+  border-left: var(--bw-1) solid var(--line-soft);
+  border-right: var(--bw-1) solid var(--line-soft);
 }
 ul.changes li.mech-desc > .row-tag-empty { display: none; }
 ul.changes li.mech-desc > .row-text { grid-column: 1; text-align: left; }
 ul.changes li.li-notag.mech-desc:not([class*="ability-row"]) > .row-text::before { content: none; display: none; }
 ul.changes li.mech-desc.mech-first {
-  border-top: 1px solid var(--line-soft);
+  border-top: var(--bw-1) solid var(--line-soft);
   border-top-left-radius: var(--r-m); border-top-right-radius: var(--r-m);
   padding-top: var(--sp-8); margin-top: var(--sp-4);
 }
 ul.changes li.mech-desc.mech-last {
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: var(--bw-1) solid var(--line-soft);
   border-bottom-left-radius: var(--r-m); border-bottom-right-radius: var(--r-m);
   padding-bottom: var(--sp-8); margin-bottom: var(--sp-8);
 }

@@ -21,7 +21,7 @@
 }
 .hl-dota-attack {
   border-top: 4px solid #000;
-  border-right: 3px solid #000;
+  border-right: var(--bw-3) solid #000;
   border-bottom: 5px solid #000;
   border-left: 6px solid #000;
 }
@@ -29,7 +29,7 @@
   border-top: 4px solid #000;
   border-right: 6px solid #000;
   border-bottom: 5px solid #000;
-  border-left: 3px solid #000;
+  border-left: var(--bw-3) solid #000;
 }
 .hl-ds-head {
   font-size: var(--fs-m);
@@ -46,7 +46,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: var(--sp-6);
-  border-top: 1px solid rgba(255, 255, 255, 0.012);
+  border-top: var(--bw-1) solid rgba(255, 255, 255, 0.012);
   min-height: 19px;
   padding: var(--sp-2) 0;
 }
@@ -156,7 +156,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(114, 103, 75, 0.92);
+  border: var(--bw-1) solid rgba(114, 103, 75, 0.92);
   border-radius: var(--r-s);
   background:
     linear-gradient(180deg, rgba(31, 30, 28, 0.985), var(--bg-panel-2)),
@@ -171,7 +171,7 @@
   align-items: center;
   gap: var(--sp-16);
   padding: var(--sp-14) var(--sp-16) var(--sp-10);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: var(--bw-1) solid rgba(255, 255, 255, 0.06);
 }
 .hl-picker-actions {
   display: inline-flex;
@@ -180,7 +180,7 @@
 }
 .hl-picker-close,
 .hl-picker-back {
-  border: 1px solid rgba(121, 109, 81, 0.6);
+  border: var(--bw-1) solid rgba(121, 109, 81, 0.6);
   background: linear-gradient(180deg, rgba(49, 48, 45, 0.9), rgb(var(--bg-panel-2-rgb) / 0.95));
   color: rgba(210, 200, 175, 0.8);
   border-radius: var(--r-s);
@@ -242,7 +242,7 @@
   letter-spacing: 0.11em;
 }
 .hl-item-tile {
-  border: 1px solid rgba(109, 90, 48, 0.68);
+  border: var(--bw-1) solid rgba(109, 90, 48, 0.68);
   border-radius: var(--r-s);
   overflow: hidden;
   position: relative;
@@ -300,7 +300,7 @@
   gap: var(--sp-10);
   padding: var(--sp-8) var(--sp-10);
   background: rgba(255,255,255,0.04);
-  border: 1px solid var(--white-12);
+  border: var(--bw-1) solid var(--white-12);
   border-radius: var(--r-s);
   cursor: pointer;
   font-family: inherit;

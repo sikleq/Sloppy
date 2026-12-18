@@ -129,7 +129,7 @@ ul.subnote-items > li::before {
   font-style: italic;
   line-height: var(--lh-normal);
   color: #a7a298;
-  border-left: 2px solid var(--gold-line);
+  border-left: var(--bw-2) solid var(--gold-line);
   background: rgb(var(--gold-rgb) / 0.06);
   border-radius: 0 var(--r-m) var(--r-m) 0;
 }
@@ -169,7 +169,7 @@ ul.subnote-items > li::before {
   width: 150px;
   height: 24px;
   padding: 0 var(--sp-8);
-  border: 2px solid transparent;
+  border: var(--bw-2) solid transparent;
   border-image: var(--px-edge) 2 stretch;
   border-radius: 0;
   background-color: var(--px-field);
@@ -199,7 +199,7 @@ ul.subnote-items > li::before {
   min-width: 0;
   padding: var(--sp-12) var(--sp-14);
   background: var(--muted-04);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m);
 }
 .formula-expr {
@@ -220,7 +220,7 @@ ul.subnote-items > li::before {
 }
 .formula-ex th,
 .formula-ex td {
-  border: 1px solid rgba(141, 137, 129, 0.14);
+  border: var(--bw-1) solid rgba(141, 137, 129, 0.14);
   padding: var(--sp-2) var(--sp-12);
 }
 .formula-ex th {
@@ -261,7 +261,7 @@ ul.subnote-items > li::before {
   margin-top: var(--sp-12);
   padding: var(--sp-10) var(--sp-12) var(--sp-6);
   background: var(--muted-04);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m);
 }
 .fx-svg {
@@ -318,7 +318,7 @@ html.cb-mode .fx-svg .fx-loss { fill: rgba(238, 135, 57, 0.28); }
    rework panes (.ability-change-pane). */
 .cm-board {
   padding: var(--sp-10) var(--sp-12);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m);
   background: var(--muted-04);
 }
@@ -353,7 +353,7 @@ html.cb-mode .fx-svg .fx-loss { fill: rgba(238, 135, 57, 0.28); }
   text-transform: uppercase;
   color: #bcb7ac;
   padding-bottom: var(--sp-4);
-  border-bottom: 1px solid rgba(141, 137, 129, 0.22);
+  border-bottom: var(--bw-1) solid rgba(141, 137, 129, 0.22);
 }
 .cm-vnum {
   position: relative;

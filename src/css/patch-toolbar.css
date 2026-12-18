@@ -9,7 +9,7 @@
   margin: 0;
   padding: 0;
   background: var(--bg-panel-3);
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--bw-1) solid var(--line);
   font-size: var(--fs-s);
   color: var(--text-dim);
   position: sticky;
@@ -43,7 +43,7 @@
    upward from 22px over them. */
 .pinfo-card { position: absolute; left: 0; right: 0; bottom: calc(100% + 22px); box-sizing: border-box;
   display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-10) var(--sp-12);
-  background: var(--px-panel); border: 2px solid #6d5c3a;
+  background: var(--px-panel); border: var(--bw-2) solid #6d5c3a;
   box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), 0 6px 16px var(--shadow-55);
   font-family: var(--font-j10); font-size: 17px; line-height: 1.15; letter-spacing: 0.3px; color: #d8b9a6; }
 .pinfo-card[hidden] { display: none; }
@@ -57,7 +57,7 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h6v6H9V3.4L4.7 7.7 3.3 6.3 7.6 2H5zM0 2h3v2H2v5h5V8h2v3H0z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h6v6H9V3.4L4.7 7.7 3.3 6.3 7.6 2H5zM0 2h3v2H2v5h5V8h2v3H0z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .pinfo-tab { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); z-index: 2; width: 34px;
   height: 14px; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer;
-  border: 2px solid #6d5c3a; border-bottom: 0; background: var(--px-panel); color: var(--gold); }
+  border: var(--bw-2) solid #6d5c3a; border-bottom: 0; background: var(--px-panel); color: var(--gold); }
 .pinfo-tab:hover { color: var(--px-hi); }
 .pinfo-tab i { width: 11px; height: 7px; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 5h2v2H0zM2 3h2v2H2zM4 1h3v2H4zM7 3h2v2H7zM9 5h2v2H9z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 7' shape-rendering='crispEdges'%3E%3Cpath d='M0 5h2v2H0zM2 3h2v2H2zM4 1h3v2H4zM7 3h2v2H7zM9 5h2v2H9z'/%3E%3C/svg%3E") center / contain no-repeat; }
@@ -101,7 +101,7 @@
 .search-box input {
   width: 100%;
   background: var(--bg-panel);
-  border: 1px solid var(--line);
+  border: var(--bw-1) solid var(--line);
   border-radius: var(--r-m);
   padding: var(--sp-6) var(--sp-12);
   font-family: inherit;
@@ -131,7 +131,7 @@
   left: 0;
   right: 0;
   background: var(--bg-panel-3);
-  border: 1px solid var(--line);
+  border: var(--bw-1) solid var(--line);
   border-radius: var(--r-m);
   margin-top: var(--sp-4);
   max-height: 320px;
@@ -149,7 +149,7 @@
   gap: var(--sp-10);
   font-size: var(--fs-s);
   color: var(--text-main);
-  border-bottom: 1px solid var(--bg-panel-4);
+  border-bottom: var(--bw-1) solid var(--bg-panel-4);
 }
 .search-results .result-item:last-child { border-bottom: none; }
 /* the block a search jumped to: a gold frame and glow that fade out (owner 2026-11-06, src/js/patch-page.js jumpTo) */
@@ -290,7 +290,7 @@ h2.section {
   padding: var(--sp-4) var(--sp-12);
   border-radius: var(--r-m);
   background: linear-gradient(180deg, var(--bg-warm-dark), var(--bg-warm-darker));
-  border: 1px solid var(--gold);
+  border: var(--bw-1) solid var(--gold);
   color: var(--gold);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);

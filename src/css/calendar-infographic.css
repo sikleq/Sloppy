@@ -9,10 +9,10 @@
   background:
     linear-gradient(180deg, rgb(var(--bg-panel-4-rgb) / 0.5) 0%, rgb(var(--bg-panel-2-rgb) / 0.5) 100%);
   /* Border + shadow matched to .cal-year-block.is-current. */
-  border: 1px solid var(--blue-30);
+  border: var(--bw-1) solid var(--beige-30);
   border-radius: var(--r-m);
   box-shadow:
-    inset 0 1px 0 var(--blue-cold-10),
+    inset 0 1px 0 var(--beige-light-10),
     0 4px 18px var(--shadow-35);
 }
 @media (max-width: 1400px) {
@@ -26,7 +26,7 @@
   flex-direction: column;
   justify-content: center;
 }
-.cal-ig-panel + .cal-ig-panel { border-left: 1px solid var(--bg-panel-4); }
+.cal-ig-panel + .cal-ig-panel { border-left: var(--bw-1) solid var(--bg-panel-4); }
 .cal-ig-lead { flex: 0 0 auto; gap: 1px; }
 .cal-ig-title { font-size: var(--fs-l); font-weight: var(--fw-bold); color: var(--text-bright); letter-spacing: 0.3px; }
 .cal-ig-sub {
@@ -65,8 +65,8 @@
 }
 .cal-ig-grid { stroke: rgb(var(--text-main-rgb) / 0.06); stroke-width: 1; }
 .cal-ig-grid-v { stroke: rgb(var(--text-main-rgb) / 0.06); }   /* minor vertical lines */
-.cal-ig-axis { stroke: var(--blue-18); stroke-width: 1; }
-.cal-ig-axis.is-base { stroke: var(--blue-30); }
+.cal-ig-axis { stroke: var(--beige-18); stroke-width: 1; }
+.cal-ig-axis.is-base { stroke: var(--beige-30); }
 .cal-ig-ytick {
   fill: var(--text-dimmer);
   font-size: var(--fs-3xs);
@@ -95,7 +95,7 @@
 .cal-ig-pt:hover .cal-ig-pt-val { opacity: 1; }
 @media (max-width: 760px) {
   .cal-infographic { flex-direction: column; gap: var(--sp-14); }
-  .cal-ig-panel + .cal-ig-panel { border-left: none; border-top: 1px solid var(--bg-panel-4); padding-top: var(--sp-12); }
+  .cal-ig-panel + .cal-ig-panel { border-left: none; border-top: var(--bw-1) solid var(--bg-panel-4); padding-top: var(--sp-12); }
 }
 
 /* MODE 2: COMPACT */
@@ -122,7 +122,7 @@
   gap: var(--sp-2);
   min-height: 44px;
   padding: var(--sp-2);
-  border-left: 1px solid var(--bg-panel-4);
+  border-left: var(--bw-1) solid var(--bg-panel-4);
 }
 .cal-patch {
   display: flex;
@@ -136,7 +136,7 @@
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   transition: filter 0.15s, transform 0.13s ease;
-  border: 1px solid transparent;
+  border: var(--bw-1) solid transparent;
   position: relative;
 }
 .cal-patch:hover {
@@ -250,7 +250,7 @@ span.cal-patch {
   background: rgb(var(--text-main-rgb) / 0.06);
 }
 .cal-full-grid .cross-row.cross-col {
-  background: var(--blue-18);
+  background: var(--beige-18);
 }
 .cal-full-month-name.cross-row {
   color: var(--text-bright);

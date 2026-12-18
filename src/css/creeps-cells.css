@@ -11,7 +11,7 @@
    Abilities). The heavier col-sep dividers (set on category starts) stay
    visible over this lighter base. */
 .creeps-table th,
-.creeps-table td { border-left: 1px solid var(--tbl-col-line); }
+.creeps-table td { border-left: var(--bw-1) solid var(--tbl-col-line); }
 .creeps-table th:first-child,
 .creeps-table td:first-child { border-left: none; }
 /* Unit Abilities page table — reuses .creeps-table sticky/scroll machinery. */
@@ -71,7 +71,7 @@
   z-index: var(--z-toolbar);
   display: none;
   white-space: nowrap;
-  border: 1px solid var(--blue-40);
+  border: var(--bw-1) solid var(--beige-40);
   padding: var(--sp-4) var(--sp-8);
   font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;
@@ -86,7 +86,7 @@
    col-row + every body cell). */
 .unit-abilities-table th.cat-edge,
 .unit-abilities-table td.cat-edge {
-  border-left: 2px solid var(--blue-30);
+  border-left: var(--bw-2) solid var(--beige-30);
 }
 /* "Only Auras" view filter — hide non-aura rows + irrelevant columns. The
    super-category header STAYS in Auras view (scripts.js reorders columns into
@@ -177,7 +177,7 @@
   outline: none;
 }
 .abil-ico-hint:focus-visible {
-  outline: 2px solid rgb(var(--gold-rgb) / 0.5);
+  outline: var(--bw-2) solid rgb(var(--gold-rgb) / 0.5);
   outline-offset: 2px;
   border-radius: var(--r-s);
 }
@@ -189,7 +189,7 @@
   width: 14px;
   height: 14px;
   margin-left: var(--sp-6);
-  border: 1px solid var(--text-dimmer);
+  border: var(--bw-1) solid var(--text-dimmer);
   border-radius: var(--r-s);
   background: rgba(255, 255, 255, 0.04);
   color: var(--gold);
@@ -221,7 +221,7 @@
   padding: var(--sp-4) var(--sp-8);
   background: #21201e;
   color: var(--text-bright);
-  border: 1px solid var(--line);
+  border: var(--bw-1) solid var(--line);
   border-radius: var(--r-m);
   font-size: var(--fs-xs);
   font-weight: var(--fw-normal);
@@ -240,7 +240,7 @@
 .qhint-tip.qhint-wide { max-width: 520px; }   /* set by tooltips.js for a tooltip with a table */
 .qhint-tip .tb-tip-table td + td { white-space: nowrap; }
 /* lines between the cells, as every table of the site (rows already have theirs: .tb-tip-table tr + tr td) */
-.qhint-tip .tb-tip-table td + td { border-left: 1px solid rgb(var(--text-main-rgb) / 0.12); }
+.qhint-tip .tb-tip-table td + td { border-left: var(--bw-1) solid rgb(var(--text-main-rgb) / 0.12); }
 .qhint-tip .qh-line {
   padding: var(--sp-2) 0;
   /* Wrap long lines within the tooltip's max-width instead of overflowing. */
@@ -251,7 +251,7 @@
 /* Keep the colored Yes/No glyph + dash on the same line as the start of the
    description — only the trailing words flow onto a new line if needed. */
 .qhint-tip .qh-line .ua-yn { white-space: nowrap; }
-.qhint-tip .qh-line + .qh-line { border-top: 1px solid var(--line-soft); }
+.qhint-tip .qh-line + .qh-line { border-top: var(--bw-1) solid var(--line-soft); }
 .qhint-tip .ua-yn { font-weight: var(--fw-semi); font-size: var(--fs-xs); }
 .qhint-tip .ua-yn-yes    { color: #6aa775; }
 .qhint-tip .ua-yn-no     { color: #c97f78; }
@@ -296,7 +296,7 @@
   border-radius: var(--r-s);
   display: inline-block;
   vertical-align: middle;
-  border: 1px solid var(--blue-18);
+  border: var(--bw-1) solid var(--beige-18);
   transform-origin: center center;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
@@ -310,7 +310,7 @@
   background: var(--bg-panel);    /* opaque so underlying text doesn't show through */
   box-shadow:
     0 3px 8px var(--shadow-60),
-    0 0 0 1px var(--blue-40);
+    0 0 0 1px var(--beige-40);
 }
 /* Autocast marker — animated golden ring + pulsing glow around the ability
    icon, mirroring the in-game autocast toggle. The wrapper is needed because
@@ -361,7 +361,7 @@
   color: var(--text-bright);
   padding-bottom: var(--sp-2);
   margin-bottom: var(--sp-2);
-  border-bottom: 1px solid rgb(var(--text-dim-rgb) / 0.25);
+  border-bottom: var(--bw-1) solid rgb(var(--text-dim-rgb) / 0.25);
 }
 /* Hero Stats STR/AGI/INT/Attr header tip: today's values, one per line under the title. */
 .stat-hist-tip .abil-tip-name .tip-now {
@@ -422,11 +422,11 @@
         kills the band where body content showed through, regardless of how
         --cat-row-h rounds. */
   box-shadow:
-    inset 0 -2px 0 var(--blue-bright-85),
+    inset 0 -2px 0 var(--gold-85),
     0 4px 10px var(--shadow-45),
     0 -14px 0 0 var(--bg-panel-3);
 }
-.creeps-table thead tr.cat-row .cat-head + .cat-head { border-left: 2px solid rgb(var(--text-main-rgb) / 0.25); }
+.creeps-table thead tr.cat-row .cat-head + .cat-head { border-left: var(--bw-2) solid rgb(var(--text-main-rgb) / 0.25); }
 /* Freeze the FIRST category cell (Basic = the frozen identity columns) on the
    LEFT too, so during horizontal scroll the other category cells slide UNDER it
    instead of their left borders drifting across the category header over the
@@ -436,5 +436,5 @@
 .creeps-table thead tr.cat-row th.cat-head:first-child {
   left: 0;
   z-index: var(--z-head-4);          /* above sibling cat-heads (52) so they pass beneath it */
-  border-right: 2px solid rgb(var(--text-main-rgb) / 0.25);
+  border-right: var(--bw-2) solid rgb(var(--text-main-rgb) / 0.25);
 }

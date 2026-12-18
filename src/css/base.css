@@ -15,7 +15,7 @@ html {
 ::-webkit-scrollbar-thumb {
   background: var(--muted-45);
   border-radius: var(--r-m);
-  border: 2px solid var(--bg-deep-60);
+  border: var(--bw-2) solid var(--bg-deep-60);
 }
 ::-webkit-scrollbar-thumb:hover { background: rgb(var(--gold-rgb) / 0.75); }
 ::-webkit-scrollbar-corner { background: var(--bg-deep-60); }
@@ -81,7 +81,7 @@ body.patch-page .container {
 body.patch-page .cat-panel {
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.38) 3.07%, rgba(32, 31, 29, 0.35) 88.06%);
   border: 0;
-  border-left: 2px solid rgba(255, 255, 255, 0.065);
+  border-left: var(--bw-2) solid rgba(255, 255, 255, 0.065);
   border-radius: 0;
   box-shadow: 0 0 50px #000;
   padding: 0 var(--sp-16) var(--sp-20);
@@ -93,7 +93,7 @@ body.patch-page h2.section {
   margin: 0 calc(-1 * var(--sp-16)) var(--sp-12);   /* edge to edge: the .cat-panel side padding back */
   padding: var(--sp-12) var(--sp-20);
   border-radius: 0;
-  border-left: 2px solid #ff5005;
+  border-left: var(--bw-2) solid #ff5005;
   background: linear-gradient(to right, #833312, rgba(131, 51, 18, 0));
   box-shadow: 0 0 30px #000;
   font-family: var(--font-j25);
@@ -108,7 +108,7 @@ body.patch-page .entity-block {
   box-shadow: none;
   padding: 0 var(--sp-20) var(--sp-16);
   margin: 0;
-  border-top: 1px solid;
+  border-top: var(--bw-1) solid;
   border-image: linear-gradient(to right, var(--line-bright), rgb(var(--line-bright-rgb) / 0.06) 62%, rgb(var(--line-bright-rgb) / 0.06)) 1;
 }
 body.patch-page h2.section + .entity-block {
@@ -152,7 +152,7 @@ body.patch-page .entity.plain-entity {
   /* same left / right edges as the category strip (h2.section sits 18px further out) */
   margin: var(--sp-6) -40px var(--sp-10);
   padding: var(--sp-6) var(--sp-20) var(--sp-4);
-  border-left: 2px solid rgba(255, 80, 5, 0.7);
+  border-left: var(--bw-2) solid rgba(255, 80, 5, 0.7);
   background: linear-gradient(to right, rgba(131, 51, 18, 0.45), rgba(131, 51, 18, 0) 55%);
 }
 body.patch-page .entity.plain-entity .entity-name {

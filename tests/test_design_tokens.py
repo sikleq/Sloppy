@@ -48,6 +48,33 @@ def test_corners_are_named():
     assert not bad, "a corner must be a --r-* name from tokens.css: " + ", ".join(bad)
 
 
+BORDER_PROP = re.compile(r"(?<![\w-])(?:border(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?(?:-width)?"
+                         r"|outline(?:-width)?)\s*:\s*([^;}]+)")
+
+
+def test_border_widths_are_named():
+    """A frame of 1-3 px is --bw-1/2/3 (owner 2026-12-18); fractional and 4px+ draw a shape and stay plain."""
+    tokens = (ROOT / "src" / "css" / "tokens.css").read_text(encoding="utf-8")
+    assert re.findall(r"--bw-(\d):\s*(\d)px;", tokens) == [("1", "1"), ("2", "2"), ("3", "3")]
+    bad = []
+    for p in CSS:
+        if p.name in ("tokens.css", "colorblind.generated.css", "fonts.css"):
+            continue
+        for m in BORDER_PROP.finditer(_text(p)):
+            if re.search(r"(?<![\w.-])[123]px\b(?!\.)", m.group(1)):
+                bad.append(f"{p.name}: {m.group(0).strip()}")
+    assert not bad, "a 1-3 px border must be a --bw-* name from tokens.css: " + ", ".join(bad[:20])
+
+
+def test_colour_names_say_their_colour():
+    """--blue-18 was beige and --blue-bright-85 gold (renamed 2026-12-18): a --blue* name must be blue."""
+    tokens = (ROOT / "src" / "css" / "tokens.css").read_text(encoding="utf-8")
+    for name, value in re.findall(r"(--blue[\w-]*):\s*([^;]+);", tokens):
+        r, g, b = [int(value[i:i + 2], 16) for i in (1, 3, 5)] if value.startswith("#") else \
+            [int(x) for x in re.findall(r"\d+", value)[:3]]
+        assert b > r + 40, f"{name} is not blue: {value}"
+
+
 SPACE_STEPS = (2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32)     # owner 2026-12-18: «B, мелкая»
 SPACE_PROP = re.compile(r"(?<![\w-])(?:(?:padding|margin)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?"
                         r"|(?:row-|column-)?gap)\s*:\s*([^;}]+)")

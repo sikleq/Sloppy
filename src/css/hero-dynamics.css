@@ -44,7 +44,7 @@
   /* RULE (all tables): a vertical divider after the frozen identity column(s).
      2px col-sep line at rest; the .sticky-frame overlay continues it during
      horizontal scroll (Chrome drops borders on sticky cells mid-scroll). */
-  border-right: 2px solid var(--blue-30);
+  border-right: var(--bw-2) solid var(--beige-30);
 }
 /* The identity-column HEADER ("Hero" / "Item") is centred; the body cells stay
    left-aligned (icon + name). */
@@ -68,7 +68,7 @@
 .hd-hero-inner { display: inline-flex; align-items: center; gap: var(--sp-20); line-height: var(--lh-none); }
 .hd-hero-inner img {
   width: 40px; height: 23px; object-fit: cover; border-radius: var(--r-s);
-  border: 1px solid var(--blue-18); flex: 0 0 auto;
+  border: var(--bw-1) solid var(--beige-18); flex: 0 0 auto;
   /* Anchor the zoom at the LEFT edge so it grows rightward only — never past the
      box's left edge (which would clip it behind the frozen-column boundary). */
   transform-origin: left center;
@@ -97,5 +97,5 @@ a.ec-name-link:hover { color: var(--gold); text-decoration: underline; text-unde
   /* 1.5× from the left edge → grows 20px right, clearing the 22px gap so it
      stops short of the name; z-index lifts it ABOVE the name text. */
   transform: scale(1.5); position: relative; z-index: var(--z-cell-pop-3);
-  box-shadow: 0 3px 8px var(--shadow-60), 0 0 0 1px var(--blue-40);
+  box-shadow: 0 3px 8px var(--shadow-60), 0 0 0 1px var(--beige-40);
 }

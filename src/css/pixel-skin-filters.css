@@ -18,16 +18,16 @@
 .filter-pop.ec-rail { top: 130px; right: 6px; transform: none; }   /* 6px: at 1440 wide it clears the 1080 column */
 .ec-rail .filter-rail .ec-scope-btn.active { background: none; border: 0; }
 .ec-ab-grid { display: grid; grid-template-columns: repeat(5, 24px); gap: var(--sp-4); justify-content: space-between;
-  border-top: 1px dashed var(--px-line); margin-top: var(--sp-8); padding-top: var(--sp-10); }
+  border-top: var(--bw-1) dashed var(--px-line); margin-top: var(--sp-8); padding-top: var(--sp-10); }
 .ec-ab-old-label { font: 12px var(--font-j10); color: var(--px-text-soft); margin-top: var(--sp-8); }
 .ec-ab-old-label + .ec-ab-grid { border-top: 0; margin-top: var(--sp-2); padding-top: var(--sp-4); }
-.ec-ab-grid .ec-ab-btn.ec-ab-icon { width: 24px; height: 24px; border: 1px solid #5a4b30; box-sizing: border-box; }
+.ec-ab-grid .ec-ab-btn.ec-ab-icon { width: 24px; height: 24px; border: var(--bw-1) solid #5a4b30; box-sizing: border-box; }
 .ec-ab-grid .ec-ab-btn.ec-ab-icon img { filter: grayscale(.45) brightness(.8); }
 .ec-ab-grid .ec-ab-btn.ec-ab-icon:hover img, .ec-ab-grid .ec-ab-btn.ec-ab-icon.active img { filter: none; }
 .ec-ab-grid .ec-ab-btn:not(.ec-ab-icon) { grid-column: 1 / -1; justify-self: stretch; }
 .ec-ab-grid .ec-ab-icon[data-tooltip]::after { top: 50%; left: auto; right: calc(100% + 8px); transform: translateY(-50%); }
 /* a chosen ability must be plain to see (owner 2026-11-24: "почти не видно, когда выбрана"): a 2px gold ring + glow */
-.ec-ab-btn.ec-ab-icon.active { outline: 2px solid var(--gold); outline-offset: 1px; box-shadow: 0 0 8px 1px rgb(var(--gold-rgb) / 0.75); z-index: 1; }
+.ec-ab-btn.ec-ab-icon.active { outline: var(--bw-2) solid var(--gold); outline-offset: 1px; box-shadow: 0 0 8px 1px rgb(var(--gold-rgb) / 0.75); z-index: 1; }
 /* picked items on a hero page can be hidden without removing them (owner 2026-11-24) */
 body.ec-items-off .ec-item-inject, body.ec-items-off section.ec-item-only, .ec-items-btn[hidden] { display: none; }
 /* Shard / Scepter chips: the Aghanim blue (owner 2026-09-26 — tried gold, asked for the blue back) */
@@ -39,7 +39,7 @@ body.ec-items-off .ec-item-inject, body.ec-items-off section.ec-item-only, .ec-i
 .ec-ab-icon[data-tooltip]::after, .ec-aghs-btn[data-tooltip]::after {
   content: attr(data-tooltip); position: absolute; top: calc(100% + 6px); left: 50%;
   transform: translateX(-50%); white-space: nowrap; pointer-events: none; opacity: 0; z-index: var(--z-float);
-  background: var(--bg-deep-97); color: var(--text-main); border: 1px solid var(--muted-35);
+  background: var(--bg-deep-97); color: var(--text-main); border: var(--bw-1) solid var(--muted-35);
   font: 400 12px/1.3 "Segoe UI", Arial, sans-serif; letter-spacing: 0.1px; text-shadow: none; text-transform: none;
   padding: var(--sp-4) var(--sp-8); box-shadow: 0 4px 18px var(--shadow-45); transition: opacity 0.12s 0.05s;
 }
@@ -68,7 +68,7 @@ html.cb-mode .ability-block.talents-block svg.ttree .ttree-on[data-tag="swap"] {
 ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 .iab-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-8);
   margin: -6px -12px var(--sp-4); padding: var(--sp-2) var(--sp-12); min-height: 22px; box-sizing: border-box;
-  background: rgba(255, 255, 255, 0.035); border-bottom: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.035); border-bottom: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m) var(--r-m) 0 0; line-height: 18px; flex-wrap: nowrap; row-gap: 0; }
 /* the values never leave the first line (owner 2026-11-06, 7.38 Demonic Cleanse: "shares level with Demonic Purge
    заставляет перезарядку … съезжать на другую строку. Этого в шапках не допускаем"): the title gives way, its kind and
@@ -108,7 +108,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
   left: 0;
   right: 0;
   top: calc(4px + 1.45em);     /* row padding-top + line-height of its first line */
-  border-bottom: 1px dashed rgb(var(--text-dim-rgb) / 0.25);
+  border-bottom: var(--bw-1) dashed rgb(var(--text-dim-rgb) / 0.25);
   pointer-events: none;
 }
 /* ... and a stats card's row with a % (owner 2026-11-08, 7.40 Spirit Bear "в правой карточке не хватает пунктирной
@@ -121,7 +121,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
   left: 0;
   right: -8px;                 /* to the % column, over the grid gap */
   top: 1.45em;
-  border-bottom: 1px dashed rgb(var(--text-dim-rgb) / 0.25);
+  border-bottom: var(--bw-1) dashed rgb(var(--text-dim-rgb) / 0.25);
   pointer-events: none;
 }
 .formula-trigger .iab-num { color: inherit; }     /* a number inside a formula button keeps the button's colour */
@@ -136,12 +136,12 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 /* ...and no frame at all since 2026-09-30: the ability that is alone says it itself — added: a light green dashed
    frame on the new side, removed: a light red one on the old side (Heaven's Halberd / Gleipnir 7.38) */
 .iab-none { border: 0; }
-.iab-card.iab-added { border: 1px dashed rgba(110, 170, 118, 0.42); }   /* a step darker (owner 2026-09-30) */
-.iab-card.iab-removed { border: 1px dashed rgba(227, 128, 110, 0.5); }
+.iab-card.iab-added { border: var(--bw-1) dashed rgba(110, 170, 118, 0.42); }   /* a step darker (owner 2026-09-30) */
+.iab-card.iab-removed { border: var(--bw-1) dashed rgba(227, 128, 110, 0.5); }
 /* another ability named inside a card's text: a small icon + its name (sub_ability, 7.41 Overclocking) */
 /* inline, not inline-flex: the name stays on the baseline of the words around it (owner 2026-11-04, 7.39 Sange) */
 .ac-sub { white-space: nowrap; margin-right: var(--sp-2); }
-.ac-sub-ico { width: 20px; height: 20px; object-fit: cover; margin-right: var(--sp-4); vertical-align: -5px; border-radius: var(--r-s); border: 1px solid var(--line-soft); }
+.ac-sub-ico { width: 20px; height: 20px; object-fit: cover; margin-right: var(--sp-4); vertical-align: -5px; border-radius: var(--r-s); border: var(--bw-1) solid var(--line-soft); }
 .ac-sub-name { color: var(--text-bright); font-weight: 600; }
 /* changed words in a card's text: the change's colour as a light highlighter under the text, the text keeps its
    own colour (owner: preview on Dragon Knight 2026-10-24, the whole site 10-25 at ~0.15). The colour is the side
@@ -162,7 +162,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
    cards' values (its % on hover where the pair is known) — words keep the strip (owner 2026-10-25) */
 .iab-hl.iab-hl-num {
   background: none; padding: 0; margin: 0; border-radius: 0; font-weight: 700;
-  border-bottom: 1px dotted currentColor; }
+  border-bottom: var(--bw-1) dotted currentColor; }
 .iab-hl.iab-hl-num .iab-hint { border-bottom: 0; }
 .iab-hl-num.iab-hl-new { color: #e0bd62; }
 .iab-hl-num.iab-hl-buff { color: #7fd08c; }
@@ -174,7 +174,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
    правила"; the three-layer one on the card's dark colour of 10-24 is gone) */
 /* the colour-blind variants come from scripts/gen/gen_colorblind_css.py */
 .iab-tip-pct .badge-group { display: inline-flex; }
-.iab-card { background: var(--muted-04); border: 1px solid var(--line-soft); border-radius: var(--r-m); padding: var(--sp-6) var(--sp-12); }
+.iab-card { background: var(--muted-04); border: var(--bw-1) solid var(--line-soft); border-radius: var(--r-m); padding: var(--sp-6) var(--sp-12); }
 .iab-card .iab-desc { line-height: 1.45; }
 /* Tagged item-ability box: the chip's top edge on the header's top edge (owner 2026-09-27) */
 ul.changes li.item-ability.ability-box-tagged > .badge:first-child { top: 0; }
@@ -211,7 +211,7 @@ h4.subgroup.all-covered, .ability-block.other-block.all-covered { display: none 
 .components-change .component-price.cost-nerf, .components-change .components-total span.cost-nerf { color: #cf828d; }
 /* a value with a note (the row's "(…)" / (?)): light dotted underline, the note on hover — no (?) icon in
    the header (owner 2026-09-27, Gleipnir 7.38 radius) */
-.iab-hint { display: inline; border-bottom: 1px dotted currentColor; padding-bottom: 0; line-height: 1.1; }
+.iab-hint { display: inline; border-bottom: var(--bw-1) dotted currentColor; padding-bottom: 0; line-height: 1.1; }
 
 /* ---- Silent Changes (dist/patches/silent/<ver>.html, builders/silent.py) ----
    moved here from the page's inline <style> (audit 2026-10-04) */
@@ -221,13 +221,13 @@ h4.subgroup.all-covered, .ability-block.other-block.all-covered { display: none 
 .sc-page .sc-sub { color: var(--text-dim); font-size: 13px; margin-bottom: var(--sp-24); }
 .sc-hero { margin: var(--sp-28) 0; }
 .sc-hero h2 { font-size: 18px; color: var(--gold); font-weight: 700;
-              border-bottom: 1px solid var(--bg-panel-4); padding-bottom: var(--sp-6); }
+              border-bottom: var(--bw-1) solid var(--bg-panel-4); padding-bottom: var(--sp-6); }
 .sc-ability { margin: var(--sp-14) 0 var(--sp-14) 0; }
 .sc-ability-name { font-size: 13px; color: var(--text-main); font-weight: 600;
                     font-family: 'Courier New', monospace; margin-bottom: var(--sp-6); }
 .sc-table { border-collapse: collapse; width: 100%; font-size: 12px;
             font-variant-numeric: tabular-nums; }
-.sc-table th, .sc-table td { padding: var(--sp-4) var(--sp-10); border: 1px solid var(--line);
+.sc-table th, .sc-table td { padding: var(--sp-4) var(--sp-10); border: var(--bw-1) solid var(--line);
                               text-align: left; vertical-align: top; }
 .sc-table th { background: var(--bg-panel-3); color: var(--text-main); font-weight: 600;
                 font-size: 11px; text-transform: uppercase;

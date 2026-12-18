@@ -218,7 +218,7 @@
   background: var(--bg-deep-97);
   color: var(--text-main);
   padding: var(--sp-8) var(--sp-10);
-  border: 1px solid var(--muted-35);
+  border: var(--bw-1) solid var(--muted-35);
   border-radius: var(--r-m);
   pointer-events: none;
   z-index: var(--z-menu);
@@ -242,7 +242,7 @@
   letter-spacing: 0.4px;
   text-align: center;
   padding-bottom: var(--sp-4);
-  border-bottom: 1px solid rgb(var(--text-dim-rgb) / 0.25);
+  border-bottom: var(--bw-1) solid rgb(var(--text-dim-rgb) / 0.25);
 }
 .dyn-tip-grid {
   display: grid;

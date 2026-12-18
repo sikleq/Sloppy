@@ -67,7 +67,7 @@
 }
 .cal-mode-select {
   background: var(--bg-panel-3);
-  border: 1px solid var(--line);
+  border: var(--bw-1) solid var(--line);
   /* Fixed width so the View select on every page is the same size regardless
      of which option label is longest (Expanded vs. Auras vs. Standard). */
   min-width: 130px;
@@ -93,7 +93,7 @@
   gap: var(--sp-6);
   padding: var(--sp-4) var(--sp-10);
   background: var(--bg-panel-3);
-  border: 1px solid var(--line);
+  border: var(--bw-1) solid var(--line);
   font-size: var(--fs-s);
   color: var(--text-main);
   cursor: pointer;
@@ -125,7 +125,7 @@
   transform: translateX(14px);
 }
 .ua-upgrades-toggle .ua-switch-input:focus-visible + .ua-switch {
-  outline: 2px solid var(--gold);
+  outline: var(--bw-2) solid var(--gold);
   outline-offset: 2px;
 }
 /* Inline link inside an Effect cell — used when an effect mentions another
@@ -170,7 +170,7 @@
 .cal-year-block {
   margin-bottom: var(--sp-6);
   background: var(--bg-panel-3);
-  border: 1px solid var(--bg-panel-4);
+  border: var(--bw-1) solid var(--bg-panel-4);
   border-radius: var(--r-m);
   overflow: hidden;
 }
@@ -200,9 +200,9 @@
 .cal-year-block.is-current {
   margin-left: -140px;
   margin-right: -140px;
-  border-color: var(--blue-30);
+  border-color: var(--beige-30);
   box-shadow:
-    inset 0 1px 0 var(--blue-cold-10),
+    inset 0 1px 0 var(--beige-light-10),
     0 4px 18px var(--shadow-35);
 }
 .cal-year-block.is-current .cal-year-label {
@@ -243,14 +243,14 @@
   min-width: 90px;             /* symmetric slot keeps the value optically centred */
   background:
     linear-gradient(180deg, rgba(46, 45, 42, 0.95) 0%, rgba(34, 33, 29, 0.95) 100%);
-  border: 1px solid var(--blue-35);
+  border: var(--bw-1) solid var(--beige-35);
   border-radius: var(--r-m);
   font: inherit;
   letter-spacing: 0.5px;
   cursor: pointer;
   padding: var(--sp-4) var(--sp-10);
   box-shadow:
-    inset 0 1px 0 var(--blue-cold-10),
+    inset 0 1px 0 var(--beige-light-10),
     0 2px 6px var(--shadow-35);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
@@ -303,7 +303,7 @@
   color: var(--text-dim);
   font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;
-  border-top: 1px solid var(--bg-panel-4);
+  border-top: var(--bw-1) solid var(--bg-panel-4);
   margin-bottom: var(--sp-8);
   flex-wrap: wrap;             /* a phone puts the two sides on two lines, not run together (audit 2026-11-08) */
   gap: var(--sp-4) var(--sp-16);

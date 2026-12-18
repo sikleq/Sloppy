@@ -108,7 +108,7 @@
      `padding-box`, and the gradient would end 1px short of the right
      edge, exposing a thin strip of the LIGHT (left) end of the gradient
      via the default `background-repeat: repeat` wrap. */
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: var(--bw-1) solid rgba(255, 255, 255, 0.08);
   background-origin: border-box;
   background-repeat: no-repeat;
   box-shadow: 0 1px 1px var(--shadow-35);
@@ -168,68 +168,68 @@ ul.changes li > .badge-group {
 .badge.neutral {
   background: var(--muted-04);
   color: var(--text-dimmer);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
 }
 .badge.rework {
-  border: 1px solid rgba(180, 145, 220, 0.15);
+  border: var(--bw-1) solid rgba(180, 145, 220, 0.15);
 }
 /* SWAP (2026-09-26): a talent replaced by another in the same slot — teal, apart from REWORK purple */
 .badge.swap {
-  border: 1px solid rgba(95, 176, 164, 0.18);
+  border: var(--bw-1) solid rgba(95, 176, 164, 0.18);
 }
 .badge.misc {
   background: rgba(150, 146, 137, 0.06);
   color: var(--text-dimmer);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
 }
 .badge.qol {
   background: rgba(121, 192, 255, 0.06);
   color: #87a3bf;
-  border: 1px solid rgba(121, 192, 255, 0.20);
+  border: var(--bw-1) solid rgba(121, 192, 255, 0.20);
 }
 /* TEASER (owner 2026-11-19): Valve's wink at a coming event, no change of the game ("Y'ai 'ng'ngah, Shuggoth h'ee",
    7.42) — a look of its own, a dashed violet frame and italic; never in the filters, the change cells or the weights */
 .badge.teaser {
   background: rgba(140, 90, 200, 0.08);
   color: #b597e0;
-  border: 1px dashed rgba(170, 120, 230, 0.45);
+  border: var(--bw-1) dashed rgba(170, 120, 230, 0.45);
   font-style: italic;
   letter-spacing: 0.5px;
 }
 .badge.new {
-  border: 1px solid rgba(220, 175, 95, 0.22);
+  border: var(--bw-1) solid rgba(220, 175, 95, 0.22);
   font-weight: var(--fw-bold);
   letter-spacing: 0.5px;
 }
 .badge.del {
-  border: 1px solid rgba(179, 56, 56, 0.25);
+  border: var(--bw-1) solid rgba(179, 56, 56, 0.25);
   font-weight: var(--fw-bold);
   letter-spacing: 0.5px;
 }
 
 /* BUFF GRADIENT (10 tiers, soft-saturated greens) */
-.badge.buff1  { background: rgba(120, 215, 145, 0.10); color: #b2d8b8; border: 1px solid rgba(120, 215, 145, 0.26); }
-.badge.buff2  { background: rgba(115, 215, 140, 0.13); color: #b4dab6; border: 1px solid rgba(115, 215, 140, 0.32); }
-.badge.buff3  { background: rgba(110, 215, 135, 0.17); color: #b2dab2; border: 1px solid rgba(110, 215, 135, 0.38); }
-.badge.buff4  { background: rgba(105, 215, 130, 0.22); color: #aedaa8; border: 1px solid rgba(105, 215, 130, 0.44); }
-.badge.buff5  { background: rgba(95, 210, 125, 0.27);  color: #a8d6a0; border: 1px solid rgba(95, 210, 125, 0.50); }
-.badge.buff6  { background: rgba(85, 205, 115, 0.32);  color: #a4d496; border: 1px solid rgba(85, 205, 115, 0.55); }
-.badge.buff7  { background: rgba(75, 200, 105, 0.36);  color: #9cd28a; border: 1px solid rgba(75, 200, 105, 0.60); }
-.badge.buff8  { background: rgba(65, 195, 95, 0.40);   color: #94d07c; border: 1px solid rgba(65, 195, 95, 0.65); }
-.badge.buff9  { background: rgba(55, 190, 85, 0.45);   color: #88cc6e; border: 1px solid rgba(55, 190, 85, 0.70); }
-.badge.buff10 { background: rgba(50, 175, 80, 0.34);   color: #b8e2a4; border: 1px solid rgba(50, 175, 80, 0.55); }
+.badge.buff1  { background: rgba(120, 215, 145, 0.10); color: #b2d8b8; border: var(--bw-1) solid rgba(120, 215, 145, 0.26); }
+.badge.buff2  { background: rgba(115, 215, 140, 0.13); color: #b4dab6; border: var(--bw-1) solid rgba(115, 215, 140, 0.32); }
+.badge.buff3  { background: rgba(110, 215, 135, 0.17); color: #b2dab2; border: var(--bw-1) solid rgba(110, 215, 135, 0.38); }
+.badge.buff4  { background: rgba(105, 215, 130, 0.22); color: #aedaa8; border: var(--bw-1) solid rgba(105, 215, 130, 0.44); }
+.badge.buff5  { background: rgba(95, 210, 125, 0.27);  color: #a8d6a0; border: var(--bw-1) solid rgba(95, 210, 125, 0.50); }
+.badge.buff6  { background: rgba(85, 205, 115, 0.32);  color: #a4d496; border: var(--bw-1) solid rgba(85, 205, 115, 0.55); }
+.badge.buff7  { background: rgba(75, 200, 105, 0.36);  color: #9cd28a; border: var(--bw-1) solid rgba(75, 200, 105, 0.60); }
+.badge.buff8  { background: rgba(65, 195, 95, 0.40);   color: #94d07c; border: var(--bw-1) solid rgba(65, 195, 95, 0.65); }
+.badge.buff9  { background: rgba(55, 190, 85, 0.45);   color: #88cc6e; border: var(--bw-1) solid rgba(55, 190, 85, 0.70); }
+.badge.buff10 { background: rgba(50, 175, 80, 0.34);   color: #b8e2a4; border: var(--bw-1) solid rgba(50, 175, 80, 0.55); }
 
 /* NERF GRADIENT (10 tiers, soft-saturated reds) */
-.badge.nerf1  { background: rgba(211, 139, 149, 0.10); color: #d0b4b8; border: 1px solid rgba(211, 139, 149, 0.24); }
-.badge.nerf2  { background: rgba(208, 130, 141, 0.13); color: #d3b1b6; border: 1px solid rgba(208, 130, 141, 0.30); }
-.badge.nerf3  { background: rgba(203, 122, 134, 0.16); color: #d2aab0; border: 1px solid rgba(203, 122, 134, 0.36); }
-.badge.nerf4  { background: rgba(202, 115, 127, 0.20);  color: #d0a4aa; border: 1px solid rgba(202, 115, 127, 0.42); }
-.badge.nerf5  { background: rgba(201, 109, 122, 0.25);  color: #d09ca3; border: 1px solid rgba(201, 109, 122, 0.50); }
-.badge.nerf6  { background: rgba(199, 101, 115, 0.30);   color: #d0949d; border: 1px solid rgba(199, 101, 115, 0.56); }
-.badge.nerf7  { background: rgba(197, 93, 107, 0.34);   color: #ce8a94; border: 1px solid rgba(197, 93, 107, 0.62); }
-.badge.nerf8  { background: rgba(196, 84, 100, 0.38);   color: #cd838e; border: 1px solid rgba(196, 84, 100, 0.68); }
-.badge.nerf9  { background: rgba(194, 76, 93, 0.42);   color: #cb7b86; border: 1px solid rgba(194, 76, 93, 0.74); }
-.badge.nerf10 { background: rgba(192, 83, 99, 0.32);   color: #e6bbc2; border: 1px solid rgba(192, 83, 99, 0.55); }
+.badge.nerf1  { background: rgba(211, 139, 149, 0.10); color: #d0b4b8; border: var(--bw-1) solid rgba(211, 139, 149, 0.24); }
+.badge.nerf2  { background: rgba(208, 130, 141, 0.13); color: #d3b1b6; border: var(--bw-1) solid rgba(208, 130, 141, 0.30); }
+.badge.nerf3  { background: rgba(203, 122, 134, 0.16); color: #d2aab0; border: var(--bw-1) solid rgba(203, 122, 134, 0.36); }
+.badge.nerf4  { background: rgba(202, 115, 127, 0.20);  color: #d0a4aa; border: var(--bw-1) solid rgba(202, 115, 127, 0.42); }
+.badge.nerf5  { background: rgba(201, 109, 122, 0.25);  color: #d09ca3; border: var(--bw-1) solid rgba(201, 109, 122, 0.50); }
+.badge.nerf6  { background: rgba(199, 101, 115, 0.30);   color: #d0949d; border: var(--bw-1) solid rgba(199, 101, 115, 0.56); }
+.badge.nerf7  { background: rgba(197, 93, 107, 0.34);   color: #ce8a94; border: var(--bw-1) solid rgba(197, 93, 107, 0.62); }
+.badge.nerf8  { background: rgba(196, 84, 100, 0.38);   color: #cd838e; border: var(--bw-1) solid rgba(196, 84, 100, 0.68); }
+.badge.nerf9  { background: rgba(194, 76, 93, 0.42);   color: #cb7b86; border: var(--bw-1) solid rgba(194, 76, 93, 0.74); }
+.badge.nerf10 { background: rgba(192, 83, 99, 0.32);   color: #e6bbc2; border: var(--bw-1) solid rgba(192, 83, 99, 0.55); }
 
 /* Make digits readable on saturated backgrounds */
 .badge.buff1, .badge.buff2, .badge.buff3, .badge.buff4, .badge.buff5,
@@ -240,8 +240,8 @@ ul.changes li > .badge-group {
 }
 
 /* Text-tag versions of BUFF/NERF (used by t() for non-numeric changes; pick mid tier) */
-.badge.buff-text { background: rgba(85, 205, 115, 0.10); color: #6da375; border: 1px solid rgba(85, 205, 115, 0.28); }
-.badge.nerf-text { background: rgba(199, 101, 115, 0.10);  color: #9a666d; border: 1px solid rgba(199, 101, 115, 0.28); }
+.badge.buff-text { background: rgba(85, 205, 115, 0.10); color: #6da375; border: var(--bw-1) solid rgba(85, 205, 115, 0.28); }
+.badge.nerf-text { background: rgba(199, 101, 115, 0.10);  color: #9a666d; border: var(--bw-1) solid rgba(199, 101, 115, 0.28); }
 
 /* TYPO NOTE */
 /* WRONG-CHANGE LINE + CORRECTION NOTE — subtle gray */

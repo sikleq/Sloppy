@@ -106,17 +106,17 @@ ul.changes {
   transition: transform 0.15s ease;
 }
 .tshots-btn:hover, .tshots-btn:focus-visible { color: #fff6e6; text-decoration-style: solid; }
-.tshots-btn:focus-visible { outline: 1px dotted rgba(240, 232, 216, 0.7); outline-offset: 2px; }
+.tshots-btn:focus-visible { outline: var(--bw-1) dotted rgba(240, 232, 216, 0.7); outline-offset: 2px; }
 .tshots-btn[aria-expanded="true"] { color: #fff6e6; text-decoration-style: solid; }
 .tshots-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
 ul.changes li > .tshots {
   grid-column: 1 / -1; justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-6);
-  margin: var(--sp-6) 0 var(--sp-6); padding: var(--sp-8); background: var(--muted-04); border: 1px solid var(--line-soft); border-radius: var(--r-m);
+  margin: var(--sp-6) 0 var(--sp-6); padding: var(--sp-8); background: var(--muted-04); border: var(--bw-1) solid var(--line-soft); border-radius: var(--r-m);
 }
 ul.changes li > .tshots[hidden] { display: none; }
 .tshots img {
   width: 480px; max-width: 100%; height: auto; border-radius: var(--r-s);
-  border: 1px solid rgb(var(--gold-rgb) / 0.25); background: #080b06; cursor: zoom-in;
+  border: var(--bw-1) solid rgb(var(--gold-rgb) / 0.25); background: #080b06; cursor: zoom-in;
   transition: border-color 0.15s ease;
 }
 .tshots img:hover { border-color: rgb(var(--gold-rgb) / 0.5); }
@@ -147,7 +147,7 @@ ul.changes li.li-bg:hover::after {
   left: 76px;
   right: 0;
   top: calc(1px + 1.5em);     /* li padding-top + line-height of first row */
-  border-bottom: 1px dashed rgb(var(--text-dim-rgb) / 0.25);
+  border-bottom: var(--bw-1) dashed rgb(var(--text-dim-rgb) / 0.25);
   pointer-events: none;
 }
 /* Text-tag: absolutely positioned over the top-left of the row, taking it
@@ -168,7 +168,7 @@ ul.changes li > .row-tag-empty {
   font-size: var(--fs-xs);
   line-height: var(--lh-none);
   box-sizing: border-box;
-  border: 1px solid transparent;
+  border: var(--bw-1) solid transparent;
 }
 /* Description column. A float pseudo reserves the 76px tag area at the start
    of the first line; text wraps AROUND it, with line 2+ flowing under the
@@ -237,7 +237,7 @@ ul.changes li.li-notext::before {
   content: "";
   background: rgba(199, 101, 115, 0.10);
   color: #9a666d;
-  border: 1px solid rgba(199, 101, 115, 0.28);
+  border: var(--bw-1) solid rgba(199, 101, 115, 0.28);
 }
 /* Extras inside raw rows (formula-table, correction-note) — extend to left edge */
 ul.changes li.li-notext > .formula-table {

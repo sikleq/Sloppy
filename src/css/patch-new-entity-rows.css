@@ -39,7 +39,7 @@
   gap: var(--sp-6);
   padding: var(--sp-8) var(--sp-10);
   background: var(--muted-04);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m);
 }
 .ability-order-flow .ao-icon {
@@ -47,7 +47,7 @@
   width: 48px;
   height: 48px;
   flex: 0 0 auto;
-  border: 1px solid rgb(var(--text-dim-rgb) / 0.5);
+  border: var(--bw-1) solid rgb(var(--text-dim-rgb) / 0.5);
   border-radius: var(--r-s);
   background: var(--bg-panel-2);
   overflow: visible;          /* tooltip must escape the box */
@@ -88,7 +88,7 @@
   font-size: var(--fs-s);
   font-weight: var(--fw-normal);
   padding: var(--sp-6) var(--sp-10);
-  border: 1px solid var(--muted-35);
+  border: var(--bw-1) solid var(--muted-35);
   border-radius: var(--r-m);
   opacity: 0;
   pointer-events: none;
@@ -124,7 +124,7 @@ h4.subgroup {
   margin: var(--sp-16) 0 var(--sp-4) 0;      /* aligned with entity-block left edge */
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  border-bottom: 1px solid;
+  border-bottom: var(--bw-1) solid;
   border-image: linear-gradient(to right, var(--bg-panel-4) 0%, var(--bg-panel-4) 61%, transparent 71%) 1;
   padding-bottom: var(--sp-4);
 }
@@ -192,7 +192,7 @@ h4.subgroup {
   color: var(--text-main);
   font-size: var(--fs-s);
   padding: var(--sp-4) var(--sp-8);
-  border: 1px solid var(--muted-35);
+  border: var(--bw-1) solid var(--muted-35);
   border-radius: var(--r-m);
   visibility: hidden;
   opacity: 0;
@@ -273,7 +273,7 @@ h4.subgroup {
   font-weight: var(--fw-bold);
   font-size: var(--fs-s);
   padding: var(--sp-4) var(--sp-8);
-  border: 1px solid var(--muted-35);
+  border: var(--bw-1) solid var(--muted-35);
   border-radius: var(--r-m);
   opacity: 0;
   pointer-events: none;
@@ -347,11 +347,11 @@ h4.subgroup {
   display: grid;
   grid-template-columns: fit-content(45%) 1fr;
   margin: var(--sp-6) 0 var(--sp-2);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m);
 }
 .mech-abil-row { display: contents; }
-.mech-abil-row > span { padding: var(--sp-4) var(--sp-10); border-top: 1px solid var(--line-soft); }
+.mech-abil-row > span { padding: var(--sp-4) var(--sp-10); border-top: var(--bw-1) solid var(--line-soft); }
 .mech-abil-row:first-child > span { border-top: 0; }
 .mech-abil-icons {
   display: flex;
@@ -360,7 +360,7 @@ h4.subgroup {
   align-content: center;
   justify-content: center;
   gap: var(--sp-4);
-  border-right: 1px solid var(--line-soft);
+  border-right: var(--bw-1) solid var(--line-soft);
 }
 .mech-abil-text { display: flex; align-items: center; flex-wrap: wrap; column-gap: var(--sp-4); line-height: 21px; }
 .mech-abil-only > .mech-abil-icons,                     /* the names alone (7.41 "Affected spells") */
@@ -376,7 +376,7 @@ h4.subgroup {
 /* a short list with Valve's words on how: hero | ability | details (owner 2026-10-30, 7.37 "Partially Disabled") */
 .mech-abils.mech-cols-hero3 { grid-template-columns: fit-content(30%) fit-content(35%) minmax(0, 1fr); }/* a long list in two pairs of columns (owner 2026-10-30: "в 2 столбца можно, а то длинный список") */
 .mech-abils.mech-cols-hero4 { grid-template-columns: fit-content(25%) minmax(0, 1fr) fit-content(25%) minmax(0, 1fr); }
-.mech-cols-hero4 > .mech-abil-row:not(.mech-head) > .mech-cell:nth-child(2) { border-right: 2px solid var(--line-soft); }
+.mech-cols-hero4 > .mech-abil-row:not(.mech-head) > .mech-cell:nth-child(2) { border-right: var(--bw-2) solid var(--line-soft); }
 .mech-cols-hero > .mech-abil-row > .mech-cell { min-width: 0; }
 .mech-cols-hero > .mech-abil-row:not(.mech-head) > .mech-cell { justify-content: flex-start; text-align: left; }
 /* the same list without a hero column: the abilities in 2-3 equal columns, the owner in the name's hover (owner
@@ -488,7 +488,7 @@ h4.subgroup {
 .mech-abils.pip-table { display: grid; grid-template-columns: repeat(2, max-content minmax(max-content, 1fr)); text-align: left; }
 .mech-abils.pip-table .mech-abil-row { display: contents; }
 .mech-abils.pip-table .mech-cell { justify-content: flex-start; text-align: left; padding: var(--sp-4) var(--sp-14) var(--sp-4) var(--sp-10);
-  border-top: 1px solid var(--line-soft); display: flex; align-items: center; gap: var(--sp-8); }
+  border-top: var(--bw-1) solid var(--line-soft); display: flex; align-items: center; gap: var(--sp-8); }
 .mech-abils.pip-table .pip-name img { width: 22px; height: 22px; border-radius: var(--r-s); flex: none;
   transition: transform 0.12s ease; transform-origin: center; }
 /* the unit's icon grows on hover, as every icon of a table (.ability-chip:hover, owner 2026-11-20: "при наведении на
@@ -507,12 +507,12 @@ h4.subgroup {
 .pip-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--sp-8);
   margin: var(--sp-2) 0 var(--sp-8); }
 .pip-panel { display: inline-flex; align-items: center; gap: var(--sp-6); padding: var(--sp-4) var(--sp-6);
-  border: 1px solid var(--line-soft); border-radius: var(--r-m); background: rgba(0, 0, 0, 0.25); }
+  border: var(--bw-1) solid var(--line-soft); border-radius: var(--r-m); background: rgba(0, 0, 0, 0.25); }
 .pip-panel.pip-keys { margin-left: auto; gap: var(--sp-14);   /* wrapped on a phone it still keeps the right edge */ padding: var(--sp-4) var(--sp-10); min-height: 28px; box-sizing: border-box; }
 .pip-key { display: inline-flex; align-items: center; gap: var(--sp-6); }
 .pip-key-word { font-size: var(--fs-s); color: var(--text-dim); white-space: nowrap; }
 .pip-toggle { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
-  border-radius: var(--r-m); border: 1px solid transparent; background: rgba(255, 255, 255, 0.03); cursor: pointer; }
+  border-radius: var(--r-m); border: var(--bw-1) solid transparent; background: rgba(255, 255, 255, 0.03); cursor: pointer; }
 .pip-toggle img { width: 20px; height: 20px; border-radius: var(--r-s); opacity: 0.45; filter: grayscale(0.6); }
 .pip-toggle:hover img { opacity: 0.8; }
 .pip-toggle[aria-pressed="true"] { border-color: var(--gold); background: rgb(var(--gold-rgb) / 0.12); }
@@ -529,7 +529,7 @@ h4.subgroup {
   .mech-abils.pip-table .pip-sep { margin: 0 var(--sp-4); }
 }
 .mech-abils.mech-grid .mech-abil-row > span + span,
-.mech-abils.mech-levels .mech-abil-row > span + span { border-left: 1px solid var(--line-soft); }
+.mech-abils.mech-levels .mech-abil-row > span + span { border-left: var(--bw-1) solid var(--line-soft); }
 .mech-old { color: var(--text-dim); }
 .mech-pct { font-size: var(--fs-s); margin-left: var(--sp-2); }
 .mech-lv-changed { font-weight: var(--fw-semi); }      /* its colour: .iab-lv.iab-buff / .iab-nerf, as every changed value */
@@ -538,7 +538,7 @@ h4.subgroup {
    2026-11-19: the formula on a line of its own made the text "расползается на лишнюю строку") */
 .mech-levels-note, .formula-approx {
   display: block; margin-top: var(--sp-8); padding: var(--sp-6) var(--sp-10); color: var(--text-dim);
-  border: 1px solid var(--line-soft); border-radius: var(--r-m); background: rgba(255, 255, 255, 0.02);
+  border: var(--bw-1) solid var(--line-soft); border-radius: var(--r-m); background: rgba(255, 255, 255, 0.02);
 }
 .mech-levels-note > .formula-expr { display: block; margin: var(--sp-4) 0; white-space: normal; }
 .formula-approx { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--sp-10); row-gap: var(--sp-2);
@@ -553,7 +553,7 @@ h4.subgroup {
   gap: var(--sp-4);
   text-align: center;
   line-height: var(--lh-normal);
-  border-right: 1px solid var(--line-soft);
+  border-right: var(--bw-1) solid var(--line-soft);
 }
 .mech-cell:last-child { border-right: 0; }
 .mech-cell.mech-label { justify-content: flex-start; text-align: left; column-gap: var(--sp-4); }

@@ -69,7 +69,7 @@
   /* Depth treatment — the bare crops read as flat rectangles otherwise.
      A 1px cool rim + soft drop shadow + inner top highlight give the
      portrait a "card" dimensionality matching the dark-glass nav. */
-  border: 1px solid var(--blue-18);
+  border: var(--bw-1) solid var(--beige-18);
   box-shadow:
     0 1px 3px var(--shadow-45),
     inset 0 1px 0 var(--white-12);
@@ -86,7 +86,7 @@
   box-shadow:
     0 3px 8px var(--shadow-60),
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 0 0 1px var(--blue-40);
+    0 0 0 1px var(--beige-40);
 }
 /* Last row: grow the zoom UPWARD so the enlarged portrait isn't clipped by the
    scroll box / hidden under the horizontal scrollbar at the bottom edge.
@@ -103,7 +103,7 @@
    (always a Standard column, so it shows in both views). */
 .creeps-table th.col-sep,
 .creeps-table td.col-sep {
-  border-left: 2px solid var(--blue-30);
+  border-left: var(--bw-2) solid var(--beige-30);
 }
 /* Sortable headers — click to sort. The ▾ indicator brightens to ▲/▼ on
    the active column. */
@@ -200,7 +200,7 @@
   min-width: 180px;
   padding: var(--sp-6) var(--sp-10);
   background: var(--bg-deep-97);
-  border: 1px solid var(--blue-35);
+  border: var(--bw-1) solid var(--beige-35);
   border-radius: var(--r-m);
   box-shadow: 0 4px 18px var(--shadow-50);
   font-size: var(--fs-xs);
@@ -218,7 +218,7 @@
 .stat-hist-tip .stat-net {
   padding: 1px 0 var(--sp-6);
   margin-bottom: var(--sp-4);
-  border-bottom: 1px solid var(--blue-30);
+  border-bottom: var(--bw-1) solid var(--beige-30);
   font-weight: var(--fw-semi);
   white-space: nowrap;
   text-align: center;
@@ -247,8 +247,8 @@
 .stat-hist-tip .stat-chg-grid > .chg-patch { padding-left: 0; }
 .stat-hist-tip .stat-chg-grid > .chg-date { padding-right: 0; line-height: var(--lh-normal); }
 .stat-hist-tip .stat-chg-grid > .stat-chg-line,
-.stat-hist-tip .stat-chg-grid > .chg-date { border-left: 1px solid var(--tbl-row-line); }
-.stat-hist-tip .stat-chg-grid > .grp-start { border-top: 1px solid rgb(var(--text-dim-rgb) / 0.12); }
+.stat-hist-tip .stat-chg-grid > .chg-date { border-left: var(--bw-1) solid var(--tbl-row-line); }
+.stat-hist-tip .stat-chg-grid > .grp-start { border-top: var(--bw-1) solid rgb(var(--text-dim-rgb) / 0.12); }
 .stat-hist-tip .stat-chg-grid > .chg-patch { text-align: left; }
 .stat-hist-tip .stat-chg-grid > .chg-date { text-align: right; }
 .stat-hist-tip .stat-chg-grid > .stat-chg-line { margin-top: 0; }
@@ -262,7 +262,7 @@
   font-size: var(--fs-3xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.04em;
-  border: 1px solid;
+  border: var(--bw-1) solid;
   border-radius: var(--r-s);
   vertical-align: 1px;
 }
@@ -293,7 +293,7 @@
 .creeps-table td.atk-pierce   { color: #b18cd9; }   /* "Проникающий" — muted purple */
 /* Tier-break: thicker top border between level groups (Ур. changes). */
 .creeps-table tr.tier-break td {
-  border-top: 2px solid rgb(var(--text-main-rgb) / 0.5);
+  border-top: var(--bw-2) solid rgb(var(--text-main-rgb) / 0.5);
 }
 /* "Copied" toast — fixed-positioned near the clicked icon, fades in
    quickly then drifts up and out. JS positions it and toggles
@@ -308,7 +308,7 @@
   font-weight: var(--fw-semi);
   color: var(--text-bright);
   background: rgba(17, 16, 16, 0.92);
-  border: 1px solid var(--blue-35);
+  border: var(--bw-1) solid var(--beige-35);
   border-radius: var(--r-m);
   box-shadow: 0 4px 14px var(--shadow-50);
   opacity: 0;
@@ -329,7 +329,7 @@
   font-weight: var(--fw-semi);
   text-align: center;
   padding: var(--sp-6) var(--sp-4);      /* 4px / 6px sides: Standard fits a 1600 px window (owner 2026-11-27, was 65 px wider) */
-  border-bottom: 1px solid var(--muted-35);
+  border-bottom: var(--bw-1) solid var(--muted-35);
   white-space: nowrap;
   line-height: var(--lh-tight);
 }
@@ -352,7 +352,7 @@
 }
 .creeps-table tbody td {
   padding: var(--sp-4) var(--sp-6);
-  border-bottom: 1px solid var(--tbl-row-line);
+  border-bottom: var(--bw-1) solid var(--tbl-row-line);
   /* Single-line cells: every value is short (numbers, %, "Ближняя (100)",
      ability dnames like "Envenomed Weapon"). nowrap lets table-layout:
      auto size each column to the widest single-line content, so the

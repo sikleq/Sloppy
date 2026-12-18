@@ -28,8 +28,8 @@ ul.changes li.ability-row-start,
 ul.changes li.ability-row-cont,
 ul.changes li.ability-row-end {
   background: var(--muted-04);
-  border-left:  1px solid var(--line-soft);
-  border-right: 1px solid var(--line-soft);
+  border-left:  var(--bw-1) solid var(--line-soft);
+  border-right: var(--bw-1) solid var(--line-soft);
 }
 /* Apply Hydras-Breath-style layout (no tag column, text flush-left with 12px
    padding) to ALL ability-row li, not just inside .is-new blocks. Tag column
@@ -66,7 +66,7 @@ ul.changes li.ability-row-end > .row-text::before {
 }
 ul.changes li.ability-row-solo,
 ul.changes li.ability-row-start {
-  border-top: 1px solid var(--line-soft);
+  border-top: var(--bw-1) solid var(--line-soft);
   border-top-left-radius: var(--r-m);
   border-top-right-radius: var(--r-m);
   padding-top: var(--sp-6);
@@ -83,7 +83,7 @@ ul.changes li.ability-row-start.ability-box-tagged > .badge:first-child { top: 8
 .entity-block.is-new ul.changes li.ability-box-tagged { margin-left: 0; }
 ul.changes li.ability-row-solo,
 ul.changes li.ability-row-end {
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: var(--bw-1) solid var(--line-soft);
   border-bottom-left-radius: var(--r-m);
   border-bottom-right-radius: var(--r-m);
   padding-bottom: var(--sp-6);
@@ -100,7 +100,7 @@ ul.changes li.ability-row-end {
   margin: var(--sp-6) 0 var(--sp-4);
   padding: var(--sp-8) var(--sp-14);
   background: var(--muted-04);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m);
   font-variant-numeric: tabular-nums;
 }
@@ -167,7 +167,7 @@ body.patch-page .entity-block.enchant-list-row {
   margin: -1px -15px 0;
   padding: var(--sp-6) var(--sp-14);
   background: var(--muted-04);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-image: none;
 }
 body.patch-page .entity-block.enchant-list-head {
@@ -211,8 +211,8 @@ body.patch-page .enchant-list-head .ench-tiers {
   background: repeating-linear-gradient(to left, transparent 0 55px, rgb(var(--line-bright-rgb) / 0.12) 55px 56px)
               right top / 280px 100% no-repeat;
   /* and the lines at both ends: name | bonus, Tier 5 | patches (owner 2026-11-08: "не хватает разделителей") */
-  border-left: 1px solid rgb(var(--line-bright-rgb) / 0.12);
-  border-right: 1px solid rgb(var(--line-bright-rgb) / 0.12);
+  border-left: var(--bw-1) solid rgb(var(--line-bright-rgb) / 0.12);
+  border-right: var(--bw-1) solid rgb(var(--line-bright-rgb) / 0.12);
   row-gap: 0;
 }
 body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: var(--sp-4) 0 var(--sp-4) var(--sp-10); }
@@ -227,7 +227,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: var(--
 .enchant-list-row .ench-tiers > .ench-stat { padding-right: var(--sp-8); }
 .enchant-list-row .ench-tiers > .ench-v { justify-content: center; }
 .enchant-list-row .ench-tiers > .ench-v + .ench-stat,
-.enchant-list-row .ench-tiers > .ench-v + .ench-stat ~ .ench-v { border-top: 1px solid rgb(var(--line-bright-rgb) / 0.06); }
+.enchant-list-row .ench-tiers > .ench-v + .ench-stat ~ .ench-v { border-top: var(--bw-1) solid rgb(var(--line-bright-rgb) / 0.06); }
 .ench-tiers-h { grid-column: 3; }
 .ench-tier-h, .ench-v { text-align: center; }
 .ench-stat { color: var(--text-main); overflow-wrap: anywhere; }
@@ -246,7 +246,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: var(--
   margin: var(--sp-6) 0 var(--sp-10);
   padding: var(--sp-8) var(--sp-12);
   background: var(--muted-04);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m);
   row-gap: 0;
   padding-top: var(--sp-4);
@@ -261,11 +261,11 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: var(--
   align-self: stretch;
   display: flex;
   align-items: center;
-  border-top: 1px solid rgb(var(--line-bright-rgb) / 0.06);
+  border-top: var(--bw-1) solid rgb(var(--line-bright-rgb) / 0.06);
 }
 /* a flex cell drops the space before the game's grey "(Melee & Ranged)" (owner 2026-10-27, 7.38c Vast) */
 .ench-change .ench-stat > font { margin-left: 0.3em; }
-.ench-change .ench-v, .ench-change .ench-tier-h { justify-content: center; border-left: 1px solid rgb(var(--line-bright-rgb) / 0.12); }
+.ench-change .ench-v, .ench-change .ench-tier-h { justify-content: center; border-left: var(--bw-1) solid rgb(var(--line-bright-rgb) / 0.12); }
 .ench-change .ench-row-h > * { border-top: none; }
 .ench-change .ench-chg { white-space: nowrap; }
 /* "was" and "now" the size and weight of every other cell — only "was" dimmer (owner 2026-10-26: "+35 → +31" read
@@ -301,7 +301,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: var(--
   margin: var(--sp-8) 0 var(--sp-10);
   padding: var(--sp-8) var(--sp-14);
   background: var(--muted-04);
-  border: 1px solid var(--line-soft);
+  border: var(--bw-1) solid var(--line-soft);
   border-radius: var(--r-m);
 }
 .enchant-attr-row {
@@ -312,7 +312,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: var(--
   padding: var(--sp-2) 0;
 }
 .enchant-attr-row + .enchant-attr-row {
-  border-top: 1px dashed var(--line-soft);
+  border-top: var(--bw-1) dashed var(--line-soft);
 }
 .enchant-attr-label {
   display: flex;

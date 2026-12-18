@@ -436,7 +436,7 @@ def test_the_tab_is_laid_out_as_the_patches_view(tmp_path):
     assert order == sorted(order)
     css = (ROOT / "src" / "css" / "calendar-builds.css").read_text(encoding="utf-8")
     assert ".tb-dot-e { background: #d0603a; }" in css and ".tb-d3 { width: 8px; height: 8px; }" in css
-    assert re.search(r"\.tb-pr > \* \+ \* \{ border-left: 1px solid", css)           # Each patch: lines between cells
+    assert re.search(r"\.tb-pr > \* \+ \* \{ border-left: var\(--bw-1\) solid", css)           # Each patch: lines between cells
 
 
 def test_patch_chips_stand_on_one_line_whatever_the_date():

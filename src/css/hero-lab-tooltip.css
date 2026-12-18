@@ -10,7 +10,7 @@
   z-index: var(--z-top);
   width: 360px;                /* AbilityContents width */
   background: linear-gradient(to bottom, #1c2024fd, #000000fd);
-  border: 2px solid #000;
+  border: var(--bw-2) solid #000;
   box-shadow: 0 4px 24px rgba(0,0,0,0.7);
   font-family: var(--font-dota);
   font-size: 15px;
@@ -44,7 +44,7 @@
 .hlt-icon {
   width: 58px;
   height: 42px;
-  border: 1px solid #000;
+  border: var(--bw-1) solid #000;
   box-shadow: 0 1px 6px var(--shadow-45);
   flex-shrink: 0;
   object-fit: cover;
@@ -160,7 +160,7 @@
 .hlt-desc.is-use .GameplayVariable { color: #95c07a; }
 .hlt-notes {
   padding: var(--sp-6) var(--sp-12) var(--sp-8);
-  border-top: 1px solid rgba(255,255,255,0.035);
+  border-top: var(--bw-1) solid rgba(255,255,255,0.035);
   background: #111820;
 }
 .hlt-note {
@@ -246,7 +246,7 @@
   width: 44px;
   height: 28px;
   box-sizing: border-box;
-  border: 1px solid var(--line);
+  border: var(--bw-1) solid var(--line);
   border-radius: var(--r-m);
   background: var(--bg-panel);
   font: inherit;
@@ -284,7 +284,7 @@
 .hd-remove-group {
   display: inline-flex; align-items: center; gap: var(--sp-6);
   height: 32px; box-sizing: border-box; padding: 0 var(--sp-10);
-  background: var(--bg-panel-3); border: 1px solid var(--line); border-radius: var(--r-m);
+  background: var(--bg-panel-3); border: var(--bw-1) solid var(--line); border-radius: var(--r-m);
 }
 /* a phone: the eight tags wrap onto two lines, the row was cut at the panel's edge ("REWORK S…", audit 2026-11-08) */
 @media (max-width: 760px) {
@@ -325,7 +325,7 @@
 .hd-dd-menu {
   position: fixed; z-index: var(--z-menu);
   min-width: 150px; white-space: nowrap; max-height: 70vh; overflow: auto;
-  background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--r-m);
+  background: var(--bg-panel); border: var(--bw-1) solid var(--line); border-radius: var(--r-m);
   padding: var(--sp-4); box-shadow: 0 6px 22px var(--shadow-50);
   display: flex; flex-direction: column; gap: 1px;
 }
@@ -363,7 +363,7 @@
    same idea as Neutral Creeps' .col-sep category dividers. On the first column
    of each group (except the first); aligns with the cat-row's group border. */
 .heroes-dyn-table th.hd-gsep,
-.heroes-dyn-table td.hd-gsep { border-left: 2px solid rgb(var(--text-main-rgb) / 0.25); }
+.heroes-dyn-table td.hd-gsep { border-left: var(--bw-2) solid rgb(var(--text-main-rgb) / 0.25); }
 /* Patch column header: just the version; release date shows in the hover tip. */
 .heroes-dyn-table th.hd-patch {
   white-space: nowrap; padding: var(--sp-4) var(--sp-2); font-weight: var(--fw-semi); font-size: var(--fs-s);
@@ -383,7 +383,7 @@
    through the super-category row. (Beats the shared .cat-head:first-child 0.22
    rule via the extra .heroes-dyn-table class + later source order.) */
 .creeps-table.heroes-dyn-table thead tr.cat-row th.hd-hero-cat {
-  border-right: 2px solid var(--blue-30);
+  border-right: var(--bw-2) solid var(--beige-30);
 }
 /* Cell holding one dyn-cell pill (or the empty-diamond pseudo). */
 .heroes-dyn-table td.hd-cell {

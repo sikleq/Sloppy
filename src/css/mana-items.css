@@ -47,7 +47,7 @@
 .mr-table tbody td {
   /* Faint vertical separator on the left edge — matches Neutral Creeps /
      Unit Abilities table convention. Skipped on the first column below. */
-  border-left: 1px solid var(--tbl-col-line);
+  border-left: var(--bw-1) solid var(--tbl-col-line);
 }
 .mr-table thead th:first-child,
 .mr-table tbody td:first-child {
@@ -67,7 +67,7 @@
      Chrome drops collapsed borders on sticky cells mid-scroll (the line
      vanished). An inset box-shadow repaints reliably while stuck. */
   box-shadow:
-    inset 0 -2px 0 var(--blue-bright-85),
+    inset 0 -2px 0 var(--gold-85),
     0 4px 10px var(--shadow-45);
   cursor: pointer;
   user-select: none;
@@ -113,12 +113,12 @@
    columns (Cost per regen onward). */
 .mr-table thead th.mr-col-cost_per_regen,
 .mr-table tbody td.mr-sep {
-  border-left: 2px solid var(--blue-40);
+  border-left: var(--bw-2) solid var(--beige-40);
 }
 /* sort-ind look (mask + colour) is defined once in the shared rule above. */
 .mr-table tbody td {
   padding: var(--sp-6) var(--sp-10);
-  border-bottom: 1px solid var(--tbl-row-line);
+  border-bottom: var(--bw-1) solid var(--tbl-row-line);
   text-align: center;
   color: var(--text-main);
 }
@@ -170,7 +170,7 @@
   object-fit: cover;
   border-radius: var(--r-s);
   flex-shrink: 0;
-  box-shadow: 0 0 0 1px var(--blue-18);
+  box-shadow: 0 0 0 1px var(--beige-18);
   transform-origin: center center;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
@@ -183,11 +183,11 @@
   z-index: var(--z-cell-pop);
   box-shadow:
     0 3px 8px var(--shadow-60),
-    0 0 0 1px var(--blue-40);
+    0 0 0 1px var(--beige-40);
 }
 .mr-ico-blank {
   background: rgb(var(--text-dimmer-rgb) / 0.12);
-  border: 1px solid rgb(var(--text-dimmer-rgb) / 0.25);
+  border: var(--bw-1) solid rgb(var(--text-dimmer-rgb) / 0.25);
   box-shadow: none;
 }
 /* Mana-regen multiplier chip (Kaya = +30%, etc). Sits inline next to the
@@ -209,7 +209,7 @@
   width: 52px;
   height: 24px;
   padding: 0 var(--sp-4);
-  border: 2px solid transparent;
+  border: var(--bw-2) solid transparent;
   border-image: var(--px-edge) 2 stretch;
   border-radius: 0;
   background-color: var(--px-field);
@@ -240,7 +240,7 @@
   align-items: center;
   justify-content: center;
   transition: color 0.12s;
-  border-left: 1px solid var(--line);
+  border-left: var(--bw-1) solid var(--line);
 }
 .mr-price-clear:hover { color: #f85149; }
 .mr-price-clear[hidden] { display: none; }

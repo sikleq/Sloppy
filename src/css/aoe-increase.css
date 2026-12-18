@@ -70,7 +70,7 @@
   position: relative;
   vertical-align: middle;
   padding: var(--sp-6) var(--sp-10);
-  border-left: 1px solid var(--tbl-col-line);
+  border-left: var(--bw-1) solid var(--tbl-col-line);
   border-bottom: none;
   box-shadow: inset 0 -1px 0 var(--tbl-row-line);
   white-space: normal;
@@ -216,7 +216,7 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
   /* Opaque panel backing so transparent innate icons aren't see-through when
      zoomed. Blue ring matches the hero icon (.mr-ico) base exactly. */
   background: var(--bg-panel-2, var(--bg-panel-3));
-  box-shadow: 0 0 0 1px var(--blue-18);
+  box-shadow: 0 0 0 1px var(--beige-18);
   transition: box-shadow 0.12s ease;
 }
 /* Hover: scale the icon. z-index is handled by the parent td.aoe-cell
@@ -237,7 +237,7 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
 }
 .aoe-ico-wrap:hover .aoe-ico {
   box-shadow: 0 3px 8px var(--shadow-60, var(--shadow-60)),
-              0 0 0 1px var(--blue-40);
+              0 0 0 1px var(--beige-40);
 }
 /* Upgrade mini-markers: pinned to the bottom-centre of the ability icon, like
    the innate markers on /patches/. */
@@ -328,9 +328,9 @@ table.mr-table.ipot-table td.ipot-name, table.mr-table.ipot-table thead tr:first
 /* every column's line drawn by its class, not by :first-child — after an item's name spanning its rows (rowspan) the
    next row starts with the ability or the value, and the site's "first cell: no left line" rule cut the line there
    (owner 2026-11-21, Parasma: "линия вертикальная не до конца, уже были такие проблемы") */
-table.mr-table.ipot-table td:not(.ipot-name) { border-left: 1px solid var(--tbl-col-line); }
+table.mr-table.ipot-table td:not(.ipot-name) { border-left: var(--bw-1) solid var(--tbl-col-line); }
 table.mr-table.ipot-table td.ipot-ill-first, table.mr-table.ipot-table .ipot-ill-first {
-  border-left: 2px solid var(--line-soft); }
+  border-left: var(--bw-2) solid var(--line-soft); }
 /* the lower tables: the potency column as narrow as its chip */
 table.mr-table.ipot-sources td.ipot-v { width: 1%; }
 table.mr-table.ipot-table th { white-space: nowrap; }
@@ -358,15 +358,15 @@ table.mr-table.ipot-table thead tr.cat-row th.cat-head,
 table.mr-table.ipot-table thead tr.cat-row th.th-tall,
 .mr-table.aoe-table thead tr.cat-row th.th-tall {
   position: sticky; top: 0; z-index: var(--z-head-3); vertical-align: middle; border-bottom: none;
-  background: var(--bg-panel-3); box-shadow: inset 0 -2px 0 var(--blue-bright-85); }
+  background: var(--bg-panel-3); box-shadow: inset 0 -2px 0 var(--gold-85); }
 .mr-table.aoe-table thead tr.cat-row th.th-tall.hs-name { left: 0; z-index: var(--z-head-4); }
 /* every line of the header one strength, the body's (owner 2026-11-21: "линии в таблице где заголовки не равноценно
    сделаны"): 1px between all heads of both floors; only the illusions' line is 2px, from the top of the header down */
 table.mr-table.ipot-table thead tr.cat-row th + th, table.mr-table.ipot-table thead tr.cat-row + tr.col-row th,
 .mr-table.aoe-table thead tr.cat-row th + th, .mr-table.aoe-table thead tr.cat-row + tr.col-row th {
-  border-left: 1px solid var(--tbl-col-line); }
+  border-left: var(--bw-1) solid var(--tbl-col-line); }
 table.mr-table.ipot-table thead tr.cat-row th + th.ipot-ill-first,
-table.mr-table.ipot-table thead tr.cat-row + tr.col-row th.ipot-ill-first { border-left: 2px solid var(--line-soft); }
+table.mr-table.ipot-table thead tr.cat-row + tr.col-row th.ipot-ill-first { border-left: var(--bw-2) solid var(--line-soft); }
 /* an ability's square icon in the items' 36 px slot, the hero's name under the ability's */
 table.mr-table.ipot-table td.ipot-name .mr-ico.ipot-ico-sq { width: 26px; height: 26px; margin-left: var(--sp-4); margin-right: var(--sp-20); }
 table.mr-table.ipot-table td.ipot-name .mr-name-body { display: inline-flex; flex-direction: column; align-items: flex-start;
@@ -385,7 +385,7 @@ table.mr-table.ipot-table td.ipot-p20 { color: rgb(var(--text-main-rgb) / 0.5); 
 table.mr-table.ipot-table td.ipot-p35 { color: rgb(var(--text-main-rgb) / 0.75); }
 table.mr-table.ipot-table td.ipot-p40 { color: rgb(var(--text-main-rgb) / 0.75); }
 /* illusions do not get it at all (the game's note on hover, owner 2026-11-21): a faint dash, not a number */
-table.mr-table.ipot-table td.ipot-no-ill { color: var(--blue-30); }
+table.mr-table.ipot-table td.ipot-no-ill { color: var(--beige-30); }
 @media (max-width: 760px) {
   table.mr-table.ipot-table td.ipot-name { white-space: normal; min-width: 130px; }
   table.mr-table.ipot-table td.ipot-name .mr-name-text { white-space: normal; overflow-wrap: anywhere; }

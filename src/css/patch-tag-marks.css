@@ -114,7 +114,7 @@
 /* TEASER (owner 2026-11-19): Valve's wink at a coming event — its tile violet with a dashed edge (its icon above, from
    scripts/gen/gen_tag_marks_css.py); no filter button has it, it is in no filter */
 @media (min-width: 761px) {
-  .tag-marks ul.changes > li > .badge.teaser[data-tag] { color: #a98ad8; outline: 1px dashed rgba(200, 160, 255, 0.7);
+  .tag-marks ul.changes > li > .badge.teaser[data-tag] { color: #a98ad8; outline: var(--bw-1) dashed rgba(200, 160, 255, 0.7);
     outline-offset: -1px; }
 }
 /* a map row's diamond glows as a tag would (patch/tag_glow.py, owner 2026-11-21): gold for a hidden change, red for a

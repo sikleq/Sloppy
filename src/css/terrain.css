@@ -27,7 +27,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border: 2px solid var(--gold);
+  border: var(--bw-2) solid var(--gold);
   border-radius: var(--r-m);
   overflow: hidden;
   background: var(--bg-panel);
@@ -107,10 +107,10 @@
   width: 38px;
   height: 38px;
   border-radius: var(--r-round);
-  border: 2px solid var(--gold);
+  border: var(--bw-2) solid var(--gold);
   background: linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
   box-shadow:
-    inset 0 1px 0 var(--blue-cold-10),
+    inset 0 1px 0 var(--beige-light-10),
     0 4px 12px var(--shadow-55);
   display: flex;
   align-items: center;
@@ -140,7 +140,7 @@
 .tc-handle:focus-visible .tc-grip {
   box-shadow:
     0 0 0 3px var(--gold-line),
-    inset 0 1px 0 var(--blue-cold-10);
+    inset 0 1px 0 var(--beige-light-10);
 }
 /* While actively dragging, hide the I-beam everywhere + brighten the grip. */
 .tc-stage.is-dragging { cursor: grabbing; }
@@ -169,7 +169,7 @@
   margin: 0 !important;
   list-style: none;
   border: none !important;
-  border-bottom: 1px solid rgb(var(--gold-rgb) / 0.25) !important;
+  border-bottom: var(--bw-1) solid rgb(var(--gold-rgb) / 0.25) !important;
   background: none !important;
 }
 .terrain-subpatch-head:first-child { padding-top: var(--sp-10) !important; }
@@ -181,7 +181,7 @@
   margin: 0 0 var(--sp-10) !important;
   padding: 0 0 var(--sp-4) !important;
   color: var(--text-bright);
-  border-bottom: 1px solid rgb(var(--gold-rgb) / 0.25) !important;
+  border-bottom: var(--bw-1) solid rgb(var(--gold-rgb) / 0.25) !important;
 }
 .terrain-subpatch-head::before,
 .terrain-subpatch-head::after { display: none !important; content: none !important; }
@@ -197,7 +197,7 @@ li.tsp-hidden { display: none !important; }
   height: 28px;
   margin: 0 0 var(--sp-10);
   padding: 0 0 var(--sp-4);
-  border-bottom: 1px solid rgb(var(--gold-rgb) / 0.25);
+  border-bottom: var(--bw-1) solid rgb(var(--gold-rgb) / 0.25);
 }
 .terrain-subpatch-nav .tsp-label {
   font-family: 'Jersey 25', monospace;
@@ -247,7 +247,7 @@ a.tsp-label:hover, a.tsp-label:focus-visible { color: var(--gold); text-decorati
   margin: 0 !important;
   list-style: none;
   border: none !important;
-  border-bottom: 1px solid !important;
+  border-bottom: var(--bw-1) solid !important;
   border-image: linear-gradient(to right, var(--bg-panel-4) 0%, var(--bg-panel-4) 61%, transparent 71%) 1 !important;
   background: none !important;
 }
@@ -389,13 +389,13 @@ button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
   padding: var(--sp-10);
   overflow-y: auto;
   background: rgba(6, 8, 5, 0.96);
-  border-right: 1px solid rgb(var(--gold-rgb) / 0.12);
+  border-right: var(--bw-1) solid rgb(var(--gold-rgb) / 0.12);
 }
 .tc-fsp-head { display: flex; justify-content: space-between; gap: var(--sp-6); }
 .tc-fsp-body { display: flex; flex-direction: column; gap: var(--sp-8); flex: 1 1 auto; }
 .tc-fsp-title {
   margin-top: var(--sp-4); padding-bottom: var(--sp-2); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: 0.6px;
-  text-transform: uppercase; color: var(--text-main); border-bottom: 1px solid var(--bg-panel-4);
+  text-transform: uppercase; color: var(--text-main); border-bottom: var(--bw-1) solid var(--bg-panel-4);
 }
 .tc-fsp-layers { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-4); }
 .tc-fsp-layers .tc-btn { width: 100%; }
@@ -414,7 +414,7 @@ button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
 @media (max-width: 720px) {          /* a phone: the panel under the map, folding to a row */
   .tc-fs-active .terrain-compare { flex-direction: column; }
   .tc-fs-active .tc-fs-bar { order: 2; flex: 0 0 auto; width: auto; max-height: 42vh; border-right: 0;
-    border-top: 1px solid rgb(var(--gold-rgb) / 0.12); }
+    border-top: var(--bw-1) solid rgb(var(--gold-rgb) / 0.12); }
   .tc-fs-active .terrain-compare.tc-fsp-closed .tc-fs-bar { flex-basis: auto; width: auto; }
   .tc-fsp-closed .tc-fsp-head { flex-direction: row; }
   .tc-fsp-toggle svg { transform: rotate(-90deg); }

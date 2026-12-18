@@ -97,7 +97,7 @@
 .dirt:nth-child(4) { left: 47px; top: 53px; animation-duration: 5.1s; animation-delay: 3.4s; }
 .dirt:nth-child(5) { left: 54px; top: 49px; animation-duration: 4.6s; animation-delay: 1.9s; }
 .inv-filled:focus-visible .inv-slot {
-  outline: 2px solid #eccb7e;
+  outline: var(--bw-2) solid #eccb7e;
   outline-offset: 3px;
 }
 
@@ -168,7 +168,7 @@
 .support-btn:hover .inv-icon { transform: translateY(-3px) scale(1.06); }
 .support-btn:hover .inv-cap { color: #fff5dc; }
 .support-btn:focus-visible { outline: none; }
-.support-btn:focus-visible .inv-slot { outline: 2px solid #eccb7e; outline-offset: 3px; }
+.support-btn:focus-visible .inv-slot { outline: var(--bw-2) solid #eccb7e; outline-offset: 3px; }
 /* Donation isn't wired up yet — keep it full-colour + alive (the jar animates),
    just non-clickable with a "soon" ribbon. */
 .support-soon { cursor: default; }
@@ -332,7 +332,7 @@
 .nav-tab {
   cursor: pointer;
   font-weight: var(--fw-normal);
-  border-bottom: 2px solid transparent;
+  border-bottom: var(--bw-2) solid transparent;
   margin-bottom: -2px;
 }
 .nav-context {

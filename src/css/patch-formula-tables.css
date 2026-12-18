@@ -47,7 +47,7 @@ ul.changes li.aghanim-shard.li-formula {
   border-radius: var(--r-s);
   background: rgb(var(--text-dim-rgb) / 0.06);
   color: var(--text-dim);
-  border: 1px solid rgb(var(--text-dim-rgb) / 0.25);
+  border: var(--bw-1) solid rgb(var(--text-dim-rgb) / 0.25);
   font-size: inherit;
   cursor: pointer;
   transition: all 0.14s;
@@ -162,7 +162,7 @@ ul.changes li.aghanim-shard.li-formula {
 .formula-table.lv-values td { color: var(--text-dim); }
 .formula-table.lv-values td.lv-label { color: var(--text-main); }
 .formula-table.lv-values .lv-new { color: var(--gold); font-weight: var(--fw-bold); background: rgba(255, 212, 107, 0.08); }
-.formula-table.lv-values tr.lv-first > * { border-top: 1px solid var(--line-bright); }
+.formula-table.lv-values tr.lv-first > * { border-top: var(--bw-1) solid var(--line-bright); }
 /* a narrow row (a lone card beside it takes half the line) has no room for "-56%" in 18 level columns: the "%" goes, the
    row is called "Δ%" (audit 2026-11-08, 7.41 Break of Dawn; patch/badges.py pct_sign) */
 ul.changes li.li-formula { container-type: inline-size; }
@@ -175,7 +175,7 @@ ul.changes li.li-formula { container-type: inline-size; }
 /* The break before L20 (after L1-15 sequential block): a firmer line, not an empty 6px strip — in a card's narrow table
    it read as a hole (owner 2026-11-20: "между 15 и 20 уровнем сильный зазор") */
 .formula-table .lvl-jump {
-  border-left: 2px solid rgb(var(--line-bright-rgb) / 0.25);
+  border-left: var(--bw-2) solid rgb(var(--line-bright-rgb) / 0.25);
   background-clip: padding-box !important;
 }
 
@@ -216,7 +216,7 @@ ul.changes li.li-formula { container-type: inline-size; }
   border-radius: var(--r-s);
   background: rgb(var(--gold-rgb) / 0.06);
   color: #a29e94;
-  border: 1px solid rgb(var(--gold-rgb) / 0.25);
+  border: var(--bw-1) solid rgb(var(--gold-rgb) / 0.25);
   text-transform: uppercase;
   letter-spacing: 0.4px;
   transition: filter 0.12s, background 0.12s, border-color 0.12s;
@@ -248,7 +248,7 @@ body.cat-filter-active .cat-hide { display: none !important; }
   transform: translateY(-1px);
 }
 .legend-tags .badge.filter-btn.active {
-  outline: 2px solid currentColor;
+  outline: var(--bw-2) solid currentColor;
   outline-offset: 2px;
   filter: brightness(1.35);
   box-shadow: 0 0 0 1px var(--shadow-40) inset;

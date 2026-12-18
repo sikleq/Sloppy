@@ -67,7 +67,7 @@
   z-index: 7;
   padding: 1px var(--sp-8);
   border-radius: var(--r-s);
-  border: 1px solid rgb(var(--gold-rgb) / 0.5);
+  border: var(--bw-1) solid rgb(var(--gold-rgb) / 0.5);
   background: rgba(20, 16, 9, 0.78);
   color: #f4e6bf;
   font-family: 'Jersey 10', monospace;
@@ -86,14 +86,14 @@
 .tf-head {
   font-size: var(--fs-s); font-weight: var(--fw-bold); color: var(--text-main); letter-spacing: 0.6px; text-transform: uppercase;
   padding: var(--sp-12) 0 var(--sp-4); margin-bottom: var(--sp-8);
-  border-bottom: 1px solid;
+  border-bottom: var(--bw-1) solid;
   border-image: linear-gradient(to right, var(--bg-panel-4) 0%, var(--bg-panel-4) 61%, transparent 71%) 1;
 }
 .tf-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-6); }
 /* every other kind of object, a gap below trees + camps (the owner: those two on one row, the rest on the others) */
 .tf-tiles-more { margin-top: var(--sp-12); }
 .tf-tile, .tf-chip {
-  border: 1px solid rgb(var(--gold-rgb) / 0.12); background: rgb(var(--gold-rgb) / 0.06); border-radius: var(--r-s);
+  border: var(--bw-1) solid rgb(var(--gold-rgb) / 0.12); background: rgb(var(--gold-rgb) / 0.06); border-radius: var(--r-s);
 }
 .tf-tile {
   position: relative; padding: var(--sp-6) var(--sp-2) var(--sp-4); text-align: center; min-width: 0;
@@ -140,7 +140,7 @@
 .tf-chip-lines { display: inline-flex; flex-direction: row; align-items: center; flex-wrap: nowrap; }
 @media (max-width: 480px) { .tf-chip-lines { flex-wrap: wrap; } }      /* a phone: the chip may not fit one line */
 .tf-chip-line { white-space: nowrap; }
-.tf-chip-line + .tf-chip-line { margin-left: var(--sp-8); padding-left: var(--sp-8); border-left: 1px solid var(--line-soft); }
+.tf-chip-line + .tf-chip-line { margin-left: var(--sp-8); padding-left: var(--sp-8); border-left: var(--bw-1) solid var(--line-soft); }
 /* a chip that rings its changes red on the map (scripts.js initChangeHighlights) */
 button.tf-chip-btn { font: inherit; cursor: pointer; }
 button.tf-chip-btn:hover { border-color: var(--gold-line); }
@@ -154,12 +154,12 @@ button.tf-chip-btn[aria-pressed="true"] { border-color: var(--gold); background:
 button.tf-kind {
   display: inline-flex; align-items: center; gap: var(--sp-4); padding: 1px var(--sp-6); font: inherit; font-size: var(--fs-xs);
   font-weight: var(--fw-semi); color: var(--text-dim); background: none; cursor: pointer;
-  border: 1px solid rgb(var(--gold-rgb) / 0.12); border-radius: var(--r-s);
+  border: var(--bw-1) solid rgb(var(--gold-rgb) / 0.12); border-radius: var(--r-s);
 }
 button.tf-kind:hover { border-color: var(--gold-line); }
 button.tf-kind[aria-pressed="true"] { color: var(--text-bright); }
 button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
-.tf-kind-sw { width: 9px; height: 9px; border: 2px solid; border-radius: var(--r-s); }
+.tf-kind-sw { width: 9px; height: 9px; border: var(--bw-2) solid; border-radius: var(--r-s); }
 .tf-kind-moved { border-color: #ffd23f; }
 .tf-kind-removed { border-color: #ff4d4d; }
 .tf-kind-added { border-color: #5dff8a; }
@@ -218,7 +218,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 }
 .ts-table { border-collapse: collapse; width: 100%; font-size: var(--fs-s); }
 .ts-table th, .ts-table td { padding: var(--sp-4) var(--sp-4); text-align: center; vertical-align: middle;
-  border-bottom: 1px solid var(--tbl-row-line); border-right: 1px solid var(--tbl-col-line); }
+  border-bottom: var(--bw-1) solid var(--tbl-row-line); border-right: var(--bw-1) solid var(--tbl-col-line); }
 .ts-table th:last-child, .ts-table td:last-child { border-right: 0; }
 .ts-table thead th { position: sticky; top: 0; z-index: 1; background: var(--bg-panel-2); color: var(--text-dim);
   font-size: var(--fs-2xs); font-weight: var(--fw-semi); line-height: var(--lh-tight); }
@@ -245,9 +245,9 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
 .ts-table .ts-zero { color: var(--text-main); }
 .ts-table .ts-moved { display: block; color: #ffd23f; white-space: nowrap; }
 .ts-table a.ts-thumb { display: inline-block; line-height: 0; }
-.ts-table a.ts-thumb img { width: 28px; height: 28px; border-radius: var(--r-s); border: 1px solid var(--gold-line-soft);
+.ts-table a.ts-thumb img { width: 28px; height: 28px; border-radius: var(--r-s); border: var(--bw-1) solid var(--gold-line-soft);
   transition: border-color 0.15s ease, transform 0.15s ease; }
-.ts-table a.ts-thumb:hover img { border-color: var(--blue-bright-85); transform: scale(1.12); }
+.ts-table a.ts-thumb:hover img { border-color: var(--gold-85); transform: scale(1.12); }
 
 /* ---- patch picker (lives in the change-list heading) + per-patch panes ---- */
 /* The picker reuses the calendar year-picker structure but in the terrain
@@ -268,7 +268,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border: 2px solid var(--gold);
+  border: var(--bw-2) solid var(--gold);
   border-radius: var(--r-m);
   overflow: hidden;
   background: var(--bg-panel);
@@ -341,7 +341,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   height: var(--lens, 184px);
   border-radius: var(--r-round);
   overflow: hidden;
-  border: 3px solid var(--gold);
+  border: var(--bw-3) solid var(--gold);
   box-shadow:
     0 0 0 2px rgba(8, 8, 8, 0.7),
     0 6px 18px var(--shadow-60);
@@ -381,7 +381,7 @@ button.tf-kind[aria-pressed="false"] { opacity: 0.45; }
   background: rgba(7, 7, 6,.86); cursor: zoom-out; padding: var(--sp-24); }
 .tshot-lightbox.is-open { display: flex; }
 .tshot-lightbox img { max-width: min(96vw, 1700px); max-height: 92vh; width: auto; height: auto;
-  border: 1px solid var(--gold-dim); border-radius: var(--r-m); box-shadow: 0 10px 40px var(--shadow-60);
+  border: var(--bw-1) solid var(--gold-dim); border-radius: var(--r-m); box-shadow: 0 10px 40px var(--shadow-60);
   animation: tshot-zoom .16s ease-out; }
 @keyframes tshot-zoom { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
 

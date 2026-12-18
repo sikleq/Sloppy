@@ -46,7 +46,7 @@
 /* ---- framed surfaces: panels + popup menus (+ Item Potency's rule cards, beside its filter card: one look) ---- */
 .toolbar-panel, .ipot-rule,
 .nav-submenu, .hd-dd-menu, .search-results {
-  border: 2px solid transparent;
+  border: var(--bw-2) solid transparent;
   border-image: var(--px-edge) 2 stretch;
   border-radius: 0;
   background-clip: padding-box;
@@ -79,7 +79,7 @@
 /* ---- leaf controls: framed "game" fields/buttons ---- */
 .hs-attack-filter, .hs-attr-filter, .cal-mode-select, .search-box input {
   box-sizing: border-box;
-  border: 2px solid transparent;
+  border: var(--bw-2) solid transparent;
   border-image: var(--px-edge) 2 stretch;
   border-radius: 0;
   background-color: var(--px-field);
@@ -160,7 +160,7 @@
 /* Level field (Hero Stats), calendar year picker, calendar view tabs — same skin */
 .hs-level-group input, .cal-year-current, .cal-view-tab {
   box-sizing: border-box;
-  border: 2px solid transparent;
+  border: var(--bw-2) solid transparent;
   border-image: var(--px-edge) 2 stretch;
   border-radius: 0;
   background: var(--px-field);
@@ -178,7 +178,7 @@
 .cal-view-tab.is-active { color: var(--px-hi); }
 .cal-year-caret { color: var(--gold-dim); }
 .cal-year-menu {
-  border: 2px solid transparent;
+  border: var(--bw-2) solid transparent;
   border-image: var(--px-edge) 2 stretch;
   border-radius: 0;
   background-color: var(--px-menu);
@@ -203,7 +203,7 @@
 }
 /* Calendar "Compact" switch: a framed pixel button like the year picker */
 .cal-compact-toggle.ua-upgrades-toggle {
-  border: 2px solid transparent;
+  border: var(--bw-2) solid transparent;
   border-image: var(--px-edge) 2 stretch;
   border-radius: 0;
   background: var(--px-field);
@@ -246,7 +246,7 @@
 /* Terrain toolbar (Zoom / Fullscreen / layer toggles): framed pixel buttons. ON keeps a gold-tinted
    fill (not solid gold — the layer icons are gold themselves), OFF = dim frame + greyed icon. */
 .tc-btn {
-  border: 2px solid transparent;
+  border: var(--bw-2) solid transparent;
   border-image: var(--px-edge) 2 stretch;
   border-radius: 0;
   background: var(--px-field);
@@ -391,7 +391,7 @@
   position: fixed; right: 22px; bottom: 74px;
   width: 42px; height: 42px; box-sizing: border-box; padding: 0;
   appearance: none; -webkit-appearance: none;
-  border-radius: var(--r-round); border: 2px solid var(--gold);
+  border-radius: var(--r-round); border: var(--bw-2) solid var(--gold);
   box-shadow: 0 5px 16px var(--shadow-55);
   background: url('icons/ui/gothic/icon_loupe.png') center / 22px 22px no-repeat,
               linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
@@ -407,7 +407,7 @@
   position: fixed; right: 22px; bottom: 126px;
   width: 42px; height: 42px; box-sizing: border-box; padding: 0;
   appearance: none; -webkit-appearance: none;
-  border-radius: var(--r-round); border: 2px solid var(--gold);
+  border-radius: var(--r-round); border: var(--bw-2) solid var(--gold);
   box-shadow: 0 5px 16px var(--shadow-55);
   background: url('icons/ui/gothic/icon_filter.png') center / 22px 22px no-repeat,
               linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
@@ -427,7 +427,7 @@
 .corner-dock {
   position: fixed; right: 10px; bottom: 14px; z-index: var(--z-float); display: grid; grid-template-columns: repeat(4, 34px);
   gap: var(--sp-4); padding: var(--sp-6);
-  background: var(--px-panel); border: 2px solid #6d5c3a;
+  background: var(--px-panel); border: var(--bw-2) solid #6d5c3a;
   box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), 0 6px 16px var(--shadow-55);
 }
 .corner-dock > button {
@@ -463,11 +463,11 @@
 .filter-pop[hidden] { display: none; }
 .filter-rail {
   display: flex; flex-direction: column; box-sizing: border-box; padding: var(--sp-12) var(--sp-14);
-  background: var(--px-panel); border: 2px solid #6d5c3a;
+  background: var(--px-panel); border: var(--bw-2) solid #6d5c3a;
   box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), 0 6px 16px var(--shadow-55);
 }
 .filter-rail .legend-tags, .filter-rail .legend-categories { display: flex; flex-direction: column; gap: var(--sp-2); }
-.filter-rail .legend-categories { border-top: 1px dashed var(--px-line); margin-top: var(--sp-8); padding-top: var(--sp-8); }
+.filter-rail .legend-categories { border-top: var(--bw-1) dashed var(--px-line); margin-top: var(--sp-8); padding-top: var(--sp-8); }
 .filter-rail .legend-categories:empty { display: none; }
 .filter-rail .legend-tags .badge.filter-btn, .filter-rail .cat-filter-btn {
   display: flex; align-items: center; justify-content: flex-start; gap: var(--sp-10);
@@ -477,7 +477,7 @@
 }
 .filter-rail .cat-filter-btn { color: var(--px-on); }
 .filter-rail .legend-tags .badge.filter-btn::before, .filter-rail .cat-filter-btn::before {
-  content: ""; flex: none; width: 14px; height: 14px; border: 2px solid currentColor; border-radius: var(--r-s); }
+  content: ""; flex: none; width: 14px; height: 14px; border: var(--bw-2) solid currentColor; border-radius: var(--r-s); }
 .filter-rail .legend-tags .badge.filter-btn.active, .filter-rail .cat-filter-btn.active {
   background: none; box-shadow: none; filter: none; text-shadow: none; }
 .filter-rail .cat-filter-btn.active::before { background: currentColor; box-shadow: inset 0 0 0 2px var(--px-panel); }
@@ -528,7 +528,7 @@
 }
 .hl-picker-search {
   height: 34px; box-sizing: border-box; padding: 0 var(--sp-12) 0 var(--sp-32);
-  border: 2px solid transparent; border-image: var(--px-edge) 2 stretch; border-radius: 0;
+  border: var(--bw-2) solid transparent; border-image: var(--px-edge) 2 stretch; border-radius: 0;
   background: var(--px-field) url('icons/ui/gothic/icon_loupe.png') 10px center / 16px 16px no-repeat;
   background-clip: padding-box;
   box-shadow: inset 0 -3px 0 var(--px-press);

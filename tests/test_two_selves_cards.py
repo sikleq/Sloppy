@@ -122,7 +122,7 @@ def test_a_dotted_number_stays_on_its_icons_centre():
     # 2026-11-06: measured by ink, the icon goes up 1px instead (Radiance's digits sit above their line's middle); the
     # 11-05 empty line over a dotted number pushed it 1px under the icon's centre once the icon moved
     css = (ROOT / "src" / "css" / "pixel-skin-filters.css").read_text(encoding="utf-8")
-    assert "border-top: 1px solid transparent; }" not in css.split(".iab-hint {", 1)[1].split("/* ---- Silent", 1)[0]
+    assert "border-top: var(--bw-1) solid transparent; }" not in css.split(".iab-hint {", 1)[1].split("/* ---- Silent", 1)[0]
     assert "display: block; position: relative; top: -1px; }" in css
 
 
@@ -139,8 +139,8 @@ def test_the_self_table_has_lines_and_centred_cells():
     css = (ROOT / "src" / "css" / "patch-ability-change.css").read_text(encoding="utf-8")
     rule = css[css.index(".selves-table > span {"):]
     rule = rule[:rule.index("}")]
-    assert "justify-content: center" in rule and "border-left: 1px solid var(--line-soft)" in rule
-    assert "border-top: 1px solid var(--line-soft)" in rule
+    assert "justify-content: center" in rule and "border-left: var(--bw-1) solid var(--line-soft)" in rule
+    assert "border-top: var(--bw-1) solid var(--line-soft)" in rule
 
 
 def test_the_pass_moves_plain_rows_comments_and_formulas_above_the_card():

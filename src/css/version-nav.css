@@ -60,7 +60,7 @@
   gap: 1px;
   background: var(--shadow-28);
   box-shadow: inset 0 1px 2px var(--shadow-50);
-  border: 1px solid transparent;
+  border: var(--bw-1) solid transparent;
   padding: 0 var(--sp-12);
   height: 38px;
   border-radius: 0;
@@ -97,7 +97,7 @@
   letter-spacing: 0.8px;
   background: var(--shadow-28);
   box-shadow: inset 0 1px 2px var(--shadow-50);
-  border: 1px solid transparent;
+  border: var(--bw-1) solid transparent;
   padding: 0 var(--sp-14);
   height: 38px;
   border-radius: 0;
@@ -155,7 +155,7 @@
   right: 0;
   min-width: 180px;
   background: var(--bg-panel);
-  border: 1px solid var(--line);
+  border: var(--bw-1) solid var(--line);
   border-radius: var(--r-m);
   box-shadow: 0 8px 24px var(--shadow-40);
   padding: var(--sp-6);
@@ -220,7 +220,7 @@
 /* the map files of client updates inside a patch (Terrain "7.42-v2"): rows of the same size and font as every other
    one (the owner 2026-12-04: "всё разноразмерное"), only moved in, with a thin line on the left tying them to the
    patch above. Folded they keep their width, so the menu does not jump when it opens. */
-.version-subitems { height: 0; overflow: hidden; visibility: hidden; margin-left: var(--sp-12); padding-left: var(--sp-4); border-left: 1px solid var(--line); }
+.version-subitems { height: 0; overflow: hidden; visibility: hidden; margin-left: var(--sp-12); padding-left: var(--sp-4); border-left: var(--bw-1) solid var(--line); }
 .version-group.open .version-subitems { height: auto; overflow: visible; visibility: visible; }
 .version-menu .version-item:focus-visible { outline-offset: -2px; }
 .version-subitem .vi-name { white-space: nowrap; }
@@ -243,9 +243,9 @@
   appearance: none;
   -webkit-appearance: none;
   border-radius: var(--r-round);
-  border: 2px solid var(--gold);
+  border: var(--bw-2) solid var(--gold);
   box-shadow:
-    inset 0 1px 0 var(--blue-cold-10),
+    inset 0 1px 0 var(--beige-light-10),
     0 5px 16px var(--shadow-55);
   background-repeat: no-repeat;
   background-position: center;

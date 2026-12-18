@@ -76,7 +76,7 @@ def test_column_lines_run_through_the_rows_under_a_spanning_cell():
     # проблемы" — lines go by column class, so the 2nd row's first <td> (a later column) keeps its line
     from patch.css_bundle import read_css
     css = read_css()
-    assert "table.mr-table.ipot-table td:not(.ipot-name) { border-left: 1px solid" in css
+    assert "table.mr-table.ipot-table td:not(.ipot-name) { border-left: var(--bw-1) solid" in css
     assert "td:first-child { border-left: 0" not in css.split("ipot-table", 1)[1].split("@media", 1)[0]
 
 
@@ -104,7 +104,7 @@ def test_both_pages_have_the_two_floor_header_of_hero_stats():
     assert ".mr-table.aoe-table thead tr.cat-row th.cat-head { box-shadow: inset 0 -1px 0 var(--line-soft); }" in css
     # one strength of line in both floors and the body (owner 2026-11-21: "где-то чуть тоньше, где-то толще")
     assert ".mr-table.aoe-table thead tr.cat-row th + th, .mr-table.aoe-table thead tr.cat-row + tr.col-row th {\n" \
-           "  border-left: 1px solid var(--tbl-col-line); }" in css
+           "  border-left: var(--bw-1) solid var(--tbl-col-line); }" in css
     assert "rgba(255, 255, 255, 0.04)" not in css.split(".mr-table.aoe-table tbody td", 1)[1][:600]
     # AoE's script freezes widths by the column row and hands them to <col>s: a fixed table reads its first row
     js = (ROOT / "src" / "js" / "aoe-increase.js").read_text(encoding="utf-8")
