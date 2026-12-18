@@ -41,7 +41,7 @@
     0 -14px 0 0 var(--bg-panel-3);
 }
 .mr-table.hs-table thead tr.cat-row .cat-head + .cat-head {
-  border-left: 2px solid rgba(213, 207, 195, 0.22);
+  border-left: 2px solid rgb(var(--text-main-rgb) / 0.22);
 }
 .mr-table.hs-table th.col-sep,
 .mr-table.hs-table td.col-sep {
@@ -114,7 +114,7 @@
     linear-gradient(var(--gold-95), var(--gold-95)) left   / 2px 100% no-repeat,
     linear-gradient(var(--gold-95), var(--gold-95)) top    / 100% 2px no-repeat,
     linear-gradient(var(--gold-95), var(--gold-95)) bottom / 100% 2px no-repeat,
-    linear-gradient(rgba(231, 196, 106, 0.12), rgba(231, 196, 106, 0.12)),
+    linear-gradient(rgb(var(--gold-rgb) / 0.12), rgb(var(--gold-rgb) / 0.12)),
     var(--bg-panel-2);
   /* MUST come AFTER the `background` shorthand (which resets origin to its
      padding-box default). border-box origin puts the top/bottom bars on the
@@ -146,7 +146,7 @@
   margin-left: 6px;
   vertical-align: -2px;
   opacity: 0.9;
-  filter: drop-shadow(0 0 2px rgba(12, 12, 11, 0.6));
+  filter: drop-shadow(0 0 2px rgb(var(--bg-page-rgb) / 0.6));
 }
 .hs-innate-mini.is-hidden {
   display: none;

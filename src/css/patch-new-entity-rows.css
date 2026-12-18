@@ -47,7 +47,7 @@
   width: 48px;
   height: 48px;
   flex: 0 0 auto;
-  border: 1px solid rgba(150, 146, 137, 0.4);
+  border: 1px solid rgb(var(--text-dim-rgb) / 0.4);
   border-radius: var(--r-s);
   background: var(--bg-panel-2);
   overflow: visible;          /* tooltip must escape the box */
@@ -478,7 +478,7 @@ h4.subgroup {
 .mech-abils.mech-cols-5.mech-change-grid { grid-template-columns: fit-content(30%) repeat(2, 1.6fr 0.6fr); }
 /* three values (7.42 neutral tiers: time, Madstone cost, recraft cost) */
 .mech-abils.mech-cols-7.mech-change-grid { grid-template-columns: fit-content(30%) repeat(3, 1.6fr 0.6fr); }
-.mech-abils.mech-change-grid .mech-abil-row > span:nth-child(2n + 2) { border-left-color: var(--line-mid, rgba(227, 196, 106, 0.25)); }
+.mech-abils.mech-change-grid .mech-abil-row > span:nth-child(2n + 2) { border-left-color: var(--line-mid, rgb(var(--gold-rgb) / 0.25)); }
 .mech-abils.mech-change-grid .mech-abil-row > span:nth-child(2n + 3) { border-left-color: transparent; }
 .mech-pct-cell { font-size: var(--fs-s); font-weight: var(--fw-bold); }
 /* nothing on that side of a change (a tier gone): a small dim cross, not a long dash (owner 2026-11-20) */
@@ -515,7 +515,7 @@ h4.subgroup {
   border-radius: var(--r-m); border: 1px solid transparent; background: rgba(255, 255, 255, 0.03); cursor: pointer; }
 .pip-toggle img { width: 20px; height: 20px; border-radius: var(--r-s); opacity: 0.45; filter: grayscale(0.6); }
 .pip-toggle:hover img { opacity: 0.8; }
-.pip-toggle[aria-pressed="true"] { border-color: var(--gold); background: rgba(227, 196, 106, 0.12); }
+.pip-toggle[aria-pressed="true"] { border-color: var(--gold); background: rgb(var(--gold-rgb) / 0.12); }
 .pip-toggle[aria-pressed="true"] img { opacity: 1; filter: none; }
 .pip-sticks > i.pip-x { display: none; background: #d9f2c9; box-shadow: 0 0 0 1px rgba(111, 191, 115, 0.9); }
 .pip-sticks > i.pip-x-shown { display: block; }

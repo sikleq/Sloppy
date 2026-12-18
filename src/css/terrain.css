@@ -169,7 +169,7 @@
   margin: 0 !important;
   list-style: none;
   border: none !important;
-  border-bottom: 1px solid rgba(227,196,106,.2) !important;
+  border-bottom: 1px solid rgb(var(--gold-rgb) / .2) !important;
   background: none !important;
 }
 .terrain-subpatch-head:first-child { padding-top: 10px !important; }
@@ -181,7 +181,7 @@
   margin: 0 0 10px !important;
   padding: 0 0 4px !important;
   color: var(--text-bright);
-  border-bottom: 1px solid rgba(227,196,106,.2) !important;
+  border-bottom: 1px solid rgb(var(--gold-rgb) / .2) !important;
 }
 .terrain-subpatch-head::before,
 .terrain-subpatch-head::after { display: none !important; content: none !important; }
@@ -197,7 +197,7 @@ li.tsp-hidden { display: none !important; }
   height: 28px;
   margin: 0 0 10px;
   padding: 0 0 4px;
-  border-bottom: 1px solid rgba(227,196,106,.2);
+  border-bottom: 1px solid rgb(var(--gold-rgb) / .2);
 }
 .terrain-subpatch-nav .tsp-label {
   font-family: 'Jersey 25', monospace;
@@ -212,7 +212,7 @@ a.tsp-label {
   text-decoration: underline dotted rgba(226, 216, 196, 0.45); text-decoration-thickness: 1px;
   text-underline-offset: 4px; transition: color 0.15s ease;
 }
-a.tsp-label:hover, a.tsp-label:focus-visible { color: var(--gold); text-decoration-color: rgba(227, 196, 106, 0.8); }
+a.tsp-label:hover, a.tsp-label:focus-visible { color: var(--gold); text-decoration-color: rgb(var(--gold-rgb) / 0.8); }
 .tsp-arrow {
   width: 16px; height: 24px; padding: 0; border: none;
   background: var(--shadow-28);
@@ -389,7 +389,7 @@ button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
   padding: 10px;
   overflow-y: auto;
   background: rgba(6, 8, 5, 0.96);
-  border-right: 1px solid rgba(227,196,106,.18);
+  border-right: 1px solid rgb(var(--gold-rgb) / .18);
 }
 .tc-fsp-head { display: flex; justify-content: space-between; gap: 6px; }
 .tc-fsp-body { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; }
@@ -414,7 +414,7 @@ button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
 @media (max-width: 720px) {          /* a phone: the panel under the map, folding to a row */
   .tc-fs-active .terrain-compare { flex-direction: column; }
   .tc-fs-active .tc-fs-bar { order: 2; flex: 0 0 auto; width: auto; max-height: 42vh; border-right: 0;
-    border-top: 1px solid rgba(227,196,106,.18); }
+    border-top: 1px solid rgb(var(--gold-rgb) / .18); }
   .tc-fs-active .terrain-compare.tc-fsp-closed .tc-fs-bar { flex-basis: auto; width: auto; }
   .tc-fsp-closed .tc-fsp-head { flex-direction: row; }
   .tc-fsp-toggle svg { transform: rotate(-90deg); }

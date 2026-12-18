@@ -247,7 +247,7 @@ ul.changes li > .badge-group {
 /* WRONG-CHANGE LINE + CORRECTION NOTE — subtle gray */
 .wrong-line {
   text-decoration: line-through;
-  text-decoration-color: rgba(214, 208, 195, 0.5);
+  text-decoration-color: rgb(var(--text-main-rgb) / 0.5);
   text-decoration-thickness: 1px;
   opacity: 0.55;
 }

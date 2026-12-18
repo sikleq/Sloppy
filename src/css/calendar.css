@@ -151,7 +151,7 @@
    The native `border-left` from the column divider stays underneath; the
    inset shadow sits on top and visually "owns" the cell. */
 .unit-abilities-table.show-upgrades td.leveled {
-  background: rgba(227, 196, 106, 0.08);
+  background: rgb(var(--gold-rgb) / 0.08);
   position: relative;
 }
 /* Frame drawn as an inset pseudo-element (3px in from every edge) instead of
@@ -161,7 +161,7 @@
   content: '';
   position: absolute;
   inset: 3px;
-  border: 1.5px solid rgba(227, 196, 106, 0.55);
+  border: 1.5px solid rgb(var(--gold-rgb) / 0.55);
   border-radius: var(--r-m);
   pointer-events: none;
 }
@@ -225,7 +225,7 @@
   gap: 9px;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-.cal-compact-toggle.ua-upgrades-toggle:hover { border-color: rgba(213, 207, 195, 0.6); }
+.cal-compact-toggle.ua-upgrades-toggle:hover { border-color: rgb(var(--text-main-rgb) / 0.6); }
 @media (max-width: 1400px) {
   /* Stop the breakout when the viewport can't comfortably host it. */
   .cal-year-block.is-current { margin-left: 0; margin-right: 0; }
@@ -260,14 +260,14 @@
   line-height: var(--lh-none);
   transition: transform 0.15s;
 }
-.cal-year-current:hover { border-color: rgba(213, 207, 195, 0.6); }
+.cal-year-current:hover { border-color: rgb(var(--text-main-rgb) / 0.6); }
 .cal-year-picker.is-open .cal-year-current,
 .cal-year-current:focus-visible {
   outline: none;
-  border-color: rgba(213, 207, 195, 0.75);
+  border-color: rgb(var(--text-main-rgb) / 0.75);
   box-shadow:
     inset 0 1px 0 rgba(222, 216, 203, 0.14),
-    0 0 0 3px rgba(227, 196, 106, 0.18);
+    0 0 0 3px rgb(var(--gold-rgb) / 0.18);
 }
 .cal-year-picker.is-open .cal-year-caret { transform: rotate(180deg); }
 .cal-year-menu {

@@ -131,7 +131,7 @@
       rgba(255, 255, 255, 0.05) 42%,
       rgba(255, 255, 255, 0.0) 62%,
       rgba(0, 0, 0, 0.10) 100%),
-    var(--dyn-bg, rgba(10, 11, 14, 0.55));
+    var(--dyn-bg, rgb(var(--bg-page-rgb) / 0.55));
   /* z-index reverts 0.14s AFTER un-hover (matches the scale duration) so the
      cell stays on top while it shrinks back — otherwise the right-hand
      neighbour (later in DOM) paints over it mid-descent. */
@@ -242,7 +242,7 @@
   letter-spacing: 0.4px;
   text-align: center;
   padding-bottom: 5px;
-  border-bottom: 1px solid rgba(150, 146, 137, 0.28);
+  border-bottom: 1px solid rgb(var(--text-dim-rgb) / 0.28);
 }
 .dyn-tip-grid {
   display: grid;

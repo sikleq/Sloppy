@@ -295,7 +295,7 @@
      полупрозрачное жёлтое свечение у карточки с новой способностью") */
   --deck-glow: 0 0 14px 1px var(--gold-14); }
 .ability-change.unified-panes.is-deck:hover,
-.ability-change.unified-panes.is-deck.deck-old { --deck-e1: rgba(227, 196, 106, 0.8); }
+.ability-change.unified-panes.is-deck.deck-old { --deck-e1: rgb(var(--gold-rgb) / 0.8); }
 .ability-change.unified-panes.is-deck.deck-old { --deck-glow: 0 0 0 0 transparent; }
 .ability-change.unified-panes.is-deck > .ability-change-arrow,
 .ability-change.unified-panes.is-deck > .deck-hid { display: none; }

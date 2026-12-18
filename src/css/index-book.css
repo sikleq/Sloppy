@@ -44,7 +44,7 @@
   line-height: 1;
   letter-spacing: 2px;
   color: var(--gold);                     /* "sikle" gold */
-  text-shadow: 2px 2px 0 #1a1206, 0 0 14px rgba(227, 196, 106, 0.25);
+  text-shadow: 2px 2px 0 #1a1206, 0 0 14px rgb(var(--gold-rgb) / 0.25);
 }
 
 /* WALL OF SIGNATURES — faint pixel-font usernames scattered around the book,
@@ -73,7 +73,7 @@
   font-family: "Handjet", var(--font-j10);
   font-size: 18px;
   letter-spacing: 0.5px;
-  color: rgba(243, 220, 150, 0.72);   /* glowing gold — only seen once revealed */
+  color: rgb(var(--gold-strong-rgb) / 0.72);   /* glowing gold — only seen once revealed */
   pointer-events: auto;
   cursor: default;
   user-select: none;
@@ -162,7 +162,7 @@
 .inv-sig-hidden {
   font-style: italic;
   letter-spacing: 1px;
-  color: rgba(211, 205, 193, 0.6);    /* cool-grey, not gold (shown only once lit) */
+  color: rgb(var(--text-main-rgb) / 0.6);    /* cool-grey, not gold (shown only once lit) */
 }
 .inv-sig-hidden.is-lit {
   text-shadow: 0 0 8px rgba(168, 163, 153, 0.4);
@@ -264,7 +264,7 @@
    hover) so it reads as set-apart; it slowly pulses to feel alive. */
 .inv-special .inv-slot {
   box-shadow:
-    0 0 17px 4px rgba(227, 196, 106, 0.55),
+    0 0 17px 4px rgb(var(--gold-rgb) / 0.55),
     inset 0 0 11px var(--gold-glow);
   animation: starGlow 2.6s ease-in-out infinite;
 }
@@ -276,7 +276,7 @@
   }
   50% {
     box-shadow:
-      0 0 24px 7px rgba(227, 196, 106, 0.72),
+      0 0 24px 7px rgb(var(--gold-rgb) / 0.72),
       inset 0 0 14px var(--gold-line);
   }
 }

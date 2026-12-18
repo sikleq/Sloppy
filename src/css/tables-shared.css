@@ -85,13 +85,13 @@
 }
 .hs-attack-filter.active,
 .hs-attack-filter[aria-pressed="true"] {
-  border-color: rgba(227, 196, 106, 0.82);
+  border-color: rgb(var(--gold-rgb) / 0.82);
   background: var(--gold-14);
-  box-shadow: inset 0 0 0 1px rgba(227, 196, 106, 0.12);
+  box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb) / 0.12);
 }
 .hs-attr-filter.active,
 .hs-attr-filter[aria-pressed="true"] {
-  border-color: rgba(227, 196, 106, 0.82);
+  border-color: rgb(var(--gold-rgb) / 0.82);
   background: var(--gold-14);
 }
 .hs-attack-filter .atk-badge {

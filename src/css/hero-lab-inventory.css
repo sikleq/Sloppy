@@ -232,7 +232,7 @@
   border: 1px solid rgba(117, 108, 87, 0.68);
   border-radius: var(--r-s);
   background:
-    linear-gradient(180deg, rgba(38, 37, 34, 0.96), rgba(13, 13, 12, 0.98)),
+    linear-gradient(180deg, rgb(var(--bg-panel-4-rgb) / 0.96), rgb(var(--bg-page-rgb) / 0.98)),
     var(--bg-page);
   box-shadow:
     inset 0 1px 0 rgba(255, 241, 200, 0.05),
@@ -335,7 +335,7 @@
   object-fit: contain;
   display: block;
   flex: 0 0 14px;
-  filter: drop-shadow(0 0 2px rgba(227, 196, 106, 0.18));
+  filter: drop-shadow(0 0 2px rgb(var(--gold-rgb) / 0.18));
 }
 .hl-cost-value {
   display: inline-block;

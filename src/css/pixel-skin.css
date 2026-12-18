@@ -197,7 +197,7 @@
 }
 .cat-filter-btn:hover, .ec-scope-btn:hover { background: var(--px-field); border-color: var(--gold-dim); color: var(--px-hi); }
 .cat-filter-btn.active, .ec-scope-btn.active {
-  background: rgba(227, 196, 106, 0.18);
+  background: rgb(var(--gold-rgb) / 0.18);
   border-color: var(--gold);
   color: var(--px-hi);
 }
@@ -258,7 +258,7 @@
 }
 .tc-btn:hover { filter: none; border-image-source: var(--px-edge-gold); color: var(--px-hi); }
 .tc-btn[aria-pressed="true"] {
-  background: rgba(227, 196, 106, 0.22);
+  background: rgb(var(--gold-rgb) / 0.22);
   border-image-source: var(--px-edge-on);
   color: var(--px-hi);
 }
@@ -270,7 +270,7 @@
 .mr-int-group .mr-const {
   font-family: var(--font-j10); font-size: 18px; font-weight: 400; letter-spacing: 0.3px;
   color: var(--px-text);
-  text-decoration-color: rgba(227, 196, 106, 0.5);
+  text-decoration-color: rgb(var(--gold-rgb) / 0.5);
 }
 .mr-int-group .mr-const:hover { color: var(--px-hi); }
 /* Typed text and placeholders in search / price / level fields: the pixel font too */
@@ -349,7 +349,7 @@
 /* A terrain row's number in its category, in the tag chip's frame (the owner 2026-10-03: no rework / buff tags on
    terrain notes, just numbers from 1 in each category) */
 .badge.tnum   { font-family: var(--font-j10); font-size: 15px; font-weight: 400; line-height: 11px; text-align: center;
-  color: var(--gold-dim); background: rgba(227, 196, 106, 0.06); border-color: var(--gold-line-soft); }
+  color: var(--gold-dim); background: rgb(var(--gold-rgb) / 0.06); border-color: var(--gold-line-soft); }
 /* ... a row with a % lightly in its colour, as the text BUFF / NERF chips (owner 2026-10-27, 7.40 Watcher rows) */
 .badge.tnum.tnum-buff { color: #6da375; background: rgba(85, 205, 115, 0.10); border-color: rgba(85, 205, 115, 0.28); }
 .badge.tnum.tnum-nerf { color: #9a666d; background: rgba(199, 101, 115, 0.10); border-color: rgba(199, 101, 115, 0.28); }
@@ -436,7 +436,7 @@
 }
 .corner-dock > button:hover { transform: none; filter: brightness(1.25); }
 .corner-dock > .filter-fab[aria-expanded="true"],
-.corner-dock > .search-fab[aria-expanded="true"] { box-shadow: inset 0 0 0 1px rgba(227, 196, 106, 0.6); }
+.corner-dock > .search-fab[aria-expanded="true"] { box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb) / 0.6); }
 .corner-dock > .filter-fab.has-active { box-shadow: inset 0 0 0 2px #ff9a2a, 0 0 8px rgba(255, 150, 40, 0.6); }
 /* weights ON: the dark cell and gold scales of OFF, a gold frame — as the filters' and search's open state, not the
    whole cell lit gold (owner 2026-11-08: "она загорается полностью, а не рамку") */
@@ -444,7 +444,7 @@
   background-image:
     url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 18" shape-rendering="crispEdges"><g fill="%23e3c46a"><rect x="9" y="0" width="2" height="14"/><rect x="2" y="3" width="16" height="2"/><rect x="2" y="5" width="2" height="4"/><rect x="16" y="5" width="2" height="4"/><rect x="0" y="9" width="6" height="2"/><rect x="14" y="9" width="6" height="2"/><rect x="6" y="14" width="8" height="2"/><rect x="4" y="16" width="12" height="2"/></g></svg>'),
     linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
-  box-shadow: inset 0 0 0 1px rgba(227, 196, 106, 0.6);
+  box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb) / 0.6);
 }
 /* at the page's top "top" has nothing to do: grey and dim ("тусклой/серой, если я наверху страницы уже") */
 .corner-dock > .back-to-top.at-top { filter: grayscale(1); opacity: 0.4; cursor: default; }

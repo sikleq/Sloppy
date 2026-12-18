@@ -130,7 +130,7 @@ ul.subnote-items > li::before {
   line-height: var(--lh-normal);
   color: #a7a298;
   border-left: 2px solid var(--gold-line);
-  background: rgba(227, 196, 106, 0.05);
+  background: rgb(var(--gold-rgb) / 0.05);
   border-radius: 0 var(--r-m) var(--r-m) 0;
 }
 /* ---- Game-formula change (formula_change): old → new, ability_change-style ---- */

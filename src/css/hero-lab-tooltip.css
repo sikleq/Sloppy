@@ -265,7 +265,7 @@
 .hs-level-group input:focus {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 1px rgba(227, 196, 106, 0.22);
+  box-shadow: 0 0 0 1px rgb(var(--gold-rgb) / 0.22);
 }
 .hs-level-group input:disabled {
   opacity: 0.45;
@@ -363,7 +363,7 @@
    same idea as Neutral Creeps' .col-sep category dividers. On the first column
    of each group (except the first); aligns with the cat-row's group border. */
 .heroes-dyn-table th.hd-gsep,
-.heroes-dyn-table td.hd-gsep { border-left: 2px solid rgba(213, 207, 195, 0.22); }
+.heroes-dyn-table td.hd-gsep { border-left: 2px solid rgb(var(--text-main-rgb) / 0.22); }
 /* Patch column header: just the version; release date shows in the hover tip. */
 .heroes-dyn-table th.hd-patch {
   white-space: nowrap; padding: 4px 2px; font-weight: var(--fw-semi); font-size: var(--fs-s);
@@ -416,7 +416,7 @@
 .heroes-dyn-table td.hd-cell.hd-empty::after,
 .heroes-dyn-table td.he::after {
   content: ''; display: inline-block; width: 28px; height: 28px; border-radius: var(--r-s);
-  background: rgba(14, 14, 13, 0.72);
+  background: rgb(var(--bg-page-rgb) / 0.72);
 }
 /* Outside the item's lifespan (items_dyn): the item wasn't in the game in this
    patch — either not added yet, or already removed. NO empty-slot square; just a

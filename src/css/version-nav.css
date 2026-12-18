@@ -185,7 +185,7 @@
   background: var(--bg-panel-4);
 }
 .version-item.current {
-  background: rgba(227, 196, 106, 0.10);
+  background: rgb(var(--gold-rgb) / 0.10);
   color: var(--gold);
   cursor: default;
   pointer-events: none;
@@ -201,7 +201,7 @@
   margin-left: 14px;
 }
 .version-item.current .vi-date {
-  color: rgba(227, 196, 106, 0.6);
+  color: rgb(var(--gold-rgb) / 0.6);
 }
 .nav-context-terrain .version-menu {
   min-width: auto;
@@ -296,7 +296,7 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
     0 5px 16px var(--shadow-55),
-    0 0 0 3px rgba(227, 196, 106, 0.22);
+    0 0 0 3px rgb(var(--gold-rgb) / 0.22);
 }
 .nav-back-arrow:hover,
 .back-to-top:hover,

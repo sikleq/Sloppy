@@ -152,6 +152,46 @@ def test_colours_that_have_a_name_use_it():
     assert not bad, "typed colours that have a name: " + ", ".join(bad[:20])
 
 
+def _bases():
+    tok = (ROOT / "src" / "css" / "tokens.css").read_text(encoding="utf-8")
+    return tok, {n: tuple(int(x) for x in v.split()) for n, v in re.findall(r"(--[\w-]+)-rgb:\s*(\d+ \d+ \d+);", tok)}
+
+
+def test_bare_channel_names_equal_their_colours():
+    tok, bases = _bases()
+    assert len(bases) >= 10
+    for name, rgb in bases.items():
+        m = re.search(re.escape(name) + r":\s*(#[0-9a-fA-F]{6}|rgba?\([^)]*\))\s*;", tok)
+        assert m and _rgba(m.group(1))[:3] == rgb, f"{name}-rgb is not {name}"
+
+
+def test_see_through_colours_use_their_base_name():
+    """A see-through colour whose base is a named colour is rgb(var(--x-rgb) / alpha) (2026-12-17): the gold had 23
+    transparencies typed as numbers, so a change of the gold missed every glow."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts" / "gen"))
+    from gen_colorblind_css import tag_of
+    _tok, bases = _bases()
+    bad = []
+    for p in CSS:
+        if p.name in COLOUR_SKIP:
+            continue
+        t = re.sub(r"url\([^)]*\)", "", _text(p))
+        for m in re.finditer(r"([^{}]*)\{([^{}]*)\}", t):
+            sel = " ".join(m.group(1).split())
+            if sel.startswith("@") or tag_of(sel):
+                continue
+            for c in COLOUR.findall(m.group(2)):
+                v = _rgba(c)
+                if v is None or v[3] >= 1:
+                    continue
+                for name, rgb in bases.items():
+                    if sum((a - b) ** 2 for a, b in zip(v[:3], rgb)) ** 0.5 <= HAIR_RGB:
+                        bad.append(f"{p.name}: {c} -> rgb(var({name}-rgb) / {v[3]:g})")
+                        break
+    assert not bad, "see-through colours typed by hand: " + ", ".join(bad[:20])
+
+
 def test_every_named_value_used_is_declared():
     names = _declared()
     missing = set()

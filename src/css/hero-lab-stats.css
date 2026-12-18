@@ -181,7 +181,7 @@
 .hl-picker-close,
 .hl-picker-back {
   border: 1px solid rgba(121, 109, 81, 0.6);
-  background: linear-gradient(180deg, rgba(49, 48, 45, 0.9), rgba(20, 20, 19, 0.95));
+  background: linear-gradient(180deg, rgba(49, 48, 45, 0.9), rgb(var(--bg-panel-2-rgb) / 0.95));
   color: rgba(210, 200, 175, 0.8);
   border-radius: var(--r-s);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
@@ -200,7 +200,7 @@
 }
 .hl-picker-back:hover {
   color: var(--gold);
-  border-color: rgba(227, 196, 106, 0.6);
+  border-color: rgb(var(--gold-rgb) / 0.6);
   background: linear-gradient(180deg, rgba(50, 45, 20, 0.9), rgba(25, 22, 10, 0.95));
 }
 /* wider hero picker so the icons are bigger and the hover zoom has room at the edges */

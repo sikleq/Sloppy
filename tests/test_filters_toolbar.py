@@ -200,7 +200,7 @@ def test_the_weights_button_on_is_framed_like_its_neighbours():
     css = (ROOT / "src" / "css" / "pixel-skin.css").read_text(encoding="utf-8")
     rule = css[css.index(".corner-dock > .dyn-w-fab.active {"):]
     rule = rule[:rule.index("}")]
-    assert "box-shadow: inset 0 0 0 1px rgba(227, 196, 106, 0.6)" in rule and "%23e3c46a" in rule
+    assert "box-shadow: inset 0 0 0 1px rgb(var(--gold-rgb) / 0.6)" in rule and "%23e3c46a" in rule
 
 
 def test_old_cards_are_not_dimmed_and_the_dock_has_no_button_for_it():

@@ -35,7 +35,7 @@
   gap: 6px;
   padding: 3px 9px 3px 4px;
   background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(150, 146, 137, 0.22);
+  border: 1px solid rgb(var(--text-dim-rgb) / 0.22);
   border-radius: var(--r-m);
   font-size: var(--fs-s);
   color: var(--text-main);
@@ -45,7 +45,7 @@
 }
 .enchant-chip:hover {
   background: var(--shadow-35);
-  border-color: rgba(150, 146, 137, 0.4);
+  border-color: rgb(var(--text-dim-rgb) / 0.4);
 }
 .enchant-chip img {
   width: 22px;
@@ -249,7 +249,7 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 .tal-moves .tm-pct, .tal-moves .tm-same { color: var(--text-dim); font-size: var(--fs-s); }
 /* one "?" holding several notes of a row (patch/elements.py merge_tips): a thin line between them */
 .pop-part { display: block; }
-.pop-part + .pop-part { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(227, 196, 106, 0.18); }
+.pop-part + .pop-part { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgb(var(--gold-rgb) / 0.18); }
 .pop-note { color: var(--text-dim, var(--text-dim)); }
 .info-pop-h {
   display: block;

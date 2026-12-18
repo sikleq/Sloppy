@@ -44,6 +44,19 @@
   --line-soft:        rgba(150, 146, 137, 0.18);
   --line-bright:      rgba(254, 247, 232, 0.14);
 
+  /* -- The same colours as bare channels, for a see-through shade: rgb(var(--gold-rgb) / 0.18) (2026-12-17).
+        Each must equal its colour above (tests/test_design_tokens.py). -- */
+  --gold-rgb:         227 196 106;
+  --gold-strong-rgb:  240 216 150;
+  --text-main-rgb:    214 208 195;
+  --text-dim-rgb:     150 146 137;
+  --text-dimmer-rgb:  120 117 110;
+  --line-rgb:         54 53 50;
+  --line-bright-rgb:  254 247 232;
+  --bg-page-rgb:      13 13 12;
+  --bg-panel-2-rgb:   22 21 20;
+  --bg-panel-4-rgb:   38 37 35;
+
   /* -- Typography -- */
   --font-ui:          'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-j25:         'Jersey 25', 'Courier New', monospace;

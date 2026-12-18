@@ -31,7 +31,7 @@
 }
 .tb-card {
   padding: 12px 18px;
-  background: linear-gradient(180deg, rgba(36, 35, 33, 0.5) 0%, rgba(24, 23, 22, 0.5) 100%);
+  background: linear-gradient(180deg, rgb(var(--bg-panel-4-rgb) / 0.5) 0%, rgb(var(--bg-panel-2-rgb) / 0.5) 100%);
   border: 1px solid var(--blue-30);
   border-radius: var(--r-m);
   min-width: 0;
@@ -84,7 +84,7 @@
   font-variant-numeric: tabular-nums;
 }
 .tb-chip.is-major { background: rgba(222, 150, 62, 0.70); color: #fff; text-shadow: 0 1px 2px var(--shadow-28); }
-.tb-chip.is-sub { background: rgba(120, 117, 110, 0.4); color: var(--text-main); }
+.tb-chip.is-sub { background: rgb(var(--text-dimmer-rgb) / 0.4); color: var(--text-main); }
 /* A count of builds: a small pill in its server's colour */
 .tb-count {
   display: inline-block;
@@ -124,7 +124,7 @@
 .tb-tip-table { border-collapse: collapse; margin-top: 3px; min-width: 120px; }
 .tb-tip-table td { padding: 2px 6px; }
 .tb-tip-table td + td { text-align: right; font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
-.tb-tip-table tr + tr td { border-top: 1px solid rgba(213, 207, 195, 0.15); }
+.tb-tip-table tr + tr td { border-top: 1px solid rgb(var(--text-main-rgb) / 0.15); }
 .tb-tip-table tr.tb-tip-experimental td { color: #e8845e; }
 .tb-tip-table tr.tb-tip-staging td { color: #f0d58c; }
 b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: 4px; }
@@ -142,13 +142,13 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: 4px; }
   display: grid;
   grid-template-columns: 170px repeat(5, 1fr) 130px;
   align-items: stretch;
-  border-top: 1px solid rgba(213, 207, 195, 0.14);
+  border-top: 1px solid rgb(var(--text-main-rgb) / 0.14);
 }
 .tb-pr[hidden] { display: none; }
 .tb-pr > * { padding: 7px 12px; }
-.tb-pr > * + * { border-left: 1px solid rgba(213, 207, 195, 0.14); }
+.tb-pr > * + * { border-left: 1px solid rgb(var(--text-main-rgb) / 0.14); }
 .tb-pr[data-patch]:hover, .tb-pr.is-on { background: rgba(255, 138, 26, 0.07); }
-.tb-pr-head { border-top: 0; border-bottom: 1px solid rgba(213, 207, 195, 0.22); font-size: var(--fs-s); font-weight: var(--fw-semi); color: var(--text-dim); }
+.tb-pr-head { border-top: 0; border-bottom: 1px solid rgb(var(--text-main-rgb) / 0.22); font-size: var(--fs-s); font-weight: var(--fw-semi); color: var(--text-dim); }
 .tb-pr-head > * { padding-bottom: 8px; }
 .tb-pr-head .is-key { color: #f0d58c; }
 /* Chip and date in two fixed columns, so every row's chip stands on one line whatever its date's length (owner
@@ -180,7 +180,7 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: 4px; }
 .tb-hit { fill: transparent; pointer-events: all; }
 .tb-hit:hover { fill: rgba(255, 224, 138, 0.07); }
 .tb-patch-hit { cursor: default; }
-.tb-patch-hit.is-on { fill: rgba(227, 196, 106, 0.18); }
+.tb-patch-hit.is-on { fill: rgb(var(--gold-rgb) / 0.18); }
 /* A patch pointed at: its run-up weeks stay bright, the rest fade */
 .tb-weekly.is-focus .tb-bar { fill-opacity: 0.3; }
 /* Lines and text never catch the pointer: the week column or patch strip under them does */
@@ -209,12 +209,12 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: 4px; }
   /* A phone: the name across, the five durations 2 by 2 (the fifth across) each with its own label (the header
      row is hidden), the builds across */
   .tb-pr { grid-template-columns: 1fr 1fr; }
-  .tb-pr-name { grid-column: 1 / -1; border-bottom: 1px solid rgba(213, 207, 195, 0.14); }
+  .tb-pr-name { grid-column: 1 / -1; border-bottom: 1px solid rgb(var(--text-main-rgb) / 0.14); }
   .tb-pr > .tb-pr-cell:nth-child(2n) { border-left: 0; }
-  .tb-pr > .tb-pr-cell:nth-child(n+4) { border-top: 1px solid rgba(213, 207, 195, 0.14); }
+  .tb-pr > .tb-pr-cell:nth-child(n+4) { border-top: 1px solid rgb(var(--text-main-rgb) / 0.14); }
   .tb-pr > .tb-pr-cell:nth-child(6) { grid-column: 1 / -1; }
   .tb-pr-cell[data-label]::before { content: attr(data-label); font-size: var(--fs-2xs); color: var(--text-dimmer); }
-  .tb-pr-counts { grid-column: 1 / -1; border-left: 0; border-top: 1px solid rgba(213, 207, 195, 0.14); flex-wrap: wrap; justify-content: center; }
+  .tb-pr-counts { grid-column: 1 / -1; border-left: 0; border-top: 1px solid rgb(var(--text-main-rgb) / 0.14); flex-wrap: wrap; justify-content: center; }
   .tb-pr-counts::before { flex-basis: 100%; text-align: center; }
   .tb-pr-head { display: none; }
 }

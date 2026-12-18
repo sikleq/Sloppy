@@ -116,10 +116,10 @@ ul.changes li > .tshots {
 ul.changes li > .tshots[hidden] { display: none; }
 .tshots img {
   width: 480px; max-width: 100%; height: auto; border-radius: var(--r-s);
-  border: 1px solid rgba(227, 196, 106, 0.22); background: #080b06; cursor: zoom-in;
+  border: 1px solid rgb(var(--gold-rgb) / 0.22); background: #080b06; cursor: zoom-in;
   transition: border-color 0.15s ease;
 }
-.tshots img:hover { border-color: rgba(227, 196, 106, 0.6); }
+.tshots img:hover { border-color: rgb(var(--gold-rgb) / 0.6); }
 ul.changes li {
   display: grid;
   /* 2-column grid (text | badge). The text-tag is absolutely positioned over
@@ -147,7 +147,7 @@ ul.changes li.li-bg:hover::after {
   left: 76px;
   right: 0;
   top: calc(1px + 1.5em);     /* li padding-top + line-height of first row */
-  border-bottom: 1px dashed rgba(150, 146, 137, 0.32);
+  border-bottom: 1px dashed rgb(var(--text-dim-rgb) / 0.32);
   pointer-events: none;
 }
 /* Text-tag: absolutely positioned over the top-left of the row, taking it
