@@ -86,7 +86,7 @@
   background-clip: padding-box;
   box-shadow: inset 0 -3px 0 var(--px-press);
 }
-.hs-attack-filter { color: var(--px-text); padding: 0 9px 2px 5px; }
+.hs-attack-filter { color: var(--px-text); padding: 0 var(--sp-8) var(--sp-2) var(--sp-4); }
 .hs-attack-filter:hover, .hs-attr-filter:hover, .cal-mode-select:hover {
   border-image-source: var(--px-edge-gold);
   color: var(--px-hi);
@@ -111,7 +111,7 @@
 /* View select: warm field + a stepped gold caret; the native list follows */
 .cal-mode-select {
   color: var(--px-text);
-  padding: 0 28px 2px 10px;
+  padding: 0 var(--sp-28) var(--sp-2) var(--sp-10);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' shape-rendering='crispEdges'%3E%3Cpath fill='%23e3c46a' d='M0 0h10v2H0zM2 2h6v2H2zM4 4h2v2H4z'/%3E%3C/svg%3E");
 }
 .cal-mode-select option { background: var(--px-menu); color: #e2d9c4; }
@@ -265,7 +265,7 @@
 .tc-btn[aria-pressed="false"] { background: var(--px-field); border-image-source: var(--px-edge-dim); color: var(--px-text-dim); }
 /* Mana Items: "Per Int" constants block at the right end of the toolbar's first row */
 .toolbar-panel > .mr-int-group { margin-left: auto; }
-.mr-int-group { display: inline-flex; align-items: center; gap: 10px; height: 28px; }
+.mr-int-group { display: inline-flex; align-items: center; gap: var(--sp-10); height: 28px; }
 .mr-int-ico { width: 18px; height: 18px; display: block; }
 .mr-int-group .mr-const {
   font-family: var(--font-j10); font-size: 18px; font-weight: 400; letter-spacing: 0.3px;
@@ -299,7 +299,7 @@
 }
 .hd-dd-menu[data-dd="diffstat"] > .hd-dd-all { grid-column: 1 / -1; }
 .hd-dd-menu[data-dd="diffstat"] > .hd-dd-sep { display: none; }
-.hd-dd-menu[data-dd="diffstat"] > .hd-dd-opt { background: var(--px-menu); padding: 5px 10px; }
+.hd-dd-menu[data-dd="diffstat"] > .hd-dd-opt { background: var(--px-menu); padding: var(--sp-4) var(--sp-10); }
 .hd-dd-menu[data-dd="diffstat"] > .hd-dd-opt:hover { background: var(--bg-panel-3); }
 /* Icon-only toggle buttons (attributes, AoE items / talent, Dynamics weights): ON = dark field with a
    bright gold frame and a warm glow — NOT a solid gold fill, which swallowed the gold pixel icons
@@ -337,9 +337,9 @@
 }
 /* Patch-page toolbar: tags and group chips in ONE row, no "Tags:" / "Group:" labels — a thin
    vertical line parts them, like the hero / item / unit pages. */
-.legend-stack { flex-direction: row; align-items: center; gap: 6px; }
+.legend-stack { flex-direction: row; align-items: center; gap: var(--sp-6); }
 .legend-categories:empty { display: none; }
-.ec-vsep { background: var(--gold-line-soft); margin: 0 6px; }
+.ec-vsep { background: var(--gold-line-soft); margin: 0 var(--sp-6); }
 /* Tag colours: NEW and REWORK were too dim, DEL was nearly NERF's colour. NEW = warm gold,
    REWORK = clear violet, DEL = wine (rose-red, apart from NERF's orange-red). */
 .badge.new    { color: #d4ae55; background: rgba(220, 175, 95, 0.10);  border-color: rgba(220, 175, 95, 0.38); }
@@ -383,7 +383,7 @@
   box-shadow: inset 0 -2px 0 var(--px-press);
 }
 /* Item page with no annotated change yet */
-.ec-nochange-note { margin: 0; padding: 18px 22px; color: var(--text-dim); font-size: 14px; }
+.ec-nochange-note { margin: 0; padding: var(--sp-16) var(--sp-20); color: var(--text-dim); font-size: 14px; }
 /* Patch pages: search lives in the corner stack — a round loupe button above the weights
    (bottom -> top: weights 22px, search 74px, back-to-top 126px when it shows). The field
    slides out to the LEFT of the button; results open upward. */
@@ -426,7 +426,7 @@
    надо 2 ряд делать") */
 .corner-dock {
   position: fixed; right: 10px; bottom: 14px; z-index: var(--z-float); display: grid; grid-template-columns: repeat(4, 34px);
-  gap: 4px; padding: 6px;
+  gap: var(--sp-4); padding: var(--sp-6);
   background: var(--px-panel); border: 2px solid #6d5c3a;
   box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), 0 6px 16px var(--shadow-55);
 }
@@ -462,15 +462,15 @@
 }
 .filter-pop[hidden] { display: none; }
 .filter-rail {
-  display: flex; flex-direction: column; box-sizing: border-box; padding: 12px 14px;
+  display: flex; flex-direction: column; box-sizing: border-box; padding: var(--sp-12) var(--sp-14);
   background: var(--px-panel); border: 2px solid #6d5c3a;
   box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), 0 6px 16px var(--shadow-55);
 }
-.filter-rail .legend-tags, .filter-rail .legend-categories { display: flex; flex-direction: column; gap: 3px; }
-.filter-rail .legend-categories { border-top: 1px dashed var(--px-line); margin-top: 8px; padding-top: 8px; }
+.filter-rail .legend-tags, .filter-rail .legend-categories { display: flex; flex-direction: column; gap: var(--sp-2); }
+.filter-rail .legend-categories { border-top: 1px dashed var(--px-line); margin-top: var(--sp-8); padding-top: var(--sp-8); }
 .filter-rail .legend-categories:empty { display: none; }
 .filter-rail .legend-tags .badge.filter-btn, .filter-rail .cat-filter-btn {
-  display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+  display: flex; align-items: center; justify-content: flex-start; gap: var(--sp-10);
   width: 100%; height: 24px; margin: 0; padding: 0; box-sizing: border-box;
   border: 0; border-radius: 0; outline: none; filter: none; text-shadow: none; text-transform: none;
   background: none; box-shadow: none; cursor: pointer; position: relative;
@@ -505,7 +505,7 @@
 .search-pop[hidden] { display: none; }
 .search-pop .search-box { flex: none; min-width: 0; width: 100%; }
 .search-pop .search-box input {
-  height: 38px; padding: 0 12px 0 36px; text-align: left; font-size: 18px;
+  height: 38px; padding: 0 var(--sp-12) 0 var(--sp-32); text-align: left; font-size: 18px;
   background: var(--px-field) url('icons/ui/gothic/icon_loupe.png') 10px center / 16px 16px no-repeat;
   image-rendering: auto;
   box-shadow: inset 0 -3px 0 var(--px-press), 0 8px 24px var(--shadow-60);
@@ -527,7 +527,7 @@
   color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px;
 }
 .hl-picker-search {
-  height: 34px; box-sizing: border-box; padding: 0 12px 0 34px;
+  height: 34px; box-sizing: border-box; padding: 0 var(--sp-12) 0 var(--sp-32);
   border: 2px solid transparent; border-image: var(--px-edge) 2 stretch; border-radius: 0;
   background: var(--px-field) url('icons/ui/gothic/icon_loupe.png') 10px center / 16px 16px no-repeat;
   background-clip: padding-box;

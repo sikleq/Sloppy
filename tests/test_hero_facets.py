@@ -108,14 +108,14 @@ def test_a_facets_rows_go_in_the_heros_order_each_ability_with_its_aghanims_rows
     assert 'class="ability-change-row acr-sec acr-sec-headed"' in out
     from patch.css_bundle import read_css
     css = read_css()
-    assert ".ability-change-row.acr-sec-headed { margin-top: 8px; }" in css
+    assert ".ability-change-row.acr-sec-headed { margin-top: var(--sp-8); }" in css
     # the head right on its Aghanim's row, no room or line between them ("шапка идёт отдельно от способности")
     assert 'acr-sec-headed acr-sec-only"><div class="iab-head acr-sec-head">' in out
     assert ".ability-change-row.acr-sec.acr-sec-only + .ability-change-row { border-top: 0; }" in css
     assert ".ability-change-row.acr-sec-only > .acr-sec-head { margin-bottom: 0; }" in css
     # ... over the rows' gap, folded or not; every Aghanim's row edge to edge (Quas' Scepter row had a gap on its right)
     assert ".ability-change-row.acr-sec-only { padding-bottom: 0; margin-bottom: -4px; }" in css
-    assert ".acr-fold-body { display: flex; flex-direction: column; gap: 4px;" in css
+    assert ".acr-fold-body { display: flex; flex-direction: column; gap: var(--sp-4);" in css
     assert out.count("acr-wide") == out.count("acr-aghs") > 0
 
 

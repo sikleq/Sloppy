@@ -14,7 +14,7 @@
   box-sizing: border-box;
 }
 .heroes-dyn-table td.he,
-.heroes-dyn-table td.ha { text-align: center; vertical-align: middle; padding: 2px; line-height: 0; }
+.heroes-dyn-table td.ha { text-align: center; vertical-align: middle; padding: var(--sp-2); line-height: 0; }
 /* Buff/nerf-only: a touched cell with no buff/nerf reads as an EMPTY cell —
    flat fill, no glassy pill, no hover pop. Hover still fires the tooltip. */
 .heroes-dyn-table .dyn-cell-wrap.bn-empty .dyn-cell,
@@ -42,11 +42,11 @@
    past the content and spawns a spurious vertical scrollbar on hover. The pop
    grows into this padding instead of past the scrollable edge. (~21px pop
    overflow for the 28px→70px cell.) */
-.creeps-scroll:has(.heroes-dyn-table) { padding-bottom: 24px; }
+.creeps-scroll:has(.heroes-dyn-table) { padding-bottom: var(--sp-24); }
 /* Same hover-pop room for AoE Increase: with a short filtered roster the last
    visible ability icon must grow upward inside the scroll box instead of into
    the horizontal scrollbar / bottom clip edge. */
-.creeps-scroll:has(.aoe-table) { padding-bottom: 24px; }
+.creeps-scroll:has(.aoe-table) { padding-bottom: var(--sp-24); }
 /* RULE (all tables): use the shared .creeps-scroll shell AS-IS — NO per-page
    left gutter. The subnav (10px), blurb/toolbar (28px) and table (flush) keep
    the SAME left positions as Neutral Creeps / Abilities so every Materials page
@@ -130,7 +130,7 @@
 .creeps-table th.sortable .sort-ind,
 .mr-table thead th.sortable .sort-ind,
 .ts-table thead th.sortable .sort-ind {
-  margin-left: 4px;
+  margin-left: var(--sp-4);
   display: inline-block;
   vertical-align: middle;
   line-height: var(--lh-none);
@@ -198,7 +198,7 @@
   pointer-events: none;
   display: none;
   min-width: 180px;
-  padding: 7px 11px;
+  padding: var(--sp-6) var(--sp-10);
   background: var(--bg-deep-97);
   border: 1px solid var(--blue-35);
   border-radius: var(--r-m);
@@ -216,8 +216,8 @@
 .stat-hist-tip.is-visible { display: block; }
 /* Net first→today summary pinned at the top of the tooltip, divider below. */
 .stat-hist-tip .stat-net {
-  padding: 1px 0 6px;
-  margin-bottom: 5px;
+  padding: 1px 0 var(--sp-6);
+  margin-bottom: var(--sp-4);
   border-bottom: 1px solid var(--blue-30);
   font-weight: var(--fw-semi);
   white-space: nowrap;
@@ -229,7 +229,7 @@
   font-size: 0.82em;
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  margin-right: 5px;
+  margin-right: var(--sp-4);
 }
 .stat-hist-tip .chg-patch { font-weight: var(--fw-semi); color: var(--gold); }
 .stat-hist-tip .chg-date { color: var(--text-dim); font-size: var(--fs-2xs); }
@@ -243,7 +243,7 @@
    faint see-through vertical lines between the columns (owner: "слабенькие полупрозрачные вертикальные линии") */
 .stat-hist-tip .stat-chg-grid { display: grid; grid-template-columns: auto 1fr auto;
   align-items: stretch; font-variant-numeric: tabular-nums; }
-.stat-hist-tip .stat-chg-grid > span { padding: 2px 7px; }
+.stat-hist-tip .stat-chg-grid > span { padding: var(--sp-2) var(--sp-6); }
 .stat-hist-tip .stat-chg-grid > .chg-patch { padding-left: 0; }
 .stat-hist-tip .stat-chg-grid > .chg-date { padding-right: 0; line-height: var(--lh-normal); }
 .stat-hist-tip .stat-chg-grid > .stat-chg-line,
@@ -253,11 +253,11 @@
 .stat-hist-tip .stat-chg-grid > .chg-date { text-align: right; }
 .stat-hist-tip .stat-chg-grid > .stat-chg-line { margin-top: 0; }
 .stat-hist-tip .chg-label { color: #bdb8ad; }
-.stat-hist-tip .chg-cycle { color: var(--text-main); padding: 0 3px; }
+.stat-hist-tip .chg-cycle { color: var(--text-main); padding: 0 var(--sp-2); }
 /* Ability tags — same palette as the changelog NEW/DEL badges. */
 .stat-hist-tip .chg-tag {
   display: inline-block;
-  margin-left: 6px;
+  margin-left: var(--sp-6);
   padding: 1px;
   font-size: var(--fs-3xs);
   font-weight: var(--fw-bold);
@@ -272,7 +272,7 @@
 /* % delta — muted green for an increase (stat up = buff), muted red for
    a decrease. Less saturated than the changelog badges to read softer in
    the tooltip. */
-.stat-hist-tip .stat-pct { font-weight: var(--fw-semi); margin-left: 7px; }
+.stat-hist-tip .stat-pct { font-weight: var(--fw-semi); margin-left: var(--sp-6); }
 .stat-hist-tip .stat-pct.up   { color: #7fb88c; }
 .stat-hist-tip .stat-pct.down { color: #cf8b8b; }
 .stat-hist-tip .stat-pct.flat { color: var(--text-dim); }
@@ -303,7 +303,7 @@
   transform: translate(-50%, -100%) translateY(4px);
   z-index: var(--z-menu-2);
   pointer-events: none;
-  padding: 4px 10px;
+  padding: var(--sp-4) var(--sp-10);
   font-size: var(--fs-xs);
   font-weight: var(--fw-semi);
   color: var(--text-bright);
@@ -328,7 +328,7 @@
   color: var(--text-bright);
   font-weight: var(--fw-semi);
   text-align: center;
-  padding: 6px 4px;      /* 4px / 6px sides: Standard fits a 1600 px window (owner 2026-11-27, was 65 px wider) */
+  padding: var(--sp-6) var(--sp-4);      /* 4px / 6px sides: Standard fits a 1600 px window (owner 2026-11-27, was 65 px wider) */
   border-bottom: 1px solid var(--muted-35);
   white-space: nowrap;
   line-height: var(--lh-tight);
@@ -351,7 +351,7 @@
   line-height: 0;
 }
 .creeps-table tbody td {
-  padding: 5px 6px;
+  padding: var(--sp-4) var(--sp-6);
   border-bottom: 1px solid var(--tbl-row-line);
   /* Single-line cells: every value is short (numbers, %, "Ближняя (100)",
      ability dnames like "Envenomed Weapon"). nowrap lets table-layout:

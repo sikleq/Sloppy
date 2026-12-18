@@ -4,6 +4,8 @@
    более компактно"), a little brighter than the first try ("чуть-чуть ярче"); pure CSS, from 761px (a phone keeps its
    tags as words). No word on hover ("убери нововведение"), nothing on the panel's left line and no tag of a card of its
    own, as before ("не ставь их тут"; "старые расположения закладок не надо оставлять"). */
+/* the tile's column: the text after it starts here, a bullet or a box tile is pulled back by it */
+.tag-marks { --mark-gutter: 30px; }
 @media (min-width: 761px) {
   .tag-marks ul.changes > li > .row-text::before { width: 0; }                    /* the old 76px tag column */
   .tag-marks ul.changes > li > .badge[data-tag] { left: 0; top: 4px; z-index: 2; }
@@ -20,11 +22,11 @@
     mask: var(--tm) center / contain no-repeat; }
   /* a game formula's title tag is a tile too, its name where a row's text is (owner 2026-11-08, 7.40 Assist Gold
      Formula: "остался старый тег rework") */
-  .tag-marks .formula-change-title { gap: 8px; }
+  .tag-marks .formula-change-title { gap: var(--sp-8); }
   .tag-marks .properties-change:not(.iab-change) .properties-pane { grid-template-columns: 22px 1fr auto; }
   /* the text after the tile, its next lines under it */
   .tag-marks ul.changes > li:not([class*="ability-row"]):not(.li-notext) > .badge[data-tag] + .row-text {
-    padding-left: 30px; }
+    padding-left: var(--mark-gutter); }
   /* a new unit's or item's row of another tag than NEW has its tile as anywhere else (7.38 Ancient Croaker's MISC
      "Neutrals will cast …": the new block hid its tag and drew a bullet); its NEW rows keep the bullet */
   .tag-marks .entity-block.is-new ul.changes > li:not([data-tag~="new"]) > .badge[data-tag] { display: flex; }
@@ -35,10 +37,10 @@
      theirs is (owner 2026-11-06: "строки стоят не там, где все остальные … смещены ближе к центру") */
   .tag-marks ul.changes li.li-notag:not([class*="ability-row"]):not(.mech-desc) > .row-text,
   .tag-marks .entity-block.is-new ul.changes li:not([class*="ability-row"]):not(.mech-desc) > .row-text {
-    padding-left: 30px; }
+    padding-left: var(--mark-gutter); }
   .tag-marks ul.changes li.li-notag:not([class*="ability-row"]):not(.mech-desc) > .row-text::before,
   .tag-marks .entity-block.is-new ul.changes li:not([class*="ability-row"]):not(.mech-desc) > .row-text::before {
-    display: inline-block; width: 22px; margin: 0 8px 0 -30px; text-align: center; }
+    display: inline-block; width: 22px; margin: 0 var(--sp-8) 0 calc(-1 * var(--mark-gutter)); text-align: center; }
   /* what stood after the old 76px tag column starts after the tile now */
   .tag-marks ul.changes li.li-bg:hover::after { left: 0; }                         /* the hover ruler */
   .tag-marks ul.changes li.aghanim-scepter, .tag-marks ul.changes li.aghanim-shard {
@@ -50,16 +52,16 @@
   .tag-marks ul.changes li.aghanim-scepter.li-formula, .tag-marks ul.changes li.aghanim-shard.li-formula {
     background: linear-gradient(90deg, rgba(72, 148, 255, 0.20) 0, rgba(72, 148, 255, 0.10) 60%, transparent 100%)
       no-repeat 0 3px / 100% 22px; }
-  .tag-marks ul.changes li.li-notext { padding-left: 30px; }
+  .tag-marks ul.changes li.li-notext { padding-left: var(--mark-gutter); }
   .tag-marks ul.changes li.li-notext::before { content: none; }
   .tag-marks ul.changes li.li-notext > .formula-table { margin-left: 0; width: 100%; }
-  .tag-marks ul.changes li.ability-box-tagged { margin-left: 30px; }
-  .tag-marks ul.changes li.ability-box-tagged > .badge[data-tag] { left: -30px; }
+  .tag-marks ul.changes li.ability-box-tagged { margin-left: var(--mark-gutter); }
+  .tag-marks ul.changes li.ability-box-tagged > .badge[data-tag] { left: calc(-1 * var(--mark-gutter)); }
 }
 /* A terrain row: no tag, in its place the small solid diamond of the 06.11 mock "Ромбик цвета тега" (its ◆ glyph at
    8px), in gold, no number (owner 2026-11-07: "убери теги"; "буквально такие же, как ты показывал, только золотые. Без
    цифр"; "там были маленькие"; patch/tag_marks.py terrain_rows_tagged). A phone has it before the text. */
-.tnum-dia { display: inline-block; margin: 0 8px 0 4px; color: var(--gold); font-size: 8px; line-height: var(--lh-none);
+.tnum-dia { display: inline-block; margin: 0 var(--sp-8) 0 var(--sp-4); color: var(--gold); font-size: 8px; line-height: var(--lh-none);
   vertical-align: 2px; }
 .tnum-dia::before { content: "\25C6"; }
 /* a row with a % in its colour, an object taken off the map red (patch/tag_marks.py terrain_tone, owner 2026-11-07:
@@ -94,7 +96,7 @@
 @media (min-width: 761px) {
   .tag-marks ul.changes > li.terrain-row { position: relative; }
   .tag-marks ul.changes > li.terrain-row > .tnum-dia { position: absolute; left: 8px; top: 8px; margin: 0; }
-  .tag-marks ul.changes > li.terrain-row > .tnum-dia + .row-text { padding-left: 30px; }
+  .tag-marks ul.changes > li.terrain-row > .tnum-dia + .row-text { padding-left: var(--mark-gutter); }
   .tag-marks ul.changes > li.terrain-row > .tnum-dia + .row-text::before { width: 0; }
 }
 /* generated icons: begin */

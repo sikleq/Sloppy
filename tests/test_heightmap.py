@@ -128,4 +128,4 @@ def test_the_control_bar_keeps_one_row_with_the_heights_button():
     filter doesn't fit in one line"); a 2px minimum fits a 1280-px window's 685-px bar (628 px of buttons)."""
     css = read_css()
     bar = css.replace("\r\n", "\n").split("\n.tc-controls-bar {", 1)[1].split("}", 1)[0]   # the bar's own rule
-    assert "gap: 2px;" in bar and "justify-content: space-between;" in bar
+    assert "gap: var(--sp-2);" in bar and "justify-content: space-between;" in bar

@@ -12,9 +12,9 @@
 .hero-lab {
   display: grid;
   grid-template-columns: minmax(420px, 1fr) minmax(240px, 300px) minmax(420px, 1fr);
-  gap: 18px;
+  gap: var(--sp-16);
   align-items: stretch;
-  padding: 0 28px 28px;
+  padding: 0 var(--sp-28) var(--sp-28);
 }
 .hl-panel,
 .hl-diff-panel {
@@ -27,7 +27,7 @@
     inset 0 -1px 0 var(--shadow-45),
     0 8px 18px var(--shadow-28);
   border-radius: var(--r-m);
-  padding: 16px;
+  padding: var(--sp-16);
   display: flex;
   flex-direction: column;
 }
@@ -37,9 +37,9 @@
      same approach as heroes_stats `.mr-ico` (36×26 = 1.38:1). 124×72 keeps the
      portrait readable without forcing it into a square. */
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 14px;
+  gap: var(--sp-14);
   align-items: start;
-  margin-bottom: 10px;
+  margin-bottom: var(--sp-10);
 }
 .hl-identity {
   display: block;
@@ -47,7 +47,7 @@
 .hl-portrait-row {
   display: flex;
   align-items: stretch;
-  gap: 8px;
+  gap: var(--sp-8);
 }
 .hl-portrait-wrap {
   position: relative;

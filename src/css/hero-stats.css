@@ -23,7 +23,7 @@
   color: var(--text-muted-blue);
   font-weight: var(--fw-bold);
   background: var(--bg-panel-3);
-  padding: 3px 4px;
+  padding: var(--sp-2) var(--sp-4);
   box-shadow: 0 6px 0 0 var(--bg-panel-3);
   cursor: default;
   user-select: none;
@@ -80,7 +80,7 @@
 .mr-table.hs-table td.hs-name .hs-ico {
   display: inline-block;
   vertical-align: middle;
-  margin-right: 16px;
+  margin-right: var(--sp-16);
 }
 .mr-table.hs-table td.hs-name .mr-name-body { vertical-align: middle; }
 .mr-table.hs-table tbody td { vertical-align: middle; }
@@ -143,7 +143,7 @@
 .hs-innate-mini {
   width: 14px;
   height: 14px;
-  margin-left: 6px;
+  margin-left: var(--sp-6);
   vertical-align: -2px;
   opacity: 0.9;
   filter: drop-shadow(0 0 2px rgb(var(--bg-page-rgb) / 0.5));
@@ -152,7 +152,7 @@
   display: none;
 }
 /* Primary-attribute icon cell */
-.hs-attr-cell { padding: 4px 6px; }
+.hs-attr-cell { padding: var(--sp-4) var(--sp-6); }
 .hs-attr-ico {
   width: 20px;
   height: 20px;

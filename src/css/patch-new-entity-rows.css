@@ -18,9 +18,9 @@
      two icon panes line up flush with the stat-comparison panes above. */
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  column-gap: 12px;
+  column-gap: var(--sp-12);
   align-items: center;
-  margin-top: 8px;
+  margin-top: var(--sp-8);
   /* full li width — same lane as correction-note/formula-table extras,
      otherwise the row auto-places into the badge column (right edge)
      and shoves the left tag off its row */
@@ -36,8 +36,8 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 7px;
-  padding: 8px 10px;
+  gap: var(--sp-6);
+  padding: var(--sp-8) var(--sp-10);
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
   border-radius: var(--r-m);
@@ -72,7 +72,7 @@
 .ability-order-flow .ao-arrow {
   color: var(--gold);
   font-size: var(--fs-xl);
-  margin: 0 4px;
+  margin: 0 var(--sp-4);
   flex: 0 0 auto;
 }
 /* Tooltip popup — same recipe as .enchant-chip[data-tooltip] */
@@ -87,7 +87,7 @@
   color: var(--text-main);
   font-size: var(--fs-s);
   font-weight: var(--fw-normal);
-  padding: 6px 10px;
+  padding: var(--sp-6) var(--sp-10);
   border: 1px solid var(--muted-35);
   border-radius: var(--r-m);
   opacity: 0;
@@ -121,20 +121,20 @@ h4.subgroup {
   color: var(--text-main);
   font-size: var(--fs-m);
   font-weight: var(--fw-bold);
-  margin: 16px 0 4px 0;      /* aligned with entity-block left edge */
+  margin: var(--sp-16) 0 var(--sp-4) 0;      /* aligned with entity-block left edge */
   text-transform: uppercase;
   letter-spacing: 0.6px;
   border-bottom: 1px solid;
   border-image: linear-gradient(to right, var(--bg-panel-4) 0%, var(--bg-panel-4) 61%, transparent 71%) 1;
-  padding-bottom: 4px;
+  padding-bottom: var(--sp-4);
 }
 /* ABILITY BLOCK — icon (left, full-height) + title (top-right) + changes (below title) */
 .ability-block {
   display: grid;
   grid-template-columns: 48px 1fr;
-  column-gap: 12px;
+  column-gap: var(--sp-12);
   align-items: start;
-  margin: 12px 0 8px 0;
+  margin: var(--sp-12) 0 var(--sp-8) 0;
 }
 /* A card under an ability starts at the icon's left edge, on the vertical of the block's other boxes, the width of the
    icon column its own (owner 2026-11-04). A thin line goes from the icon down into it: drawAbilityChangeConnectors */
@@ -191,7 +191,7 @@ h4.subgroup {
   background: var(--bg-deep-97);
   color: var(--text-main);
   font-size: var(--fs-s);
-  padding: 5px 9px;
+  padding: var(--sp-4) var(--sp-8);
   border: 1px solid var(--muted-35);
   border-radius: var(--r-m);
   visibility: hidden;
@@ -246,7 +246,7 @@ h4.subgroup {
   justify-content: center;
   width: 19px;
   height: 19px;
-  margin-right: 4px;
+  margin-right: var(--sp-4);
   border-radius: var(--r-s);
   background-size: cover;
   vertical-align: -2px;               /* the same top and height as the row's tag chip (owner 2026-10-27) */
@@ -272,7 +272,7 @@ h4.subgroup {
   color: var(--gold);
   font-weight: var(--fw-bold);
   font-size: var(--fs-s);
-  padding: 5px 9px;
+  padding: var(--sp-4) var(--sp-8);
   border: 1px solid var(--muted-35);
   border-radius: var(--r-m);
   opacity: 0;
@@ -297,7 +297,7 @@ h4.subgroup {
   display: inline-flex;
   width: 19px;
   height: 19px;
-  margin-right: 5px;
+  margin-right: var(--sp-4);
   vertical-align: -4px;
   border-radius: var(--r-s);
   box-shadow: 0 0 0 1px var(--muted-35);
@@ -346,12 +346,12 @@ h4.subgroup {
 .mech-abils {
   display: grid;
   grid-template-columns: fit-content(45%) 1fr;
-  margin: 6px 0 2px;
+  margin: var(--sp-6) 0 var(--sp-2);
   border: 1px solid var(--line-soft);
   border-radius: var(--r-m);
 }
 .mech-abil-row { display: contents; }
-.mech-abil-row > span { padding: 5px 10px; border-top: 1px solid var(--line-soft); }
+.mech-abil-row > span { padding: var(--sp-4) var(--sp-10); border-top: 1px solid var(--line-soft); }
 .mech-abil-row:first-child > span { border-top: 0; }
 .mech-abil-icons {
   display: flex;
@@ -359,10 +359,10 @@ h4.subgroup {
   align-items: center;
   align-content: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--sp-4);
   border-right: 1px solid var(--line-soft);
 }
-.mech-abil-text { display: flex; align-items: center; flex-wrap: wrap; column-gap: 5px; line-height: 21px; }
+.mech-abil-text { display: flex; align-items: center; flex-wrap: wrap; column-gap: var(--sp-4); line-height: 21px; }
 .mech-abil-only > .mech-abil-icons,                     /* the names alone (7.41 "Affected spells") */
 .mech-abil-line { grid-column: 1 / -1; border-right: 0; line-height: var(--lh-normal); }  /* a list without abilities */
 .mech-abil-icons .ability-chip,
@@ -385,7 +385,7 @@ h4.subgroup {
 .mech-abils.mech-cols-flat2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .mech-abils.mech-cols-flat3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .mech-cols-flat > .mech-abil-row > .mech-cell { justify-content: flex-start; text-align: left; min-width: 0; }
-.mech-cols-flat .ability-chip, .mech-cols-flat .facet-chip { margin-right: 4px; flex: none; }
+.mech-cols-flat .ability-chip, .mech-cols-flat .facet-chip { margin-right: var(--sp-4); flex: none; }
 .mech-cols-flat .mech-abil-name.iab-hint { text-decoration: none; }
 .mech-cols-flat > .mech-abil-row > .mech-table-lead { grid-column: 1 / -1; color: var(--text-main); }
 .mech-cols-flat > .mech-abil-row > .mech-table-note { grid-column: 1 / -1; color: var(--text-dim, var(--text-dim)); }
@@ -399,12 +399,12 @@ h4.subgroup {
    (owner 2026-11-20) */
 .mech-abils.mech-values > .mech-abil-row > .mech-table-lead { grid-column: 1 / -1; justify-content: flex-start;
   text-align: left; color: var(--text-main); }
-.mech-abil-set { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.mech-abil-set { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-14); }
 .mech-hero-item > img { object-fit: contain; }    /* an item / Twin Gates in the hero column (owner 2026-10-30) */
-.mech-item { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.mech-item { display: inline-flex; align-items: center; gap: var(--sp-4); white-space: nowrap; }
 /* 7.42 Artifact Pools (patch/item_links.artifact_pools, owner 2026-11-19): a pool's items as icon chips in a row,
    the names in their hovers ("опять имена предметов") */
-.pool-table .mech-cell .pool-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pool-table .mech-cell .pool-items { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-6); }
 .mech-abils.mech-cols-5.pool-table { grid-template-columns: fit-content(14%) repeat(4, minmax(0, 1fr)); }
 /* a facet's chip grows on hover with its name above, as an ability's (owner 2026-10-30) */
 .mech-abils .facet-chip { position: relative; transition: transform 0.12s ease; }
@@ -412,11 +412,11 @@ h4.subgroup {
   box-shadow: 0 0 0 1px var(--muted-35), 0 4px 14px var(--shadow-55); }
 .mech-abils .facet-chip[data-tooltip]:hover::after { transform: translateX(-50%) scale(0.385); transform-origin: bottom center; }
 @media (prefers-reduced-motion: reduce) { .mech-abils .facet-chip { transition: none; } }
-.mech-hero { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.mech-hero { display: inline-flex; align-items: center; gap: var(--sp-6); white-space: nowrap; }
 .mech-hero > img { width: 32px; height: 18px; object-fit: cover; border-radius: var(--r-s); }
 .mech-cols-hero .mech-abil-name { white-space: nowrap; }
 .mech-none { color: var(--text-dim); }
-.mech-cols-hero .ability-chip, .mech-cols-hero .facet-chip { margin-right: 2px; flex: none; }
+.mech-cols-hero .ability-chip, .mech-cols-hero .facet-chip { margin-right: var(--sp-2); flex: none; }
 .mech-cols-hero > .mech-abil-row > .mech-table-note { justify-content: flex-start; text-align: left; color: var(--text-dim, var(--text-dim)); }
 /* a phone: one pair of columns, long names wrap inside their cell (7.37 "Fortune Favors the Bold" ran past it) — after
    the rules above, which keep names on one line on a wide screen */
@@ -435,7 +435,7 @@ h4.subgroup {
     white-space: normal; min-width: 0; overflow-wrap: anywhere; }
   .mech-cols-hero .mech-abil-set, .mech-cols-hero .mech-item { min-width: 0; max-width: 100%; }
   .mech-cols-hero .mech-hero > img { flex: none; width: 24px; height: 14px; }
-  .mech-cols-hero .mech-hero { overflow-wrap: normal; gap: 4px; }   /* a hero's name wraps at spaces only ("Bloodseeker") */
+  .mech-cols-hero .mech-hero { overflow-wrap: normal; gap: var(--sp-4); }   /* a hero's name wraps at spaces only ("Bloodseeker") */
 }
 /* a list's closing note, in the row's own line and its colour (owner 2026-10-28: "не надо серым") */
 .mech-row-note { color: inherit; }
@@ -452,8 +452,8 @@ h4.subgroup {
   display: grid;
   grid-template-columns: minmax(0, 1fr) fit-content(30%);
   grid-template-rows: repeat(var(--mech-rows), auto);
-  column-gap: 12px;
-  margin: 6px 0 2px;
+  column-gap: var(--sp-12);
+  margin: var(--sp-6) 0 var(--sp-2);
 }
 .mech-pair > .mech-abils { grid-row: 1 / -1; grid-template-rows: subgrid; margin: 0; }
 .mech-abils.mech-cols-1 { grid-template-columns: auto; }
@@ -464,10 +464,10 @@ h4.subgroup {
 .mech-abils.mech-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }   /* a line of values (7.38 Lotus Pools) */
 /* values by level (mech_level_table, 7.42 experience): levels across, a block of them per line; tight cells, the
    changed values gold (the owner 2026-11-19: the 29-row column was "массивная") */
-.mech-abils.mech-levels { grid-template-columns: fit-content(18%) repeat(var(--mech-lv), minmax(0, 1fr)); margin: 6px 0 0; }
-.mech-abils.mech-levels + .mech-abils.mech-levels { margin-top: 6px; }
-.mech-abils.mech-levels .mech-abil-row > span { padding: 3px 4px; font-variant-numeric: tabular-nums; font-size: var(--fs-s); }
-.mech-abils.mech-levels .mech-abil-row > .mech-label { padding: 3px 8px; white-space: nowrap; }
+.mech-abils.mech-levels { grid-template-columns: fit-content(18%) repeat(var(--mech-lv), minmax(0, 1fr)); margin: var(--sp-6) 0 0; }
+.mech-abils.mech-levels + .mech-abils.mech-levels { margin-top: var(--sp-6); }
+.mech-abils.mech-levels .mech-abil-row > span { padding: var(--sp-2) var(--sp-4); font-variant-numeric: tabular-nums; font-size: var(--fs-s); }
+.mech-abils.mech-levels .mech-abil-row > .mech-label { padding: var(--sp-2) var(--sp-8); white-space: nowrap; }
 /* a table of changed values (mech_table cls="mech-grid", 7.42 building bounty): the value columns equal, a line
    between cells as every table of the site, the old value dim, the new in its colour with its % (mech_change_cell) */
 .mech-abils.mech-grid { grid-template-columns: fit-content(30%) repeat(calc(var(--mech-cols, 2)), minmax(0, 1fr)); }
@@ -487,8 +487,8 @@ h4.subgroup {
    (variant A, "чуть ближе палочки друг к другу"), Fragile orange; two pairs of columns, left-aligned */
 .mech-abils.pip-table { display: grid; grid-template-columns: repeat(2, max-content minmax(max-content, 1fr)); text-align: left; }
 .mech-abils.pip-table .mech-abil-row { display: contents; }
-.mech-abils.pip-table .mech-cell { justify-content: flex-start; text-align: left; padding: 5px 14px 5px 10px;
-  border-top: 1px solid var(--line-soft); display: flex; align-items: center; gap: 8px; }
+.mech-abils.pip-table .mech-cell { justify-content: flex-start; text-align: left; padding: var(--sp-4) var(--sp-14) var(--sp-4) var(--sp-10);
+  border-top: 1px solid var(--line-soft); display: flex; align-items: center; gap: var(--sp-8); }
 .mech-abils.pip-table .pip-name img { width: 22px; height: 22px; border-radius: var(--r-s); flex: none;
   transition: transform 0.12s ease; transform-origin: center; }
 /* the unit's icon grows on hover, as every icon of a table (.ability-chip:hover, owner 2026-11-20: "при наведении на
@@ -497,19 +497,19 @@ h4.subgroup {
   box-shadow: 0 0 0 1px var(--muted-35), 0 4px 14px var(--shadow-55); }
 .mech-abils.pip-table .pip-cell { flex-wrap: nowrap; white-space: nowrap; }     /* a row's levels on one line */
 .mech-abils.pip-table .pip-unsure .mech-cell { opacity: 0.6; }
-.pip-sticks { display: inline-flex; align-items: center; gap: 2px; }
+.pip-sticks { display: inline-flex; align-items: center; gap: var(--sp-2); }
 .pip-sticks > i { display: block; width: 3px; height: 14px; border-radius: var(--r-pill); background: #6fbf73; }
 .pip-sticks.pip-fragile > i { background: #e0a96a; }
-.pip-sep { margin: 0 9px; color: var(--text-dim); font-weight: var(--fw-bold); }
+.pip-sep { margin: 0 var(--sp-8); color: var(--text-dim); font-weight: var(--fw-bold); }
 /* a bar over the table (owner 2026-11-19): the toggles at the table's left edge — a talent's / Aghanim's / Marci's
    extra pips — and what the sticks mean at its right edge, a short word each */
 .pip-block { display: block; }
-.pip-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-  margin: 2px 0 8px; }
-.pip-panel { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px;
+.pip-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--sp-8);
+  margin: var(--sp-2) 0 var(--sp-8); }
+.pip-panel { display: inline-flex; align-items: center; gap: var(--sp-6); padding: var(--sp-4) var(--sp-6);
   border: 1px solid var(--line-soft); border-radius: var(--r-m); background: rgba(0, 0, 0, 0.25); }
-.pip-panel.pip-keys { margin-left: auto; gap: 14px;   /* wrapped on a phone it still keeps the right edge */ padding: 4px 10px; min-height: 28px; box-sizing: border-box; }
-.pip-key { display: inline-flex; align-items: center; gap: 6px; }
+.pip-panel.pip-keys { margin-left: auto; gap: var(--sp-14);   /* wrapped on a phone it still keeps the right edge */ padding: var(--sp-4) var(--sp-10); min-height: 28px; box-sizing: border-box; }
+.pip-key { display: inline-flex; align-items: center; gap: var(--sp-6); }
 .pip-key-word { font-size: var(--fs-s); color: var(--text-dim); white-space: nowrap; }
 .pip-toggle { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
   border-radius: var(--r-m); border: 1px solid transparent; background: rgba(255, 255, 255, 0.03); cursor: pointer; }
@@ -525,38 +525,38 @@ h4.subgroup {
    levels broke apart and left "/" at a line's end) */
 @media (max-width: 760px) {
   .mech-abils.pip-table { grid-template-columns: minmax(0, 1fr) max-content; }
-  .mech-abils.pip-table .pip-cell { flex-wrap: nowrap; white-space: nowrap; padding-right: 6px; }
-  .mech-abils.pip-table .pip-sep { margin: 0 5px; }
+  .mech-abils.pip-table .pip-cell { flex-wrap: nowrap; white-space: nowrap; padding-right: var(--sp-6); }
+  .mech-abils.pip-table .pip-sep { margin: 0 var(--sp-4); }
 }
 .mech-abils.mech-grid .mech-abil-row > span + span,
 .mech-abils.mech-levels .mech-abil-row > span + span { border-left: 1px solid var(--line-soft); }
 .mech-old { color: var(--text-dim); }
-.mech-pct { font-size: var(--fs-s); margin-left: 2px; }
+.mech-pct { font-size: var(--fs-s); margin-left: var(--sp-2); }
 .mech-lv-changed { font-weight: var(--fw-semi); }      /* its colour: .iab-lv.iab-buff / .iab-nerf, as every changed value */
 /* Valve's sentence under a table: a box of its own (owner 2026-11-19: the 7.42 experience approximation "стоит слишком
    кучно"); formula_approx keeps the words, the formula and what x is on one line, wrapping only when narrow (owner
    2026-11-19: the formula on a line of its own made the text "расползается на лишнюю строку") */
 .mech-levels-note, .formula-approx {
-  display: block; margin-top: 8px; padding: 6px 10px; color: var(--text-dim);
+  display: block; margin-top: var(--sp-8); padding: var(--sp-6) var(--sp-10); color: var(--text-dim);
   border: 1px solid var(--line-soft); border-radius: var(--r-m); background: rgba(255, 255, 255, 0.02);
 }
-.mech-levels-note > .formula-expr { display: block; margin: 4px 0; white-space: normal; }
-.formula-approx { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px;
-  margin-bottom: 14px; }        /* not stuck to the next row (owner 2026-11-19: "слишком близко к Building bounty") */
+.mech-levels-note > .formula-expr { display: block; margin: var(--sp-4) 0; white-space: normal; }
+.formula-approx { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--sp-10); row-gap: var(--sp-2);
+  margin-bottom: var(--sp-14); }        /* not stuck to the next row (owner 2026-11-19: "слишком близко к Building bounty") */
 .formula-approx > .formula-expr { white-space: normal; }
-@media (max-width: 760px) { .mech-abils.mech-levels .mech-abil-row > span { font-size: var(--fs-xs); padding: 3px 2px; } }
+@media (max-width: 760px) { .mech-abils.mech-levels .mech-abil-row > span { font-size: var(--fs-xs); padding: var(--sp-2) var(--sp-2); } }
 .mech-cell {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--sp-4);
   text-align: center;
   line-height: var(--lh-normal);
   border-right: 1px solid var(--line-soft);
 }
 .mech-cell:last-child { border-right: 0; }
-.mech-cell.mech-label { justify-content: flex-start; text-align: left; column-gap: 5px; }
+.mech-cell.mech-label { justify-content: flex-start; text-align: left; column-gap: var(--sp-4); }
 /* the header row a shade darker than the table, to stand out from it (owner 2026-10-28) */
 /* its names centred, always, as every table head of the site (owner 2026-11-22: "всегда выравниваем по центру названия
    заголовков в таблицах"); the rows under it keep their own alignment */
@@ -565,17 +565,17 @@ h4.subgroup {
   text-align: center;
   color: var(--text-dim, var(--text-dim));
   font-size: var(--fs-s);
-  padding-top: 3px;
-  padding-bottom: 3px;
+  padding-top: var(--sp-2);
+  padding-bottom: var(--sp-2);
   background: var(--shadow-28);
 }
 .mech-head:first-child > .mech-cell:first-child { border-top-left-radius: var(--r-m); }
 .mech-head:first-child > .mech-cell:last-child { border-top-right-radius: var(--r-m); }
 .mech-ex-name { white-space: nowrap; }
-@media (max-width: 600px) { .mech-abil-row > span { padding-left: 6px; padding-right: 6px; } }
+@media (max-width: 600px) { .mech-abil-row > span { padding-left: var(--sp-6); padding-right: var(--sp-6); } }
 /* a row with its table stands as a box of its own (page.py), with air above it */
 ul.changes li.mech-desc.mech-first + li.mech-desc.mech-first,
-ul.changes li.mech-desc.mech-last + li.mech-desc.mech-first { margin-top: 10px; }
+ul.changes li.mech-desc.mech-last + li.mech-desc.mech-first { margin-top: var(--sp-10); }
 /* an ability's square grows on hover to be made out (owner 2026-10-28); its name moves up above the grown icon */
 .ability-chip > img { transition: transform 0.12s ease; transform-origin: center; }
 .ability-chip:hover { z-index: var(--z-float-2); }
@@ -604,8 +604,8 @@ ul.changes li.mech-desc.mech-last + li.mech-desc.mech-first { margin-top: 10px; 
    конце строки … и выровнять строки"; 2026-11-06: "с зазором подсветки скипетра справа" — it reached left only, and
    past a narrow card's edge) */
 .ability-change-row.acr-aghs { --agr: min(6px, var(--px, 6px)); margin-left: calc(-1 * var(--agr));
-  margin-right: calc(-1 * var(--agr)); padding-left: var(--agr); padding-right: calc(8px + var(--agr)); }
-.ability-change-row.acr-aghs .aghanim-marker { margin: 0 0 0 6px; vertical-align: -2px; }
+  margin-right: calc(-1 * var(--agr)); padding-left: var(--agr); padding-right: calc(var(--sp-8) + var(--agr)); }
+.ability-change-row.acr-aghs .aghanim-marker { margin: 0 0 0 var(--sp-6); vertical-align: -2px; }
 /* a folded text's icons don't grow: the fold would cut the grown icon and its name (owner 2026-10-30); a click opens
    the text, and there they grow */
 .acr-fold:not(.is-open) .acr-fold-body .ability-chip:hover > img { transform: none; box-shadow: none; }

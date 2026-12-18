@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: 10px 10px;
   grid-template-rows: 10px 10px;
-  gap: 2px;
+  gap: var(--sp-2);
   width: 22px;
   height: 22px;
   flex-shrink: 0;
@@ -26,14 +26,14 @@
 .enchant-attr-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px 7px;
+  gap: var(--sp-4) var(--sp-6);
 }
 .enchant-chip {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 9px 3px 4px;
+  gap: var(--sp-6);
+  padding: var(--sp-2) var(--sp-8) var(--sp-2) var(--sp-4);
   background: rgba(0, 0, 0, 0.22);
   border: 1px solid rgb(var(--text-dim-rgb) / 0.25);
   border-radius: var(--r-m);
@@ -67,7 +67,7 @@
   color: var(--text-main);
   font-size: var(--fs-s);
   font-weight: var(--fw-normal);
-  padding: 7px 11px;
+  padding: var(--sp-6) var(--sp-10);
   border: 1px solid var(--muted-35);
   border-radius: var(--r-m);
   opacity: 0;
@@ -112,7 +112,7 @@
   justify-content: center;
   width: 13px;
   height: 13px;            /* ~cap height of the row text so it fits the line */
-  margin-left: 4px;
+  margin-left: var(--sp-4);
   border: 1px solid var(--text-dimmer);
   border-radius: var(--r-s);
   background: rgba(255, 255, 255, 0.04);
@@ -155,7 +155,7 @@
   font-size: var(--fs-s);
   font-style: normal;
   font-weight: var(--fw-normal);
-  padding: 8px 12px;
+  padding: var(--sp-8) var(--sp-12);
   border: 1px solid var(--gold-glow);
   border-radius: var(--r-m);
   opacity: 0;
@@ -195,7 +195,7 @@
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   font-size: var(--fs-s);
   font-weight: var(--fw-normal);
-  padding: 8px 12px;
+  padding: var(--sp-8) var(--sp-12);
   border: 1px solid var(--gold-glow);
   border-radius: var(--r-m);
   width: max-content;
@@ -213,7 +213,7 @@
 .info-pop-body.is-pinned, .qhint-tip.is-pinned { position: absolute; pointer-events: auto; user-select: text; border-color: var(--gold); }
 /* a "?" popup = a small table (owner 2026-11-19: "лаконичной удобной таблицы с разделителями"): a row per line, thin
    lines between them, "–" for a sub-row */
-.pop-li { display: flex; align-items: baseline; gap: 12px; position: relative; padding: 3px 0 3px 12px; }
+.pop-li { display: flex; align-items: baseline; gap: var(--sp-12); position: relative; padding: var(--sp-2) 0 var(--sp-2) var(--sp-12); }
 /* a small diamond at the start of a row, a sub-row one step in (owner 2026-11-19: "в начале строки короткую черту или
    ромбик"; "без длинной черточки") */
 .pop-li::before { content: ""; position: absolute; left: 1px; top: calc(3px + 0.62em); width: 4px; height: 4px;
@@ -239,8 +239,8 @@ html.cb-mode .pop-pct-buff { color: #52b2e8; }
 html.cb-mode .pop-pct-nerf { color: #eb7115; }
 /* a talent swap's "?" as a small table (patch/talent_marks.py moves_table; owner 2026-11-07: "слишком подряд цифры
    идут без каких-то разделений"): talent | level | value, a quiet head, lines between the rows, the cells apart */
-.tal-moves { display: grid; grid-template-columns: auto auto auto; column-gap: 14px; }
-.tal-moves > span { padding: 3px 0; border-top: 1px solid var(--line-soft); white-space: nowrap; }
+.tal-moves { display: grid; grid-template-columns: auto auto auto; column-gap: var(--sp-14); }
+.tal-moves > span { padding: var(--sp-2) 0; border-top: 1px solid var(--line-soft); white-space: nowrap; }
 .tal-moves > .tm-h { border-top: 0; padding-top: 0; color: var(--text-dim); font-size: var(--fs-s); }
 /* the talent's name keeps a readable width; a long value wraps instead of squeezing it to a word a line (owner
    2026-11-20, 7.42 Elder Titan's "+3.5% Astral Spirit Bonus Move Speed per Hero" in six lines) */
@@ -249,11 +249,11 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 .tal-moves .tm-pct, .tal-moves .tm-same { color: var(--text-dim); font-size: var(--fs-s); }
 /* one "?" holding several notes of a row (patch/elements.py merge_tips): a thin line between them */
 .pop-part { display: block; }
-.pop-part + .pop-part { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgb(var(--gold-rgb) / 0.12); }
+.pop-part + .pop-part { margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid rgb(var(--gold-rgb) / 0.12); }
 .pop-note { color: var(--text-dim, var(--text-dim)); }
 .info-pop-h {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: var(--sp-4);
   font-weight: var(--fw-bold);
   color: var(--gold);
 }
@@ -271,27 +271,27 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
   flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin: 4px 0;
+  gap: var(--sp-6);
+  margin: var(--sp-4) 0;
 }
 .souvenir-group-label {
   font-weight: var(--fw-semi);
   font-size: var(--fs-s);
   color: #87847c;
-  margin-right: 2px;
+  margin-right: var(--sp-2);
 }
 @media (max-width: 640px) {
   .enchant-attr-row {
     grid-template-columns: 1fr;
-    gap: 4px;
+    gap: var(--sp-4);
   }
 }
 
 /* PROPERTIES BOX — single line of comma-separated attributes shown under the
    components box for new items. Soft outlined to match other blocks. */
 .provides-box {
-  margin: 4px 0;
-  padding: 6px 14px;
+  margin: var(--sp-4) 0;
+  padding: var(--sp-6) var(--sp-14);
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
   border-radius: var(--r-m);
@@ -303,9 +303,9 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 .item-icon-cost {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: var(--sp-2);
   height: 15px;
-  padding: 0 4px 0 2px;
+  padding: 0 var(--sp-4) 0 var(--sp-2);
   border-radius: var(--r-s);
   background: var(--bg-deep-97);
   box-shadow: 0 0 0 1px rgba(240, 198, 116, 0.45);
@@ -326,14 +326,14 @@ html.cb-mode .pop-pct-nerf { color: #eb7115; }
 /* Item Potency / Dormant Curio marks on an item's icon, one under the other at its top right; the hover lists the
    values the game scales (patch/item_marks.py; owner 2026-11-19: variant 2 "значок на иконке") */
 .ability-icon-wrap > .item-marks { position: absolute; right: -6px; top: -6px; display: flex; flex-direction: column; }
-.entity-icon > .item-marks { position: absolute; right: -6px; top: -6px; display: flex; flex-direction: column; gap: 3px; }
+.entity-icon > .item-marks { position: absolute; right: -6px; top: -6px; display: flex; flex-direction: column; gap: var(--sp-2); }
 .item-marks > .info-tip.item-mark { width: 19px; height: 19px; margin: 0; padding: 0; border-radius: var(--r-s);
   background: var(--bg-deep-97); box-shadow: 0 0 0 1px rgba(200, 196, 186, 0.5); border: 0; }
 .item-marks > .item-mark-curio { box-shadow: 0 0 0 1px rgba(214, 120, 200, 0.6); }
 .item-marks > .info-tip.item-mark > img { width: 14px; height: 14px; display: block; }
-.ec-ver-label > .item-icon-cost { margin-left: 8px; }
+.ec-ver-label > .item-icon-cost { margin-left: var(--sp-8); }
 .provides-box .provides-row {
-  padding: 2px 0;
+  padding: var(--sp-2) 0;
   line-height: var(--lh-normal);
 }
 

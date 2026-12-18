@@ -32,7 +32,7 @@ def test_the_card_keeps_clear_of_the_icon():
     for selector in (r"\.ability-change-block \.ability-change\.unified-panes \{",
                      r"\.ability-block > \.under-rows-caption \+ \.ability-change \{[^}]*",
                      r"\.ability-block > \.under-rows-connector \+ \.ability-change \{[^}]*"):
-        rule = re.search(selector + r"\s*margin-top: (\d+)px", css)
+        rule = re.search(selector + r"\s*margin-top: var\(--sp-(\d+)\)", css)
         assert rule and int(rule.group(1)) >= 12, selector
 
 

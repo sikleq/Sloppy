@@ -49,7 +49,7 @@
 .tarot-card {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-6);
 }
 .tarot-card-icon {
   width: 22px;
@@ -64,7 +64,7 @@
 /* BADGES — flat rectangular tag boxes */
 .badge {
   display: inline-block;
-  padding: 3px 7px;
+  padding: var(--sp-2) var(--sp-6);
   border-radius: var(--r-s);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
@@ -88,7 +88,7 @@
 .badge.facet-badge {
   position: relative;
   display: inline-block;
-  padding: 3px 7px 3px 14px;     /* more left pad pushes text toward dark side */
+  padding: var(--sp-2) var(--sp-6) var(--sp-2) var(--sp-14);     /* more left pad pushes text toward dark side */
   border-radius: var(--r-s);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
@@ -112,7 +112,7 @@
   background-origin: border-box;
   background-repeat: no-repeat;
   box-shadow: 0 1px 1px var(--shadow-35);
-  margin-right: 4px;
+  margin-right: var(--sp-4);
   box-sizing: border-box;
   /* Nudge up to share horizontal line of tag-badges. row-text inline
      baseline vs li-grid centering yields a 2px offset otherwise. */

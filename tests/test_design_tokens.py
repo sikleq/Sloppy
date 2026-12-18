@@ -48,6 +48,31 @@ def test_corners_are_named():
     assert not bad, "a corner must be a --r-* name from tokens.css: " + ", ".join(bad)
 
 
+SPACE_STEPS = (2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32)     # owner 2026-12-18: «B, мелкая»
+SPACE_PROP = re.compile(r"(?<![\w-])(?:(?:padding|margin)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?"
+                        r"|(?:row-|column-)?gap)\s*:\s*([^;}]+)")
+
+
+def test_spacing_names_are_their_steps():
+    tokens = (ROOT / "src" / "css" / "tokens.css").read_text(encoding="utf-8")
+    named = {int(n): int(v) for n, v in re.findall(r"--sp-(\d+):\s*(\d+)px;", tokens)}
+    assert named == {s: s for s in SPACE_STEPS}
+
+
+def test_spacing_is_named():
+    """padding / margin / gap of 2-39 px is a --sp-* name; 0, 1px, 40px and up, negative and fractional numbers stay.
+    A pair that must stay exact (a gutter and its pull-back) gets its own name in its rule (--mark-gutter)."""
+    bad = []
+    for p in CSS:
+        if p.name in ("tokens.css", "colorblind.generated.css", "fonts.css"):
+            continue
+        for m in SPACE_PROP.finditer(_text(p)):
+            for n in re.findall(r"(?<![\w.-])(\d+)px\b", m.group(1)):
+                if 2 <= int(n) < 40:
+                    bad.append(f"{p.name}: {m.group(0).strip()}")
+    assert not bad, "spacing of 2-39 px must be a --sp-* name from tokens.css: " + ", ".join(bad[:20])
+
+
 # Text sizes (owner 2026-12-17, variant B): --fs-* in tokens.css. A number is left only where the text is drawn in a pixel
 # font (Jersey / Handjet / Radiance — sized to its pixel grid), in two pixel-skin files and in rules whose elements
 # get the pixel font from another rule. The count may only go down.

@@ -49,7 +49,7 @@
 /* The identity-column HEADER ("Hero" / "Item") is centred; the body cells stay
    left-aligned (icon + name). */
 .creeps-table.heroes-dyn-table thead th.hd-hero { text-align: center; }
-.heroes-dyn-table td.hd-hero { padding: 2px 12px 2px 6px; }
+.heroes-dyn-table td.hd-hero { padding: var(--sp-2) var(--sp-12) var(--sp-2) var(--sp-6); }
 /* Equal patch columns under auto layout: pin width + min + max so every column
    is exactly --hd-col-w (the dyn-cell pill 28px sits centred inside). No
    overflow:hidden on the cell — the 2.5× hover-pop must overflow it (the header
@@ -65,7 +65,7 @@
    icon box + fixed line-height so the text sits centred against the portrait,
    and every name starts at the SAME x (icon width + gap). The 22px gap leaves
    room for the hover-zoom (below) so the popped icon never reaches the name. */
-.hd-hero-inner { display: inline-flex; align-items: center; gap: 22px; line-height: var(--lh-none); }
+.hd-hero-inner { display: inline-flex; align-items: center; gap: var(--sp-20); line-height: var(--lh-none); }
 .hd-hero-inner img {
   width: 40px; height: 23px; object-fit: cover; border-radius: var(--r-s);
   border: 1px solid var(--blue-18); flex: 0 0 auto;

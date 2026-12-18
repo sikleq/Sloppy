@@ -24,7 +24,7 @@ def test_no_page_title_keeps_the_old_name():
 
 def test_the_logo_meets_the_header_edges():
     css = (ROOT / "src" / "css" / "nav.css").read_text(encoding="utf-8")
-    assert "height: var(--site-nav-h, 76px);" in css and "margin: -7px 0 -3px -10px;" in css
+    assert "height: var(--site-nav-h, 76px);" in css and "margin: calc(-1 * var(--sp-6)) 0 calc(-1 * var(--sp-2)) calc(-1 * var(--sp-10));" in css
 
 
 def test_the_tab_icons_are_the_new_ones():

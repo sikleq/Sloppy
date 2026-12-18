@@ -91,7 +91,7 @@ def test_an_aghanims_card_row_reaches_alike_both_ways_and_says_no_label():
     from patch.css_bundle import read_css
     css = read_css()
     assert (".ability-change-row.acr-aghs { --agr: min(6px, var(--px, 6px)); margin-left: calc(-1 * var(--agr));\n"
-            "  margin-right: calc(-1 * var(--agr)); padding-left: var(--agr); padding-right: calc(8px + var(--agr)); }") in css
+            "  margin-right: calc(-1 * var(--agr)); padding-left: var(--agr); padding-right: calc(var(--sp-8) + var(--agr)); }") in css
     html = _row_html(_card_row((), "Aghanim's Shard: Enemy heroes that stay in Ice Wall freeze"))
     assert "Aghanim's Shard:" not in html and ">Enemy heroes" in html and "aghanim-marker shard" in html
 

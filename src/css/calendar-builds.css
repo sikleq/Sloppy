@@ -8,46 +8,46 @@
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
   width: max-content;
-  gap: 8px;
-  margin: 4px -140px 10px;
+  gap: var(--sp-8);
+  margin: var(--sp-4) -140px var(--sp-10);
 }
 .cal-view-tab {
-  padding: 3px 16px 6px;
+  padding: var(--sp-2) var(--sp-16) var(--sp-6);
   cursor: pointer;
   text-align: center;
 }
 .tb-panel {
-  margin: 4px -140px 24px;
+  margin: var(--sp-4) -140px var(--sp-24);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--sp-10);
 }
 .tb-panel[hidden] { display: none; }
 /* The panel holds the view twice, without and with the Staging fixes; the switch shows one */
-.tb-view { display: flex; flex-direction: column; gap: 10px; }
+.tb-view { display: flex; flex-direction: column; gap: var(--sp-10); }
 .tb-view[hidden] { display: none; }
 @media (max-width: 1400px) {
   .cal-view-tabs, .tb-panel { margin-left: 0; margin-right: 0; }
 }
 .tb-card {
-  padding: 12px 18px;
+  padding: var(--sp-12) var(--sp-16);
   background: linear-gradient(180deg, rgb(var(--bg-panel-4-rgb) / 0.5) 0%, rgb(var(--bg-panel-2-rgb) / 0.5) 100%);
   border: 1px solid var(--blue-30);
   border-radius: var(--r-m);
   min-width: 0;
 }
-.tb-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tb-charts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-10); }
 
 /* From / To years over the charts (above Builds per week) */
-.tb-years { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
-.tb-year { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-s); color: var(--text-dim); }
-.tb-year .cal-mode-select { min-width: 90px; padding: 0 26px 0 10px; }
+.tb-years { display: flex; align-items: center; gap: var(--sp-14); margin-top: var(--sp-4); }
+.tb-year { display: inline-flex; align-items: center; gap: var(--sp-8); font-size: var(--fs-s); color: var(--text-dim); }
+.tb-year .cal-mode-select { min-width: 90px; padding: 0 var(--sp-24) 0 var(--sp-10); }
 
 /* The answer under the calendar, in the Patches "Patch cadence" strip (.cal-infographic). The tab already breaks out
    by -140px, so the strip keeps the tab's width; the first number (after the last Staging build) is the biggest */
 .tb-view > .cal-infographic { margin: 0; }
 /* Each number over its caption, centred: one size, one line across the strip (owner 2026-11-10) */
-.tb-ig-num { flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; text-align: center; }
+.tb-ig-num { flex-direction: column; align-items: center; justify-content: flex-start; gap: var(--sp-6); text-align: center; }
 .tb-ig-num b {
   font-family: var(--font-j10);
   font-size: 34px;
@@ -60,7 +60,7 @@
 .tb-ig-num span { font-size: var(--fs-s); color: var(--text-dim); }
 .tb-ig-num.is-key b { color: #ffe08a; }
 .tb-ig-num.is-key span { color: var(--text-main); }
-.tb-ig-num.is-key { box-shadow: inset 0 -2px 0 rgba(255, 224, 138, 0.55); padding-bottom: 10px; }
+.tb-ig-num.is-key { box-shadow: inset 0 -2px 0 rgba(255, 224, 138, 0.55); padding-bottom: var(--sp-10); }
 .tb-ig-num.tb-experimental-t b { color: #d0603a; }
 .tb-ig-num.tb-staging-t b { color: #f0d58c; }
 
@@ -68,15 +68,15 @@
 .tb-experimental { fill: #d0603a; background: #d0603a; }
 .tb-staging { fill: #f0d58c; background: #f0d58c; }
 .tb-bar { fill-opacity: 0.85; }
-.tb-keys { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 8px; font-size: var(--fs-s); color: var(--text-dim); }
-.tb-key { display: inline-flex; align-items: center; gap: 6px; }
+.tb-keys { display: flex; justify-content: center; align-items: center; gap: var(--sp-16); margin-top: var(--sp-8); font-size: var(--fs-s); color: var(--text-dim); }
+.tb-key { display: inline-flex; align-items: center; gap: var(--sp-6); }
 .tb-key .tb-dot { display: inline-block; width: 8px; height: 8px; }
 
 /* A patch as a chip, coloured as on Patches: whole patches orange, letter patches grey */
 .tb-chip {
   display: inline-block;
   min-width: 52px;
-  padding: 2px 6px;
+  padding: var(--sp-2) var(--sp-6);
   border-radius: var(--r-s);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
@@ -89,7 +89,7 @@
 .tb-count {
   display: inline-block;
   min-width: 32px;
-  padding: 2px 8px;
+  padding: var(--sp-2) var(--sp-8);
   border-radius: var(--r-m);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
@@ -103,14 +103,14 @@
 .tb-view > .cal-year-block.is-current { margin: 0; }
 .tb-cal-key { margin-top: 0; }
 /* The header's right corner: the key, then the Hide Staging fixes switch (where Patches has Compact) */
-.tb-cal-right { display: flex; align-items: center; gap: 24px; }
+.tb-cal-right { display: flex; align-items: center; gap: var(--sp-24); }
 .tb-sum-gap { display: inline-block; width: 18px; }
 .tb-sum-experimental { color: #d0603a; }
 .tb-sum-staging { color: #f0d58c; }
 /* A day with builds: a dot per server under its number, Experimental then Staging, bigger for 2 and 3+ builds (owner
    2026-11-10 chose "Dots" of nine variants). A patch day keeps the Patches chip, its dots under the version */
-.tb-day { flex-direction: column; gap: 2px; }
-.tb-dots { display: flex; align-items: center; gap: 4px; height: 8px; }
+.tb-day { flex-direction: column; gap: var(--sp-2); }
+.tb-dots { display: flex; align-items: center; gap: var(--sp-4); height: 8px; }
 .tb-dot-e, .tb-dot-s { display: block; border-radius: var(--r-round); flex: 0 0 auto; }
 .tb-dot-e { background: #d0603a; }
 .tb-dot-s { background: #f0d58c; }
@@ -121,14 +121,14 @@
 .tb-cal-key .tb-key i { display: inline-block; }
 
 /* The tooltips' counts: a row per server in its colour */
-.tb-tip-table { border-collapse: collapse; margin-top: 3px; min-width: 120px; }
-.tb-tip-table td { padding: 2px 6px; }
+.tb-tip-table { border-collapse: collapse; margin-top: var(--sp-2); min-width: 120px; }
+.tb-tip-table td { padding: var(--sp-2) var(--sp-6); }
 .tb-tip-table td + td { text-align: right; font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
 .tb-tip-table tr + tr td { border-top: 1px solid rgb(var(--text-main-rgb) / 0.12); }
 .tb-tip-table tr.tb-tip-experimental td { color: #e8845e; }
 .tb-tip-table tr.tb-tip-staging td { color: #f0d58c; }
-b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: 4px; }
-.tb-tip-sub { margin-left: 8px; color: var(--text-dimmer); font-size: var(--fs-xs); }
+b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: var(--sp-4); }
+.tb-tip-sub { margin-left: var(--sp-8); color: var(--text-dimmer); font-size: var(--fs-xs); }
 .tb-tip-table tr.tb-tip-key td { color: #ffe08a; }
 /* A patch day stands out from the coloured days around it: a ring in its own colour, above its neighbours */
 .tb-calblock .cal-full-day.has-patch { z-index: 2; box-shadow: 0 0 0 2px var(--bg-panel-3), 0 0 0 3px rgba(226, 217, 196, 0.75); }
@@ -145,27 +145,27 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: 4px; }
   border-top: 1px solid rgb(var(--text-main-rgb) / 0.12);
 }
 .tb-pr[hidden] { display: none; }
-.tb-pr > * { padding: 7px 12px; }
+.tb-pr > * { padding: var(--sp-6) var(--sp-12); }
 .tb-pr > * + * { border-left: 1px solid rgb(var(--text-main-rgb) / 0.12); }
 .tb-pr[data-patch]:hover, .tb-pr.is-on { background: rgba(255, 138, 26, 0.07); }
 .tb-pr-head { border-top: 0; border-bottom: 1px solid rgb(var(--text-main-rgb) / 0.25); font-size: var(--fs-s); font-weight: var(--fw-semi); color: var(--text-dim); }
-.tb-pr-head > * { padding-bottom: 8px; }
+.tb-pr-head > * { padding-bottom: var(--sp-8); }
 .tb-pr-head .is-key { color: #f0d58c; }
 /* Chip and date in two fixed columns, so every row's chip stands on one line whatever its date's length (owner
    2026-11-10: "не ровно стоят") */
-.tb-pr-name { display: grid; grid-template-columns: 56px 80px; justify-content: center; align-items: center; gap: 10px; }
+.tb-pr-name { display: grid; grid-template-columns: 56px 80px; justify-content: center; align-items: center; gap: var(--sp-10); }
 .tb-pr-head .tb-pr-name { display: flex; }
 .tb-pr-name .tb-sub { font-size: var(--fs-xs); color: var(--text-dimmer); white-space: nowrap; }
-.tb-pr-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; text-align: center; }
+.tb-pr-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-4); min-width: 0; text-align: center; }
 .tb-pr-cell b { font-size: var(--fs-l); font-weight: var(--fw-bold); color: var(--text-main); font-variant-numeric: tabular-nums; }
 .tb-pr-cell.is-key { background: rgba(240, 213, 140, 0.04); }
 .tb-pr-cell.is-key b { font-size: var(--fs-2xl); color: #f0d58c; }
 .tb-pr-bar { display: block; height: 4px; width: calc(100% * var(--p)); min-width: 2px; opacity: 0.8; }
 /* Longer than the 48 h scale: the bar ends in a cut */
 .tb-pr-bar.is-over { clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%); }
-.tb-pr-counts { flex-direction: row; gap: 6px; }
+.tb-pr-counts { flex-direction: row; gap: var(--sp-6); }
 .tb-pr-head .tb-pr-counts { display: flex; }
-.tb-empty { padding: 10px; text-align: center; color: var(--text-dimmer); font-size: var(--fs-s); }
+.tb-empty { padding: var(--sp-10); text-align: center; color: var(--text-dimmer); font-size: var(--fs-s); }
 
 /* Builds per week: the whole history at full width, Experimental up from the middle line, Staging down */
 /* On a phone the chart keeps a readable size and scrolls sideways inside its card (scrollbar shows on hover) */
@@ -173,9 +173,9 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: 4px; }
 .tb-weekly-scroll:hover { scrollbar-color: var(--px-line) transparent; }
 .tb-weekly { display: block; width: 100%; height: auto; }
 .tb-weekly[hidden] { display: none; }
-.tb-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-bottom: 6px; }
+.tb-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-6) var(--sp-10); margin-bottom: var(--sp-6); }
 .tb-card-head .cal-ig-h { margin-bottom: 0; }
-.tb-series { display: flex; gap: 6px; }
+.tb-series { display: flex; gap: var(--sp-6); }
 /* Hover targets: a week's whole column, a strip around each patch line */
 .tb-hit { fill: transparent; pointer-events: all; }
 .tb-hit:hover { fill: rgba(255, 224, 138, 0.07); }
@@ -202,10 +202,10 @@ b + .tb-tip-table, .tb-tip-sub + .tb-tip-table { margin-top: 4px; }
 
 @media (max-width: 760px) {
   .tb-charts { grid-template-columns: 1fr; }
-  .tb-view > .cal-infographic { flex-direction: column; gap: 10px; }
+  .tb-view > .cal-infographic { flex-direction: column; gap: var(--sp-10); }
   .tb-cal-right .tb-cal-key { display: none; }
   .tb-weekly { width: 1300px; max-width: none; }
-  .tb-card { padding: 10px; }
+  .tb-card { padding: var(--sp-10); }
   /* A phone: the name across, the five durations 2 by 2 (the fifth across) each with its own label (the header
      row is hidden), the builds across */
   .tb-pr { grid-template-columns: 1fr 1fr; }

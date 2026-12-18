@@ -93,6 +93,11 @@
   --r-round:          50%;       /* a circle */
   --r-pill:           999px;     /* a pill */
 
+  /* -- Spacing: padding / margin / gap (owner 2026-12-18, variant B). 2-39 px are one of these steps; 0, 1px,
+     40px and up, negative and fractional numbers stay plain. tests/test_design_tokens.py keeps it so. -- */
+  --sp-2:  2px;   --sp-4:  4px;   --sp-6:  6px;   --sp-8:  8px;   --sp-10: 10px;  --sp-12: 12px;
+  --sp-14: 14px;  --sp-16: 16px;  --sp-20: 20px;  --sp-24: 24px;  --sp-28: 28px;  --sp-32: 32px;
+
   /* -- Layers (z-index), lowest first (2026-12-17: every page-level z-index is one of these names; the numbers are
      the ones the site had, so nothing moved). Small numbers 1-10 that only order the parts of ONE element (a stack
      of icons, a table's sticky cells among themselves) stay plain numbers. tests/test_design_tokens.py keeps it so. */

@@ -130,7 +130,7 @@ def test_a_cards_lines_stand_close_together():
     labels = (root / "patch-entity-labels.css").read_text(encoding="utf-8")
     assert ".ability-change-row { padding: 1px 0;" in labels
     body = labels[labels.index(".ability-change-body {"):]
-    assert "gap: 4px;" in body[:body.index("}")]
+    assert "gap: var(--sp-4);" in body[:body.index("}")]
     assert "margin-top: -4px;" in (root / "patch-ability-change.css").read_text(encoding="utf-8")
 
 

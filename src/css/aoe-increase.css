@@ -47,7 +47,7 @@
    centred and only as tall as the box allows. */
 .aoe-up-btn[data-aoe-upgrade="talent"] img {
   object-fit: contain;
-  padding: 2px;
+  padding: var(--sp-2);
   box-sizing: border-box;
 }
 
@@ -69,7 +69,7 @@
   display: table-cell;
   position: relative;
   vertical-align: middle;
-  padding: 6px 10px;
+  padding: var(--sp-6) var(--sp-10);
   border-left: 1px solid var(--tbl-col-line);
   border-bottom: none;
   box-shadow: inset 0 -1px 0 var(--tbl-row-line);
@@ -128,7 +128,7 @@
 .mr-table.aoe-table td.aoe-name .hs-ico, table.mr-table.ipot-table td.ipot-name .mr-ico {
   display: inline-block;
   vertical-align: middle;
-  margin-right: 16px;
+  margin-right: var(--sp-16);
 }
 .mr-table.aoe-table td.aoe-name .mr-name-body,
 table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
@@ -138,7 +138,7 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
   .mr-table.aoe-table td.aoe-name .mr-name-body, .mr-table.aoe-table thead th.aoe-name .th-label {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .mr-table.aoe-table td.aoe-name .hs-ico { margin-right: 0; }
-  .mr-table.aoe-table td.aoe-name, .mr-table.aoe-table thead th.aoe-name { min-width: 0; width: 56px; padding: 4px 6px; }
+  .mr-table.aoe-table td.aoe-name, .mr-table.aoe-table thead th.aoe-name { min-width: 0; width: 56px; padding: var(--sp-4) var(--sp-6); }
 }
 .mr-table.aoe-table td.aoe-name, table.mr-table.ipot-table td.ipot-name {
   /* Override .mr-table .mr-name {display:grid} — grid on a <td> drops it out
@@ -185,7 +185,7 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
     inset  0   -2px 0 var(--gold-95);
 }
 /* "Other" column: Scepter / Shard grants and sub-abilities stacked one per line (2026-09-26) */
-.mr-table.aoe-table td.aoe-cell-other .aoe-ability { display: grid; margin: 3px 0; }
+.mr-table.aoe-table td.aoe-cell-other .aoe-ability { display: grid; margin: var(--sp-2) 0; }
 .mr-table.aoe-table td.aoe-cell-other { min-width: 290px; }
 .aoe-ability {
   /* inline-grid (not block grid) so the element participates in the inline
@@ -198,7 +198,7 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
   align-items: center;
   /* Wide gap so the hover-zoomed icon (scale 1.8 ≈ +12px each side) never
      reaches the radius text — same room the hero-icon column leaves. */
-  column-gap: 18px;
+  column-gap: var(--sp-16);
 }
 /* Wrapper anchors the upgrade mini-markers AND is what scales on hover, so the
    markers pop together with the icon (not left behind). */
@@ -286,12 +286,12 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
   color: var(--text, #cfc9bd);
   font-variant-numeric: tabular-nums;
   font-weight: var(--fw-semi);
-  margin-right: 4px;
+  margin-right: var(--sp-4);
 }
 .aoe-val.aoe-val-up { color: var(--gold); }        /* boosted by any item — gold */
 .aoe-val[hidden] { display: none; }
 .aoe-slash { color: var(--text-muted, var(--text-dim)); margin: 0 1px; }
-.aoe-sep { color: var(--text-muted, var(--text-dim)); margin-right: 4px; }
+.aoe-sep { color: var(--text-muted, var(--text-dim)); margin-right: var(--sp-4); }
 .aoe-lbl {
   color: var(--text-muted, var(--text-dim));
   font-size: var(--fs-2xs);
@@ -299,25 +299,25 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
 
 /* ITEM POTENCY page (builders/item_potency.py, Materials → Mechanics, owner 2026-11-19): little text, colour for
    meaning — rules as cards, a row per scaled value, potency as green / red chips */
-.ipot-page { padding: 4px 14px 28px; text-align: left; }
-.ipot-sec { margin-top: 22px; }
+.ipot-page { padding: var(--sp-4) var(--sp-14) var(--sp-28); text-align: left; }
+.ipot-sec { margin-top: var(--sp-20); }
 .ipot-title { font-family: var(--font-ui); color: var(--gold); font-size: var(--fs-m); letter-spacing: .4px;
-  text-transform: uppercase; margin: 0 0 8px; text-align: left; }
+  text-transform: uppercase; margin: 0 0 var(--sp-8); text-align: left; }
 /* compact (design review 2026-11-21: the five cards pushed the table down): narrower, tighter; on a phone one row that
    scrolls sideways instead of five tall cards one under another */
-.ipot-rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
-.ipot-rule { padding: 7px 10px; }                 /* its frame and panel: pixel-skin.css, as the filter card's */
-.ipot-rule-h { color: var(--text-main); font-weight: var(--fw-semi); font-size: var(--fs-s); margin-bottom: 4px; }
-.ipot-rule .formula-expr { display: block; font-size: var(--fs-s); margin-bottom: 4px; }
+.ipot-rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--sp-8); }
+.ipot-rule { padding: var(--sp-6) var(--sp-10); }                 /* its frame and panel: pixel-skin.css, as the filter card's */
+.ipot-rule-h { color: var(--text-main); font-weight: var(--fw-semi); font-size: var(--fs-s); margin-bottom: var(--sp-4); }
+.ipot-rule .formula-expr { display: block; font-size: var(--fs-s); margin-bottom: var(--sp-4); }
 .ipot-rule-ex { font-size: var(--fs-xs); color: var(--text-dim); }
 .ipot-ex-old { color: var(--text-dim); }
 .ipot-ex-new { color: var(--gold); font-weight: var(--fw-bold); }
-.ipot-ex-what { margin-left: 8px; }
+.ipot-ex-what { margin-left: var(--sp-8); }
 .ipot-table { margin-bottom: 0; }
 table.mr-table.ipot-table { width: 100%; min-width: 0; }
 /* values and their names centred like every table of the site, the item's name with its icon left (ui-style.md "Любая
    таблица", design review 2026-11-21) */
-table.mr-table.ipot-table td { text-align: center; vertical-align: middle; padding: 7px 12px; }
+table.mr-table.ipot-table td { text-align: center; vertical-align: middle; padding: var(--sp-6) var(--sp-12); }
 /* the words left, the numbers centred (owner 2026-11-21: all centred "не очень" — the tables of the page came out with
    different column widths); the first column one width in every table, so they line up under each other */
 table.mr-table.ipot-table td.ipot-name, table.mr-table.ipot-table td.ipot-ab,
@@ -345,7 +345,7 @@ table.mr-table.ipot-table tr.ipot-gone td { opacity: 0.45; }
 table.mr-table.ipot-table tr.ipot-gone { display: none; }
 .ipot-page.ipot-with-gone table.mr-table.ipot-table tr.ipot-gone { display: table-row; }
 /* the "Removed" switch is the site's filter button in the site's filter card (as Neutral Stats'): only its place here */
-.ipot-tools { margin: 0 0 12px; justify-content: flex-start; }
+.ipot-tools { margin: 0 0 var(--sp-12); justify-content: flex-start; }
 /* in the rules' row: a card of the row, its button in the middle of it */
 .ipot-rules > .ipot-tools { margin: 0; height: auto; align-self: stretch; justify-self: start; width: max-content; }
 .ipot-rules > .ipot-tools > .toolbar-panel { height: 100%; }
@@ -368,12 +368,12 @@ table.mr-table.ipot-table thead tr.cat-row th + th, table.mr-table.ipot-table th
 table.mr-table.ipot-table thead tr.cat-row th + th.ipot-ill-first,
 table.mr-table.ipot-table thead tr.cat-row + tr.col-row th.ipot-ill-first { border-left: 2px solid var(--line-soft); }
 /* an ability's square icon in the items' 36 px slot, the hero's name under the ability's */
-table.mr-table.ipot-table td.ipot-name .mr-ico.ipot-ico-sq { width: 26px; height: 26px; margin-left: 5px; margin-right: 21px; }
+table.mr-table.ipot-table td.ipot-name .mr-ico.ipot-ico-sq { width: 26px; height: 26px; margin-left: var(--sp-4); margin-right: var(--sp-20); }
 table.mr-table.ipot-table td.ipot-name .mr-name-body { display: inline-flex; flex-direction: column; align-items: flex-start;
   gap: 0; }
 .ipot-owner { color: var(--text-dim); font-weight: var(--fw-normal); font-size: var(--fs-s); }
 .ipot-prop.iab-hint { text-decoration: underline dotted rgb(var(--text-dim-rgb) / 0.75); text-underline-offset: 3px; cursor: help; }
-.ipot-chip { display: inline-block; min-width: 46px; padding: 1px 8px; border-radius: var(--r-s); font-weight: var(--fw-bold);
+.ipot-chip { display: inline-block; min-width: 46px; padding: 1px var(--sp-8); border-radius: var(--r-s); font-weight: var(--fw-bold);
   background: rgba(255, 255, 255, 0.05); color: var(--text-main); }
 .ipot-chip.ipot-buff { background: rgba(85, 205, 115, 0.14); color: #6fd08a; }
 .ipot-chip.ipot-nerf { background: rgba(224, 114, 122, 0.14); color: #e98a91; }
@@ -389,7 +389,7 @@ table.mr-table.ipot-table td.ipot-no-ill { color: var(--blue-30); }
 @media (max-width: 760px) {
   table.mr-table.ipot-table td.ipot-name { white-space: normal; min-width: 130px; }
   table.mr-table.ipot-table td.ipot-name .mr-name-text { white-space: normal; overflow-wrap: anywhere; }
-  table.mr-table.ipot-table td { padding: 6px 8px; }
+  table.mr-table.ipot-table td { padding: var(--sp-6) var(--sp-8); }
   /* the items' table on a phone (design review 2026-11-21: "Hero" was off screen): the item as its icon, no ability
      column (the value's name keeps the game's sentence on tap), the hero's value next to its name */
   table.mr-table.ipot-items td.ipot-name,
@@ -400,12 +400,12 @@ table.mr-table.ipot-table td.ipot-no-ill { color: var(--blue-30); }
      counts it, and a hidden cell shifted the rest of its row a column left (2026-11-21) */
   table.mr-table.ipot-items td.ipot-ab, table.mr-table.hs-table.ipot-items thead th.ipot-th-ab {
     width: 0; min-width: 0; max-width: 0; padding: 0; border: 0; overflow: hidden; font-size: 0; }
-  table.mr-table.ipot-items td { padding: 6px 5px; }
+  table.mr-table.ipot-items td { padding: var(--sp-6) var(--sp-4); }
   .ipot-rules { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto;
-    scroll-snap-type: x mandatory; padding-bottom: 4px; align-items: start; }
+    scroll-snap-type: x mandatory; padding-bottom: var(--sp-4); align-items: start; }
   /* the cards row sat 22px + a stretched card's empty bottom above ITEMS; on a phone the other tabs put the table
      right under their toolbar (owner 2026-11-22) */
-  .ipot-sec { margin-top: 10px; }
+  .ipot-sec { margin-top: var(--sp-10); }
   .ipot-rules > .ipot-tools { align-self: start; }
   .ipot-rule { scroll-snap-align: start; }
   .ipot-rules > .ipot-tools { order: -1; }          /* the row scrolls sideways on a phone: the switch first, in view */

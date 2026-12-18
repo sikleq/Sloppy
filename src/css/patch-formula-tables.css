@@ -12,7 +12,7 @@ ul.changes li.aghanim-shard.li-formula {
   display: inline-block;
   width: 14px;
   height: 14px;
-  margin-left: 6px;
+  margin-left: var(--sp-6);
   vertical-align: -2px;
   background-position: center;
   background-size: contain;
@@ -63,7 +63,7 @@ ul.changes li.aghanim-shard.li-formula {
   letter-spacing: 0.4px;
   text-transform: uppercase;
   color: var(--text-dimmer);
-  margin: 0 4px 0 -2px;
+  margin: 0 var(--sp-4) 0 -2px;
   font-weight: var(--fw-normal);
 }
 /* Trailing 'end' label sits flush with the right edge of the badge column —
@@ -91,7 +91,7 @@ ul.changes li.aghanim-shard.li-formula {
 
 /* FORMULA COMPARISON TABLE */
 .formula-table {
-  margin: 8px 0 6px;
+  margin: var(--sp-8) 0 var(--sp-6);
   border-collapse: separate;
   border-spacing: 2px;
   font-size: var(--fs-xs);
@@ -112,14 +112,14 @@ ul.changes li.aghanim-shard.li-formula {
   color: var(--gold);
   font-weight: var(--fw-semi);
   font-size: var(--fs-2xs);
-  padding: 4px 0;
+  padding: var(--sp-4) 0;
   text-align: center;
   border-radius: var(--r-s);
 }
 .formula-table tbody th {
   width: 42px;
   text-align: left;
-  padding: 4px 8px;
+  padding: var(--sp-4) var(--sp-8);
   background: rgb(var(--line-rgb) / 0.5);
   color: var(--text-main);
   font-weight: var(--fw-bold);
@@ -128,7 +128,7 @@ ul.changes li.aghanim-shard.li-formula {
   letter-spacing: 0.3px;
 }
 .formula-table tbody td {
-  padding: 4px 4px;
+  padding: var(--sp-4) var(--sp-4);
   text-align: center;
   background: rgb(var(--line-rgb) / 0.25);
   color: var(--text-main);
@@ -154,10 +154,10 @@ ul.changes li.aghanim-shard.li-formula {
 .formula-table.lv-values th:first-child, .formula-table.lv-values td:first-child { width: auto; }
 /* the name may wrap: a phone squeezes this column and a nowrap name ran into Value (Sonnet review 2026-11-08) */
 .formula-table.lv-values tbody th.lv-ab { width: auto; min-width: 96px; overflow-wrap: normal; font-size: var(--fs-s); color: var(--text-bright); }
-.formula-table.lv-values .lv-ab-in { display: flex; align-items: center; gap: 6px; }   /* a wrapped name stays by the icon */
+.formula-table.lv-values .lv-ab-in { display: flex; align-items: center; gap: var(--sp-6); }   /* a wrapped name stays by the icon */
 .formula-table.lv-values .lv-ab img { width: 24px; height: 24px; flex: none; border-radius: var(--r-s); }
-.formula-table.lv-values td.lv-label { text-align: left; padding: 4px 8px; }
-.formula-table.lv-values td.lv-scale { width: 22px; min-width: 22px; padding: 2px; }
+.formula-table.lv-values td.lv-label { text-align: left; padding: var(--sp-4) var(--sp-8); }
+.formula-table.lv-values td.lv-scale { width: 22px; min-width: 22px; padding: var(--sp-2); }
 .formula-table.lv-values .lv-scale img { width: 16px; min-width: 16px; height: 16px; vertical-align: middle; border-radius: var(--r-round); }
 .formula-table.lv-values td { color: var(--text-dim); }
 .formula-table.lv-values td.lv-label { color: var(--text-main); }
@@ -192,7 +192,7 @@ ul.changes li.li-formula { container-type: inline-size; }
 .legend-categories {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-6);
   flex-wrap: nowrap;
   white-space: nowrap;
 }
@@ -202,7 +202,7 @@ ul.changes li.li-formula { container-type: inline-size; }
   font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  margin-right: 4px;
+  margin-right: var(--sp-4);
   /* Matches .legend-tags strong so Group badges align with the Tags row. */
   flex: 0 0 auto;
   width: 46px;
@@ -212,7 +212,7 @@ ul.changes li.li-formula { container-type: inline-size; }
   user-select: none;
   font-family: inherit;
   font-size: var(--fs-xs);
-  padding: 3px 9px;
+  padding: var(--sp-2) var(--sp-8);
   border-radius: var(--r-s);
   background: rgb(var(--gold-rgb) / 0.06);
   color: #a29e94;
@@ -239,7 +239,7 @@ body.cat-filter-active .cat-hide { display: none !important; }
   user-select: none;
   font-family: inherit;
   font-size: var(--fs-xs);
-  padding: 2px 9px;
+  padding: var(--sp-2) var(--sp-8);
   filter: brightness(1.15);             /* a little brighter (owner 2026-11-06: "фильтры-теги чуть-чуть ярче") */
   transition: filter 0.12s, transform 0.12s;
 }
@@ -261,7 +261,7 @@ body.cat-filter-active .cat-hide { display: none !important; }
    scripts.js already removed the bulk of the per-cell DOM weight, so
    leaving CV off is the better trade — visual freedom > the last bit
    of paint-skip. */
-.entity-block { margin-bottom: 6px; }
+.entity-block { margin-bottom: var(--sp-6); }
 /* All entity-block children flush against the entity-block left edge (margin
    not padding — padding-left controls INTERNAL content inset, which the
    visual boxes need to keep at 14px so their content aligns with the entity

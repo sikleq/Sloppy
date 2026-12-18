@@ -8,7 +8,7 @@
   /* Spans the full page width on every table page (Neutral Creeps /
      Neutral Abilities / Mana Items) — no max-width clamp. The toolbar's
      padding-top below handles the gap to the View / Price controls. */
-  margin: 4px 0 0;
+  margin: var(--sp-4) 0 0;
   font-size: var(--fs-s);
   line-height: var(--lh-normal);
   color: var(--text-dim);
@@ -16,7 +16,7 @@
 .mr-blurb strong { color: var(--text-main); font-weight: var(--fw-semi); }
 .mr-blurb code {
   background: rgb(var(--text-dimmer-rgb) / 0.12);
-  padding: 1px 5px;
+  padding: 1px var(--sp-4);
   border-radius: var(--r-s);
   font-size: var(--fs-s);
   color: var(--text-main);
@@ -61,7 +61,7 @@
   color: var(--text-bright);
   font-weight: var(--fw-semi);
   text-align: center;
-  padding: 6px 6px;
+  padding: var(--sp-6) var(--sp-6);
   line-height: var(--lh-tight);
   /* Cyan bottom rim + drop shadow drawn via box-shadow, NOT border-bottom:
      Chrome drops collapsed borders on sticky cells mid-scroll (the line
@@ -100,7 +100,7 @@
      the Neutral Creeps / Neutral Abilities / Calendar pages. JS reads the
      resulting total height into --mr-thead-top automatically. */
   margin-bottom: 0;
-  padding: 28px 0 14px;
+  padding: var(--sp-28) 0 var(--sp-14);
 }
 /* OPAQUE hover background — a translucent one let table rows scrolling
    beneath the sticky header bleed through. This is the var(--bg-panel-3) base blended
@@ -117,7 +117,7 @@
 }
 /* sort-ind look (mask + colour) is defined once in the shared rule above. */
 .mr-table tbody td {
-  padding: 6px 10px;
+  padding: var(--sp-6) var(--sp-10);
   border-bottom: 1px solid var(--tbl-row-line);
   text-align: center;
   color: var(--text-main);
@@ -133,14 +133,14 @@
   align-items: center;
   /* Room so the hover-zoomed icon (.mr-ico scales 1.8) doesn't cover the name
      — same fix as Neutral Abilities' .ua-ability-inner gap. */
-  gap: 16px;
+  gap: var(--sp-16);
   text-align: left;
   min-width: 230px;
 }
 .mr-name-body {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-6);
 }
 .mr-name-text {
   text-align: left;
@@ -202,13 +202,13 @@
 .mr-price-range {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--sp-4);
 }
 .mr-price-input {
   box-sizing: border-box;
   width: 52px;
   height: 24px;
-  padding: 0 4px;
+  padding: 0 var(--sp-4);
   border: 2px solid transparent;
   border-image: var(--px-edge) 2 stretch;
   border-radius: 0;
@@ -226,7 +226,7 @@
 .mr-price-input::-webkit-outer-spin-button,
 .mr-price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .mr-price-input { -moz-appearance: textfield; }
-.mr-price-sep { color: var(--text-dimmer); font-size: var(--fs-s); padding: 0 2px; user-select: none; }
+.mr-price-sep { color: var(--text-dimmer); font-size: var(--fs-s); padding: 0 var(--sp-2); user-select: none; }
 /* X button — flush against the right edge of the combo, no own border.
    `hidden` attr on render hides it until at least one bound is set; JS
    un-hides on input. */
@@ -235,7 +235,7 @@
   background: transparent;
   color: var(--text-dim);
   cursor: pointer;
-  padding: 4px 6px;
+  padding: var(--sp-4) var(--sp-6);
   display: inline-flex;
   align-items: center;
   justify-content: center;

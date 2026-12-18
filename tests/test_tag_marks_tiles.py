@@ -40,8 +40,8 @@ def test_a_rows_tag_is_a_small_tile_where_its_tag_stood():
     assert '"◆"' not in css and "--tm-gap" not in css + js and "placeTagMark" not in js
     assert "  .tag-marks ul.changes > li > .badge[data-tag] { left: 0; top: 4px; z-index: 2; }" in css
     assert "    width: 22px; min-width: 0; height: 18px; padding: 0; display: flex;" in css
-    assert "> .badge[data-tag] + .row-text {\n    padding-left: 30px; }" in css
-    assert "display: inline-block; width: 22px; margin: 0 8px 0 -30px; text-align: center; }" in css   # a bullet row
+    assert "> .badge[data-tag] + .row-text {\n    padding-left: var(--mark-gutter); }" in css and ".tag-marks { --mark-gutter: 30px; }" in css
+    assert "display: inline-block; width: 22px; margin: 0 var(--sp-8) 0 calc(-1 * var(--mark-gutter)); text-align: center; }" in css   # a bullet row
     assert "@media (min-width: 761px) {" in css.split("generated icons: begin")[0].split("Tags as small tiles")[1]
     assert not hasattr(tag_marks, "lead_icon_rows") and "li-lead-icon" not in css     # it only kept a diamond off
 
@@ -168,7 +168,7 @@ def test_a_new_blocks_row_of_another_tag_has_its_tab_and_bullets_share_the_edge(
     css = read_css()
     assert ('.tag-marks .entity-block.is-new ul.changes > li:not([data-tag~="new"]) > .badge[data-tag] { display: flex; }'
             in css)                                                   # a new block's NEW rows keep their bullet
-    assert "display: inline-block; width: 22px; margin: 0 8px 0 -30px; text-align: center; }" in css
+    assert "display: inline-block; width: 22px; margin: 0 var(--sp-8) 0 calc(-1 * var(--mark-gutter)); text-align: center; }" in css
 
 
 def test_a_game_formula_title_tag_is_a_tile():

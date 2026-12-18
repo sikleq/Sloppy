@@ -140,7 +140,7 @@ def test_three_cards_in_a_line_start_their_parts_on_one_line_and_do_not_fold():
     from patch.css_bundle import read_css
     from patch.js_bundle import JS_PARTS, read_js
     css, js = read_css(), read_js()
-    assert ".card-pair.card-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 18px; }" in css
+    assert ".card-pair.card-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--sp-16); }" in css
     # each folds on its own, no heights evened (owner 2026-11-06: "Лучше дать возможность сворачивать/разворачивать
     # карточки по отдельности … не обязательно одинаковой высоты")
     assert ".card-trio .acr-fold-toggle" not in css and ".card-trio .acr-fold > .acr-fold-body" not in css

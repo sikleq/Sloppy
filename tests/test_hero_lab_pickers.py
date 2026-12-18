@@ -40,7 +40,7 @@ def test_pickers_fit_a_phone():
     stats_css = (ROOT / "src" / "css" / "hero-lab-stats.css").read_text(encoding="utf-8")   # not glob order: CI's differs
     card = stats_css[stats_css.index("\n.hl-picker-card {"):]
     assert "max-width: 100%" in card[:card.index("}")]
-    assert re.search(r"\.hl-overlay\.is-open\s*\{\s*padding:\s*10px", CSS)
+    assert re.search(r"\.hl-overlay\.is-open\s*\{\s*padding:\s*var\(--sp-10\)", CSS)
     assert not re.search(r"^\.ec-shop\[data-panels=\"2\"\]\s*\{\s*grid-template-columns:\s*1fr 1fr", CSS, re.M)
     assert re.search(r"@media \(min-width: 1101px\) \{ \.ec-shop\[data-panels=\"2\"\]", CSS)
     assert re.search(r"\.hl-overlay\.is-open \{[^}]*grid-template-columns: minmax\(0, 1fr\)", CSS)   # else max-width: 100% is moot

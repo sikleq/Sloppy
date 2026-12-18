@@ -101,7 +101,7 @@ def test_an_old_new_card_on_7_38_is_a_deck_with_the_old_card_under():
     assert ".ability-change.unified-panes.is-deck > .ability-change-pane.has-vals:not(.deck-hid) { grid-column: 1 / -1; display: grid;" in css
     assert "> .ability-change-pane.has-vals {" not in css
     assert ".ability-change.unified-panes.is-deck { grid-template-columns: minmax(0, 1fr) 23px minmax(0, 1fr);" in css
-    assert "padding: 0 10px; --pt: 0px; --px: 10px;" in css            # "надпись слишком близко к рамке"
+    assert "padding: 0 var(--sp-10); --pt: 0px; --px: 10px;" in css            # "надпись слишком близко к рамке"
     js = (ROOT / "src" / "js" / "card-deck.js").read_text(encoding="utf-8")
     assert "deck.classList.toggle('deck-old', toOld)" in js
     # only the patch tab swaps (owner 2026-11-10: a click anywhere fought the card's own buttons -> "да, ярлык"); the
@@ -250,7 +250,7 @@ def test_a_deck_pane_gets_its_header_values_and_its_texts_numbers_as_rows(monkey
     assert '<div class="vt-v"><b class="iab-num">20%</b></div>' in out          # as the text writes it, with its %
     assert '<div class="vt-v vt-first"><b class="iab-num">75</b></div>' in out  # a header number bold ("75" stood thin)
     css = (ROOT / "src" / "css" / "patch-ability-change.css").read_text(encoding="utf-8")
-    assert ".value-table > .vt-l > .iab-ico:first-child { margin-right: 6px; top: 0; }" in css   # "иконка слишком близко"
+    assert ".value-table > .vt-l > .iab-ico:first-child { margin-right: var(--sp-6); top: 0; }" in css   # "иконка слишком близко"
     # a value lit by its card gets its % on hover from the row's "from X to" when the old card had none (Spirit Bear)
     from patch.deck_values import mark_new_values
     lit = ('<div class="value-table"><div class="vt-l">Cooldown</div><div class="vt-v"><span class="iab-hl iab-hl-buff '

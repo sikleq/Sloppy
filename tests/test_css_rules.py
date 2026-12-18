@@ -147,4 +147,4 @@ def test_aghanims_cards_keep_even_padding_inside_an_ability_change_block():
     css = read_css()
     rule = re.search(r"\.ability-change-block \.ability-change\.unified-panes\.aghs-change > \.ability-change-pane"
                      r"\s*\{([^}]*)\}", css)
-    assert rule and "padding: 10px 14px" in rule.group(1) and "--pt: 10px" in rule.group(1)
+    assert rule and "padding: var(--sp-10) var(--sp-14)" in rule.group(1) and "--pt: 10px" in rule.group(1)

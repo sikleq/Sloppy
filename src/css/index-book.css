@@ -17,7 +17,7 @@
 .inv-book {
   position: relative;
   z-index: 2;                          /* above the signature wall (z 1) */
-  padding: 26px 38px 36px;
+  padding: var(--sp-24) var(--sp-32) var(--sp-32);
   background:
     radial-gradient(120% 90% at 50% 0%, rgba(120, 92, 48, 0.20), rgba(0, 0, 0, 0) 60%),
     linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
@@ -192,21 +192,21 @@
   display: block;
   width: 76%;
   height: auto;
-  margin: 14px auto 24px;
+  margin: var(--sp-14) auto var(--sp-24);
   image-rendering: pixelated;
   opacity: 0.9;
 }
 .inv-grid {
   display: grid;
   grid-template-columns: repeat(5, auto);   /* max 5 tiles per row */
-  gap: 9px 12px;
+  gap: var(--sp-8) var(--sp-12);
   justify-content: center;
 }
 .inv-cell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
+  gap: var(--sp-8);
   text-decoration: none;
 }
 .inv-slot {

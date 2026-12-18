@@ -4,7 +4,7 @@
 .version-picker {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--sp-4);
 }
 /* Nav button: soft rounded-rect "tablet" with a thin SVG chevron drawn
    precisely in the centre. No font glyph (font baselines vary across
@@ -61,7 +61,7 @@
   background: var(--shadow-28);
   box-shadow: inset 0 1px 2px var(--shadow-50);
   border: 1px solid transparent;
-  padding: 0 12px;
+  padding: 0 var(--sp-12);
   height: 38px;
   border-radius: 0;
   clip-path: polygon(2px 0, calc(100% - 2px) 0, 100% 2px,
@@ -84,7 +84,7 @@
 /* Calendar variant — no dropdown; .release-info takes its place on the right, its height set by its lines. */
 .nav-context-calendar .release-info {
   align-items: center;
-  padding: 6px 18px;
+  padding: var(--sp-6) var(--sp-16);
   min-width: 110px;
   height: auto;
 }
@@ -98,13 +98,13 @@
   background: var(--shadow-28);
   box-shadow: inset 0 1px 2px var(--shadow-50);
   border: 1px solid transparent;
-  padding: 0 14px;
+  padding: 0 var(--sp-14);
   height: 38px;
   border-radius: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: var(--sp-6);
   cursor: pointer;
   line-height: 1;
   transition: background 0.15s;
@@ -127,7 +127,7 @@
   color: var(--text-main);
   font-size: var(--fs-xl);
   letter-spacing: 1px;
-  padding: 0 16px;
+  padding: 0 var(--sp-16);
 }
 /* Materials sub-nav context: the nav-inner grid is align-items:center, but
    .nav-context carries margin-bottom:8px to nudge the patch-page picker up
@@ -140,7 +140,7 @@
   font-size: var(--fs-m);
   color: var(--text-muted-blue-2);
   line-height: var(--lh-none);
-  margin-top: 2px;
+  margin-top: var(--sp-2);
   font-weight: var(--fw-semi);
 }
 
@@ -158,7 +158,7 @@
   border: 1px solid var(--line);
   border-radius: var(--r-m);
   box-shadow: 0 8px 24px var(--shadow-40);
-  padding: 6px;
+  padding: var(--sp-6);
   display: none;
   z-index: var(--z-float);
   max-height: 320px;
@@ -174,7 +174,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 12px;
+  padding: var(--sp-8) var(--sp-12);
   border-radius: var(--r-s);
   text-decoration: none;
   color: var(--text-main);
@@ -198,7 +198,7 @@
   color: var(--text-dimmer);
   font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;
-  margin-left: 14px;
+  margin-left: var(--sp-14);
 }
 .version-item.current .vi-date {
   color: rgb(var(--gold-rgb) / 0.5);
@@ -208,10 +208,10 @@
 }
 /* a patch with map-file updates: its row plus a small "▸ 2" button that opens them underneath (closed unless the
    page is one of them — the owner 2026-11-19: "so they have to be picked, not always open") */
-.version-group-row { display: flex; align-items: stretch; gap: 2px; }
+.version-group-row { display: flex; align-items: stretch; gap: var(--sp-2); }
 .version-group-row > .version-item { flex: 1 1 auto; }
 .vi-sub-toggle {
-  display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; border: 0; border-radius: var(--r-s);
+  display: inline-flex; align-items: center; gap: var(--sp-4); padding: 0 var(--sp-8); border: 0; border-radius: var(--r-s);
   background: none; color: var(--text-dim); font: inherit; font-size: var(--fs-m); cursor: pointer;
 }
 .vi-sub-toggle:hover { background: var(--bg-panel-4); color: var(--text-main); }
@@ -220,7 +220,7 @@
 /* the map files of client updates inside a patch (Terrain "7.42-v2"): rows of the same size and font as every other
    one (the owner 2026-12-04: "всё разноразмерное"), only moved in, with a thin line on the left tying them to the
    patch above. Folded they keep their width, so the menu does not jump when it opens. */
-.version-subitems { height: 0; overflow: hidden; visibility: hidden; margin-left: 12px; padding-left: 4px; border-left: 1px solid var(--line); }
+.version-subitems { height: 0; overflow: hidden; visibility: hidden; margin-left: var(--sp-12); padding-left: var(--sp-4); border-left: 1px solid var(--line); }
 .version-group.open .version-subitems { height: auto; overflow: visible; visibility: visible; }
 .version-menu .version-item:focus-visible { outline-offset: -2px; }
 .version-subitem .vi-name { white-space: nowrap; }

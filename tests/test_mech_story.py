@@ -349,7 +349,7 @@ def test_an_example_name_stays_on_the_line_of_the_words_around_it():
     # inline-flex put the name on the icon's centre: it stood off the text line
     from patch.css_bundle import read_css
     css = read_css()
-    assert ".ac-sub { white-space: nowrap; margin-right: 2px; }" in css and "vertical-align: -5px" in css
+    assert ".ac-sub { white-space: nowrap; margin-right: var(--sp-2); }" in css and "vertical-align: -5px" in css
 
 
 def test_738_examples_have_icons():

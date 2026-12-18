@@ -142,7 +142,7 @@
 .support-options {
   display: flex;
   justify-content: center;
-  gap: 9px 12px;
+  gap: var(--sp-8) var(--sp-12);
   flex-wrap: wrap;
 }
 /* Identical to a grid tile (.inv-cell): same slot/icon/caption sizes + the same
@@ -152,7 +152,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 9px;
+  gap: var(--sp-8);
   text-decoration: none;
   cursor: pointer;
 }
@@ -279,7 +279,7 @@
   position: relative;
   text-align: center;          /* divider centres on its own — unaffected by the
                                   arrow, so the arrow can never shift it */
-  margin: 14px 0 24px;
+  margin: var(--sp-14) 0 var(--sp-24);
   line-height: 0;
 }
 .inv-divider-row .inv-divider {
@@ -293,7 +293,7 @@
   right: 89%;                  /* right edge just left of the divider's left end */
   transform: translateY(-50%);
   display: none;
-  padding: 5px 6px;
+  padding: var(--sp-4) var(--sp-6);
   background: none;
   border: none;
   cursor: pointer;
@@ -339,6 +339,6 @@
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 10px;                   /* gap between release-info and the version-picker control */
+  gap: var(--sp-10);                   /* gap between release-info and the version-picker control */
   justify-self: end;
 }

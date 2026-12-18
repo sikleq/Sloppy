@@ -24,9 +24,9 @@
 }
 .hlt-head {
   display: flex;
-  gap: 10px;
+  gap: var(--sp-10);
   align-items: center;
-  padding: 11px 12px 9px;
+  padding: var(--sp-10) var(--sp-12) var(--sp-8);
 }
 /* Neutral items — tier-coloured header (game NeutralTier1..5 palette):
      T1 #BEBEBE  T2 #92E47E  T3 #7F93FC  T4 #D57BFF  T5 #FFE195
@@ -49,7 +49,7 @@
   flex-shrink: 0;
   object-fit: cover;
 }
-.hlt-title { display: flex; flex-direction: column; gap: 3px; }
+.hlt-title { display: flex; flex-direction: column; gap: var(--sp-2); }
 .hlt-name {
   color: #fff;
   font-size: var(--fs-xl);
@@ -64,7 +64,7 @@
   font-weight: var(--fw-semi);
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--sp-4);
 }
 .hlt-gold-icon {
   width: 20px; height: 14px;
@@ -73,16 +73,16 @@
   flex-shrink: 0;
 }
 .hlt-info {
-  padding: 4px 12px 6px;
+  padding: var(--sp-4) var(--sp-12) var(--sp-6);
   font-size: var(--fs-s);
   color: #757E91;             /* TextColorStat */
   letter-spacing: 0.04em;
 }
 .hlt-stats {
-  padding: 5px 12px 9px;
+  padding: var(--sp-4) var(--sp-12) var(--sp-8);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sp-2);
 }
 .hlt-stat {
   font-size: var(--fs-l);
@@ -99,7 +99,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 5px 11px;
+  padding: var(--sp-4) var(--sp-10);
   font-size: var(--fs-s);
   font-weight: var(--fw-semi);
   text-transform: uppercase;
@@ -123,13 +123,13 @@
 }
 .hlt-ability-costs {
   display: flex;
-  gap: 12px;
+  gap: var(--sp-12);
   align-items: center;
   font-size: var(--fs-m);
   font-weight: var(--fw-bold);
   color: #CEDDF0;
 }
-.hlt-cost-icon { display: flex; align-items: center; gap: 3px; }
+.hlt-cost-icon { display: flex; align-items: center; gap: var(--sp-2); }
 .hlt-cost-icon::before {
   content: '';
   display: inline-block;
@@ -144,7 +144,7 @@
 .hlt-mana-cost::before { background-image: url('icons/misc/tt_manacost.png'); }
 .hlt-cooldown::before { background-image: url('icons/misc/tt_cooldown.png'); }
 .hlt-desc {
-  padding: 9px 12px;
+  padding: var(--sp-8) var(--sp-12);
   font-size: var(--fs-l);
   color: #626d7b;            /* item description body (game) */
   background: #1b242d;
@@ -153,19 +153,19 @@
 .hlt-desc.is-passive { background: #1b242d; color: #626d7b; }
 .hlt-desc.is-active  { background: #171d2f; color: #7a80a7; }
 .hlt-desc.is-use     { background: #15221f; color: #7b8a72; }
-.hlt-desc br { display: block; margin: 3px 0; }
+.hlt-desc br { display: block; margin: var(--sp-2) 0; }
 .hlt-desc .GameplayValues { color: #474a61; }
 .hlt-desc .GameplayVariable { color: #7e8c9d; }
 .hlt-desc.is-active .GameplayVariable { color: #9f9fcf; }
 .hlt-desc.is-use .GameplayVariable { color: #95c07a; }
 .hlt-notes {
-  padding: 7px 12px 9px;
+  padding: var(--sp-6) var(--sp-12) var(--sp-8);
   border-top: 1px solid rgba(255,255,255,0.035);
   background: #111820;
 }
 .hlt-note {
   position: relative;
-  padding-left: 10px;
+  padding-left: var(--sp-10);
   color: #757e91;
   font-size: var(--fs-s);
   line-height: var(--lh-tight);
@@ -179,8 +179,8 @@
 @media (max-width: 1040px) {
   .hero-lab {
     grid-template-columns: 1fr;
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-left: var(--sp-16);
+    padding-right: var(--sp-16);
   }
   .hl-diff-panel {
     order: 3;
@@ -193,7 +193,7 @@
   .hl-inventory {
     justify-content: start;
   }
-  .hl-overlay.is-open { padding: 10px; }   /* the card is 100vw - 20px: the overlay's 28px padding pushed it off screen */
+  .hl-overlay.is-open { padding: var(--sp-10); }   /* the card is 100vw - 20px: the overlay's 28px padding pushed it off screen */
   .hl-picker-card {
     width: min(100vw - 20px, 1180px);
     max-height: calc(100vh - 20px);
@@ -201,8 +201,8 @@
 }
 @media (max-width: 560px) {
   .hero-lab {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-left: var(--sp-10);
+    padding-right: var(--sp-10);
   }
   .hl-identity {
     grid-template-columns: 1fr;
@@ -275,20 +275,20 @@
    panel (flex-basis 100% forces a wrap) — even when there are few other controls.
    No leading divider/indent since it owns its row. */
 .toolbar-panel > .hd-search {
-  flex: 1 1 100%; min-width: 0; padding-left: 0; margin-top: 2px;
+  flex: 1 1 100%; min-width: 0; padding-left: 0; margin-top: var(--sp-2);
 }
 .toolbar-panel > .hd-search::before { content: none; }
 .toolbar-panel > .hd-search input { width: 100%; box-sizing: border-box; }
 /* "Remove" group + search wrapped in the SAME 32px bordered pill-block as the
    switches, so all toolbar controls share one height/baseline. */
 .hd-remove-group {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 32px; box-sizing: border-box; padding: 0 10px;
+  display: inline-flex; align-items: center; gap: var(--sp-6);
+  height: 32px; box-sizing: border-box; padding: 0 var(--sp-10);
   background: var(--bg-panel-3); border: 1px solid var(--line); border-radius: var(--r-m);
 }
 /* a phone: the eight tags wrap onto two lines, the row was cut at the panel's edge ("REWORK S…", audit 2026-11-08) */
 @media (max-width: 760px) {
-  .hd-remove-group { flex-wrap: wrap; height: auto; row-gap: 6px; padding-top: 4px; padding-bottom: 4px; }
+  .hd-remove-group { flex-wrap: wrap; height: auto; row-gap: var(--sp-6); padding-top: var(--sp-4); padding-bottom: var(--sp-4); }
 }
 .hd-search { flex: 0 1 240px; min-width: 150px; }
 .hd-search input { height: 32px; box-sizing: border-box; }
@@ -296,7 +296,7 @@
    (inset shadow + nudge) and greys out — visibly "off". */
 .hd-tag {
   cursor: pointer; user-select: none; font-family: inherit; font-size: var(--fs-xs);
-  padding: 2px 9px; transition: filter 0.12s, transform 0.12s, opacity 0.12s, box-shadow 0.12s;
+  padding: var(--sp-2) var(--sp-8); transition: filter 0.12s, transform 0.12s, opacity 0.12s, box-shadow 0.12s;
 }
 .hd-tag:hover { filter: brightness(1.18); transform: translateY(-1px); }
 .hd-tag.removed {
@@ -310,8 +310,8 @@
    itself is a floating box. */
 .hd-dd { position: relative; display: inline-flex; }
 .hd-dd-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 32px; box-sizing: border-box; padding: 0 2px;
+  display: inline-flex; align-items: center; gap: var(--sp-6);
+  height: 32px; box-sizing: border-box; padding: 0 var(--sp-2);
   background: transparent; border: none; border-radius: 0;
   color: var(--text-main); font-family: inherit; font-size: var(--fs-s);
   cursor: pointer; user-select: none; transition: color 0.12s;
@@ -326,19 +326,19 @@
   position: fixed; z-index: var(--z-menu);
   min-width: 150px; white-space: nowrap; max-height: 70vh; overflow: auto;
   background: var(--bg-panel); border: 1px solid var(--line); border-radius: var(--r-m);
-  padding: 5px; box-shadow: 0 6px 22px var(--shadow-50);
+  padding: var(--sp-4); box-shadow: 0 6px 22px var(--shadow-50);
   display: flex; flex-direction: column; gap: 1px;
 }
 .hd-dd-menu[hidden] { display: none; }
 .hd-dd-opt {
-  display: flex; align-items: center; gap: 8px;
-  padding: 6px 10px; border-radius: var(--r-s);
+  display: flex; align-items: center; gap: var(--sp-8);
+  padding: var(--sp-6) var(--sp-10); border-radius: var(--r-s);
   font-size: var(--fs-s); color: var(--text-main); cursor: pointer; user-select: none;
 }
 .hd-dd-opt:hover { background: var(--bg-panel-3); }
 .hd-dd-opt input { accent-color: var(--gold); width: 14px; height: 14px; cursor: pointer; flex: none; }
 .hd-dd-all { font-weight: var(--fw-bold); color: var(--gold); }   /* the "All" master row */
-.hd-dd-sep { height: 1px; margin: 3px 2px; }
+.hd-dd-sep { height: 1px; margin: var(--sp-2) var(--sp-2); }
 /* The dynamics toolbar must out-stack the table's sticky header/corner cells
    (z up to 52, hover-zoom 60) so an open dropdown popover isn't hidden under them.
    Overrides the z-index:6 from `.creeps-scroll > .inbox-bar`. */
@@ -349,12 +349,12 @@
    even when the control is the panel's FIRST child (mana_items, where the divider's
    left gap doesn't apply). */
 .toolbar-panel .mr-price-range {
-  height: 32px; box-sizing: border-box; padding-left: 12px;
+  height: 32px; box-sizing: border-box; padding-left: var(--sp-12);
   background: transparent; border-color: transparent;
 }
 .mr-price-label {
   font-size: var(--fs-xs); font-weight: var(--fw-semi); text-transform: uppercase; letter-spacing: 0.6px;
-  color: var(--text-dim); padding-right: 4px; user-select: none;
+  color: var(--text-dim); padding-right: var(--sp-4); user-select: none;
 }
 .toolbar-panel .mr-price-clear { border-left: none; }
 /* Uniform 32px height for the flat switches too, so every panel control lines up. */
@@ -366,7 +366,7 @@
 .heroes-dyn-table td.hd-gsep { border-left: 2px solid rgb(var(--text-main-rgb) / 0.25); }
 /* Patch column header: just the version; release date shows in the hover tip. */
 .heroes-dyn-table th.hd-patch {
-  white-space: nowrap; padding: 4px 2px; font-weight: var(--fw-semi); font-size: var(--fs-s);
+  white-space: nowrap; padding: var(--sp-4) var(--sp-2); font-weight: var(--fw-semi); font-size: var(--fs-s);
   color: var(--text-main); text-align: center; vertical-align: bottom; cursor: help;
   overflow: hidden;
 }
@@ -389,7 +389,7 @@
 .heroes-dyn-table td.hd-cell {
   text-align: center;
   vertical-align: middle;
-  padding: 2px;
+  padding: var(--sp-2);
   line-height: 0;
 }
 /* Trailing spacer column: fills the reserved right-edge gutter (where the last

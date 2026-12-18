@@ -2,10 +2,10 @@
    A short horizontal band (≈1/3 the calendar's height) of small charts, not a
    full card. Breaks out to the current-year block's width (same -140px). */
 .cal-infographic {
-  margin: 10px -140px 6px;
+  margin: var(--sp-10) -140px var(--sp-6);
   display: flex;
   align-items: stretch;
-  padding: 12px 6px;
+  padding: var(--sp-12) var(--sp-6);
   background:
     linear-gradient(180deg, rgb(var(--bg-panel-4-rgb) / 0.5) 0%, rgb(var(--bg-panel-2-rgb) / 0.5) 100%);
   /* Border + shadow matched to .cal-year-block.is-current. */
@@ -21,7 +21,7 @@
 .cal-ig-panel {
   flex: 1 1 0;
   min-width: 0;
-  padding: 0 22px;
+  padding: 0 var(--sp-20);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -31,9 +31,9 @@
 .cal-ig-title { font-size: var(--fs-l); font-weight: var(--fw-bold); color: var(--text-bright); letter-spacing: 0.3px; }
 .cal-ig-sub {
   font-size: var(--fs-2xs); color: var(--text-dimmer); text-transform: uppercase;
-  letter-spacing: 0.5px; margin-bottom: 9px;
+  letter-spacing: 0.5px; margin-bottom: var(--sp-8);
 }
-.cal-ig-statline { display: flex; flex-direction: column; gap: 3px; font-size: var(--fs-s); color: var(--text-dim); }
+.cal-ig-statline { display: flex; flex-direction: column; gap: var(--sp-2); font-size: var(--fs-s); color: var(--text-dim); }
 .cal-ig-statline b {
   color: var(--gold); font-size: var(--fs-m); font-weight: var(--fw-bold); font-variant-numeric: tabular-nums;
 }
@@ -43,12 +43,12 @@
 .cal-ig-rule {
   height: 1px;
   align-self: stretch;
-  margin: 4px 0;
+  margin: var(--sp-4) 0;
   background: rgb(var(--text-main-rgb) / 0.12);
 }
 .cal-ig-h {
   font-size: var(--fs-2xs); font-weight: var(--fw-semi); color: var(--text-muted-blue); text-transform: uppercase;
-  letter-spacing: 0.6px; margin-bottom: 8px; text-align: center;
+  letter-spacing: 0.6px; margin-bottom: var(--sp-8); text-align: center;
 }
 /* Sparkline (SVG) — smooth line + gradient area + point dots. */
 .cal-ig-spark {
@@ -94,15 +94,15 @@
 }
 .cal-ig-pt:hover .cal-ig-pt-val { opacity: 1; }
 @media (max-width: 760px) {
-  .cal-infographic { flex-direction: column; gap: 14px; }
-  .cal-ig-panel + .cal-ig-panel { border-left: none; border-top: 1px solid var(--bg-panel-4); padding-top: 12px; }
+  .cal-infographic { flex-direction: column; gap: var(--sp-14); }
+  .cal-ig-panel + .cal-ig-panel { border-left: none; border-top: 1px solid var(--bg-panel-4); padding-top: var(--sp-12); }
 }
 
 /* MODE 2: COMPACT */
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 4px;
+  gap: var(--sp-4);
 }
 .cal-month {
   display: flex;
@@ -114,14 +114,14 @@
   color: var(--text-dimmer);
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  margin-bottom: 6px;
+  margin-bottom: var(--sp-6);
 }
 .cal-month-cells {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--sp-2);
   min-height: 44px;
-  padding: 2px;
+  padding: var(--sp-2);
   border-left: 1px solid var(--bg-panel-4);
 }
 .cal-patch {
@@ -129,7 +129,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 4px 2px;
+  padding: var(--sp-4) var(--sp-2);
   border-radius: var(--r-s);
   text-decoration: none;
   font-family: inherit;
@@ -149,7 +149,7 @@
   font-weight: var(--fw-normal);
   color: #b8b8b8;
   line-height: var(--lh-none);
-  margin-bottom: 2px;
+  margin-bottom: var(--sp-2);
   white-space: nowrap;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -210,7 +210,7 @@ span.cal-patch {
 .cal-full-grid {
   display: grid;
   grid-template-columns: 60px repeat(31, 1fr);
-  gap: 2px;
+  gap: var(--sp-2);
   font-variant-numeric: tabular-nums;
 }
 .cal-full-month-name {
@@ -222,7 +222,7 @@ span.cal-patch {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-right: 6px;
+  padding-right: var(--sp-6);
 }
 .cal-full-day {
   aspect-ratio: 1;

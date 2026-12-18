@@ -219,7 +219,7 @@ def test_old_cards_are_not_dimmed_and_the_dock_has_no_button_for_it():
 
 def test_search_result_owner_keeps_its_gap():
     css = open(os.path.join(_ROOT_1110, "src", "css", "patch-toolbar.css"), encoding="utf-8").read()
-    assert "white-space: nowrap; margin-left: 4px; }" in css
+    assert "white-space: nowrap; margin-left: var(--sp-4); }" in css
 
 
 def test_the_search_knows_facets_and_abilities_a_row_names_by_its_icon():

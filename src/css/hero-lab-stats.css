@@ -1,6 +1,6 @@
 /* ── Hero Lab: Dota-style stats UI ─────────────────────────────────────── */
 .hl-dota-stats {
-  margin-top: 10px;
+  margin-top: var(--sp-10);
   font-family: var(--font-dota);
 }
 .hl-dota-combat {
@@ -11,12 +11,12 @@
 .hl-dota-stat-panel {
   flex: 1 1 50%;
   min-width: 0;
-  padding: 8px;
+  padding: var(--sp-8);
   background: linear-gradient(to top, var(--bg-panel-3), #000);
 }
 .hl-diff-panel {
   min-width: 0;
-  padding: 8px;
+  padding: var(--sp-8);
   background: linear-gradient(to top, var(--bg-panel-3), #000);
 }
 .hl-dota-attack {
@@ -37,7 +37,7 @@
   letter-spacing: 2px;
   color: #656565;
   text-align: center;
-  margin: 0 0 5px;
+  margin: 0 0 var(--sp-4);
   padding: 0;
   text-transform: uppercase;
 }
@@ -45,10 +45,10 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 6px;
+  gap: var(--sp-6);
   border-top: 1px solid rgba(255, 255, 255, 0.012);
   min-height: 19px;
-  padding: 2px 0;
+  padding: var(--sp-2) 0;
 }
 .hl-ds-name {
   font-size: 13px;
@@ -81,8 +81,8 @@
 .hl-da-row {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 5px 8px;
+  gap: var(--sp-8);
+  padding: var(--sp-4) var(--sp-8);
   min-height: 48px;
 }
 .hl-da-primary-row {
@@ -92,17 +92,17 @@
   height: 32px;
   flex: 0 0 32px;
   object-fit: contain;
-  margin-top: 2px;
+  margin-top: var(--sp-2);
 }
 .hl-da-details {
   flex: 1 1 0;
   min-width: 0;
-  padding-top: 4px;
+  padding-top: var(--sp-4);
 }
 .hl-da-top {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: var(--sp-6);
   flex-wrap: wrap;
 }
 .hl-da-base {
@@ -147,7 +147,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);   /* the track is the padded box, so the card's max-width: 100% holds */
   place-items: center;
-  padding: 28px;
+  padding: var(--sp-28);
 }
 .hl-picker-card {
   width: min(1180px, calc(100vw - 56px));
@@ -169,14 +169,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  padding: 14px 16px 10px;
+  gap: var(--sp-16);
+  padding: var(--sp-14) var(--sp-16) var(--sp-10);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 .hl-picker-actions {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-8);
 }
 .hl-picker-close,
 .hl-picker-back {
@@ -196,7 +196,7 @@
 /* (the picker-close hover lives with the pixel close button below — an old shorthand
    `background` here wiped its pixel X on hover) */
 .hl-picker-back {
-  margin-right: 4px;
+  margin-right: var(--sp-4);
 }
 .hl-picker-back:hover {
   color: var(--gold);
@@ -206,13 +206,13 @@
 /* wider hero picker so the icons are bigger and the hover zoom has room at the edges */
 .hl-hero-picker-card { width: min(1600px, calc(100vw - 32px)); }   /* tiles the size of Hero Changes' */
 .hl-hero-grid-wrap {
-  padding: 22px 26px 24px;   /* extra side/top room so an edge tile's hover zoom doesn't clip on the frame */
+  padding: var(--sp-20) var(--sp-24) var(--sp-24);   /* extra side/top room so an edge tile's hover zoom doesn't clip on the frame */
   overflow-y: auto;
   flex: 1;
   min-height: 0;
 }
 .hl-picker-searchbar {
-  padding: 10px 16px 0;
+  padding: var(--sp-10) var(--sp-16) 0;
 }
 .hl-picker-search {
   width: 100%;
@@ -223,7 +223,7 @@
   border-color: rgba(213, 173, 95, 0.72);
 }
 .hl-shop-body {
-  padding: 8px 12px 10px;
+  padding: var(--sp-8) var(--sp-12) var(--sp-10);
   overflow-y: auto;
   flex: 1;
   min-height: 0;
@@ -233,9 +233,9 @@
 .hl-item-section header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-8);
   color: var(--gold);
-  margin-bottom: 2px;
+  margin-bottom: var(--sp-2);
   font-size: var(--fs-2xs);
   font-weight: var(--fw-bold);
   text-transform: uppercase;
@@ -291,14 +291,14 @@
 .hl-tier-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 8px;
+  gap: var(--sp-4);
+  padding: var(--sp-8);
 }
 .hl-tier-option {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
+  gap: var(--sp-10);
+  padding: var(--sp-8) var(--sp-10);
   background: rgba(255,255,255,0.04);
   border: 1px solid var(--white-12);
   border-radius: var(--r-s);

@@ -12,7 +12,7 @@
   /* Flush to BOTH page edges — no left/right indent; the .creeps-scroll box
      spans the full width and its vertical scrollbar sits at the window's right
      edge. (top/bottom are overridden to 12px below when a scroll box present.) */
-  padding: 16px 0 40px;
+  padding: var(--sp-16) 0 40px;
 }
 /* Pages with an inner scroller (Neutral Creeps / Unit Abilities) lock the
    document to the viewport so ONLY the inner .creeps-scroll box scrolls —
@@ -30,7 +30,7 @@
    keeps repainting it (box-shadow on position:sticky cells drops mid-scroll).
    Mana Items has no .creeps-scroll → it page-scrolls normally. */
 body:has(.creeps-scroll) { overflow: hidden; }
-body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: 12px; }
+body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: var(--sp-12); }
 /* a short Changes index (Structures): the box as tall as the screen, so the sub-menus inside it aren't cut at its foot
    (audit 2026-11-08: Heroes ▸ Hero Dynamics below the 210px box could not be clicked) */
 .creeps-page.ec-index .creeps-scroll { min-height: calc(100vh - var(--site-nav-h, 96px) - 24px); }
@@ -161,7 +161,7 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: 12px; }
    look "split" because flex baselines diverged from table baselines). */
 .creeps-table .creep-icon-cell {
   text-align: center;
-  padding: 2px 4px;
+  padding: var(--sp-2) var(--sp-4);
   vertical-align: middle;
 }
 /* Raise the icon cell on hover so the zoomed portrait sits above the other
@@ -194,7 +194,7 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: 12px; }
   width: 20px;             /* fixed block — every badge is identical size */
   height: 18px;
   box-sizing: border-box;
-  margin-left: 6px;
+  margin-left: var(--sp-6);
   border-radius: var(--r-m);
   /* Frosted glass without backdrop-filter (blur is GPU-heavy ×40 cells and
      caused scroll jank) — a soft translucent gradient instead. */
@@ -217,7 +217,7 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: 12px; }
    so the row sits on one baseline. Font matches the brand block. */
 .nav-tabs {
   display: flex;
-  gap: 4px;
+  gap: var(--sp-4);
   align-items: center;
   justify-self: center;
 }
@@ -259,7 +259,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
   clip-path: none;
   border-color: transparent;
 }
-.nav-tab { position: relative; padding: 0 12px; color: #a6a197; }
+.nav-tab { position: relative; padding: 0 var(--sp-12); color: #a6a197; }
 .nav-tab:hover { color: var(--text-bright); }
 .nav-tab.active { color: #ffe08a; text-shadow: 0 0 10px rgba(255, 170, 60, 0.25); }
 .nav-tab.active::after {
@@ -298,7 +298,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
   width: 100%;
 }
 .materials-subnav-inner {
-  padding: 0 10px;        /* flush-left, same left padding as the brand block */
+  padding: 0 var(--sp-10);        /* flush-left, same left padding as the brand block */
   display: flex;
   justify-content: flex-start;
   align-items: flex-end;
@@ -306,7 +306,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
 }
 .materials-subnav-links {
   display: flex;
-  gap: 4px;
+  gap: var(--sp-4);
   align-items: flex-end;
   min-width: 0;
 }
@@ -325,7 +325,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
 .nav-subtab {
   font-weight: var(--fw-semi);
   text-decoration: none;
-  padding: 7px 16px;
+  padding: var(--sp-6) var(--sp-16);
   border: 1px solid transparent;
   border-bottom: none;
    /* rounded top — sits on the subnav's bottom border */
@@ -348,7 +348,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
 /* ---- Grouped sub-nav dropdowns (Creeps ▾ / Items ▾ / Heroes ▾) ---- */
 .nav-subgroup { position: relative; display: inline-flex; align-items: flex-end; }
 .nav-subtab-group { cursor: pointer; }
-.nav-caret { margin-left: 6px; font-size: var(--fs-3xs); opacity: 0.75; }
+.nav-caret { margin-left: var(--sp-6); font-size: var(--fs-3xs); opacity: 0.75; }
 .nav-submenu {
   position: absolute;
   top: 100%;
@@ -356,10 +356,10 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
   min-width: 184px;
   background: var(--bg-panel-2);
   border: 1px solid rgb(var(--text-main-rgb) / 0.25);
-  padding: 5px;
+  padding: var(--sp-4);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sp-2);
   /* Above the submenu's own stacking context; the bar is lifted so this paints
      over the table, sticky header and dynamics cells. */
   z-index: var(--z-subnav-menu);
@@ -386,13 +386,13 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
   font-weight: var(--fw-semi);
   color: var(--text-muted-blue);
   text-decoration: none;
-  padding: 7px 12px;
+  padding: var(--sp-6) var(--sp-12);
   border-radius: var(--r-m);
   white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: var(--sp-14);
   transition: background 0.12s ease, color 0.12s ease;
 }
 .nav-subitem:hover { color: var(--text-bright); background: rgb(var(--line-rgb) / 0.5); }
@@ -403,17 +403,17 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
 .nav-subitem-soon { color: #67645e; cursor: default; }
 .nav-subitem-soon:hover { background: none; }
 /* Top-level Materials tab with no page yet (e.g. Structures). */
-.nav-subtab-soon { color: #67645e; cursor: default; display: inline-flex; align-items: center; gap: 6px; }
+.nav-subtab-soon { color: #67645e; cursor: default; display: inline-flex; align-items: center; gap: var(--sp-6); }
 .nav-subtab-soon:hover { background: none; border-color: transparent; color: #67645e; }
 /* Nested flyout (Neutral Abilities under Neutral Stats): the parent item opens
    a second menu to its RIGHT on hover — a classic cascading menu. */
 .nav-subgroup-nested { position: relative; display: block; }
 .nav-subitem-parent { cursor: pointer; }
-.nav-caret-side { font-size: var(--fs-3xs); opacity: 0.7; margin-left: 8px; }
+.nav-caret-side { font-size: var(--fs-3xs); opacity: 0.7; margin-left: var(--sp-8); }
 .nav-submenu-flyout {
   top: -6px;                 /* align the flyout's first row with the parent */
   left: 100%;
-  margin-left: 5px;
+  margin-left: var(--sp-4);
   border-radius: var(--r-m);
 }
 /* The nested parent stays visually "open" (highlighted) while its flyout shows. */
@@ -425,17 +425,17 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
   color: #b59a48;
   border: 1px solid rgb(var(--gold-rgb) / 0.5);
   border-radius: var(--r-s);
-  padding: 0 4px;
+  padding: 0 var(--sp-4);
   line-height: var(--lh-normal);
 }
 
 /* Upgrade N (neutral_upgrade, owner 2026-11-23): a number box like the View select, the game time beside it;
    a cell that the upgrade changed is gold */
-.upg-group { display: inline-flex; align-items: center; gap: 8px; }
+.upg-group { display: inline-flex; align-items: center; gap: var(--sp-8); }
 /* a number box has no spin arrows on the site, and its value stands exactly in the middle (owner 2026-11-23) */
 /* the pixel font and frame of the selects beside it, so its text stands on the same line as their captions
    (owner 2026-11-26: Nuke "расположение кривое, не в одну линию" — the boxes were Segoe UI 13px) */
-.upg-input { width: 44px; height: 28px; padding: 0 0 2px; box-sizing: border-box;
+.upg-input { width: 44px; height: 28px; padding: 0 0 var(--sp-2); box-sizing: border-box;
   border: 2px solid transparent; border-image: var(--px-edge) 2 stretch; border-radius: 0;
   background-color: var(--px-field); background-clip: padding-box; box-shadow: inset 0 -3px 0 var(--px-press);
   color: var(--gold); font-family: var(--font-j10); font-size: 18px; font-weight: 400; letter-spacing: 0.3px;
@@ -445,11 +445,11 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
 /* the step's game time is the number box's hover hint (owner 2026-11-26), no chip beside it */
 .creeps-table td.upg-on { color: var(--gold); }
 /* Inspiration Aura button: the ability's icon alone; off = dimmed, on = full colour in the gold frame */
-.aura-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 2px 4px; }
+.aura-toggle { display: inline-flex; align-items: center; justify-content: center; padding: var(--sp-2) var(--sp-4); }
 .aura-toggle .aura-ico { width: 22px; height: 22px; border-radius: var(--r-s); display: block; opacity: 0.45; filter: grayscale(0.6); }
 .aura-toggle[aria-pressed="true"] .aura-ico { opacity: 1; filter: none; }
 /* Nuke: two damage boxes; the HP cell light green when the unit lives, red when it dies (owner 2026-11-26) */
-.nuke-group { display: inline-flex; align-items: center; gap: 6px; }
+.nuke-group { display: inline-flex; align-items: center; gap: var(--sp-6); }
 .nuke-input { width: 52px; }
 .nuke-input::placeholder { color: var(--px-text-dim); }
 .nuke-input.nuke-mag { color: #5fb1ff; }    /* magic: blue, as the damage type on Unit Abilities */
@@ -462,7 +462,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
 .qhint-tip .tb-tip-table.nuke-tip td:first-child { text-align: left; }
 .nuke-tip tr.nuke-tip-h td { color: var(--px-text-dim, #9a907d); font-weight: var(--fw-normal); }
 .nuke-tip tr.nuke-tip-sum td { font-weight: var(--fw-bold); }
-.nuke-tip-unit { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.nuke-tip-unit { display: inline-flex; align-items: center; gap: var(--sp-6); white-space: nowrap; }
 .nuke-tip-unit img { width: 22px; height: 22px; max-width: none; object-fit: cover; border-radius: var(--r-s); }
 .nuke-tip-unit i { font-style: normal; color: var(--px-text-dim, #9a907d); }
 .nuke-tip-dead { color: #e8806f; }
@@ -492,12 +492,12 @@ body.view-waves .upg-group { display: none !important; }
 .waves-table .wv-count { color: var(--text-dim, #8a8170); }
 /* the count sits ON the icon, bottom-right (owner 2026-11-26: "цифры … лучше на иконке"); a flex row of fixed
    icons, max-width:none — the site's img max-width:100% let the column shrink under its icons */
-.waves-table .wv-units-in { display: flex; gap: 4px; }
+.waves-table .wv-units-in { display: flex; gap: var(--sp-4); }
 .waves-table .wv-unit { position: relative; flex: none; }
 .waves-table .wv-unit img { width: 28px; height: 28px; max-width: none; object-fit: cover; border-radius: var(--r-s); display: block; }
 /* the count on a dark plate, so it reads on any portrait (owner 2026-11-26: "цифры не видны, нужна подложка") */
 .waves-table .wv-unit b {
-  position: absolute; right: 0; bottom: 0; min-width: 11px; padding: 1px 2px 0;
+  position: absolute; right: 0; bottom: 0; min-width: 11px; padding: 1px var(--sp-2) 0;
   background: rgba(10, 9, 8, 0.85); border-top-left-radius: var(--r-s);
   font-weight: var(--fw-bold); font-size: var(--fs-xs); line-height: 11px; text-align: center; color: #f3ead6;
 }
@@ -514,12 +514,12 @@ body.view-waves .upg-group { display: none !important; }
 /* Unit Stats toolbar on a phone: 4 lines, not 6 (owner 2026-11-27, the Fable check). Selects as wide as their words,
    tighter sides, Melee / Ranged as their icons only (the title still names them). */
 @media (max-width: 760px) {
-  body:has(.creeps-table) .toolbar-panel { padding-left: 8px; padding-right: 8px; }
-  body:has(.creeps-table) .toolbar-panel .view-group { gap: 6px; }
+  body:has(.creeps-table) .toolbar-panel { padding-left: var(--sp-8); padding-right: var(--sp-8); }
+  body:has(.creeps-table) .toolbar-panel .view-group { gap: var(--sp-6); }
   body:has(.creeps-table) .toolbar-panel > .view-group + .view-group,
-  body:has(.creeps-table) .toolbar-panel > .hs-attack-filter-group { padding-left: 6px; }
+  body:has(.creeps-table) .toolbar-panel > .hs-attack-filter-group { padding-left: var(--sp-6); }
   body:has(.creeps-table) .toolbar-panel select.cal-mode-select {
-    width: auto; min-width: 0; padding-left: 8px; padding-right: 24px; }
+    width: auto; min-width: 0; padding-left: var(--sp-8); padding-right: var(--sp-24); }
   body:has(.creeps-table) .toolbar-panel .hs-attack-filter-group .hs-attack-filter > span:not(.atk-badge) {
     display: none; }
 }

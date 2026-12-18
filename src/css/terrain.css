@@ -12,9 +12,9 @@
 .terrain-wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: var(--sp-24);
   align-items: flex-start;
-  padding: 16px 28px 30px;
+  padding: var(--sp-16) var(--sp-28) var(--sp-28);
 }
 .terrain-compare-col {
   flex: 1 1 540px;
@@ -115,7 +115,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--sp-4);
   transition: filter 0.15s ease, box-shadow 0.15s ease;
 }
 /* Slider arrows use the shared pixel-triangle nav-arrow design (same chunky
@@ -156,8 +156,8 @@
    horizontal line and the first change row lines up with the map's top edge:
    28px control height (matches .tc-controls-bar's 28px buttons) + 10px bottom
    gap (matches the toolbar's 10px bottom padding). */
-.terrain-list { padding-left: 4px; }
-.terrain-list li { padding: 3px 0; }
+.terrain-list { padding-left: var(--sp-4); }
+.terrain-list li { padding: var(--sp-2) 0; }
 .terrain-subpatch-head {
   display: block !important;
   font-family: 'Jersey 25', monospace;
@@ -165,21 +165,21 @@
   color: var(--gold);
   letter-spacing: .06em;
   text-align: center;
-  padding: 10px 0 4px !important;
+  padding: var(--sp-10) 0 var(--sp-4) !important;
   margin: 0 !important;
   list-style: none;
   border: none !important;
   border-bottom: 1px solid rgb(var(--gold-rgb) / 0.25) !important;
   background: none !important;
 }
-.terrain-subpatch-head:first-child { padding-top: 10px !important; }
+.terrain-subpatch-head:first-child { padding-top: var(--sp-10) !important; }
 .terrain-subpatch-top.terrain-subpatch-head {
   display: flex !important;
   align-items: center;
   justify-content: center;
   height: 28px;
-  margin: 0 0 10px !important;
-  padding: 0 0 4px !important;
+  margin: 0 0 var(--sp-10) !important;
+  padding: 0 0 var(--sp-4) !important;
   color: var(--text-bright);
   border-bottom: 1px solid rgb(var(--gold-rgb) / 0.25) !important;
 }
@@ -193,10 +193,10 @@ li.tsp-hidden { display: none !important; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--sp-10);
   height: 28px;
-  margin: 0 0 10px;
-  padding: 0 0 4px;
+  margin: 0 0 var(--sp-10);
+  padding: 0 0 var(--sp-4);
   border-bottom: 1px solid rgb(var(--gold-rgb) / 0.25);
 }
 .terrain-subpatch-nav .tsp-label {
@@ -243,7 +243,7 @@ a.tsp-label:hover, a.tsp-label:focus-visible { color: var(--gold); text-decorati
   letter-spacing: 0.6px;
   text-transform: uppercase;
   text-align: left;
-  padding: 10px 0 4px 0 !important;
+  padding: var(--sp-10) 0 var(--sp-4) 0 !important;
   margin: 0 !important;
   list-style: none;
   border: none !important;
@@ -312,7 +312,7 @@ a.tsp-label:hover, a.tsp-label:focus-visible { color: var(--gold); text-decorati
 button.tf-hband { font: inherit; cursor: pointer; }
 button.tf-hband:hover { border-color: var(--gold-line); }
 button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
-.tf-hband-sw { width: 13px; height: 13px; margin: 0 1px 0 2px; border-radius: var(--r-s); background: var(--c);
+.tf-hband-sw { width: 13px; height: 13px; margin: 0 1px 0 var(--sp-2); border-radius: var(--r-s); background: var(--c);
   box-shadow: inset 0 0 0 1px var(--shadow-45); flex: none; }
 .tc-fsp-chips .tf-hband-sw { width: 11px; height: 11px; }
 /* trees — ONE colour everywhere. The 7.40 layout (old side) and 7.41 layout
@@ -383,31 +383,31 @@ button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
   order: -1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sp-8);
   flex: 0 0 236px;
   width: 236px;
-  padding: 10px;
+  padding: var(--sp-10);
   overflow-y: auto;
   background: rgba(6, 8, 5, 0.96);
   border-right: 1px solid rgb(var(--gold-rgb) / 0.12);
 }
-.tc-fsp-head { display: flex; justify-content: space-between; gap: 6px; }
-.tc-fsp-body { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; }
+.tc-fsp-head { display: flex; justify-content: space-between; gap: var(--sp-6); }
+.tc-fsp-body { display: flex; flex-direction: column; gap: var(--sp-8); flex: 1 1 auto; }
 .tc-fsp-title {
-  margin-top: 4px; padding-bottom: 3px; font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: 0.6px;
+  margin-top: var(--sp-4); padding-bottom: var(--sp-2); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: 0.6px;
   text-transform: uppercase; color: var(--text-main); border-bottom: 1px solid var(--bg-panel-4);
 }
-.tc-fsp-layers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.tc-fsp-layers { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-4); }
 .tc-fsp-layers .tc-btn { width: 100%; }
-.tc-fsp-kinds { display: flex; flex-wrap: wrap; gap: 4px; }
+.tc-fsp-kinds { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
 /* fullscreen: the chips small and side by side — icon + "7/28", no word (the owner 2026-10-05); the tooltip names it */
-.tc-fsp-chips { display: flex; flex-wrap: wrap; gap: 4px; }
-.tc-fsp-chips .tf-chip { justify-content: flex-start; padding: 2px 6px; gap: 4px; font-size: var(--fs-s); }
+.tc-fsp-chips { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
+.tc-fsp-chips .tf-chip { justify-content: flex-start; padding: var(--sp-2) var(--sp-6); gap: var(--sp-4); font-size: var(--fs-s); }
 .tc-fsp-chips .tf-chip img { width: 14px; height: 14px; }
 .tc-fsp-chips .tf-chip-word { display: none; }
-.tc-fsp-hints { margin-top: auto; padding-top: 6px; display: flex; gap: 12px; }
+.tc-fsp-hints { margin-top: auto; padding-top: var(--sp-6); display: flex; gap: var(--sp-12); }
 .tc-fsp-toggle svg { transition: transform 0.15s ease; }
-.tc-fs-active .terrain-compare.tc-fsp-closed .tc-fs-bar { flex-basis: 48px; width: 48px; padding: 10px 6px; }
+.tc-fs-active .terrain-compare.tc-fsp-closed .tc-fs-bar { flex-basis: 48px; width: 48px; padding: var(--sp-10) var(--sp-6); }
 .tc-fsp-closed .tc-fsp-body, .tc-fsp-closed .tc-fsp-label { display: none; }
 .tc-fsp-closed .tc-fsp-head { flex-direction: column; align-items: center; }
 .tc-fsp-closed .tc-fsp-toggle svg { transform: rotate(180deg); }
@@ -423,7 +423,7 @@ button.tf-hband[aria-pressed="false"] { opacity: 0.45; }
 .tc-fs-hint {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-6);
   height: 28px;
   font-size: var(--fs-s);
   color: var(--text-dimmer);

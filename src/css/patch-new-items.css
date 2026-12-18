@@ -40,8 +40,8 @@ ul.changes li.ability-row-start,
 ul.changes li.ability-row-cont,
 ul.changes li.ability-row-end {
   grid-template-columns: 1fr auto;
-  padding-left: 12px;
-  padding-right: 12px;
+  padding-left: var(--sp-12);
+  padding-right: var(--sp-12);
 }
 ul.changes li.ability-row-solo > .row-tag-empty,
 ul.changes li.ability-row-start > .row-tag-empty,
@@ -69,7 +69,7 @@ ul.changes li.ability-row-start {
   border-top: 1px solid var(--line-soft);
   border-top-left-radius: var(--r-m);
   border-top-right-radius: var(--r-m);
-  padding-top: 6px;
+  padding-top: var(--sp-6);
           /* gap between adjacent ability boxes */
 }
 /* A box whose ability row has its own change chip (7.38 Heaven's Halberd "NEW Passive:
@@ -86,7 +86,7 @@ ul.changes li.ability-row-end {
   border-bottom: 1px solid var(--line-soft);
   border-bottom-left-radius: var(--r-m);
   border-bottom-right-radius: var(--r-m);
-  padding-bottom: 6px;
+  padding-bottom: var(--sp-6);
 }
 
 /* COMPONENTS BOX — visual assembly recipe shown under a new item's header.
@@ -96,9 +96,9 @@ ul.changes li.ability-row-end {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 12px;
-  margin: 6px 0 4px;
-  padding: 8px 14px;
+  gap: var(--sp-12);
+  margin: var(--sp-6) 0 var(--sp-4);
+  padding: var(--sp-8) var(--sp-14);
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
   border-radius: var(--r-m);
@@ -107,14 +107,14 @@ ul.changes li.ability-row-end {
 .components-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-6);
   flex-wrap: wrap;
 }
 .component {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: var(--sp-2);
 }
 .component img {
   width: 48px;
@@ -128,7 +128,7 @@ ul.changes li.ability-row-end {
   color: var(--text-main);
   font-weight: var(--fw-semi);
   background: var(--shadow-28);
-  padding: 1px 6px;
+  padding: 1px var(--sp-6);
   border-radius: var(--r-s);
   min-width: 32px;
   text-align: center;
@@ -137,7 +137,7 @@ ul.changes li.ability-row-end {
   color: var(--text-dimmer);
   font-size: var(--fs-l);
   font-weight: var(--fw-bold);
-  padding: 0 2px;
+  padding: 0 var(--sp-2);
 }
 .components-total {
   color: var(--text-main);
@@ -162,18 +162,18 @@ body.patch-page .entity-block.enchant-list-head,
 body.patch-page .entity-block.enchant-list-row {
   display: grid;
   grid-template-columns: 34px 150px minmax(0, 1fr) 344px;
-  column-gap: 12px;
+  column-gap: var(--sp-12);
   align-items: center;
   margin: -1px -15px 0;
-  padding: 6px 14px;
+  padding: var(--sp-6) var(--sp-14);
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
   border-image: none;
 }
 body.patch-page .entity-block.enchant-list-head {
-  margin-top: 6px;
-  padding-top: 5px;
-  padding-bottom: 5px;
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-4);
+  padding-bottom: var(--sp-4);
   border-radius: var(--r-m) var(--r-m) 0 0;
   color: var(--text-dim);
   font-size: var(--fs-xs);
@@ -181,7 +181,7 @@ body.patch-page .entity-block.enchant-list-head {
   letter-spacing: 0.6px;
   text-transform: uppercase;
 }
-body.patch-page .entity-block.enchant-list-row + :not(.enchant-list-row) { margin-top: 10px; }
+body.patch-page .entity-block.enchant-list-row + :not(.enchant-list-row) { margin-top: var(--sp-10); }
 .enchant-list-head .ench-name-h { grid-column: 1 / 3; }
 .enchant-list-head .ench-dyn-h { grid-column: 4; text-align: right; }
 .enchant-list-row > .entity { display: contents; }
@@ -194,7 +194,7 @@ body.patch-page .entity-block.enchant-list-row + :not(.enchant-list-row) { margi
   display: grid;
   grid-template-columns: minmax(0, 1fr) repeat(5, 56px);
   column-gap: 0;
-  row-gap: 2px;
+  row-gap: var(--sp-2);
   align-items: center;
   font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;
@@ -207,7 +207,7 @@ body.patch-page .enchant-list-head .ench-tiers {
   align-self: stretch;
   align-content: center;
   margin: -6px 0;
-  padding: 6px 0 6px 10px;
+  padding: var(--sp-6) 0 var(--sp-6) var(--sp-10);
   background: repeating-linear-gradient(to left, transparent 0 55px, rgb(var(--line-bright-rgb) / 0.12) 55px 56px)
               right top / 280px 100% no-repeat;
   /* and the lines at both ends: name | bonus, Tier 5 | patches (owner 2026-11-08: "не хватает разделителей") */
@@ -215,16 +215,16 @@ body.patch-page .enchant-list-head .ench-tiers {
   border-right: 1px solid rgb(var(--line-bright-rgb) / 0.12);
   row-gap: 0;
 }
-body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 5px 10px; }
+body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: var(--sp-4) 0 var(--sp-4) var(--sp-10); }
 /* a horizontal line between the bonuses of one enchantment, as in the 7.41 tier tables; the cells stretch to
    their line's height so a two-line bonus keeps the line straight */
 .enchant-list-row .ench-tiers > .ench-stat, .enchant-list-row .ench-tiers > .ench-v {
   align-self: stretch;
   display: flex;
   align-items: center;
-  padding: 3px 0;
+  padding: var(--sp-2) 0;
 }
-.enchant-list-row .ench-tiers > .ench-stat { padding-right: 8px; }
+.enchant-list-row .ench-tiers > .ench-stat { padding-right: var(--sp-8); }
 .enchant-list-row .ench-tiers > .ench-v { justify-content: center; }
 .enchant-list-row .ench-tiers > .ench-v + .ench-stat,
 .enchant-list-row .ench-tiers > .ench-v + .ench-stat ~ .ench-v { border-top: 1px solid rgb(var(--line-bright-rgb) / 0.06); }
@@ -243,21 +243,21 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
    owner), a tier it has only now gold, one it lost struck in the DEL colour. Wider tier columns for "+10% → +8%". */
 .ench-tiers.ench-change {
   grid-template-columns: minmax(150px, 1fr) repeat(5, 96px);
-  margin: 6px 0 10px;
-  padding: 8px 12px;
+  margin: var(--sp-6) 0 var(--sp-10);
+  padding: var(--sp-8) var(--sp-12);
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
   border-radius: var(--r-m);
   row-gap: 0;
-  padding-top: 4px;
-  padding-bottom: 4px;
+  padding-top: var(--sp-4);
+  padding-bottom: var(--sp-4);
 }
 /* every table: thin semi-transparent lines between the cells, values centred (owner 2026-10-01 / 2026-10-17:
    "все таблицы оформляются с вертикальными линиями-разделителями между ячейками") — a vertical line before every
    tier column (so also between the bonus and Tier 1), a horizontal one between the rows; no row gap, so the
    vertical lines run through */
 .ench-change .ench-stat, .ench-change .ench-v, .ench-change .ench-tier-h, .ench-change .ench-stat-h {
-  padding: 4px 6px;
+  padding: var(--sp-4) var(--sp-6);
   align-self: stretch;
   display: flex;
   align-items: center;
@@ -272,7 +272,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
    as two sizes) */
 .ench-change .ench-was { color: var(--text-dimmer); font-weight: inherit; font-size: inherit; }
 .ench-change .ench-chg .iab-lv, .ench-change .ench-chg .iab-hint { font-weight: inherit; font-size: inherit; }
-.ench-change .ench-arrow { color: var(--text-dimmer); font-weight: var(--fw-normal); margin: 0 3px; }
+.ench-change .ench-arrow { color: var(--text-dimmer); font-weight: var(--fw-normal); margin: 0 var(--sp-2); }
 /* the head row and the stats column a shade darker; "Stats" heads the column (owner 2026-10-21) */
 .ench-change .ench-row-h > *, .ench-change .ench-stat { background: rgba(0, 0, 0, 0.18); }
 .ench-change .ench-stat-h { color: var(--text-dim); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: 0.6px; text-transform: uppercase; }
@@ -298,8 +298,8 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
   display: flex;
   flex-direction: column;
   gap: 0;
-  margin: 8px 0 10px;
-  padding: 8px 14px;
+  margin: var(--sp-8) 0 var(--sp-10);
+  padding: var(--sp-8) var(--sp-14);
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
   border-radius: var(--r-m);
@@ -308,8 +308,8 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
   display: grid;
   grid-template-columns: 160px 1fr;
   align-items: center;
-  gap: 14px;
-  padding: 3px 0;
+  gap: var(--sp-14);
+  padding: var(--sp-2) 0;
 }
 .enchant-attr-row + .enchant-attr-row {
   border-top: 1px dashed var(--line-soft);
@@ -317,7 +317,7 @@ body.patch-page .enchant-list-head .ench-tiers { margin: -5px 0; padding: 5px 0 
 .enchant-attr-label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--sp-8);
   font-weight: var(--fw-semi);
   font-size: var(--fs-m);
 }

@@ -3,7 +3,7 @@
    instead of dropping to the baseline of the larger heading text. */
 .entity-name .entity-new-type,
 h4.subgroup .subgroup-new-type {
-  margin-left: 8px;
+  margin-left: var(--sp-8);
   /* The entity name itself is pixel-font (Jersey 25); these add-on labels
      ("NEW ARMAMENT ITEM", "Recipe changed") stay in the regular UI font. */
   font-family: var(--font-ui);
@@ -20,7 +20,7 @@ h4.subgroup .subgroup-new-type {
    Tormentor on every death" was a bulleted row) */
 .entity-name .entity-source {
   display: block;
-  margin-top: 2px;
+  margin-top: var(--sp-2);
   font-family: var(--font-ui);
   font-size: 13px;
   color: var(--text-dim);
@@ -30,7 +30,7 @@ h4.subgroup .subgroup-new-type {
    the DEL tag's colour where "Returning Tier 2 Artifact" stands; its one DEL row stays in the page, hidden, so the
    tag filters and counts still see it (like ul.changes li.iab-covered) */
 .entity-name .entity-removed-type {
-  margin-left: 8px;
+  margin-left: var(--sp-8);
   font-family: var(--font-ui);
   font-size: 11.5px;
   font-weight: var(--fw-semi);
@@ -49,7 +49,7 @@ h4.subgroup .subgroup-new-type {
 /* Same position/style as new-type, but neutral colour — used for
    'Recipe changed' on items whose components changed in this patch. */
 .entity-name .entity-changed-type {
-  margin-left: 8px;
+  margin-left: var(--sp-8);
   font-family: var(--font-ui);
   font-size: 11.5px;
   font-weight: var(--fw-semi);
@@ -67,9 +67,9 @@ h4.subgroup .subgroup-new-type {
 .components-change {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  column-gap: 12px;
+  column-gap: var(--sp-12);
   align-items: stretch;
-  margin: 6px 0 4px;
+  margin: var(--sp-6) 0 var(--sp-4);
 }
 .components-change .components-pane {
   margin: 0;
@@ -91,7 +91,7 @@ h4.subgroup .subgroup-new-type {
   font-weight: var(--fw-bold);
   color: var(--text-main);
   opacity: 0.85;
-  padding: 0 2px;
+  padding: 0 var(--sp-2);
 }
 /* added (gold) / removed (red) components: a 2px frame that reads at a glance (owner 2026-09-27: 1.5px was
    barely visible); padding shrinks by the same amount so the chip keeps its size */
@@ -115,9 +115,9 @@ h4.subgroup .subgroup-new-type {
 .ability-change {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-  column-gap: 12px;
+  column-gap: var(--sp-12);
   align-items: stretch;
-  margin: 6px 0 8px;
+  margin: var(--sp-6) 0 var(--sp-8);
 }
 .ability-change-arrow {
   align-self: center;
@@ -126,13 +126,13 @@ h4.subgroup .subgroup-new-type {
   font-weight: var(--fw-bold);
   color: var(--text-main);
   opacity: 0.85;
-  padding: 0 2px;
+  padding: 0 var(--sp-2);
 }
 .ability-change-pane {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 14px;
+  gap: var(--sp-8);
+  padding: var(--sp-10) var(--sp-14);
   --pt: 10px; --px: 14px;   /* the header strip (.pane-head) spans the pane edge to edge */
   background: var(--muted-04);
   border: 1px solid var(--line-soft);
@@ -142,8 +142,8 @@ h4.subgroup .subgroup-new-type {
 .ability-change-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding-bottom: 6px;
+  gap: var(--sp-10);
+  padding-bottom: var(--sp-6);
   border-bottom: 1px dashed rgb(var(--text-dim-rgb) / 0.25);
 }
 /* Placeholder head — same layout footprint (~47px) as a real head, but
@@ -190,7 +190,7 @@ h4.subgroup .subgroup-new-type {
 .ability-change-body {
   display: flex;
   flex-direction: column;
-  gap: 4px;                 /* rows closer: 14px between two lines read as an empty line (owner 2026-11-05) */
+  gap: var(--sp-4);                 /* rows closer: 14px between two lines read as an empty line (owner 2026-11-05) */
   font-size: var(--fs-l);          /* as an item ability card's text (owner 2026-09-30: 13.5px "very small" next to them) */
   line-height: var(--lh-normal);
   color: var(--text-main);
@@ -201,7 +201,7 @@ h4.subgroup .subgroup-new-type {
    2026-10-30: "нижняя часть блока полупрозрачная и если её нажать, то она развернётся") */
 /* its rows 4px apart as the card's own (.ability-change-body): a head and its row sit alike folded or not (owner
    2026-11-06, 7.38 Sun Strike "между шапкой … и текстом снова отступ") */
-.acr-fold-body { display: flex; flex-direction: column; gap: 4px; max-height: 4.4em; overflow: hidden; cursor: pointer;
+.acr-fold-body { display: flex; flex-direction: column; gap: var(--sp-4); max-height: 4.4em; overflow: hidden; cursor: pointer;
   -webkit-mask-image: linear-gradient(to bottom, #000 15%, transparent);
   mask-image: linear-gradient(to bottom, #000 15%, transparent); }
 /* a side folded from its first line (no short intro above, 7.38 Nothl Projection): twice the lines, it reads as a start */
@@ -236,7 +236,7 @@ h4.subgroup .subgroup-new-type {
   background-color: rgb(var(--gold-rgb) / 0.06); }
 .acr-fold-toggle:hover::after { background: linear-gradient(to right, transparent, rgb(var(--gold-strong-rgb) / 0.75), transparent); }
 /* open: no overlap and no blur — a thin tinted strip under the text that folds it back */
-.acr-fold.is-open .acr-fold-toggle { height: 12px; margin-top: 2px; -webkit-backdrop-filter: none; backdrop-filter: none;
+.acr-fold.is-open .acr-fold-toggle { height: 12px; margin-top: var(--sp-2); -webkit-backdrop-filter: none; backdrop-filter: none;
   -webkit-mask-image: none; mask-image: none;
   background: linear-gradient(to bottom, var(--gold-0), rgb(var(--gold-rgb) / 0.06)); }
 /* open, the strip shows no box under the pointer, only its line brightens (owner 2026-11-08: "видно выделение от
@@ -276,7 +276,7 @@ h4.subgroup .subgroup-new-type {
 .ability-title-rename {   /* a plain block renamed too: ability(old_title=…) (owner 2026-10-21) */
   display: inline-flex;
   align-items: baseline;
-  gap: 7px;
+  gap: var(--sp-6);
   flex-wrap: wrap;
 }
 .ability-title-old {
@@ -291,7 +291,7 @@ h4.subgroup .subgroup-new-type {
   /* Inherits the normal title color/weight from .ability-title. */
 }
 .ability-change-summary-ul {
-  margin-bottom: 6px;
+  margin-bottom: var(--sp-6);
 }
 .ability-change-block {
   position: relative;
@@ -301,10 +301,10 @@ h4.subgroup .subgroup-new-type {
 .ability-block { position: relative; }
 .ability-block > .under-rows-connector { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
   pointer-events: none; z-index: 0; overflow: visible; }
-.ability-block > .under-rows-caption { margin: 10px 0 2px; position: relative; z-index: 1; }
-.ability-block > .under-rows-caption + .ability-change { position: relative; z-index: 1; margin-top: 14px; }
+.ability-block > .under-rows-caption { margin: var(--sp-10) 0 var(--sp-2); position: relative; z-index: 1; }
+.ability-block > .under-rows-caption + .ability-change { position: relative; z-index: 1; margin-top: var(--sp-14); }
 /* a card with no caption of its own ("scales with" cards: the headers say it) */
-.ability-block > .under-rows-connector + .ability-change { position: relative; z-index: 1; margin-top: 14px; }
+.ability-block > .under-rows-connector + .ability-change { position: relative; z-index: 1; margin-top: var(--sp-14); }
 /* The line from the icon's bottom down into the card: the panes belong to the icon above (owner 2026-11-04: solid,
    instead of the dashed one round the icon). */
 .ability-change-connector path {
@@ -327,7 +327,7 @@ h4.subgroup .subgroup-new-type {
   overflow: visible;
 }
 .ability-change-block .ability-change.unified-panes {
-  margin-top: 14px;           /* under the icon's edge now, the icon must not touch it (owner 2026-11-04: "слишком близко") */
+  margin-top: var(--sp-14);           /* under the icon's edge now, the icon must not touch it (owner 2026-11-04: "слишком близко") */
   align-items: center;
   position: relative;
   z-index: 1;

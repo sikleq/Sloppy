@@ -17,10 +17,10 @@
    card started put away */
 .filter-pop.ec-rail { top: 130px; right: 6px; transform: none; }   /* 6px: at 1440 wide it clears the 1080 column */
 .ec-rail .filter-rail .ec-scope-btn.active { background: none; border: 0; }
-.ec-ab-grid { display: grid; grid-template-columns: repeat(5, 24px); gap: 4px; justify-content: space-between;
-  border-top: 1px dashed var(--px-line); margin-top: 8px; padding-top: 10px; }
-.ec-ab-old-label { font: 12px var(--font-j10); color: var(--px-text-soft); margin-top: 8px; }
-.ec-ab-old-label + .ec-ab-grid { border-top: 0; margin-top: 2px; padding-top: 4px; }
+.ec-ab-grid { display: grid; grid-template-columns: repeat(5, 24px); gap: var(--sp-4); justify-content: space-between;
+  border-top: 1px dashed var(--px-line); margin-top: var(--sp-8); padding-top: var(--sp-10); }
+.ec-ab-old-label { font: 12px var(--font-j10); color: var(--px-text-soft); margin-top: var(--sp-8); }
+.ec-ab-old-label + .ec-ab-grid { border-top: 0; margin-top: var(--sp-2); padding-top: var(--sp-4); }
 .ec-ab-grid .ec-ab-btn.ec-ab-icon { width: 24px; height: 24px; border: 1px solid #5a4b30; box-sizing: border-box; }
 .ec-ab-grid .ec-ab-btn.ec-ab-icon img { filter: grayscale(.45) brightness(.8); }
 .ec-ab-grid .ec-ab-btn.ec-ab-icon:hover img, .ec-ab-grid .ec-ab-btn.ec-ab-icon.active img { filter: none; }
@@ -41,7 +41,7 @@ body.ec-items-off .ec-item-inject, body.ec-items-off section.ec-item-only, .ec-i
   transform: translateX(-50%); white-space: nowrap; pointer-events: none; opacity: 0; z-index: var(--z-float);
   background: var(--bg-deep-97); color: var(--text-main); border: 1px solid var(--muted-35);
   font: 400 12px/1.3 "Segoe UI", Arial, sans-serif; letter-spacing: 0.1px; text-shadow: none; text-transform: none;
-  padding: 4px 8px; box-shadow: 0 4px 18px var(--shadow-45); transition: opacity 0.12s 0.05s;
+  padding: var(--sp-4) var(--sp-8); box-shadow: 0 4px 18px var(--shadow-45); transition: opacity 0.12s 0.05s;
 }
 .ec-ab-icon[data-tooltip]:hover::after, .ec-aghs-btn[data-tooltip]:hover::after { opacity: 1; }
 .ec-aghs-hide { display: none !important; }
@@ -66,8 +66,8 @@ html.cb-mode .ability-block.talents-block svg.ttree .ttree-on[data-tag="swap"] {
    a low header strip — "Active: Name" left, cast range / mana / health cost / cooldown right with the
    game's own icons — then the description with every number bold and a step brighter. */
 ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
-.iab-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
-  margin: -6px -12px 5px; padding: 2px 12px; min-height: 22px; box-sizing: border-box;
+.iab-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-8);
+  margin: -6px -12px var(--sp-4); padding: var(--sp-2) var(--sp-12); min-height: 22px; box-sizing: border-box;
   background: rgba(255, 255, 255, 0.035); border-bottom: 1px solid var(--line-soft);
   border-radius: var(--r-m) var(--r-m) 0 0; line-height: 18px; flex-wrap: nowrap; row-gap: 0; }
 /* the values never leave the first line (owner 2026-11-06, 7.38 Demonic Cleanse: "shares level with Demonic Purge
@@ -81,7 +81,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 .iab-name { color: var(--text-bright); font-weight: 600; }
 /* "Passive (Scales with Duel)": what the ability levels with, moved out of the text (owner 2026-10-24) */
 .iab-scale { color: var(--text-dim); font-weight: 400; font-size: 0.92em; }
-.iab-scale .aghanim-marker { margin: 0 2px 0 3px; width: 13px; height: 13px; }
+.iab-scale .aghanim-marker { margin: 0 var(--sp-2) 0 var(--sp-2); width: 13px; height: 13px; }
 .iab-meta { display: flex; align-items: center; flex: none; margin-left: auto;
   color: var(--text-bright); }
 .iab-m { display: inline-flex; align-items: center; }
@@ -95,11 +95,11 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 /* ...so the pane gets the item card's own header strip: "Passive" / "Active" left (game files), values right; edge
    to edge whatever the pane's padding (--pt / --px, set with each padding rule) */
 .ability-change-pane > .pane-head, .ability-change-pane > .deck-card > .pane-head { margin: calc(-1 * var(--pt, 0px)) calc(-1 * var(--px, 0px)) 0;
-  padding: 2px var(--px, 12px); border-radius: var(--r-m) var(--r-m) 0 0; }
+  padding: var(--sp-2) var(--px, var(--sp-12)); border-radius: var(--r-m) var(--r-m) 0 0; }
 .ability-change-head + .pane-head { margin-top: 0; border-radius: 0; }   /* under a pane's own icon + name head */
 /* a card row's own % badges (a facet's "Path Duration increased from 3/3.5/4/4.5s to 6s") sit at the row's right edge,
    as on every list row — not right after the text (owner 2026-10-29, 7.38 Ice Breaker) */
-.ability-change-row > .badge-group { float: right; margin-left: 10px; white-space: nowrap; }
+.ability-change-row > .badge-group { float: right; margin-left: var(--sp-10); white-space: nowrap; }
 /* ...with the list rows' hover ruler: a dashed line under the row's first line, text to % (owner 2026-10-29) */
 .ability-change-row.acr-bg { position: relative; }   /* acr-bg: patch/static_has.py */
 .ability-change-row.acr-bg:hover::after {
@@ -128,9 +128,9 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 /* Item abilities before -> after (item_abilities_change): one row per ability, old left / new right paired
    by name (render_iab_card); a pair's two cards share the row height; an arrow only between a pair, an
    ability without a counterpart sits next to an empty cell (owner 2026-09-27, Heaven's Halberd 7.38) */
-.properties-change.iab-change { align-items: stretch; row-gap: 8px; }
+.properties-change.iab-change { align-items: stretch; row-gap: var(--sp-8); }
 .properties-change.iab-change .properties-pane { display: grid; grid-template-columns: 1fr; grid-template-rows: subgrid;
-  grid-row: 1 / -1; row-gap: 8px; padding: 0; background: none; border: 0; align-items: stretch; }
+  grid-row: 1 / -1; row-gap: var(--sp-8); padding: 0; background: none; border: 0; align-items: stretch; }
 .properties-change.iab-change .properties-arrow { align-self: center; }
 /* the empty place opposite an ability only one side has: a barely visible dashed frame (owner 2026-09-27) */
 /* ...and no frame at all since 2026-09-30: the ability that is alone says it itself — added: a light green dashed
@@ -140,14 +140,14 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
 .iab-card.iab-removed { border: 1px dashed rgba(227, 128, 110, 0.5); }
 /* another ability named inside a card's text: a small icon + its name (sub_ability, 7.41 Overclocking) */
 /* inline, not inline-flex: the name stays on the baseline of the words around it (owner 2026-11-04, 7.39 Sange) */
-.ac-sub { white-space: nowrap; margin-right: 2px; }
-.ac-sub-ico { width: 20px; height: 20px; object-fit: cover; margin-right: 5px; vertical-align: -5px; border-radius: var(--r-s); border: 1px solid var(--line-soft); }
+.ac-sub { white-space: nowrap; margin-right: var(--sp-2); }
+.ac-sub-ico { width: 20px; height: 20px; object-fit: cover; margin-right: var(--sp-4); vertical-align: -5px; border-radius: var(--r-s); border: 1px solid var(--line-soft); }
 .ac-sub-name { color: var(--text-bright); font-weight: 600; }
 /* changed words in a card's text: the change's colour as a light highlighter under the text, the text keeps its
    own colour (owner: preview on Dragon Knight 2026-10-24, the whole site 10-25 at ~0.15). The colour is the side
    of the change, not the row's tag: removed = del, added = new, rewritten = rework; the % of a changed number sits
    in its hover tip */
-.iab-hl { padding: 0 3px; margin: 0 -1px; border-radius: var(--r-s);
+.iab-hl { padding: 0 var(--sp-2); margin: 0 -1px; border-radius: var(--r-s);
   -webkit-box-decoration-break: clone; box-decoration-break: clone; background: var(--hl-bg); }
 .iab-hl-new { --hl-bg: rgba(224, 189, 98, 0.15); }
 .iab-hl-buff { --hl-bg: rgba(127, 208, 140, 0.14); }
@@ -174,19 +174,19 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
    правила"; the three-layer one on the card's dark colour of 10-24 is gone) */
 /* the colour-blind variants come from scripts/gen/gen_colorblind_css.py */
 .iab-tip-pct .badge-group { display: inline-flex; }
-.iab-card { background: var(--muted-04); border: 1px solid var(--line-soft); border-radius: var(--r-m); padding: 6px 12px; }
+.iab-card { background: var(--muted-04); border: 1px solid var(--line-soft); border-radius: var(--r-m); padding: var(--sp-6) var(--sp-12); }
 .iab-card .iab-desc { line-height: 1.45; }
 /* Tagged item-ability box: the chip's top edge on the header's top edge (owner 2026-09-27) */
 ul.changes li.item-ability.ability-box-tagged > .badge:first-child { top: 0; }
 /* A bit more air around ability boxes and the abilities before/after card (owner 2026-09-27) */
-ul.changes li.ability-row-solo, ul.changes li.ability-row-start { margin-top: 14px; }
-ul.changes li.ability-row-solo, ul.changes li.ability-row-end { margin-bottom: 8px; }
-.properties-change.iab-change { margin-bottom: 12px; }
+ul.changes li.ability-row-solo, ul.changes li.ability-row-start { margin-top: var(--sp-14); }
+ul.changes li.ability-row-solo, ul.changes li.ability-row-end { margin-bottom: var(--sp-8); }
+.properties-change.iab-change { margin-bottom: var(--sp-12); }
 /* Header numbers as in the game's tooltip: Radiance bold, proportional digits (tabular "1 1 0 0" looked
    spaced out — owner 2026-09-27) */
 .iab-meta { font-family: 'Radiance', 'Segoe UI', Arial, sans-serif; font-weight: 700;
-  font-variant-numeric: proportional-nums; letter-spacing: 0; font-size: 14px; gap: 7px; }
-.iab-m { gap: 3px; }
+  font-variant-numeric: proportional-nums; letter-spacing: 0; font-size: 14px; gap: var(--sp-6); }
+.iab-m { gap: var(--sp-2); }
 /* Rows the abilities card already shows (_iab_covered_change / duplicate descriptions): kept in the page,
    hidden, so tag filters and counts still see their tags (owner 2026-09-27) */
 ul.changes li.iab-covered { display: none !important; }
@@ -215,19 +215,19 @@ h4.subgroup.all-covered, .ability-block.other-block.all-covered { display: none 
 
 /* ---- Silent Changes (dist/patches/silent/<ver>.html, builders/silent.py) ----
    moved here from the page's inline <style> (audit 2026-10-04) */
-.sc-page { max-width: 1080px; margin: 0 auto; padding: 24px 28px 80px; }
+.sc-page { max-width: 1080px; margin: 0 auto; padding: var(--sp-24) var(--sp-28) 80px; }
 .sc-page h1 { font-family: 'Jersey 10', monospace; font-size: 38px;
-              letter-spacing: 1px; color: var(--text-bright); margin-bottom: 4px; }
-.sc-page .sc-sub { color: var(--text-dim); font-size: 13px; margin-bottom: 24px; }
-.sc-hero { margin: 28px 0; }
+              letter-spacing: 1px; color: var(--text-bright); margin-bottom: var(--sp-4); }
+.sc-page .sc-sub { color: var(--text-dim); font-size: 13px; margin-bottom: var(--sp-24); }
+.sc-hero { margin: var(--sp-28) 0; }
 .sc-hero h2 { font-size: 18px; color: var(--gold); font-weight: 700;
-              border-bottom: 1px solid var(--bg-panel-4); padding-bottom: 6px; }
-.sc-ability { margin: 14px 0 14px 0; }
+              border-bottom: 1px solid var(--bg-panel-4); padding-bottom: var(--sp-6); }
+.sc-ability { margin: var(--sp-14) 0 var(--sp-14) 0; }
 .sc-ability-name { font-size: 13px; color: var(--text-main); font-weight: 600;
-                    font-family: 'Courier New', monospace; margin-bottom: 6px; }
+                    font-family: 'Courier New', monospace; margin-bottom: var(--sp-6); }
 .sc-table { border-collapse: collapse; width: 100%; font-size: 12px;
             font-variant-numeric: tabular-nums; }
-.sc-table th, .sc-table td { padding: 5px 10px; border: 1px solid var(--line);
+.sc-table th, .sc-table td { padding: var(--sp-4) var(--sp-10); border: 1px solid var(--line);
                               text-align: left; vertical-align: top; }
 .sc-table th { background: var(--bg-panel-3); color: var(--text-main); font-weight: 600;
                 font-size: 11px; text-transform: uppercase;
@@ -237,13 +237,13 @@ h4.subgroup.all-covered, .ability-block.other-block.all-covered { display: none 
 .sc-old { background: rgba(248, 81, 73, 0.08); color: #f8a39e; }
 .sc-new { background: rgba(86, 211, 100, 0.08); color: #92e3a3; }
 .sc-absent { color: var(--text-dimmer); font-style: italic; }
-.sc-flag { display: inline-block; padding: 1px 6px; margin: 2px 4px 2px 0;
+.sc-flag { display: inline-block; padding: 1px var(--sp-6); margin: var(--sp-2) var(--sp-4) var(--sp-2) 0;
             background: rgb(var(--gold-rgb) / 0.12); color: var(--gold);
             border-radius: var(--r-s); font-size: 10.5px;
             font-family: 'Courier New', monospace; }
 .sc-empty { color: var(--text-dim); font-style: italic; padding: 40px 0;
              text-align: center; }
-.sc-back { display: inline-block; margin-bottom: 16px; color: var(--gold);
+.sc-back { display: inline-block; margin-bottom: var(--sp-16); color: var(--gold);
             text-decoration: none; font-size: 13px; }
 .sc-back:hover { text-decoration: underline; }
 

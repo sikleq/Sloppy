@@ -260,4 +260,4 @@ def test_phone_toolbar_is_compact():
     css = (ROOT / "src" / "css" / "creeps-table.css").read_text(encoding="utf-8")
     assert ".hs-attack-filter > span:not(.atk-badge) {" in css and "select.cal-mode-select {" in css
     marks = (ROOT / "src" / "css" / "table-marks.css").read_text(encoding="utf-8")
-    assert "padding: 5px 6px;" in marks and "padding: 6px 4px;" in marks
+    assert "padding: var(--sp-4) var(--sp-6);" in marks and "padding: var(--sp-6) var(--sp-4);" in marks

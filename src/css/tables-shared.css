@@ -10,12 +10,12 @@
    raised surface. RULE: wrap any new page's toolbar controls in
    <div class="toolbar-panel">…</div>.
    ============================================================================ */
-.hd-page .cal-toggle-bar.hd-toolbar { flex-wrap: wrap; row-gap: 8px; }
+.hd-page .cal-toggle-bar.hd-toolbar { flex-wrap: wrap; row-gap: var(--sp-8); }
 .toolbar-panel {
   display: flex; flex-wrap: wrap; align-items: center;
-  gap: 6px 6px; width: 100%; flex: 1 1 100%; box-sizing: border-box;
+  gap: var(--sp-6) var(--sp-6); width: 100%; flex: 1 1 100%; box-sizing: border-box;
   background: var(--bg-panel-2); border: 1px solid var(--line); border-radius: var(--r-m);
-  padding: 7px 12px;
+  padding: var(--sp-6) var(--sp-12);
 }
 /* Switches + chip/label groups go FLAT (transparent) — the panel border replaces
    their individual pill borders. Inputs/selects (search, price combo, View select)
@@ -28,30 +28,30 @@
 .toolbar-panel .view-group {
   background: transparent; border-color: transparent;
 }
-.toolbar-panel .ua-upgrades-toggle { padding: 4px 4px; gap: 5px; }
+.toolbar-panel .ua-upgrades-toggle { padding: var(--sp-4) var(--sp-4); gap: var(--sp-4); }
 /* Thin divider before every control except the first — so the panel reads as one
    surface with sections. EXCEPT between two consecutive switches (they group
    tightly, no divider). */
-.toolbar-panel > *:not(:first-child) { position: relative; padding-left: 12px; }
+.toolbar-panel > *:not(:first-child) { position: relative; padding-left: var(--sp-12); }
 .toolbar-panel > *:not(:first-child)::before {
   content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
   width: 1px; height: 18px;
 }
-.toolbar-panel > .ua-upgrades-toggle + .ua-upgrades-toggle { padding-left: 4px; }
+.toolbar-panel > .ua-upgrades-toggle + .ua-upgrades-toggle { padding-left: var(--sp-4); }
 .toolbar-panel > .ua-upgrades-toggle + .ua-upgrades-toggle::before { content: none; }
 .hs-attack-filter-group,
 .hs-attr-filter-group,
 .hs-level-group {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-6);
   height: 32px;
   box-sizing: border-box;
 }
 .hs-attack-filter {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-6);
   height: 28px;
   border: 1px solid var(--white-12);
   border-radius: var(--r-m);

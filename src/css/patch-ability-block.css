@@ -14,7 +14,7 @@
 .ability-block > .ability-title {
   grid-column: 2;
   margin: -3px 0 0 0;        /* compensate for font cap-height offset (~3px below box top) */
-  padding: 0 0 4px 0;
+  padding: 0 0 var(--sp-4) 0;
   color: var(--text-main);            /* same as body text — not coloured */
   font-size: var(--fs-xl);
   font-weight: var(--fw-semi);
@@ -42,13 +42,13 @@
 /* Talents-block: same .ability-block layout, but talents.svg gets translucent framing */
 .ability-block.talents-block > .ability-icon-wrap > .ability-icon-img {
   background: rgba(121, 192, 255, 0.05);
-  padding: 6px;
+  padding: var(--sp-6);
   box-shadow: 0 0 0 1px rgba(121, 192, 255, 0.18), 0 2px 6px var(--shadow-40);
 }
 /* Other-block: neutral grey framing for the inline-SVG sliders icon */
 .ability-block.other-block > .ability-icon-wrap > .ability-icon-img {
   background: var(--muted-04);
-  padding: 6px;
+  padding: var(--sp-6);
   box-shadow: 0 0 0 1px var(--line-soft), 0 2px 6px var(--shadow-40);
 }
 /* GENERAL with several stats: their icons whole and small in the square (owner 2026-11-06, variant C; patch/page.py
@@ -78,10 +78,10 @@
 /* CHANGES LIST — grid layout: [tag] [text] [percentages] */
 ul.changes {
   list-style: none;
-  margin: 3px 0 3px 0;
+  margin: var(--sp-2) 0 var(--sp-2) 0;
   padding-left: 0;          /* per-context indent applied via .entity-block,
                                .ability-block etc. (14px to align with icon) */
-  padding-right: 6px;       /* right-edge % bands sit 6px in from container
+  padding-right: var(--sp-6);       /* right-edge % bands sit 6px in from container
                                border so their right edge lines up with the
                                last cell of the .patch-dynamics row (which
                                itself uses margin-right:-8px against the
@@ -101,7 +101,7 @@ ul.changes {
   text-underline-offset: 3px; transition: color 0.15s ease;
 }
 .tshots-btn::after {
-  content: ""; display: inline-block; margin-left: 4px; vertical-align: 2px; border-left: 3.5px solid transparent;
+  content: ""; display: inline-block; margin-left: var(--sp-4); vertical-align: 2px; border-left: 3.5px solid transparent;
   border-right: 3.5px solid transparent; border-top: 4px solid currentColor; opacity: 0.75;
   transition: transform 0.15s ease;
 }
@@ -110,8 +110,8 @@ ul.changes {
 .tshots-btn[aria-expanded="true"] { color: #fff6e6; text-decoration-style: solid; }
 .tshots-btn[aria-expanded="true"]::after { transform: rotate(180deg); }
 ul.changes li > .tshots {
-  grid-column: 1 / -1; justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
-  margin: 6px 0 6px; padding: 8px; background: var(--muted-04); border: 1px solid var(--line-soft); border-radius: var(--r-m);
+  grid-column: 1 / -1; justify-self: center; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-6);
+  margin: var(--sp-6) 0 var(--sp-6); padding: var(--sp-8); background: var(--muted-04); border: 1px solid var(--line-soft); border-radius: var(--r-m);
 }
 ul.changes li > .tshots[hidden] { display: none; }
 .tshots img {
@@ -128,7 +128,7 @@ ul.changes li {
      full-width — reusing the empty space below the tag instead of leaving an
      awkward visual gap on the left. */
   grid-template-columns: 1fr auto;
-  column-gap: 12px;
+  column-gap: var(--sp-12);
   row-gap: 0;
   align-items: baseline;
   padding: 1px 0;
@@ -164,7 +164,7 @@ ul.changes li > .row-tag-empty {
 ul.changes li > .row-tag-empty {
   visibility: hidden;
   display: inline-block;
-  padding: 3px 7px;
+  padding: var(--sp-2) var(--sp-6);
   font-size: var(--fs-xs);
   line-height: var(--lh-none);
   box-sizing: border-box;
@@ -204,7 +204,7 @@ ul.changes li > .formula-table, ul.changes li > .formula-approx {
 /* a tagged row's own table (mech_table / mech_level_table / mech_before_after under li()): the formula table's edges
    (the owner 2026-11-19: the tables' left and right edges differed from every other table) */
 ul.changes li > .row-table { grid-column: 1 / -1; display: block; }
-ul.changes li > .row-table > .mech-abils, ul.changes li > .row-table > .mech-levels-wrap { margin-top: 4px; }
+ul.changes li > .row-table > .mech-abils, ul.changes li > .row-table > .mech-levels-wrap { margin-top: var(--sp-4); }
 .ability-block ul.changes li > .row-table { margin-left: -60px; width: calc(100% + 60px); }
 .mech-levels-wrap { display: block; }
 /* Raw <li> without .row-text wrapper (rare special-case manual rows) — block layout
@@ -221,7 +221,7 @@ ul.changes li.li-notext::before {
   left: 0;
   top: 2px;
   display: inline-block;
-  padding: 3px 7px;
+  padding: var(--sp-2) var(--sp-6);
   border-radius: var(--r-s);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
@@ -267,7 +267,7 @@ ul.changes li.li-notext > .badge.nerf-text {
 
 ul.subnotes {
   list-style: none;
-  margin: -2px 0 4px 0;        /* flush with parent left edge (was 76px under
+  margin: -2px 0 var(--sp-4) 0;        /* flush with parent left edge (was 76px under
                                   text column — but pairs better with the
                                   full-width correction-note that lives just
                                   above it in the same hero row). */

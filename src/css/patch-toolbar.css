@@ -19,12 +19,12 @@
 .toolbar-inner {
   display: flex;
   align-items: center;
-  gap: 16px;
-  row-gap: 8px;
+  gap: var(--sp-16);
+  row-gap: var(--sp-8);
   /* Wrap (instead of overlapping) when zoomed in / narrow: the search box
      shrinks first, then the columns drop to a second line. */
   flex-wrap: wrap;
-  padding: 8px 28px;
+  padding: var(--sp-8) var(--sp-28);
 }
 /* Search sits in the MIDDLE column of the toolbar — always expanded (no
    collapse/expand), a fixed-width pill centred between the legend (left)
@@ -42,15 +42,15 @@
    "Вариант 1"; patch/page.py patch_info_html, src/js/filter-fab.js). The filters stay where they are: the card grows
    upward from 22px over them. */
 .pinfo-card { position: absolute; left: 0; right: 0; bottom: calc(100% + 22px); box-sizing: border-box;
-  display: flex; flex-direction: column; gap: 4px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-10) var(--sp-12);
   background: var(--px-panel); border: 2px solid #6d5c3a;
   box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), 0 6px 16px var(--shadow-55);
   font-family: var(--font-j10); font-size: 17px; line-height: 1.15; letter-spacing: 0.3px; color: #d8b9a6; }
 .pinfo-card[hidden] { display: none; }
-.pinfo-card .pi-row { display: flex; justify-content: space-between; gap: 8px; }
+.pinfo-card .pi-row { display: flex; justify-content: space-between; gap: var(--sp-8); }
 .pinfo-card b { color: var(--text-bright); font-weight: var(--fw-normal); }
-.pinfo-card .pi-official { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 8px 4px;
-  margin-bottom: 2px; color: #1a0f08; background: var(--gold); text-decoration: none; }
+.pinfo-card .pi-official { display: flex; align-items: center; justify-content: center; gap: var(--sp-6); padding: var(--sp-4) var(--sp-8) var(--sp-4);
+  margin-bottom: var(--sp-2); color: #1a0f08; background: var(--gold); text-decoration: none; }
 .pinfo-card .pi-official:hover { background: var(--px-hi); }
 /* a pixel arrow out of a box: the link leaves the site */
 .pinfo-card .pi-out { width: 11px; height: 11px; background: currentColor;
@@ -68,7 +68,7 @@
 .legend-tags {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-6);
   flex-wrap: nowrap;          /* keep all tag buttons on one line */
   flex-shrink: 0;
   white-space: nowrap;
@@ -84,7 +84,7 @@
   font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  margin-right: 4px;
+  margin-right: var(--sp-4);
   /* Equal-width label column so the BUFF/NERF/… badges line up vertically
      with the Group category badges in the row below (matched in
      .legend-categories strong). */
@@ -103,7 +103,7 @@
   background: var(--bg-panel);
   border: 1px solid var(--line);
   border-radius: var(--r-m);
-  padding: 6px 12px;
+  padding: var(--sp-6) var(--sp-12);
   font-family: inherit;
   font-size: var(--fs-s);
   transition: border-color 0.15s;
@@ -116,7 +116,7 @@
    pill with the magnifier icon on the left and the placeholder visible. */
 .toolbar .search-box input {
   width: 100%;
-  padding: 6px 12px 6px 34px;
+  padding: var(--sp-6) var(--sp-12) var(--sp-6) var(--sp-32);
   cursor: text;
   color: var(--text-main);
   text-align: center;
@@ -133,7 +133,7 @@
   background: var(--bg-panel-3);
   border: 1px solid var(--line);
   border-radius: var(--r-m);
-  margin-top: 4px;
+  margin-top: var(--sp-4);
   max-height: 320px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -142,11 +142,11 @@
 }
 .search-results.show { display: block; }
 .search-results .result-item {
-  padding: 6px 12px;
+  padding: var(--sp-6) var(--sp-12);
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--sp-10);
   font-size: var(--fs-s);
   color: var(--text-main);
   border-bottom: 1px solid var(--bg-panel-4);
@@ -185,7 +185,7 @@
    шрифтом") */
 /* its gap from the name is a margin: the space written before it in the script is lost when the script is minified
    (owner 2026-11-10: "Side Gunner(Gyrocopter)", "пропущен пробел перед (") */
-.search-results .result-item .result-owner { font-size: var(--fs-xs); line-height: var(--lh-tight); color: var(--text-dim); white-space: nowrap; margin-left: 4px; }
+.search-results .result-item .result-owner { font-size: var(--fs-xs); line-height: var(--lh-tight); color: var(--text-dim); white-space: nowrap; margin-left: var(--sp-4); }
 /* a long name with its owner keeps one line, whole: the list grows wider than the field instead (owner 2026-11-20:
    "Summon Ancient Thunderhide в поиске на 2 строчки переползает", then "а может не обрезать?") */
 .search-results .result-item .result-name { white-space: nowrap; }
@@ -198,7 +198,7 @@
   letter-spacing: 0.4px;
 }
 .search-results .empty {
-  padding: 10px 12px;
+  padding: var(--sp-10) var(--sp-12);
   color: var(--text-dim);
   font-style: italic;
   font-size: var(--fs-s);
@@ -219,8 +219,8 @@ h2.section {
   font-family: var(--font-j25);
   font-size: 25px;
   font-weight: 400;
-  padding: 12px 18px;
-  margin: 36px 0 20px;
+  padding: var(--sp-12) var(--sp-16);
+  margin: var(--sp-32) 0 var(--sp-20);
   border-radius: var(--r-s);
   text-transform: uppercase;
   letter-spacing: 1.2px;
@@ -239,11 +239,11 @@ h2.section {
 .entity {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--sp-14);
   background: linear-gradient(90deg, #201f1d 0%, var(--bg-panel-3) 100%);
   border-radius: var(--r-s);
-  padding: 8px 14px;
-  margin: 20px 0 8px;
+  padding: var(--sp-8) var(--sp-14);
+  margin: var(--sp-20) 0 var(--sp-8);
 }
 .entity-name {
   color: #f0c674;
@@ -286,8 +286,8 @@ h2.section {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 12px;
+  gap: var(--sp-6);
+  padding: var(--sp-4) var(--sp-12);
   border-radius: var(--r-m);
   background: linear-gradient(180deg, var(--bg-warm-dark), var(--bg-warm-darker));
   border: 1px solid var(--gold);

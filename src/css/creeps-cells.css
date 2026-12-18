@@ -19,7 +19,7 @@
 .unit-abilities-table .ua-ability-inner {
   display: inline-flex;
   align-items: center;
-  gap: 13px;            /* room so the hover-zoomed icon doesn't cover the name */
+  gap: var(--sp-12);            /* room so the hover-zoomed icon doesn't cover the name */
   white-space: nowrap;
 }
 .unit-abilities-table .ua-ability-name { font-weight: var(--fw-semi); color: var(--text-bright); }
@@ -72,7 +72,7 @@
   display: none;
   white-space: nowrap;
   border: 1px solid var(--blue-40);
-  padding: 5px 9px;
+  padding: var(--sp-4) var(--sp-8);
   font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;
   color: var(--text-bright);
@@ -152,7 +152,7 @@
 .unit-abilities-table td.ua-damage .dmg-wrap,
 .unit-abilities-table .cell-wrap {
   display: inline-flex; align-items: center; flex-wrap: wrap;
-  justify-content: center; gap: 2px; line-height: var(--lh-tight);
+  justify-content: center; gap: var(--sp-2); line-height: var(--lh-tight);
 }
 /* Multiline damage: stack the two halves vertically (Mana Burn's flat +
    Int-multiplier tail) so the cell stays narrow. */
@@ -160,10 +160,10 @@
   flex-direction: column; gap: 1px;
 }
 .unit-abilities-table td.ua-damage .dmg-line2 {
-  display: inline-flex; align-items: center; gap: 2px;
+  display: inline-flex; align-items: center; gap: var(--sp-2);
 }
 .unit-abilities-table td.ua-damage .stat-ico {
-  height: 14px; width: 14px; vertical-align: -2px; margin-left: 2px;
+  height: 14px; width: 14px; vertical-align: -2px; margin-left: var(--sp-2);
 }
 /* Question-mark hint badge — appears inside a cell to surface an author note
    without taking over the cell's hover (cell hover is reserved for patchnotes).
@@ -188,7 +188,7 @@
   justify-content: center;
   width: 14px;
   height: 14px;
-  margin-left: 6px;
+  margin-left: var(--sp-6);
   border: 1px solid var(--text-dimmer);
   border-radius: var(--r-s);
   background: rgba(255, 255, 255, 0.04);
@@ -218,7 +218,7 @@
   pointer-events: none;
   display: none;
   max-width: 320px;
-  padding: 5px 9px;
+  padding: var(--sp-4) var(--sp-8);
   background: #21201e;
   color: var(--text-bright);
   border: 1px solid var(--line);
@@ -232,7 +232,7 @@
 .qhint-tip.is-visible { display: block; }
 /* a tooltip of changes: the name over a little table, the change left, its % right (owner 2026-11-20, 7.42 Spell
    Power Reduction) */
-.qhint-tip .tip-head { display: block; margin-bottom: 4px; color: var(--gold); font-size: var(--fs-s); font-weight: var(--fw-bold); }
+.qhint-tip .tip-head { display: block; margin-bottom: var(--sp-4); color: var(--gold); font-size: var(--fs-s); font-weight: var(--fw-bold); }
 .qhint-tip .tip-head:last-child { margin-bottom: 0; }      /* a tooltip of the name alone */
 .qhint-tip .tb-tip-table td:first-child { text-align: left; min-width: 240px; }
 /* wider than a plain tooltip: the change stays on a line or two, not four (owner 2026-11-20: "слишком сильно сдвиг
@@ -242,7 +242,7 @@
 /* lines between the cells, as every table of the site (rows already have theirs: .tb-tip-table tr + tr td) */
 .qhint-tip .tb-tip-table td + td { border-left: 1px solid rgb(var(--text-main-rgb) / 0.12); }
 .qhint-tip .qh-line {
-  padding: 2px 0;
+  padding: var(--sp-2) 0;
   /* Wrap long lines within the tooltip's max-width instead of overflowing. */
   white-space: normal;
   text-align: left;
@@ -287,7 +287,7 @@
 }
 /* Keep both glyphs of a dual-camp creep on one line. */
 .creeps-table td.col-camp { white-space: nowrap; }
-.creeps-table .camp-ico + .camp-ico { margin-left: 2px; }
+.creeps-table .camp-ico + .camp-ico { margin-left: var(--sp-2); }
 /* Ability cell icon — changelog style (45px there), smaller here. */
 .creeps-table .abil-ico {
   width: 26px;
@@ -359,8 +359,8 @@
   text-align: center;
   font-weight: var(--fw-semi);
   color: var(--text-bright);
-  padding-bottom: 3px;
-  margin-bottom: 3px;
+  padding-bottom: var(--sp-2);
+  margin-bottom: var(--sp-2);
   border-bottom: 1px solid rgb(var(--text-dim-rgb) / 0.25);
 }
 /* Hero Stats STR/AGI/INT/Attr header tip: today's values, one per line under the title. */
@@ -397,7 +397,7 @@
      two rows, so the zoom-dependent seam/gap is gone at every scale. The
      category labels stay distinct through their uppercase dim styling. */
   background: var(--bg-panel-3);
-  padding: 3px 4px;
+  padding: var(--sp-2) var(--sp-4);
   /* Opaque lip extending 6px down past the edge: covers any sub-pixel sticky
      positioning gap with the SAME colour, so nothing ever shows through at
      scroll time regardless of zoom level. */
