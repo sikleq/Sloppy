@@ -19,7 +19,7 @@
    flat fill, no glassy pill, no hover pop. Hover still fires the tooltip. */
 .heroes-dyn-table .dyn-cell-wrap.bn-empty .dyn-cell,
 .heroes-dyn-table .dyn-cell-wrap.bn-empty:hover .dyn-cell {
-  background: rgb(var(--bg-page-rgb) / 0.72);
+  background: rgb(var(--bg-page-rgb) / 0.75);
   box-shadow: none;
   filter: none;
   transform: none;
@@ -63,7 +63,7 @@
   max-width: none;
   object-fit: cover;
   border-radius: var(--r-s);
-  background: rgb(var(--text-dim-rgb) / 0.15);
+  background: rgb(var(--text-dim-rgb) / 0.12);
   display: inline-block;
   vertical-align: middle;
   /* Depth treatment — the bare crops read as flat rectangles otherwise.
@@ -141,7 +141,7 @@
   height: 11px;
   /* Coloured via background-color through a PNG mask — neutral default
      greyish, gold when the column is actively sorted (site accent var(--gold)). */
-  background-color: rgb(var(--text-main-rgb) / 0.55);
+  background-color: rgb(var(--text-main-rgb) / 0.5);
   -webkit-mask: url('icons/sort/sort.png') center / contain no-repeat;
   mask: url('icons/sort/sort.png') center / contain no-repeat;
 }
@@ -248,7 +248,7 @@
 .stat-hist-tip .stat-chg-grid > .chg-date { padding-right: 0; line-height: var(--lh-normal); }
 .stat-hist-tip .stat-chg-grid > .stat-chg-line,
 .stat-hist-tip .stat-chg-grid > .chg-date { border-left: 1px solid var(--tbl-row-line); }
-.stat-hist-tip .stat-chg-grid > .grp-start { border-top: 1px solid rgb(var(--text-dim-rgb) / 0.14); }
+.stat-hist-tip .stat-chg-grid > .grp-start { border-top: 1px solid rgb(var(--text-dim-rgb) / 0.12); }
 .stat-hist-tip .stat-chg-grid > .chg-patch { text-align: left; }
 .stat-hist-tip .stat-chg-grid > .chg-date { text-align: right; }
 .stat-hist-tip .stat-chg-grid > .stat-chg-line { margin-top: 0; }
@@ -293,7 +293,7 @@
 .creeps-table td.atk-pierce   { color: #b18cd9; }   /* "Проникающий" — muted purple */
 /* Tier-break: thicker top border between level groups (Ур. changes). */
 .creeps-table tr.tier-break td {
-  border-top: 2px solid rgb(var(--text-main-rgb) / 0.55);
+  border-top: 2px solid rgb(var(--text-main-rgb) / 0.5);
 }
 /* "Copied" toast — fixed-positioned near the clicked icon, fades in
    quickly then drifts up and out. JS positions it and toggles
@@ -365,7 +365,7 @@
    Type tints, etc. — paint on top and stay visible; the hover shows through
    transparent cells and underneath the semi-transparent coloured ones. */
 .creeps-table tbody tr:hover {
-  background: rgb(var(--gold-rgb) / 0.08);
+  background: rgb(var(--gold-rgb) / 0.06);
 }
 /* Click-toggled row mark — matches the Mana Items style: gold inset frame
    around the whole row + soft tint, no fade animation. Single-select

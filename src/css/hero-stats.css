@@ -41,7 +41,7 @@
     0 -14px 0 0 var(--bg-panel-3);
 }
 .mr-table.hs-table thead tr.cat-row .cat-head + .cat-head {
-  border-left: 2px solid rgb(var(--text-main-rgb) / 0.22);
+  border-left: 2px solid rgb(var(--text-main-rgb) / 0.25);
 }
 .mr-table.hs-table th.col-sep,
 .mr-table.hs-table td.col-sep {
@@ -146,7 +146,7 @@
   margin-left: 6px;
   vertical-align: -2px;
   opacity: 0.9;
-  filter: drop-shadow(0 0 2px rgb(var(--bg-page-rgb) / 0.6));
+  filter: drop-shadow(0 0 2px rgb(var(--bg-page-rgb) / 0.5));
 }
 .hs-innate-mini.is-hidden {
   display: none;

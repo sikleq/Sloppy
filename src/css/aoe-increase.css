@@ -161,7 +161,7 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
     linear-gradient(var(--gold-95), var(--gold-95)) left   / 2px 100% no-repeat,
     linear-gradient(var(--gold-95), var(--gold-95)) top    / 100% 2px no-repeat,
     linear-gradient(var(--gold-95), var(--gold-95)) bottom / 100% 2px no-repeat,
-    linear-gradient(rgb(var(--gold-rgb) / 0.10), rgb(var(--gold-rgb) / 0.10)),
+    linear-gradient(rgb(var(--gold-rgb) / 0.12), rgb(var(--gold-rgb) / 0.12)),
     var(--bg-panel-2);
   background-origin: border-box;
 }
@@ -169,8 +169,8 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
   box-shadow:
     inset 0  2px 0 var(--gold-95),
     inset 0 -2px 0 var(--gold-95);
-  background-image: linear-gradient(rgb(var(--gold-rgb) / 0.10),
-                                    rgb(var(--gold-rgb) / 0.10));
+  background-image: linear-gradient(rgb(var(--gold-rgb) / 0.12),
+                                    rgb(var(--gold-rgb) / 0.12));
 }
 .mr-table.aoe-table tbody tr.mr-row-selected > td:first-child {
   box-shadow:
@@ -372,7 +372,7 @@ table.mr-table.ipot-table td.ipot-name .mr-ico.ipot-ico-sq { width: 26px; height
 table.mr-table.ipot-table td.ipot-name .mr-name-body { display: inline-flex; flex-direction: column; align-items: flex-start;
   gap: 0; }
 .ipot-owner { color: var(--text-dim); font-weight: var(--fw-normal); font-size: var(--fs-s); }
-.ipot-prop.iab-hint { text-decoration: underline dotted rgb(var(--text-dim-rgb) / 0.7); text-underline-offset: 3px; cursor: help; }
+.ipot-prop.iab-hint { text-decoration: underline dotted rgb(var(--text-dim-rgb) / 0.75); text-underline-offset: 3px; cursor: help; }
 .ipot-chip { display: inline-block; min-width: 46px; padding: 1px 8px; border-radius: var(--r-s); font-weight: var(--fw-bold);
   background: rgba(255, 255, 255, 0.05); color: var(--text-main); }
 .ipot-chip.ipot-buff { background: rgba(85, 205, 115, 0.14); color: #6fd08a; }
@@ -381,9 +381,9 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { display: inline-flex; fle
    illusions' values brighter with their potency, names wrapping on a phone; Dormant Curio's page (dormant_curio.py)
    uses the same table look */
 table.mr-table.ipot-table thead th { text-align: center; }        /* every head centred (owner 2026-11-22) */
-table.mr-table.ipot-table td.ipot-p20 { color: rgb(var(--text-main-rgb) / 0.45); }
-table.mr-table.ipot-table td.ipot-p35 { color: rgb(var(--text-main-rgb) / 0.68); }
-table.mr-table.ipot-table td.ipot-p40 { color: rgb(var(--text-main-rgb) / 0.85); }
+table.mr-table.ipot-table td.ipot-p20 { color: rgb(var(--text-main-rgb) / 0.5); }
+table.mr-table.ipot-table td.ipot-p35 { color: rgb(var(--text-main-rgb) / 0.75); }
+table.mr-table.ipot-table td.ipot-p40 { color: rgb(var(--text-main-rgb) / 0.75); }
 /* illusions do not get it at all (the game's note on hover, owner 2026-11-21): a faint dash, not a number */
 table.mr-table.ipot-table td.ipot-no-ill { color: var(--blue-30); }
 @media (max-width: 760px) {

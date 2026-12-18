@@ -44,8 +44,9 @@
   --line-soft:        rgba(150, 146, 137, 0.18);
   --line-bright:      rgba(254, 247, 232, 0.14);
 
-  /* -- The same colours as bare channels, for a see-through shade: rgb(var(--gold-rgb) / 0.18) (2026-12-17).
-        Each must equal its colour above (tests/test_design_tokens.py). -- */
+  /* -- The same colours as bare channels, for a see-through shade: rgb(var(--gold-rgb) / 0.12) (2026-12-17).
+        Each must equal its colour above (tests/test_design_tokens.py). The see-through part is one of six steps:
+        0.06 0.12 0.25 0.5 0.75 0.95 (owner 2026-12-18: «давай 6»); 0.97 and up = a nearly solid background. -- */
   --gold-rgb:         227 196 106;
   --gold-strong-rgb:  240 216 150;
   --text-main-rgb:    214 208 195;

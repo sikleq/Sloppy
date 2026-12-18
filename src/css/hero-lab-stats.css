@@ -200,7 +200,7 @@
 }
 .hl-picker-back:hover {
   color: var(--gold);
-  border-color: rgb(var(--gold-rgb) / 0.6);
+  border-color: rgb(var(--gold-rgb) / 0.5);
   background: linear-gradient(180deg, rgba(50, 45, 20, 0.9), rgba(25, 22, 10, 0.95));
 }
 /* wider hero picker so the icons are bigger and the hover zoom has room at the edges */

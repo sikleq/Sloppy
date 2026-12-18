@@ -144,7 +144,7 @@ h4.subgroup .subgroup-new-type {
   align-items: center;
   gap: 10px;
   padding-bottom: 6px;
-  border-bottom: 1px dashed rgb(var(--text-dim-rgb) / 0.22);
+  border-bottom: 1px dashed rgb(var(--text-dim-rgb) / 0.25);
 }
 /* Placeholder head — same layout footprint (~47px) as a real head, but
    visually hidden. Used in is-in-place mode on the new pane so the new
@@ -233,12 +233,12 @@ h4.subgroup .subgroup-new-type {
   pointer-events: none; background: linear-gradient(to right, transparent, rgb(var(--gold-strong-rgb) / 0.5), transparent); }
 /* more visible (owner 2026-10-30: "почти не видна … да, можно" заметнее) */
 .acr-fold-toggle:hover, .acr-fold:not(.is-open) .acr-fold-body:hover + .acr-fold-toggle {
-  background-color: rgb(var(--gold-rgb) / 0.08); }
+  background-color: rgb(var(--gold-rgb) / 0.06); }
 .acr-fold-toggle:hover::after { background: linear-gradient(to right, transparent, rgb(var(--gold-strong-rgb) / 0.75), transparent); }
 /* open: no overlap and no blur — a thin tinted strip under the text that folds it back */
 .acr-fold.is-open .acr-fold-toggle { height: 12px; margin-top: 2px; -webkit-backdrop-filter: none; backdrop-filter: none;
   -webkit-mask-image: none; mask-image: none;
-  background: linear-gradient(to bottom, var(--gold-0), rgb(var(--gold-rgb) / 0.09)); }
+  background: linear-gradient(to bottom, var(--gold-0), rgb(var(--gold-rgb) / 0.06)); }
 /* open, the strip shows no box under the pointer, only its line brightens (owner 2026-11-08: "видно выделение от
    мышки") */
 .acr-fold.is-open .acr-fold-toggle:hover { background-color: transparent; }
@@ -263,7 +263,7 @@ h4.subgroup .subgroup-new-type {
 }
 .brewling-connector path {
   fill: none;
-  stroke: rgb(var(--text-dim-rgb) / 0.55);
+  stroke: rgb(var(--text-dim-rgb) / 0.5);
   stroke-width: 1.5;
   stroke-dasharray: 4 3;
   stroke-linecap: round;
@@ -309,7 +309,7 @@ h4.subgroup .subgroup-new-type {
    instead of the dashed one round the icon). */
 .ability-change-connector path {
   fill: none;
-  stroke: rgb(var(--text-dim-rgb) / 0.6);
+  stroke: rgb(var(--text-dim-rgb) / 0.5);
   stroke-width: 1;
 }
 .ability-change-block > .ability-change-connector {

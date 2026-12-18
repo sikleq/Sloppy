@@ -47,7 +47,7 @@
   width: 48px;
   height: 48px;
   flex: 0 0 auto;
-  border: 1px solid rgb(var(--text-dim-rgb) / 0.4);
+  border: 1px solid rgb(var(--text-dim-rgb) / 0.5);
   border-radius: var(--r-s);
   background: var(--bg-panel-2);
   overflow: visible;          /* tooltip must escape the box */

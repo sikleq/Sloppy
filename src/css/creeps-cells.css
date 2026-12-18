@@ -63,7 +63,7 @@
   padding: 0;
   cursor: pointer;
   white-space: nowrap;
-  text-decoration: underline dotted rgb(var(--text-main-rgb) / 0.45);
+  text-decoration: underline dotted rgb(var(--text-main-rgb) / 0.5);
   text-underline-offset: 2px;
 }
 .lvl-popover {
@@ -177,7 +177,7 @@
   outline: none;
 }
 .abil-ico-hint:focus-visible {
-  outline: 2px solid rgb(var(--gold-rgb) / 0.6);
+  outline: 2px solid rgb(var(--gold-rgb) / 0.5);
   outline-offset: 2px;
   border-radius: var(--r-s);
 }
@@ -240,7 +240,7 @@
 .qhint-tip.qhint-wide { max-width: 520px; }   /* set by tooltips.js for a tooltip with a table */
 .qhint-tip .tb-tip-table td + td { white-space: nowrap; }
 /* lines between the cells, as every table of the site (rows already have theirs: .tb-tip-table tr + tr td) */
-.qhint-tip .tb-tip-table td + td { border-left: 1px solid rgb(var(--text-main-rgb) / 0.15); }
+.qhint-tip .tb-tip-table td + td { border-left: 1px solid rgb(var(--text-main-rgb) / 0.12); }
 .qhint-tip .qh-line {
   padding: 2px 0;
   /* Wrap long lines within the tooltip's max-width instead of overflowing. */
@@ -426,7 +426,7 @@
     0 4px 10px var(--shadow-45),
     0 -14px 0 0 var(--bg-panel-3);
 }
-.creeps-table thead tr.cat-row .cat-head + .cat-head { border-left: 2px solid rgb(var(--text-main-rgb) / 0.22); }
+.creeps-table thead tr.cat-row .cat-head + .cat-head { border-left: 2px solid rgb(var(--text-main-rgb) / 0.25); }
 /* Freeze the FIRST category cell (Basic = the frozen identity columns) on the
    LEFT too, so during horizontal scroll the other category cells slide UNDER it
    instead of their left borders drifting across the category header over the
@@ -436,5 +436,5 @@
 .creeps-table thead tr.cat-row th.cat-head:first-child {
   left: 0;
   z-index: var(--z-head-4);          /* above sibling cat-heads (52) so they pass beneath it */
-  border-right: 2px solid rgb(var(--text-main-rgb) / 0.22);
+  border-right: 2px solid rgb(var(--text-main-rgb) / 0.25);
 }

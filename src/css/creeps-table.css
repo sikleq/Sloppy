@@ -61,7 +61,7 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: 12px; }
   border: 2px solid var(--bg-deep-60);
 }
 .creeps-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--gold-rgb) / 0.7);
+  background: rgb(var(--gold-rgb) / 0.75);
 }
 .creeps-scroll::-webkit-scrollbar-corner {
   background: var(--bg-deep-60);
@@ -100,7 +100,7 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: 12px; }
 .creeps-table .lvl-cell {
   font-weight: var(--fw-semi);
   color: var(--gold);
-  background: rgb(var(--text-main-rgb) / 0.05);
+  background: rgb(var(--text-main-rgb) / 0.06);
   border-right: 1px solid var(--blue-18);
 }
 /* Identity columns (Ур. / icon / Юнит) pinned to the left on horizontal
@@ -251,7 +251,7 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: 12px; }
    over a thin gold bar with a few sparks rising from it — the autocast embers. Only transform /
    opacity animate (compositor). ONE gold rule under the nav (the toolbar lost its grey top border). */
 nav.top-nav { border-bottom: 0; }
-nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.42); opacity: 1; }
+nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
 .toolbar { border-top: 0; }
 .nav-tab, .nav-tab:hover, .nav-tab.active {
   background: none;
@@ -355,7 +355,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.42); opacity: 1; }
   left: 0;
   min-width: 184px;
   background: var(--bg-panel-2);
-  border: 1px solid rgb(var(--text-main-rgb) / 0.20);
+  border: 1px solid rgb(var(--text-main-rgb) / 0.25);
   padding: 5px;
   display: flex;
   flex-direction: column;
@@ -395,10 +395,10 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.42); opacity: 1; }
   gap: 14px;
   transition: background 0.12s ease, color 0.12s ease;
 }
-.nav-subitem:hover { color: var(--text-bright); background: rgb(var(--line-rgb) / 0.55); }
+.nav-subitem:hover { color: var(--text-bright); background: rgb(var(--line-rgb) / 0.5); }
 .nav-subitem.active {
   color: var(--text-bright);
-  background: rgb(var(--gold-rgb) / 0.18);
+  background: rgb(var(--gold-rgb) / 0.12);
 }
 .nav-subitem-soon { color: #67645e; cursor: default; }
 .nav-subitem-soon:hover { background: none; }
@@ -417,13 +417,13 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.42); opacity: 1; }
   border-radius: var(--r-m);
 }
 /* The nested parent stays visually "open" (highlighted) while its flyout shows. */
-.nav-subgroup-nested:hover > .nav-subitem-parent { color: var(--text-bright); background: rgb(var(--line-rgb) / 0.55); }
+.nav-subgroup-nested:hover > .nav-subitem-parent { color: var(--text-bright); background: rgb(var(--line-rgb) / 0.5); }
 .nav-soon-tag {
   font-size: 8.5px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: #b59a48;
-  border: 1px solid rgb(var(--gold-rgb) / 0.4);
+  border: 1px solid rgb(var(--gold-rgb) / 0.5);
   border-radius: var(--r-s);
   padding: 0 4px;
   line-height: var(--lh-normal);

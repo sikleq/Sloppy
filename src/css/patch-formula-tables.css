@@ -33,7 +33,7 @@ ul.changes li.aghanim-shard.li-formula {
 
 /* WRONG-WORD HIGHLIGHT — subtle, neutral marker (no strikethrough) */
 .wrong-word {
-  background: rgb(var(--text-dim-rgb) / 0.08);
+  background: rgb(var(--text-dim-rgb) / 0.06);
   color: var(--text-dim);
   padding: 1px;
   border-radius: var(--r-s);
@@ -45,9 +45,9 @@ ul.changes li.aghanim-shard.li-formula {
   white-space: nowrap;
   padding: 1px;
   border-radius: var(--r-s);
-  background: rgb(var(--text-dim-rgb) / 0.08);
+  background: rgb(var(--text-dim-rgb) / 0.06);
   color: var(--text-dim);
-  border: 1px solid rgb(var(--text-dim-rgb) / 0.30);
+  border: 1px solid rgb(var(--text-dim-rgb) / 0.25);
   font-size: inherit;
   cursor: pointer;
   transition: all 0.14s;
@@ -74,12 +74,12 @@ ul.changes li.aghanim-shard.li-formula {
 }
 .formula-trigger:hover {
   background: var(--line-soft);
-  border-color: rgb(var(--text-dim-rgb) / 0.50);
+  border-color: rgb(var(--text-dim-rgb) / 0.5);
   color: var(--text-main);
 }
 .formula-trigger.active {
-  background: rgb(var(--text-dim-rgb) / 0.22);
-  border-color: rgb(var(--text-dim-rgb) / 0.60);
+  background: rgb(var(--text-dim-rgb) / 0.25);
+  border-color: rgb(var(--text-dim-rgb) / 0.5);
   color: var(--text-main);
 }
 /* OLD FORMULA — just a subtle dotted underline so it stands out as "the old one" */
@@ -108,7 +108,7 @@ ul.changes li.aghanim-shard.li-formula {
 }
 .formula-table[hidden] { display: none; }
 .formula-table thead th {
-  background: rgb(var(--line-rgb) / 0.55);
+  background: rgb(var(--line-rgb) / 0.5);
   color: var(--gold);
   font-weight: var(--fw-semi);
   font-size: var(--fs-2xs);
@@ -130,7 +130,7 @@ ul.changes li.aghanim-shard.li-formula {
 .formula-table tbody td {
   padding: 4px 4px;
   text-align: center;
-  background: rgb(var(--line-rgb) / 0.30);
+  background: rgb(var(--line-rgb) / 0.25);
   color: var(--text-main);
   border-radius: var(--r-s);
   font-size: var(--fs-xs);
@@ -175,7 +175,7 @@ ul.changes li.li-formula { container-type: inline-size; }
 /* The break before L20 (after L1-15 sequential block): a firmer line, not an empty 6px strip — in a card's narrow table
    it read as a hole (owner 2026-11-20: "между 15 и 20 уровнем сильный зазор") */
 .formula-table .lvl-jump {
-  border-left: 2px solid rgb(var(--line-bright-rgb) / 0.28);
+  border-left: 2px solid rgb(var(--line-bright-rgb) / 0.25);
   background-clip: padding-box !important;
 }
 
@@ -214,21 +214,21 @@ ul.changes li.li-formula { container-type: inline-size; }
   font-size: var(--fs-xs);
   padding: 3px 9px;
   border-radius: var(--r-s);
-  background: rgb(var(--gold-rgb) / 0.05);
+  background: rgb(var(--gold-rgb) / 0.06);
   color: #a29e94;
-  border: 1px solid rgb(var(--gold-rgb) / 0.22);
+  border: 1px solid rgb(var(--gold-rgb) / 0.25);
   text-transform: uppercase;
   letter-spacing: 0.4px;
   transition: filter 0.12s, background 0.12s, border-color 0.12s;
 }
 .cat-filter-btn:hover {
-  background: rgb(var(--gold-rgb) / 0.10);
-  border-color: rgb(var(--gold-rgb) / 0.40);
+  background: rgb(var(--gold-rgb) / 0.12);
+  border-color: rgb(var(--gold-rgb) / 0.5);
   color: var(--text-main);
 }
 .cat-filter-btn.active {
-  background: rgb(var(--gold-rgb) / 0.22);
-  border-color: rgb(var(--gold-rgb) / 0.60);
+  background: rgb(var(--gold-rgb) / 0.25);
+  border-color: rgb(var(--gold-rgb) / 0.5);
   color: var(--text-main);
 }
 body.cat-filter-active .cat-hide { display: none !important; }

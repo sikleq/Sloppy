@@ -19,7 +19,7 @@
 .hl-panel,
 .hl-diff-panel {
   background:
-    linear-gradient(180deg, rgb(var(--line-rgb) / 0.9), rgba(30, 30, 28, 0.96)),
+    linear-gradient(180deg, rgb(var(--line-rgb) / 0.95), rgba(30, 30, 28, 0.96)),
     var(--bg-panel-3);
   border: 1px solid rgba(122, 111, 88, 0.55);
   box-shadow:

@@ -66,8 +66,8 @@ def test_the_enchantment_table_has_lines_at_both_ends_and_between_bonuses():
     # "в ней не хватает разделителей … по правилам построения таблиц они должны быть"
     css = (ROOT / "src" / "css" / "patch-new-items.css").read_text(encoding="utf-8")
     block = css[css.index("body.patch-page .enchant-list-head .ench-tiers {") - 400:]
-    assert "border-left: 1px solid rgb(var(--line-bright-rgb) / 0.10);" in block
-    assert "border-right: 1px solid rgb(var(--line-bright-rgb) / 0.10);" in block
+    assert "border-left: 1px solid rgb(var(--line-bright-rgb) / 0.12);" in block
+    assert "border-right: 1px solid rgb(var(--line-bright-rgb) / 0.12);" in block
     assert ".enchant-list-row .ench-tiers > .ench-v + .ench-stat ~ .ench-v { border-top:" in css
 
 

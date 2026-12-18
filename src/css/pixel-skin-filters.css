@@ -108,7 +108,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
   left: 0;
   right: 0;
   top: calc(4px + 1.45em);     /* row padding-top + line-height of its first line */
-  border-bottom: 1px dashed rgb(var(--text-dim-rgb) / 0.32);
+  border-bottom: 1px dashed rgb(var(--text-dim-rgb) / 0.25);
   pointer-events: none;
 }
 /* ... and a stats card's row with a % (owner 2026-11-08, 7.40 Spirit Bear "в правой карточке не хватает пунктирной
@@ -121,7 +121,7 @@ ul.changes li.item-ability > .row-text { display: block; grid-column: 1 / -1; }
   left: 0;
   right: -8px;                 /* to the % column, over the grid gap */
   top: 1.45em;
-  border-bottom: 1px dashed rgb(var(--text-dim-rgb) / 0.32);
+  border-bottom: 1px dashed rgb(var(--text-dim-rgb) / 0.25);
   pointer-events: none;
 }
 .formula-trigger .iab-num { color: inherit; }     /* a number inside a formula button keeps the button's colour */

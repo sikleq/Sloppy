@@ -192,6 +192,19 @@ def test_see_through_colours_use_their_base_name():
     assert not bad, "see-through colours typed by hand: " + ", ".join(bad[:20])
 
 
+ALPHA_STEPS = {0.06, 0.12, 0.25, 0.5, 0.75, 0.95}     # owner 2026-12-18: «давай 6»
+
+
+def test_see_through_shades_are_on_the_six_steps():
+    bad = []
+    for p in CSS:
+        for m in re.finditer(r"rgb\(\s*var\((--[\w-]+-rgb)\)\s*/\s*([\d.]+)\s*\)", _text(p)):
+            a = float(m.group(2))
+            if a not in ALPHA_STEPS and a < 0.97:
+                bad.append(f"{p.name}: {m.group(0)}")
+    assert not bad, "transparency off the scale 0.06 0.12 0.25 0.5 0.75 0.95: " + ", ".join(bad[:20])
+
+
 def test_every_named_value_used_is_declared():
     names = _declared()
     missing = set()

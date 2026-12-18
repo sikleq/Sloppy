@@ -240,7 +240,7 @@
   .ench-change .ench-arrow { display: none; }
   body.patch-page .enchant-list-row .ench-tiers,
   body.patch-page .enchant-list-head .ench-tiers {
-    background: repeating-linear-gradient(to left, transparent 0 43px, rgb(var(--line-bright-rgb) / 0.10) 43px 44px)
+    background: repeating-linear-gradient(to left, transparent 0 43px, rgb(var(--line-bright-rgb) / 0.12) 43px 44px)
                 right top / 220px 100% no-repeat;
     border-left: none;            /* the values span the row here: its frame is the end line */
     padding-left: 0;

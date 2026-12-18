@@ -17,7 +17,7 @@ html {
   border-radius: var(--r-m);
   border: 2px solid var(--bg-deep-60);
 }
-::-webkit-scrollbar-thumb:hover { background: rgb(var(--gold-rgb) / 0.7); }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--gold-rgb) / 0.75); }
 ::-webkit-scrollbar-corner { background: var(--bg-deep-60); }
 /* …except pages that don't scroll at the page level, where the reserved gutter
    just looks like an empty gap on the right:
@@ -109,7 +109,7 @@ body.patch-page .entity-block {
   padding: 0 22px 16px;
   margin: 0;
   border-top: 1px solid;
-  border-image: linear-gradient(to right, var(--line-bright), rgb(var(--line-bright-rgb) / 0.09) 62%, rgb(var(--line-bright-rgb) / 0.055)) 1;
+  border-image: linear-gradient(to right, var(--line-bright), rgb(var(--line-bright-rgb) / 0.06) 62%, rgb(var(--line-bright-rgb) / 0.06)) 1;
 }
 body.patch-page h2.section + .entity-block {
   border-top: 0;

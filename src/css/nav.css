@@ -47,9 +47,9 @@ nav.top-nav::before {
   pointer-events: none;
   background: linear-gradient(90deg,
     var(--gold-0) 0%,
-    rgb(var(--gold-rgb) / 0.08) 20%,
+    rgb(var(--gold-rgb) / 0.06) 20%,
     rgb(var(--gold-rgb) / 0.12) 50%,
-    rgb(var(--gold-rgb) / 0.08) 80%,
+    rgb(var(--gold-rgb) / 0.06) 80%,
     var(--gold-0) 100%);
 }
 nav.top-nav::after {
@@ -163,6 +163,6 @@ html.cb-mode button.cb-toggle::after {
   color: var(--gold-dim);
   text-shadow:
     0 1px 0 rgba(0, 0, 0, 0.72),
-    0 0 4px rgb(var(--gold-rgb) / 0.05);
+    0 0 4px rgb(var(--gold-rgb) / 0.06);
 }
 

@@ -44,7 +44,7 @@
   height: 1px;
   align-self: stretch;
   margin: 4px 0;
-  background: rgb(var(--text-main-rgb) / 0.14);
+  background: rgb(var(--text-main-rgb) / 0.12);
 }
 .cal-ig-h {
   font-size: var(--fs-2xs); font-weight: var(--fw-semi); color: var(--text-muted-blue); text-transform: uppercase;
@@ -63,8 +63,8 @@
   font-family: inherit;
   font-variant-numeric: tabular-nums;
 }
-.cal-ig-grid { stroke: rgb(var(--text-main-rgb) / 0.07); stroke-width: 1; }
-.cal-ig-grid-v { stroke: rgb(var(--text-main-rgb) / 0.045); }   /* minor vertical lines */
+.cal-ig-grid { stroke: rgb(var(--text-main-rgb) / 0.06); stroke-width: 1; }
+.cal-ig-grid-v { stroke: rgb(var(--text-main-rgb) / 0.06); }   /* minor vertical lines */
 .cal-ig-axis { stroke: var(--blue-18); stroke-width: 1; }
 .cal-ig-axis.is-base { stroke: var(--blue-30); }
 .cal-ig-ytick {
@@ -163,7 +163,7 @@
   line-height: var(--lh-none);
 }
 .cal-patch.sub {
-  background: rgb(var(--text-dimmer-rgb) / 0.22);
+  background: rgb(var(--text-dimmer-rgb) / 0.25);
 }
 /* Major patches — unified solid blue (compact), matches the cadence chart */
 .cal-patch.major {
@@ -229,7 +229,7 @@ span.cal-patch {
   min-height: 22px;
   max-height: 33px;          /* cap the square so the full grid fits the viewport */
   border-radius: var(--r-s);
-  background: rgb(var(--text-dimmer-rgb) / 0.05);
+  background: rgb(var(--text-dimmer-rgb) / 0.06);
   font-size: var(--fs-xs);
   display: flex;
   align-items: center;
@@ -247,7 +247,7 @@ span.cal-patch {
    lights up around the cursor. */
 .cal-full-grid .cross-row,
 .cal-full-grid .cross-col {
-  background: rgb(var(--text-main-rgb) / 0.07);
+  background: rgb(var(--text-main-rgb) / 0.06);
 }
 .cal-full-grid .cross-row.cross-col {
   background: var(--blue-18);
@@ -274,7 +274,7 @@ table td.cross-col {
 table tr.cross-row > td.cross-col {
   background-image: linear-gradient(var(--shadow-50),
                                     var(--shadow-50));
-  box-shadow: inset 0 0 0 1px rgb(var(--text-main-rgb) / 0.55);
+  box-shadow: inset 0 0 0 1px rgb(var(--text-main-rgb) / 0.5);
 }
 /* Kill per-table row-hover tints on the cross-row so the horizontal band
    darkens by the same amount as the vertical column. */
@@ -295,7 +295,7 @@ table tr.cross-row > td.cross-col {
   box-shadow: 0 2px 8px var(--shadow-60);
 }
 .cal-full-day.has-patch.sub {
-  background: rgb(var(--text-dimmer-rgb) / 0.4);
+  background: rgb(var(--text-dimmer-rgb) / 0.5);
   color: var(--text-main);
 }
 /* Major patches — unified solid blue (full grid), matches the cadence chart */

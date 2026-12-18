@@ -155,12 +155,12 @@
 /* the block a search jumped to: a gold frame and glow that fade out (owner 2026-11-06, src/js/patch-page.js jumpTo) */
 .search-hit { animation: search-hit 2.6s ease-out; border-radius: var(--r-m); }
 @keyframes search-hit {
-  0%, 55% { box-shadow: 0 0 0 2px var(--gold), 0 0 18px var(--gold-glow); background-color: rgb(var(--gold-rgb) / 0.10); }
+  0%, 55% { box-shadow: 0 0 0 2px var(--gold), 0 0 18px var(--gold-glow); background-color: rgb(var(--gold-rgb) / 0.12); }
   100% { box-shadow: 0 0 0 2px transparent, 0 0 18px transparent; background-color: transparent; }
 }
 .search-results .result-item:hover,
 .search-results .result-item.active {
-  background: rgb(var(--gold-rgb) / 0.1);
+  background: rgb(var(--gold-rgb) / 0.12);
   color: #fff;
 }
 .search-results .result-item img {
