@@ -124,7 +124,7 @@ class TestLi:
 
     def test_li_returns_string_not_none(self):
         from patch.elements import li
-        assert li("test") is not None
+        assert li("test") == '<li><span class="row-tag-empty"></span><span class="row-text">test</span></li>'
 
 
 # ---------------------------------------------------------------------------
@@ -164,7 +164,7 @@ class TestSection:
     def test_section_returns_string(self):
         from patch.elements import section
         result = section("General")
-        assert isinstance(result, str)
+        assert result == '<section class="cat-panel"><h2 class="section" data-section="general">General</h2>'
 
     def test_section_contains_title(self):
         from patch.elements import section
@@ -208,7 +208,7 @@ class TestSubgroup:
     def test_subgroup_returns_string(self):
         from patch.elements import subgroup
         result = subgroup("Abilities")
-        assert isinstance(result, str)
+        assert result == '<h4 class="subgroup">Abilities</h4>'
 
     def test_subgroup_contains_h4(self):
         from patch.elements import subgroup
@@ -240,7 +240,8 @@ class TestInlineNote:
     def test_returns_string(self):
         from patch.elements import inline_note
         result = inline_note("This is a note")
-        assert isinstance(result, str)
+        assert result == ('<!--INLINETIP--><!--TIP--><span class="info-tip" tabindex="0">?<span class="info-pop">'
+                          'This is a note</span></span><!--/TIP--><!--/INLINETIP-->')
 
     def test_contains_note_text(self):
         from patch.elements import inline_note
@@ -345,7 +346,8 @@ class TestAghsLine:
     def test_returns_string(self):
         from patch.cards_aghs import aghs_line
         result = aghs_line("Adds new ability")
-        assert isinstance(result, str)
+        assert result == ('<div class="ability-change-row aghanim-scepter"><span class="aghanim-marker scepter"></span>'
+                          'Adds new ability</div>')
 
     def test_contains_text(self):
         from patch.cards_aghs import aghs_line
@@ -399,7 +401,8 @@ class TestNoteBox:
     def test_returns_string(self):
         from patch.note_boxes import note_box
         result = note_box("Note")
-        assert isinstance(result, str)
+        assert result == ('<!--INLINETIP--><!--TIP--><span class="info-tip" tabindex="0">?<span class="info-pop">'
+                          '<span class="info-pop-h">Note:</span>Note</span></span><!--/TIP--><!--/INLINETIP-->')
 
     def test_plain_text_wrapped_in_inlinetip(self):
         from patch.note_boxes import note_box

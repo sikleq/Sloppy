@@ -182,6 +182,7 @@ def raw_plan(version: str, files: dict[str, bytes] | None = None) -> dict[str, s
 def materialize(only: list[str] | None = None) -> tuple[int, int]:
     """Write the raw files of every patch that has a data/stats/<v>/ folder (or of `only`) from the store, with LF
     line ends. Returns (written, unchanged)."""
+    from .atomic_write import atomic_write_bytes
     written = same = 0
     for v in sorted(versions()):
         if (only and v not in only) or not (STATS / v).is_dir():
@@ -194,7 +195,7 @@ def materialize(only: list[str] | None = None) -> tuple[int, int]:
                 same += 1
                 continue
             dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_bytes(data)
+            atomic_write_bytes(dst, data)            # a cut-off run leaves the old file, not half a KV file
             written += 1
     return written, same
 

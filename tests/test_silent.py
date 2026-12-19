@@ -88,6 +88,16 @@ def test_diff_versions_added_removed_changed_and_filtered():
     assert "RandomNoiseField" not in diff["npc_dota_hero_x"]["abil_keep"]
 
 
+def test_diff_versions_keeps_a_new_and_a_removed_hero():
+    """Test audit 2026-12-19: comparing only the heroes of both builds failed no test; a new hero is all new rows."""
+    prev = {"npc_dota_hero_old": {"a": {"AbilityDamage": "5"}}}
+    curr = {"npc_dota_hero_new": {"b": {"AbilityDamage": "7"}}}
+    assert diff_versions(prev, curr) == {
+        "npc_dota_hero_new": {"b": {"AbilityDamage": (None, "7")}},
+        "npc_dota_hero_old": {"a": {"AbilityDamage": ("5", None)}},
+    }
+
+
 def test_diff_versions_identical_is_empty():
     data = {"npc_dota_hero_x": {"a": {"AbilityCooldown": "10"}}}
     assert diff_versions(data, data) == {}

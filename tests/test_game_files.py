@@ -1,4 +1,6 @@
 """patch/game_files.raw_plan: which raw game files each patch gets in data/stats/<v>/ (no store needed)."""
+import pytest
+
 from patch import game_files as gf
 
 
@@ -59,3 +61,38 @@ def test_the_file_cache_follows_the_store_commit_not_just_the_version(tmp_path, 
     assert open(gf.path("7.41e", "scripts/npc/items.txt"), "rb").read() == b"old"
     store.update(commit="b" * 40, data=b"new")             # the store was rebuilt: 7.41e is another build now
     assert open(gf.path("7.41e", "scripts/npc/items.txt"), "rb").read() == b"new"
+
+
+def _fake_layout(tmp_path, monkeypatch, files):
+    monkeypatch.setattr(gf, "STATS", tmp_path)
+    monkeypatch.setattr(gf, "versions", lambda: frozenset({"7.42", "7.41"}))
+    monkeypatch.setattr(gf, "tree", lambda v, d: dict(files))
+    monkeypatch.setattr(gf, "raw_plan", lambda v, f: {"items.txt": "scripts/npc/items.txt"})
+    (tmp_path / "7.42").mkdir(exist_ok=True)               # 7.41 has no data/stats folder: it is not laid out
+
+
+def test_materialize_writes_lf_skips_unchanged_and_rewrites_a_changed_file(tmp_path, monkeypatch):
+    """Test audit 2026-12-19: dropping the CRLF -> LF step or the rewrite of a changed file failed no test."""
+    _fake_layout(tmp_path, monkeypatch, {"scripts/npc/items.txt": b'"a"\r\n{\r\n}\r\n'})
+    dst = tmp_path / "7.42" / "items.txt"
+    assert gf.materialize() == (1, 0)
+    assert dst.read_bytes() == b'"a"\n{\n}\n' and not (tmp_path / "7.41").exists()
+    assert gf.materialize() == (0, 1)
+    _fake_layout(tmp_path, monkeypatch, {"scripts/npc/items.txt": b'"b"\r\n'})   # the store got a new build
+    assert gf.materialize() == (1, 0)
+    assert dst.read_bytes() == b'"b"\n'
+
+
+def test_materialize_writes_through_a_temporary_file(tmp_path, monkeypatch):
+    """A run cut off mid-file must leave the old file whole: the write goes through atomic_write_bytes."""
+    import patch.atomic_write as aw
+    _fake_layout(tmp_path, monkeypatch, {"scripts/npc/items.txt": b"new"})
+    dst = tmp_path / "7.42" / "items.txt"
+    dst.write_bytes(b"old")
+
+    def cut(path, data):
+        raise OSError("disk full")
+    monkeypatch.setattr(aw, "atomic_write_bytes", cut)
+    with pytest.raises(OSError):
+        gf.materialize()
+    assert dst.read_bytes() == b"old"

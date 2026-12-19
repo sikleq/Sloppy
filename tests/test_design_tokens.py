@@ -18,6 +18,27 @@ def _text(p):
     return re.sub(r"/\*.*?\*/", "", p.read_text(encoding="utf-8"), flags=re.S)
 
 
+# What each name IS (test audit 2026-12-19): the other tests ask for a name instead of a number, so the main text could
+# become 13px, gold red or a 3px corner 9px and no test failed. A value here changes only on the owner's word.
+CHOSEN = {
+    "--fs-3xs": "9px", "--fs-2xs": "10.5px", "--fs-xs": "11.5px", "--fs-s": "12.5px", "--fs-m": "14px",
+    "--fs-l": "15px", "--fs-xl": "18px", "--fs-2xl": "22px", "--fs-3xl": "28px",               # 2026-12-17, B
+    "--fw-normal": "400", "--fw-semi": "600", "--fw-bold": "700",
+    "--lh-none": "1", "--lh-tight": "1.25", "--lh-normal": "1.5",                               # 2026-12-17, B
+    "--r-s": "3px", "--r-m": "6px", "--r-round": "50%", "--r-pill": "999px",                    # 2026-12-17, A
+    "--bg-page": "#0d0d0c", "--bg-panel": "#111010", "--bg-panel-2": "#161514", "--bg-panel-3": "#1b1a18",
+    "--bg-panel-4": "#262523", "--text-main": "#d6d0c3", "--text-bright": "#f3ecdd", "--text-dim": "#969289",
+    "--text-dimmer": "#78756e", "--gold": "#e3c46a", "--gold-strong": "#f0d896", "--gold-dim": "#d6b764",
+    "--black": "#000000", "--white": "#ffffff",
+}
+
+
+def test_names_keep_their_chosen_values():
+    tokens = _text(ROOT / "src" / "css" / "tokens.css")
+    found = dict(re.findall(r"(--[\w-]+):\s*([^;]+);", tokens))
+    assert {k: found.get(k, "").strip() for k in CHOSEN} == CHOSEN
+
+
 def test_page_level_layers_are_named():
     bad = []
     for p in CSS + CODE:

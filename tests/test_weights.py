@@ -209,10 +209,23 @@ def test_a_row_without_numbers_is_not_half_a_numbered_one():
 
 # ---- audit 2026-11-10 (docs/weights.md "Audit 2026-11-10") -------------------------------------
 
+def test_chosen_weight_numbers_stay_as_chosen():
+    """Numbers set by blind-judge sweeps (docs/weights.md). Doubling the item gold scale or moving the niche factor
+    changed every weight on the site and no test failed (test audit 2026-12-19): change one only with a new sweep."""
+    assert (W.ITEM_GOLD_K, W.ITEM_GOLD_W, W.ITEM_ROW_CAP, W.ITEM_ABILITY_F) == (10.0, 0.6, 1.0, 0.6)    # 2026-09-26
+    assert (W.NICHE_W, W.NUMBERLESS_W, W.MANA_COST_F) == (0.5, 2.0, 0.35)
+
+
+@pytest.mark.parametrize("x,y", [(0.5, 0.5), (1.0, 1.0), (1.5, 1.41), (2, 1.69), (3, 2.10), (6, 2.79), (10, 2.79)])
+def test_one_row_grows_linearly_to_one_then_slowly(x, y):
+    """The soft ceiling of one row, the table in _compress's own description."""
+    assert W._compress(x) == pytest.approx(y, abs=0.01)
+
+
 def test_hero_mana_cost_is_scaled_down_on_signal_j():
     """Blind judges rated mana-cost rows at half of what J gave them ("Mana Cost 25 -> 0" was +2.96)."""
     net = W.row_scores("Mana Cost decreased from 100 to 80", {"buff"}, b(100, 80, l=True))[0]
-    assert net == pytest.approx(W._compress(W._J["mana_cost"] * W.MANA_COST_F * 20 / W.J_PCT_UNIT), abs=0.01)
+    assert net == pytest.approx(0.473, abs=0.01)       # a number: the formula of the code would follow any change of it
     zero = W.row_scores("Mana Cost decreased from 25 to 0", {"buff"}, b(25, 0, l=True))[0]
     # was the row ceiling 2.79, then 2.22 at x0.5; x0.35 since 2026-11-11 (pro drafts + both judge samples)
     assert W.MANA_COST_F == 0.35 and zero == pytest.approx(1.86, abs=0.01)

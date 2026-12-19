@@ -83,7 +83,9 @@ def test_a_removed_stat_is_valued_by_its_amount_not_a_flat_del_weight():
     s20 = _net("+20 Strength", {"del"}, "heavens_halberd", "7.38")
     a5 = _net("+5 All Attributes", {"new"}, "heavens_halberd", "7.38")
     gold = 20 * W._price("strength", "7.38")
-    assert s20 == pytest.approx(-W.ITEM_GOLD_W * W.ITEM_GOLD_K * gold / 3050, abs=2e-3)
+    # a number, not the formula of the code: the formula followed ITEM_GOLD_K 5 -> 10 unseen (test audit 2026-12-19)
+    assert s20 == pytest.approx(-2.955, abs=2e-3)                    # -0.6 W x 10 K x gold / 3050
+    assert gold == pytest.approx(1502.0, abs=1)
     assert a5 > 0 and abs(s20) > 1.5 * a5
 
 
@@ -152,7 +154,7 @@ def test_item_mana_cost_is_the_mana_in_gold_not_its_percent():
     """Disarm 75 -> 25 (-67 %) was +2.51, the heaviest row of the Halberd rework. Now: 50 mana
     x gold per max mana, measured against the item's cost."""
     net = _net("Disarm Mana Cost decreased from 75 to 25", {"buff"}, "heavens_halberd", "7.38", b(75, 25, l=True))
-    assert net == pytest.approx(W.ITEM_GOLD_W * W.ITEM_GOLD_K * 50 * W._price("mana", "7.38") / 3050, abs=2e-3)
+    assert net == pytest.approx(0.356, abs=2e-3)                      # 0.6 W x 10 K x 50 mana in gold / 3050
     assert 0 < net < 0.4
     assert _net("Dominate now has a 50 mana cost", {"nerf"}, "helm_of_the_dominator", "7.39e") < 0
     # neutral items have no price: the reference cost of an item with an active
@@ -231,7 +233,7 @@ def test_panel_alone_scores_the_total_and_unchanged_totals_score_nothing(v738):
     components_change(old=[("Ultimate Orb", 2800)], new=[("Ultimate Orb", 2800)], total_old=5300, total_new=5300)
     section("Neutral Items")                   # the block ends with the section
     blade = _cell("item|shadow-blade", "7.38")
-    assert blade["w"] == pytest.approx(-W.ITEM_GOLD_W * W.ITEM_GOLD_K * 350 / W._item_base_cost("invis_sword", "7.38"), abs=2e-3)
+    assert blade["w"] == pytest.approx(-0.661, abs=2e-3)               # -0.6 W x 10 K x 350 gold / 3175
     assert _cell("item|eye-of-skadi", "7.38").get("w", 0) == 0
 
 

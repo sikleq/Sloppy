@@ -25,6 +25,8 @@ import sys
 import time
 from pathlib import Path
 
+ROOT = Path(__file__).parent        # the site is built into ROOT / "dist" (a test points it at a temporary folder)
+
 
 def _prune_stale_pages(dist: Path, started: float) -> None:
     """Delete the HTML pages a FULL, successful build did not write (audit 2026-10-05). dist/ is never wiped, so
@@ -185,7 +187,7 @@ def main() -> int:
 
     # Copy static assets into dist/ so local `python -m http.server --directory dist` works.
     # CI deploys dist/ as is, so this copy is the only one (no separate workflow copy step).
-    _root = Path(__file__).parent
+    _root = ROOT
     _dist = _root / "dist"
     print(f"\n{SEP}")
     print("  Copying static assets into dist/")

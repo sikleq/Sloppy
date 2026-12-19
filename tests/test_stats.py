@@ -26,7 +26,7 @@ class TestStatH:
     def test_returns_value_for_known_hero_and_field(self):
         from patch.stats import stat_h
         val = stat_h("Axe", "StatusHealth", "7.41d")
-        assert val is not None
+        assert float(val) == 120          # the number, not "something came back" (test audit 2026-12-19)
 
     @_SKIP_HEROES
     def test_return_type_is_numeric_or_string(self):
@@ -59,24 +59,23 @@ class TestStatH:
     def test_hero_movement_speed_is_reasonable(self):
         from patch.stats import stat_h
         val = stat_h("Axe", "MovementSpeed", "7.41d")
-        if val is not None:
-            assert 200 <= float(val) <= 500, "Movement speed out of expected range"
+        assert float(val) == 315
 
     @_SKIP_HEROES
     def test_hero_display_name_with_spaces(self):
         from patch.stats import stat_h
         # "Crystal Maiden" should map to npc_dota_hero_crystal_maiden
         val = stat_h("Crystal Maiden", "StatusHealth", "7.41d")
-        assert val is not None
+        assert float(val) == 120
 
     @_SKIP_HEROES
     def test_multiple_heroes_return_independent_values(self):
         from patch.stats import stat_h
         val_axe = stat_h("Axe", "StatusHealth", "7.41d")
         val_cm  = stat_h("Crystal Maiden", "StatusHealth", "7.41d")
-        # They may be equal by coincidence, but both should be non-None
-        assert val_axe is not None
-        assert val_cm is not None
+        # equal by the game's data (every hero's base StatusHealth is 120): each is read on its own
+        assert (float(val_axe), float(val_cm)) == (120, 120)
+        assert float(stat_h("Axe", "MovementSpeed", "7.41d")) != float(stat_h("Crystal Maiden", "MovementSpeed", "7.41d"))
 
     @_SKIP_HEROES
     def test_multiple_versions_may_differ(self):
@@ -100,7 +99,7 @@ class TestStatI:
     def test_returns_value_for_blink_dagger_cost(self):
         from patch.stats import stat_i
         val = stat_i("Blink Dagger", "ItemCost", "7.41d")
-        assert val is not None
+        assert float(val) == 2250
 
     @_SKIP_ITEMS
     def test_blink_dagger_cost_is_reasonable(self):

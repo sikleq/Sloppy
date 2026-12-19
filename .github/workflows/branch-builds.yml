@@ -77,6 +77,7 @@ jobs:
           count() { python -c "import json,sys; print(len(json.load(open(sys.argv[1]))['builds']))" "$1"; }
           if [ -n "$COPY" ]; then before=$(count "$COPY"); else before=$(git show HEAD:data/branch_builds.json > "$RUNNER_TEMP/main.json" && count "$RUNNER_TEMP/main.json"); fi
           after=$(count data/branch_builds.json)
+          if [ "$after" -lt "$before" ]; then echo "::error::builds went from $before to $after, not committed"; exit 1; fi
           if [ "$before" = "$after" ]; then exit 0; fi
           cp data/branch_builds.json "$RUNNER_TEMP/new.json"
           git checkout -- data/branch_builds.json

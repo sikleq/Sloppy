@@ -12,7 +12,9 @@ from pathlib import Path
 _HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_HERE))
 
-PATCH_FILE = _HERE / "dist" / "patches" / "7.41d.html"
+# The page is built by the test itself into a temporary folder (test audit 2026-12-19): it read the last local build
+# in dist/, so its numbers followed whatever was built last, not the code under test.
+HAS_DATA = (_HERE / "data" / "stats" / "7.41d" / "heroes.json").exists()
 
 # Known-good metrics for 7.41d. Update when patch content changes intentionally.
 EXPECTED = {
@@ -46,12 +48,19 @@ def _extract_metrics(html):
 
 
 @pytest.fixture(scope="class")
-def metrics():
-    html = PATCH_FILE.read_text(encoding="utf-8")
-    return _extract_metrics(html)
+def metrics(tmp_path_factory):
+    import importlib
+    import patch.site_common as site
+    out, keep = tmp_path_factory.mktemp("dist"), site.DIST_DIR
+    site.DIST_DIR = str(out)
+    try:
+        importlib.import_module("content.p741d").build()
+    finally:
+        site.DIST_DIR = keep
+    return _extract_metrics((out / "patches" / "7.41d.html").read_text(encoding="utf-8"))
 
 
-@pytest.mark.skipif(not PATCH_FILE.exists(), reason="dist/patches/7.41d.html not built")
+@pytest.mark.skipif(not HAS_DATA, reason="data/stats/7.41d/heroes.json not available")
 class TestSnapshot:
 
     @pytest.mark.parametrize("key", EXPECTED.keys())

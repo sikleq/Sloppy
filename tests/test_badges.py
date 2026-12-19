@@ -3,6 +3,8 @@
 Covers: gradient_class(), t(), b(), br(), facet_badge(), scale_pill().
 Each test follows the Arrange-Act-Assert pattern and is fully independent.
 """
+import re
+
 import pytest
 from patch.badges import gradient_class, t, b, br, facet_badge, scale_pill, FACETS
 
@@ -332,8 +334,9 @@ class TestFacetBadge:
 class TestScalePill:
     def test_returns_tuple_of_two(self):
         trigger, table = scale_pill("3% per level", lambda L: L * 3)
-        assert trigger is not None
-        assert table is not None
+        fid = re.search(r'data-formula="(f\d+)"', trigger).group(1)
+        assert trigger == f'<span class="formula-trigger" data-formula="{fid}">3% per level</span>'
+        assert f'id="{fid}"' in table and "<th>L1</th>" in table
 
     def test_trigger_contains_formula_text(self):
         trigger, _ = scale_pill("5 per level", lambda L: L * 5)

@@ -129,6 +129,24 @@ def test_validate_rejects_a_broken_file():
         fetch.validate(bad)
 
 
+def test_validate_rejects_the_same_change_twice():
+    """Test audit 2026-12-19: dropping the duplicate check failed no test, and a doubled build is a doubled dot."""
+    data = fetch.empty_data()
+    build = {"branch": "staging", "from": 1, "version": 2, "time": "2026-11-10T12:00:00Z", "source": fetch.POLL_SOURCE}
+    data["builds"].append(build)
+    assert fetch.validate(data) is data
+    data["builds"].append(dict(build))
+    with pytest.raises(ValueError, match="twice"):
+        fetch.validate(data)
+
+
+def test_the_job_never_commits_fewer_builds_than_it_had():
+    """A broken poll or merge that loses builds must stop the job, not overwrite the data branch (test audit 12-19)."""
+    wf = (ROOT / ".github" / "workflows" / "branch-builds.yml").read_text(encoding="utf-8")
+    guard, same = wf.index('if [ "$after" -lt "$before" ]'), wf.index('if [ "$before" = "$after" ]; then exit 0; fi')
+    assert guard < same and "exit 1" in wf[guard:same]
+
+
 def test_the_committed_file_is_valid_and_starts_with_the_log():
     data = fetch.validate(fetch.load())
     assert set(data["apps"].values()) == {"experimental", "staging", "public"}
