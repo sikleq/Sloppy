@@ -13,6 +13,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from patch.meta import latest_stats_version  # noqa: E402
+from patch.atomic_write import atomic_write_bytes  # noqa: E402
 UNITS_DIR = ROOT / "icons" / "units"
 UNITS_DIR.mkdir(parents=True, exist_ok=True)
 CDN = "https://cdn.steamstatic.com/apps/dota2/images/dota_react/units/"
@@ -35,7 +36,7 @@ def fetch(slug):
     try:
         r = requests.get(url, timeout=15)
         if r.status_code == 200 and r.content:
-            out.write_bytes(r.content)
+            atomic_write_bytes(out, r.content)
             return slug, "OK", len(r.content)
         return slug, str(r.status_code), 0
     except Exception as e:

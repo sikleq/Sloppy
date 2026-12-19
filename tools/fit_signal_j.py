@@ -26,6 +26,10 @@ import random
 import sys
 
 import numpy as np
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.append(str(_Path(__file__).resolve().parents[1]))   # repo root: patch.atomic_write
+from patch.atomic_write import atomic_open  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL = os.path.join(HERE, "outputs", "valve-revealed-weights-20260915")
@@ -104,7 +108,7 @@ def main():
         "n": {t: v for t, v in n.items() if not t.startswith("base:")},
         "base_u": {t[5:]: round(v, 3) for t, v in u.items() if t.startswith("base:")},
     }
-    with open(wpath, "w", encoding="utf-8") as f:
+    with atomic_open(wpath, "w", encoding="utf-8") as f:
         json.dump(wj, f, ensure_ascii=False, indent=1)
         f.write("\n")
     for t in sorted(u):

@@ -13,6 +13,7 @@ from . import branch_builds as _builds
 from .elements import _close_block, STAT_ICONS, STAT_DETECT_RULES
 from .static_has import add_static_has_classes
 from .talent_tree import light_talent_trees
+from .atomic_write import atomic_open
 
 _ASSET_VERSION = _site.compute_asset_version()
 
@@ -646,7 +647,7 @@ def save_html(filename):
     out = re.sub(r'<img (?![^>]*\bdecoding=)', '<img decoding="async" ', out)
     path = os.path.join(_site.DIST_DIR, filename)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    with atomic_open(path, "w", encoding="utf-8") as f:
         f.write(out)
     print(f"  → dist/{filename}: {len(out):,} bytes")
     H.clear()

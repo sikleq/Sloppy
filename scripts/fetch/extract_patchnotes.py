@@ -53,6 +53,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from patch.atomic_write import atomic_write_bytes  # noqa: E402
 
 # Консоль Windows по умолчанию cp1251 — эмодзи в print() роняли скрипт.
 for _stream in (sys.stdout, sys.stderr):
@@ -294,7 +295,7 @@ def write_local(targets, root: Path = None) -> int:
         if old is not None and _normalize_kv(rel, old) == new:
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(new)
+        atomic_write_bytes(path, new)
         print(f"  {'обновлён' if old is not None else 'новый'}: {rel}")
         changed += 1
     return changed

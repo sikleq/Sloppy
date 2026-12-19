@@ -21,6 +21,10 @@ import subprocess
 import sys
 
 from PIL import Image
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.append(str(_Path(__file__).resolve().parents[2]))   # repo root: patch.atomic_write
+from patch.atomic_write import atomic_open  # noqa: E402
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MAPS_DIR = os.environ.get("DOTA_MAPS", r"C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\dota\maps")
@@ -116,7 +120,7 @@ def blend_manifest(glb, work, pak):
                            "rotate": float(m.get(f"g_flTexCoordRotate{i}", 0) or 0),
                            "offset": (m.get(f"g_vTexCoordOffset{i}") or [0, 0])[:2]})
         manifest[os.path.basename(p)[:-7]] = {"layers": layers, "tintmask": m.get("F_TINT_MASK") == "1"}
-    with open(path, "w", encoding="utf-8") as f:
+    with atomic_open(path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=1)
     return path
 

@@ -1,6 +1,8 @@
 """New facet slugs of a patch, written into patch/badges.py."""
 import os
 
+from patch.atomic_write import atomic_write_text
+
 from .common import _HERE
 from .data import HEROES
 
@@ -49,5 +51,5 @@ def _auto_register_facets(version, datafeed):
 
     insertion = '\n'.join(new_lines)
     new_src = src[:last_brace_idx] + '\n' + insertion + src[last_brace_idx:]
-    open(badges_path, 'w', encoding='utf-8').write(new_src)
+    atomic_write_text(badges_path, new_src)
     print(f'[INFO] Updated patch/badges.py with {len(missing)} new facet(s)')

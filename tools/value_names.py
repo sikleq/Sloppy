@@ -16,6 +16,7 @@ sys.path.insert(0, ROOT)
 
 from patch.deck_text import _ROW_RE, _spans, name_key, names, without_tables  # noqa: E402
 from patch.html_util import div_end, plain  # noqa: E402
+from patch.atomic_write import atomic_open  # noqa: E402
 
 _PANE_RE = re.compile(r'<div class="ability-change-pane ability-change-(old|new)[^"]*"')
 _TITLE_RE = re.compile(r'<h4 class="ability-title">(.*?)</h4>', re.S)
@@ -55,7 +56,7 @@ def main(argv):
         page = os.path.basename(path)[:-5]
         rows += numbers(open(path, encoding="utf-8").read(), page)
     if mode == "dump":
-        with open(argv[2], "w", encoding="utf-8") as f:
+        with atomic_open(argv[2], "w", encoding="utf-8") as f:
             json.dump(rows, f, ensure_ascii=False, indent=1)
         print(len(rows), "numbers,", len({r["key"] for r in rows}), "keys ->", argv[2])
         return 0

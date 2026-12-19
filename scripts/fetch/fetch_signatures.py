@@ -50,6 +50,10 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import NoReturn
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.append(str(_Path(__file__).resolve().parents[2]))   # repo root: patch.atomic_write
+from patch.atomic_write import atomic_open  # noqa: E402
 
 # scripts/fetch/<this> -> the repo is three levels up. It was two before the move into scripts/fetch/, so the
 # 2026-09-18 run wrote scripts/data/signatures.json and the site kept the June list (found 2026-10-03).
@@ -205,7 +209,7 @@ def main() -> None:
     }
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
+    with atomic_open(OUT_PATH, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
         f.write("\n")
 

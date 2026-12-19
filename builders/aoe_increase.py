@@ -48,6 +48,7 @@ from heroes_stats import (
     _EXCLUDE,
     _latest_href,
 )
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 _esc = lambda s: _html.escape(str(s), quote=True)
 
@@ -990,7 +991,7 @@ def main() -> int:
     html = render_html()
     (_HERE / "dist").mkdir(exist_ok=True)
     out = _HERE / "dist" / "aoe_increase.html"
-    out.write_text(html, encoding="utf-8")
+    atomic_write_text(out, html)
     n_rows = html.count("<tr data-slug=")
     print(f"  -> dist/aoe_increase.html: {len(html):,} bytes ({n_rows} heroes)")
     return 0

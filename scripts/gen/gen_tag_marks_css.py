@@ -7,6 +7,10 @@
 import math
 import sys
 from pathlib import Path
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.append(str(_Path(__file__).resolve().parents[2]))   # repo root: patch.atomic_write
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 CSS = ROOT / "src" / "css" / "patch-tag-marks.css"
@@ -87,7 +91,7 @@ def main():
     if "--write" in sys.argv:
         css = CSS.read_text(encoding="utf-8")
         start, end = css.index(BEGIN), css.index(END) + len(END)
-        CSS.write_text(css[:start] + text + css[end:], encoding="utf-8")
+        atomic_write_text(CSS, css[:start] + text + css[end:])
         print(CSS)
     else:
         print(text)

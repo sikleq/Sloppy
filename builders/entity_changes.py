@@ -27,6 +27,7 @@ _sys.path.insert(0, str(_HERE / "builders"))
 import patch.site_common as _site          # noqa: E402
 from patch.html_util import strip_tags      # noqa: E402
 from patch.meta import PATCHES, RELEASE_HISTORY        # noqa: E402
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 DIST = _HERE / "dist"
 KINDS = {"hero": ("heroes", "Hero Changes", "hero_changes", "heroes"),
@@ -774,8 +775,7 @@ def _write_item_picker(items: list[dict], dyn: dict) -> None:
     neutral += [group("Removed neutrals", by.get("Neutral · Other", [])),
                 group("Neutral Enchantments", by.get("Enchantments", []))]
     panels.append({"title": "Neutral Items", "one": True, "neutral": True, "groups": [x for x in neutral if x]})
-    (DIST / "items" / "picker.json").write_text(
-        _json.dumps({"panels": panels}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    atomic_write_text((DIST / "items" / "picker.json"), _json.dumps({"panels": panels}, ensure_ascii=False, separators=(",", ":")))
 
 
 _ANN = None
@@ -1096,13 +1096,12 @@ def _write_lane_redirects() -> None:
     for basename, _name in _LANE_UNITS:
         old = basename.replace("npc_dota_", "").replace("_", "-")
         new = _LANE_SLUG[basename]
-        (DIST / "units" / f"{old}.html").write_text(
-            '<!DOCTYPE html><html><head><meta charset="UTF-8">'
+        atomic_write_text((DIST / "units" / f"{old}.html"), '<!DOCTYPE html><html><head><meta charset="UTF-8">'
             # keeps ?from=… / #… (the back arrow and the patch the link opened on); the meta refresh is the fallback
             f'<script>location.replace("{new}.html" + location.search + location.hash)</script>'
             f'<meta http-equiv="refresh" content="0; url={new}.html"><link rel="canonical" href="{new}.html">'
             f'<title>Sloppy — moved</title></head><body><p>This page moved to <a href="{new}.html">{new}.html</a>.'
-            '</p></body></html>', encoding="utf-8")
+            '</p></body></html>')
 
 
 # Small camp-difficulty badge shown beside a column title (icons/camps/creepcamp_*).
@@ -1572,8 +1571,8 @@ def main() -> int:
         if kind == "unit":
             lst += _unchanged_units(lst)
         for e in lst:
-            (DIST / folder / f'{_file_slug(e)}.html').write_text(_entity_page(e, asset, latest, dyn), encoding="utf-8")
-        (DIST / f"{KINDS[kind][2]}.html").write_text(_index_page(kind, lst, asset, latest, dyn), encoding="utf-8")
+            atomic_write_text((DIST / folder / f'{_file_slug(e)}.html'), _entity_page(e, asset, latest, dyn))
+        atomic_write_text((DIST / f"{KINDS[kind][2]}.html"), _index_page(kind, lst, asset, latest, dyn))
         if kind == "item":
             _write_item_picker(lst, dyn)
         counts[kind] = (len(lst), sum(len(e["patches"]) for e in lst))

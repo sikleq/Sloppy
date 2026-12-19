@@ -22,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from patch.atomic_write import atomic_write_text  # noqa: E402
 OUT = ROOT / "data" / "patch_client_versions.json"
 STORE = Path(os.environ.get("DOTA_FILES_DIR", Path.home() / "dota-patch-files"))
 STEAM_INF = "game/dota/steam.inf"
@@ -98,7 +99,7 @@ def main(argv=None):
         missing = [v for v in args.versions if v not in new]
         if missing:
             print("no build with the notes of: " + ", ".join(missing), file=sys.stderr)
-    OUT.write_text(json.dumps(merge(old, new), indent=1) + "\n", encoding="utf-8")
+    atomic_write_text(OUT, json.dumps(merge(old, new), indent=1) + "\n")
     print(f"{len(new)} patch(es) -> {OUT.relative_to(ROOT)}")
     return 0
 

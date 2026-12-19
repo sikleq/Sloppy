@@ -20,6 +20,10 @@ import json
 import os
 import re
 import sys
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.append(str(_Path(__file__).resolve().parents[2]))   # repo root: patch.atomic_write
+from patch.atomic_write import atomic_open  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # scripts/gen/ -> the repo
 STATS_DIR = os.path.join(HERE, 'data', 'stats')
@@ -95,7 +99,7 @@ def build(patch=None):
         result[name] = slugs
         i = j
 
-    with open(OUT_PATH, 'w', encoding='utf-8') as f:
+    with atomic_open(OUT_PATH, 'w', encoding='utf-8') as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
 
     non_empty = sum(1 for v in result.values() if v)

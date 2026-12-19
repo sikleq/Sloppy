@@ -40,6 +40,7 @@ ASSET_VERSION = _site.compute_asset_version()
 # patch/game_constants.py. Format: (patch, date, old, new); the values in use
 # = the LAST history entry, so a new engine change is one new history row there.
 from patch import game_constants as _gc
+from patch.atomic_write import atomic_write_text  # noqa: E402
 _INT_MANA_HIST = _gc.INT_MANA_HIST
 _INT_REGEN_HIST = _gc.INT_REGEN_HIST
 INT_TO_MAX_MANA = _gc.MANA_PER_INT      # +12 max mana per Int point
@@ -941,7 +942,7 @@ def main() -> int:
                        cpr_hist, rpg_hist, m60_hist)
     (_HERE / "dist").mkdir(exist_ok=True)
     out = _HERE / "dist" / "mana_items.html"
-    out.write_text(html, encoding="utf-8")
+    atomic_write_text(out, html)
     print(f"  -> dist/mana_items.html: {len(html):,} bytes "
           f"({len(rows)} items)")
     return 0

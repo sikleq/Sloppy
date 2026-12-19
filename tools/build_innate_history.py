@@ -22,6 +22,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from patch.atomic_write import atomic_open  # noqa: E402
 OUT = os.path.join(ROOT, "data", "rules", "innate_history.json")
 NOTES = os.path.join(ROOT, "data", "patchnotes_english.txt")
 # innates before the per-hero files, from the patch notes (key -> the note)
@@ -135,7 +136,7 @@ def main(argv):
             print("data/rules/innate_history.json is stale: python tools/build_innate_history.py")
             return 1
         return 0
-    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+    with atomic_open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(new)
     d = json.loads(new)
     print(f"{len(d['heroes'])} heroes, lagged snapshots: {', '.join(d['lagged'])} -> {os.path.relpath(OUT, ROOT)}")

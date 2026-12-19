@@ -60,6 +60,7 @@ sys.path.insert(0, HERE)
 from patch.kv import parse_kv  # noqa: E402
 from patch.meta import RELEASE_HISTORY  # noqa: E402
 from patch import game_files  # noqa: E402
+from patch.atomic_write import atomic_open  # noqa: E402
 
 OUT = os.path.join(HERE, "data", "rules", "item_stat_prices.json")
 LOC = os.path.join(HERE, "data", "abilities_english.txt")
@@ -378,7 +379,7 @@ def write_json(data):
             parts.append(f" {json.dumps(k)}: {{\n{inner}\n }}")
         else:
             parts.append(f" {json.dumps(k)}: {json.dumps(val, ensure_ascii=False)}")
-    with open(OUT, "w", encoding="utf-8") as f:
+    with atomic_open(OUT, "w", encoding="utf-8") as f:
         f.write("{\n" + ",\n".join(parts) + "\n}\n")
 
 

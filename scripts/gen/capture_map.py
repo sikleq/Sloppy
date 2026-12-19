@@ -28,6 +28,8 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from game_console import GameConsole  # noqa: E402
 from render_map import SITE_PX, world_rect  # noqa: E402
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))   # repo root
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 GAME = os.environ.get("DOTA_GAME", r"C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game")
@@ -199,7 +201,7 @@ def main():
         upp = json.load(open(upp_path))["upp"]
     else:
         upp = calibrate(cam, (x0 + x1) / 2, (y0 + y1) / 2)
-        json.dump({"upp": upp, "dist": args.dist, "shot": args.shot}, open(upp_path, "w"))
+        atomic_write_text(upp_path, json.dumps({"upp": upp, "dist": args.dist, "shot": args.shot}))
     print("units per pixel", round(upp, 4))
     bounds = look_at_bounds(cam)
     print("camera look-at bounds", bounds)

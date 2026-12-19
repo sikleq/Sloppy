@@ -19,6 +19,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import fit_item_prices as fp  # noqa: E402
+from patch.atomic_write import atomic_open  # noqa: E402
 
 OUT = os.path.join(fp.HERE, "data", "rules", "item_stat_lines.json")
 
@@ -44,7 +45,7 @@ def main():
                    "item_stat_prices.json; %-stats in %). Built by tools/build_item_stat_lines.py from the "
                    "items.txt of each patch (data/stats/<v>/items.txt, else the game-files store).",
            "versions": versions, "items": runs}
-    with open(OUT, "w", encoding="utf-8") as f:
+    with atomic_open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(versions)} versions, {len(runs)} items, {os.path.getsize(OUT):,} bytes")
 

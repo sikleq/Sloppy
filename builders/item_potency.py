@@ -35,6 +35,7 @@ from patch.loc_history import tooltip  # noqa: E402
 from patch.rosters import items_in_game, items_removed  # noqa: E402
 import mr_table as _mt  # noqa: E402
 from heroes_stats import _display_name, _latest_href, _load_display_names, _versions  # noqa: E402
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 _esc = lambda s: _html.escape(str(s), quote=True)
 RULES = _HERE / "data" / "rules" / "item_potency_abilities.json"
@@ -354,7 +355,7 @@ def main() -> int:
         raise RuntimeError("item_potency.html: fewer than 10 rows — the game files did not load")
     out = _HERE / "dist" / "item_potency.html"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(html, encoding="utf-8")
+    atomic_write_text(out, html)
     print(f"  -> dist/item_potency.html: {len(html):,} bytes ({html.count('<tr data-name=')} rows)")
     return 0
 

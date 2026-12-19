@@ -17,6 +17,10 @@ import os
 import re
 import sys
 from pathlib import Path
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.append(str(_Path(__file__).resolve().parents[2]))   # repo root: patch.atomic_write
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]  # scripts/fetch/ -> repo root (parents[1] wrote to scripts/data/)
 OUT = ROOT / "data" / "shops.txt"
@@ -67,7 +71,7 @@ def main() -> int:
     f = pak.get_file(src)
     text = decode_valve_text(f.read())
     f.close()
-    OUT.write_text(text, encoding="utf-8")
+    atomic_write_text(OUT, text)
 
     # Quick sanity: count sections + item lines.
     sections = re.findall(r'^\s*"([a-z0-9_]+)"\s*(?://.*)?$', text, re.M)

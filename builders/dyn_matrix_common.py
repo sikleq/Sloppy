@@ -27,6 +27,7 @@ import os as _os
 import re as _re
 
 import patch.site_common as _site
+from patch.atomic_write import atomic_open  # noqa: E402
 
 # builders/dyn_matrix_common.py lives one directory below the project root.
 _HERE = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
@@ -467,7 +468,7 @@ def save_dyn_matrix(*, kind, roster_key, out_file, page_title, subtab, noun,
     dist = _os.path.join(_HERE, "dist")
     _os.makedirs(dist, exist_ok=True)
     out = _os.path.join(dist, out_file)
-    with open(out, "w", encoding="utf-8") as f:
+    with atomic_open(out, "w", encoding="utf-8") as f:
         f.write(page)
     print(f"  -> dist/{out_file}: {len(page):,} bytes "
           f"({len(rows_data)} {kind}s x {len(patches)} patches)")

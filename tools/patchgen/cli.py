@@ -7,6 +7,7 @@ from .common import _HERE
 from .facets_auto import _auto_register_facets
 from .normalize import fetch_datafeed, normalize
 from .pipeline import generate
+from patch.atomic_write import atomic_open, atomic_write_text
 
 
 def main():
@@ -22,7 +23,7 @@ def main():
     # 1. W()-scaffold (existing primary output).
     src = generate(version)
     out_path = os.path.join(_HERE, f'_generated_p_{version}_v2.py')
-    open(out_path, 'w', encoding='utf-8').write(src)
+    atomic_write_text(out_path, src)
     print(f'Wrote {out_path} ({len(src):,} chars, {src.count(chr(10)):,} lines)')
 
     # 2. Normalized JSON (parallel data-as-source-of-truth artifact).
@@ -30,7 +31,7 @@ def main():
     json_dir = os.path.join(_HERE, 'data', 'normalized', 'patches')
     os.makedirs(json_dir, exist_ok=True)
     json_path = os.path.join(json_dir, f'{version}.json')
-    with open(json_path, 'w', encoding='utf-8') as f:
+    with atomic_open(json_path, 'w', encoding='utf-8') as f:
         json.dump(norm, f, ensure_ascii=False, indent=2)
     n_changes = sum(len(e['changes']) for e in norm['entities'])
     print(f'Wrote {json_path} ({len(norm["entities"])} entities, {n_changes} changes)')

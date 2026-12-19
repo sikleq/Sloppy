@@ -20,6 +20,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from patch.atomic_write import atomic_open  # noqa: E402
 OUT = os.path.join(ROOT, "data", "herolist.json")
 PRIMARY = {"DOTA_ATTRIBUTE_STRENGTH": 0, "DOTA_ATTRIBUTE_AGILITY": 1, "DOTA_ATTRIBUTE_INTELLECT": 2,
            "DOTA_ATTRIBUTE_ALL": 3}
@@ -74,7 +75,7 @@ def main(argv):
     if check:
         return 1 if diff else 0
     if diff:
-        with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        with atomic_open(OUT, "w", encoding="utf-8", newline="\n") as f:
             f.write(dumps(new))
     return 0
 

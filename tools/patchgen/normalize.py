@@ -7,6 +7,7 @@ from .common import _HERE
 from .data import ABILS, ABILS_SLIM, CREEP_ABILS, HEROES, ITEMS, _strip_html
 from .rows import _add_missing_from, _by_size, _mean, _said_lower_better, _split_levels
 from .tags import CANONICAL_TAGS, _FROM_TO_RE, _guess_tag, _is_lower_better
+from patch.atomic_write import atomic_open
 
 # ---------- TOP-LEVEL ----------
 
@@ -51,7 +52,7 @@ def fetch_datafeed(version):
     if 'result' in d and 'patch_notes' in d.get('result', {}):
         d = d['result']['patch_notes']
     os.makedirs(os.path.join(_HERE, 'data'), exist_ok=True)
-    with open(p, 'w', encoding='utf-8') as f:
+    with atomic_open(p, 'w', encoding='utf-8') as f:
         json.dump(d, f, ensure_ascii=False, indent=2)
     print(f'Saved -> {p} ({len(raw):,} bytes)')
     return latin_homoglyphs(d)

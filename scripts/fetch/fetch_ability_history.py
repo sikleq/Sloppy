@@ -28,6 +28,7 @@ STATS_DIR = ROOT / "data" / "stats"
 sys.path.insert(0, str(ROOT))
 from patch.meta import RELEASE_HISTORY  # noqa: E402
 from patch import game_files  # noqa: E402
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 ABILITY_SKIP = {"neutral_upgrade", "creep_piercing"}
 # Top-level numeric stats worth a changelog.
@@ -162,10 +163,8 @@ def main():
             missing += 1
             continue
         parsed = parse_abilities(raw, wanted)
-        out_path.write_text(
-            json.dumps(parsed, ensure_ascii=False, separators=(",", ":"),
-                       sort_keys=True),
-            encoding="utf-8")
+        atomic_write_text(out_path, json.dumps(parsed, ensure_ascii=False, separators=(",", ":"),
+                       sort_keys=True))
         written += 1
         print(f"  + {ver} ({len(parsed)} способностей)")
     print(f"Готово: записано {written}, пропущено {skipped}, без данных {missing}")

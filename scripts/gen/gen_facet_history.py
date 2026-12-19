@@ -12,6 +12,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
+from patch.atomic_write import atomic_open  # noqa: E402
 OUT = os.path.join(ROOT, "data", "rules", "facet_history.json")
 
 
@@ -54,7 +55,7 @@ def main():
             same = f.read().strip() == fresh.strip()
         print("up to date" if same else "OUT OF DATE")
         return 0 if same else 1
-    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+    with atomic_open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(fresh + "\n")
     print(f"{OUT}: {fresh.count(chr(91) + chr(10))} facets")
     return 0

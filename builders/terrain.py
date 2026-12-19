@@ -43,6 +43,7 @@ from patch.versions import map_update as _map_update
 # which patches get a page and what moved on the map: data, in patch/terrain_index.py (the header needs it too)
 from patch.terrain_index import (_MOVED_NAMES, _SAME_CAMP, _box_key, _box_key_xy, _current_shapes,
                                  _lane_zone_shapes, _moved_items, _retiered_pairs, _terrain_filename, page_patches)
+from patch.atomic_write import atomic_open  # noqa: E402
 ASSET_VERSION = _site.compute_asset_version()
 
 
@@ -1533,7 +1534,7 @@ def save_terrain_html():
         page = terrain_rows_tagged(page).replace("<body>", '<body class="tag-marks">', 1)
         fname = _terrain_filename(ver, patches)
         out = _os.path.join(_site.DIST_DIR, fname)
-        with open(out, "w", encoding="utf-8") as f:
+        with atomic_open(out, "w", encoding="utf-8") as f:
             f.write(page)
         print(f"  -> dist/{fname}: {len(page):,} bytes")
     print(f"     ({len(patches)} terrain pages, {total} total changes)")

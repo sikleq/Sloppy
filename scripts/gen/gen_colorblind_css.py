@@ -18,6 +18,7 @@ import colorsys
 import os
 import re
 import sys
+from patch.atomic_write import atomic_open  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PART = os.path.join(ROOT, "src", "css", "colorblind.generated.css")
@@ -176,7 +177,7 @@ def main(argv):
             print("the colour-blind block is out of date: run python scripts/gen/gen_colorblind_css.py")
             return 1
         return 0
-    with open(PART, "w", encoding="utf-8", newline="\n") as f:
+    with atomic_open(PART, "w", encoding="utf-8", newline="\n") as f:
         f.write(block_of(new))
     print(f"colour-blind block: {n} rules")
     return 0

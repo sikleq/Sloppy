@@ -37,6 +37,7 @@ from patch.known_exceptions import KNOWN_UNSLOTTED_REAL  # noqa: E402
 from patch.kv import hero_ability_blocks, parse_kv  # noqa: E402
 from patch.loc_history import tooltip  # noqa: E402
 from patch.meta import RELEASE_HISTORY  # noqa: E402
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 OUT = ROOT / "data" / "rules" / "abilities_not_in_game.json"
 _SLOT = re.compile(r"^Ability\d+$")
@@ -174,7 +175,7 @@ def main(argv):
         print(f"no Liquipedia cache at {a.liquipedia}: kind 'old' cannot be told from 'never'", file=sys.stderr)
         return 1
     reg = build(versions, lp, notes)
-    OUT.write_text(json.dumps(reg, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    atomic_write_text(OUT, json.dumps(reg, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
     kinds = defaultdict(int)
     for r in reg["abilities"].values():
         kinds[r["kind"]] += 1

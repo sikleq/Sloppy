@@ -25,6 +25,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from patch.atomic_write import atomic_open  # noqa: E402
 OUT = os.path.join(ROOT, "data", "abilities_slim.json")
 # ability names: abilities_english.txt only (dota_english.txt also names old event abilities — seasonal_ti11_duel
 # "The Gauntlet" — which the table never carried)
@@ -162,7 +163,7 @@ def main(argv):
     if check:
         return 1 if diff else 0
     if diff:
-        with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        with atomic_open(OUT, "w", encoding="utf-8", newline="\n") as f:
             f.write(dumps(merged))
     return 0
 

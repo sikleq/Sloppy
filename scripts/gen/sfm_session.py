@@ -13,6 +13,10 @@ import argparse
 import ntpath
 import os
 import subprocess
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.append(str(_Path(__file__).resolve().parents[2]))   # repo root: patch.atomic_write
+from patch.atomic_write import atomic_open  # noqa: E402
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 TEMPLATE = os.path.join(_HERE, "sfm_map_session.dmx")
@@ -32,7 +36,7 @@ def session_text(frames_dir):
 def write_session(frames_dir, out, text_only=False, game=GAME):
     """Write the session to `out` (binary unless text_only); returns out."""
     text = out if text_only else os.path.splitext(out)[0] + "_text.dmx"
-    with open(text, "w", encoding="utf-8") as f:
+    with atomic_open(text, "w", encoding="utf-8") as f:
         f.write(session_text(frames_dir))
     if not text_only:
         subprocess.run([os.path.join(game, "bin", "win64", "dmxconvert.exe"), "-i", text, "-o", out,

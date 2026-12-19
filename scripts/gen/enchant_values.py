@@ -16,6 +16,7 @@ sys.path.insert(0, _ROOT)
 sys.path.insert(0, os.path.join(_ROOT, "tools"))
 from patch.item_ability_text import _items  # noqa: E402
 from patch.enchants import _ENCHANT_DESC  # noqa: E402
+from patch.atomic_write import atomic_open  # noqa: E402
 
 OUT = os.path.join(_ROOT, "data", "rules", "enchant_values.json")
 # {version: {enchantment: {kv key: value}}} where the local items.txt isn't that patch's build. Empty since
@@ -98,7 +99,7 @@ def main(versions):
                 got[name] = lines
         data[v] = got
         print(v, len(got), "of", len(_ENCHANT_DESC), "enchantments")
-    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+    with atomic_open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
 

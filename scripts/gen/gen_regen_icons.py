@@ -8,6 +8,10 @@ icons/mana_regen.svg.
     python scripts/gen/gen_regen_icons.py
 """
 from pathlib import Path
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.append(str(_Path(__file__).resolve().parents[2]))   # repo root: patch.atomic_write
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -42,7 +46,7 @@ def svg(path, colour):
 def main():
     for name, (path, colour) in ICONS.items():
         out = ROOT / "icons" / f"{name}.svg"
-        out.write_text(svg(path, colour), encoding="utf-8")
+        atomic_write_text(out, svg(path, colour))
         print(out)
 
 

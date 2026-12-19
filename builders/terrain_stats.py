@@ -21,6 +21,7 @@ if _HERE not in _sys.path:
 import patch.site_common as _site  # noqa: E402
 import builders.terrain as _terrain  # noqa: E402
 from patch import terrain_index  # noqa: E402
+from patch.atomic_write import atomic_open  # noqa: E402
 
 DATA = _os.path.join(_HERE, "data", "map", "map_history.json")
 OG_REPO = "https://github.com/sikleq/Oldgrowth"
@@ -283,7 +284,7 @@ def build():
         '</body>\n</html>\n')
     _os.makedirs(_site.DIST_DIR, exist_ok=True)
     out = _os.path.join(_site.DIST_DIR, "terrain_stats.html")
-    with open(out, "w", encoding="utf-8") as f:
+    with atomic_open(out, "w", encoding="utf-8") as f:
         f.write(page)
     print(f"  -> dist/terrain_stats.html: {len(files)} map files, {len(page):,} bytes")
 

@@ -21,6 +21,10 @@ import subprocess
 import sys
 import urllib.request
 from pathlib import Path
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.append(str(_Path(__file__).resolve().parents[2]))   # repo root: patch.atomic_write
+from patch.atomic_write import atomic_write_bytes  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 REPO = "SteamTracking/GameTracking-Dota2"
@@ -108,7 +112,7 @@ def main():
         print(("would write " if args.dry_run else "wrote ") + str(p.relative_to(ROOT)), f"({len(d):,} bytes)")
         if not args.dry_run:
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_bytes(d)
+            atomic_write_bytes(p, d)
     print(f"{len(files)} files, {len(changed)} changed")
     return 0
 

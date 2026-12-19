@@ -36,6 +36,7 @@ from heroes_stats import (
     _EXCLUDE,
     SPIRIT_BEAR_HERO,
 )
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 _esc = lambda s: _html.escape(str(s), quote=True)
 
@@ -1460,7 +1461,7 @@ def render_html() -> str:
 def main() -> int:
     html = render_html()
     (_HERE / "dist").mkdir(exist_ok=True)
-    (_HERE / "dist" / "hero_lab.html").write_text(html, encoding="utf-8")
+    atomic_write_text((_HERE / "dist" / "hero_lab.html"), html)
     print(f"  -> dist/hero_lab.html: {len(html):,} bytes")
     return 0
 

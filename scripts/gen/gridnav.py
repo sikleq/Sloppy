@@ -24,6 +24,9 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))   # repo root
+from patch.atomic_write import atomic_open  # noqa: E402
+
 MAGIC = 0xFADEBEAD
 WALKABLE, NO_WARD, OUT = 1, 16, 4
 # overlay colours (RGBA): a no-ward zone on walkable ground stands out; cliffs/obstacles and the void off the map
@@ -99,7 +102,7 @@ def extract(vpk, out):
         with open(os.path.join(tmp, "maps", "dota.gnv"), "rb") as f:
             raw = f.read()
     parse(raw)
-    with gzip.open(out, "wb") as f:
+    with atomic_open(out, "wb") as fh, gzip.GzipFile(fileobj=fh, mode="wb") as f:
         f.write(raw)
 
 

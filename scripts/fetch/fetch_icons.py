@@ -63,6 +63,7 @@ if DIST.is_dir():
 # (2026-11-20: 7.42's Odobenus Blight and Hurl Big Boulder stayed iconless)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import creep_ability_icons  # noqa: E402
+from patch.atomic_write import atomic_write_bytes  # noqa: E402
 
 slugs += creep_ability_icons.creep_ability_slugs()
 
@@ -116,7 +117,7 @@ def _from_cdn(name, out):
         return str(r.status_code), 0
     if not r.content.startswith(_PNG_MAGIC):
         return "not-png", 0
-    out.write_bytes(r.content)
+    atomic_write_bytes(out, r.content)
     return "OK", len(r.content)
 
 

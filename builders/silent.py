@@ -96,6 +96,7 @@ ROOT_FILES = (
 # ───────────────────────── KV PARSER ───────────────────────────────────────
 # one parser for the whole project: patch/kv.py (audit 2026-10-26)
 from patch.kv import _decode_bytes, hero_ability_blocks, parse_kv  # noqa: E402,F401
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 
 # ───────────────────────── LOAD HEROES DIR ─────────────────────────────────
@@ -482,7 +483,7 @@ def main() -> int:
     for v in versions:
         html = build_page(v)
         if html is not None:
-            (OUT_DIR / f"{v}.html").write_text(html, encoding="utf-8")
+            atomic_write_text((OUT_DIR / f"{v}.html"), html)
     print("Done.")
     return 0
 

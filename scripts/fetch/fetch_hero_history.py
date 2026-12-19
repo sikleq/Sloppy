@@ -28,6 +28,7 @@ STATS_DIR = ROOT / "data" / "stats"
 sys.path.insert(0, str(ROOT))
 from patch.meta import RELEASE_HISTORY  # noqa: E402
 from patch import game_files  # noqa: E402
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 # Hero fields to extract: the raw-only ones and the full core stat set.
 HERO_FIELDS = (
@@ -113,10 +114,8 @@ def build_from_local(ver_dir, prev_raw_path=None):
 
 
 def _write(out_path, parsed):
-    out_path.write_text(
-        json.dumps(parsed, ensure_ascii=False, indent=0,
-                   separators=(",", ":"), sort_keys=True),
-        encoding="utf-8")
+    atomic_write_text(out_path, json.dumps(parsed, ensure_ascii=False, indent=0,
+                   separators=(",", ":"), sort_keys=True))
 
 
 def build_from_store(ver):

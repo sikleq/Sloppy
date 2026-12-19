@@ -33,6 +33,7 @@ _ROOT = os.path.dirname(os.path.dirname(_HERE))  # scripts/gen -> scripts -> rep
 
 sys.path.insert(0, _ROOT)
 from patch import map_versions  # noqa: E402
+from patch.atomic_write import atomic_open  # noqa: E402
 
 
 def default_pairs():
@@ -470,7 +471,7 @@ def main(pairs):
         page = pair[2] if len(pair) > 2 else diff["newVer"]
         out = os.path.join(_ROOT, "data", "terrain", f"terrain_diff_{page}.json")
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        with open(out, "w", encoding="utf-8") as f:
+        with atomic_open(out, "w", encoding="utf-8") as f:
             json.dump(diff, f, separators=(",", ":"))
         tiers = Counter(c["tier"] for c in diff["campsNew"])
         ent_summary = ", ".join(f"{k} {len(v['new'])}"

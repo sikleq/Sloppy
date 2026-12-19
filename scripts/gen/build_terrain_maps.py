@@ -33,6 +33,10 @@ import urllib.request
 
 from PIL import Image
 import numpy as np
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.append(str(_Path(__file__).resolve().parents[2]))   # repo root: patch.atomic_write
+from patch.atomic_write import atomic_open  # noqa: E402
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(os.path.dirname(_HERE))
@@ -74,7 +78,7 @@ def _fetch(ver):
             try:
                 req = urllib.request.Request(url, headers=UA)
                 data = urllib.request.urlopen(req, timeout=30).read()
-                with open(fn, "wb") as f:
+                with atomic_open(fn, "wb") as f:
                     f.write(data)
             except urllib.error.HTTPError as e:
                 # 404 == tile outside the real grid (the map is flush bottom/
@@ -147,7 +151,7 @@ def main(versions):
                  "w": int(x1 - x0), "h": int(y1 - y0)},
     }
     meta_path = os.path.join(_ROOT, "data", "terrain_map_meta.json")
-    with open(meta_path, "w", encoding="utf-8") as f:
+    with atomic_open(meta_path, "w", encoding="utf-8") as f:
         _json.dump(meta, f, separators=(",", ":"))
     print(f"  -> {os.path.relpath(meta_path, _ROOT)}: crop {meta['crop']}")
 

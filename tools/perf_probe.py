@@ -29,6 +29,10 @@ import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.append(str(_Path(__file__).resolve().parents[1]))   # repo root: patch.atomic_write
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "outputs" / "perf"
@@ -272,7 +276,7 @@ def main():
         "budget_p95_ms": args.budget_p95,
         "results": results,
     }
-    out_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    atomic_write_text(out_path, json.dumps(report, indent=2))
 
     ok_results = [r for r in results if "error" not in r]
     print_table(ok_results, args.budget_p95)

@@ -18,6 +18,7 @@ from item_potency import (ITEM_CDN, _esc, _fmt, _name_cell, _num, _rules_cards, 
 from heroes_stats import _versions  # noqa: E402
 from patch.item_marks import _curio_pct  # noqa: E402
 import mr_table as _mt  # noqa: E402
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 
 def _rows(version, pct):
@@ -55,7 +56,7 @@ def main() -> int:
         raise RuntimeError("dormant_curio.html: fewer than 10 rows — the game files did not load")
     out = _HERE / "dist" / "dormant_curio.html"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(html, encoding="utf-8")
+    atomic_write_text(out, html)
     print(f"  -> dist/dormant_curio.html: {len(html):,} bytes ({html.count('<tr data-name=')} rows)")
     return 0
 

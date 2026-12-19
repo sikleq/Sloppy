@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from patch.meta import RELEASE_HISTORY  # noqa: E402
 from patch import game_files  # noqa: E402
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 STATS_DIR = ROOT / "data" / "stats"
 
@@ -109,11 +110,8 @@ def main():
             missing += 1
             continue
         parsed = parse_npc_units(raw)
-        out_path.write_text(
-            json.dumps(parsed, ensure_ascii=False, indent=0,
-                       separators=(",", ":"), sort_keys=True),
-            encoding="utf-8",
-        )
+        atomic_write_text(out_path, json.dumps(parsed, ensure_ascii=False, indent=0,
+                                               separators=(",", ":"), sort_keys=True))
         written += 1
         print("  + {} ({} юнитов)".format(ver, len(parsed)))
     print("Готово: записано {}, пропущено {}, без данных {}".format(

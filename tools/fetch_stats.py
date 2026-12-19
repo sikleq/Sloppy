@@ -374,7 +374,8 @@ def download_raw(session, sha: str, internal_path: str) -> bytes | None:
     """Скачивает файл из SOURCE_REPO по SHA коммита."""
     url = f"https://raw.githubusercontent.com/{SOURCE_OWNER}/{SOURCE_REPO}/{sha}/{internal_path}"
     for attempt in range(3):
-        r = session.get(url)
+        # the token (it can write to the site's repo) goes to api.github.com only; a public raw file needs none
+        r = session.get(url, headers={"Authorization": None})
         if r.status_code == 200:
             return r.content
         if r.status_code == 429 or r.status_code == 403:

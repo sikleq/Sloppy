@@ -68,6 +68,7 @@ from patch.game_constants import (
     HPREG_PER_STR, MANAREG_PER_INT,
     ARMOR_PER_AGI, MR_PER_INT, AS_PER_AGI, DMG_PER_PRIMARY,
 )
+from patch.atomic_write import atomic_write_text  # noqa: E402
 
 
 # ---------- patch ordering / dates ----------
@@ -1701,7 +1702,7 @@ def main() -> int:
     html = render_html()
     (_HERE / "dist").mkdir(exist_ok=True)
     out = _HERE / "dist" / "heroes_stats.html"
-    out.write_text(html, encoding="utf-8")
+    atomic_write_text(out, html)
     n_rows = html.count("<tr data-slug=")
     print(f"  -> dist/heroes_stats.html: {len(html):,} bytes ({n_rows} heroes)")
     return 0

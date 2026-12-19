@@ -9,6 +9,7 @@ import json
 import os
 import re
 import sys
+from patch.atomic_write import atomic_open  # noqa: E402
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.environ.get("OLDGROWTH_DIR", os.path.join(os.path.expanduser("~"), "Oldgrowth")), "versions.json")
@@ -93,7 +94,7 @@ def main():
             e["n"] = counts(r.get("counts") or {})
             e["moves"] = moves(e["changes"])
         out.append(e)
-    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+    with atomic_open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"_about": "Map history for Terrain Stats, from Oldgrowth versions.json "
                              "(scripts/gen/map_history_table.py). A patch with 'same_as' shipped that patch's map "
                              "file unchanged.", "patches": out}, f, ensure_ascii=False, indent=0)

@@ -24,6 +24,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from patch.atomic_write import atomic_write_text  # noqa: E402
 from patch.meta import RELEASE_HISTORY  # noqa: E402
 
 DD = os.environ.get("DEPOTDOWNLOADER", os.path.join(os.path.expanduser("~"), "tools", "depotdownloader",
@@ -125,7 +126,7 @@ def cmd_hashes(args):
         hist[ver] = rows
         shas = [r["sha1"] for r in rows]
         print(ver, " ".join((s or "-")[:8] for s in shas), flush=True)
-        json.dump(hist, open(out_path, "w", encoding="utf-8"), indent=1)
+        atomic_write_text(out_path, json.dumps(hist, indent=1))
 
 
 def patch_maps(hist):
@@ -154,7 +155,7 @@ def cmd_download(args):
             want.setdefault(m["sha1"], m["manifest"])
     os.makedirs(os.path.join(args.work, "maps"), exist_ok=True)
     flist = os.path.join(args.work, "filelist.txt")
-    open(flist, "w").write(MAP_FILE.replace("\\", "/") + "\n")
+    atomic_write_text(flist, MAP_FILE.replace("\\", "/") + "\n")
     for sha, mid in want.items():
         dest = os.path.join(args.work, "maps", f"{sha}.vpk")
         if os.path.exists(dest):
@@ -173,7 +174,6 @@ def cmd_download(args):
         else:
             print("FAILED", sha[:8], mid, (r.stdout + r.stderr)[-300:], flush=True)
         time.sleep(args.pause)
-    from patch.atomic_write import atomic_write_text
     atomic_write_text(os.path.join(args.work, "patch_maps.json"), json.dumps(maps, indent=1))
 
 

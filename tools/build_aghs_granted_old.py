@@ -17,6 +17,7 @@ sys.path.insert(0, HERE)
 from builders.silent import _decode_bytes  # noqa: E402
 from patch.aghs_granted import OLD_PATH, scan  # noqa: E402
 from patch import game_files  # noqa: E402
+from patch.atomic_write import atomic_open  # noqa: E402
 
 
 def main():
@@ -31,7 +32,7 @@ def main():
     ever = {s for rec in out.values() for s in rec["granted"]}
     for rec in out.values():
         rec["hidden_one_level"] = [s for s in rec["hidden_one_level"] if s in ever]
-    with open(OLD_PATH, "w", encoding="utf-8", newline="\n") as fh:
+    with atomic_open(OLD_PATH, "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"source": "npc_abilities.txt of each patch's own build (tools/build_aghs_granted_old.py)",
                    "versions": out}, fh, indent=1, ensure_ascii=False)
         fh.write("\n")

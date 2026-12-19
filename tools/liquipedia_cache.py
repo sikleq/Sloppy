@@ -26,7 +26,7 @@ import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from patch.atomic_write import atomic_write_bytes, atomic_write_text  # noqa: E402
+from patch.atomic_write import atomic_open, atomic_write_bytes, atomic_write_text  # noqa: E402
 from patch.checks import PipelineCheckError  # noqa: E402
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -62,7 +62,7 @@ def _throttle(pause, now=time.time, sleep=time.sleep):
     wait = last + pause - now()
     if wait > 0:
         sleep(wait)
-    with open(_stamp_path(), "w") as f:
+    with atomic_open(_stamp_path(), "w") as f:
         f.write(str(now()))
 
 

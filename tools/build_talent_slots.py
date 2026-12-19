@@ -27,6 +27,7 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 from patch import game_files  # noqa: E402
+from patch.atomic_write import atomic_open  # noqa: E402
 
 STATS = os.path.join(HERE, "data", "stats")
 OUT = os.path.join(HERE, "data", "rules", "talent_slots.json")
@@ -153,7 +154,7 @@ def main():
     doc = {"_doc": "Per hero: [first version, [r10, l10, r15, l15, r20, l20, r25, l25], [hint words per talent]] "
                    "whenever something changes. Built by tools/build_talent_slots.py.",
            "versions": [v for v in versions if v in per_version], "heroes": heroes}
-    with open(OUT, "w", encoding="utf-8") as f:
+    with atomic_open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(per_version)} versions, {len(heroes)} heroes, {os.path.getsize(OUT):,} bytes")
 

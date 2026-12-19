@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from patch.item_ability_text import _items  # noqa: E402
 from enchant_values import kv_values, _levels  # noqa: E402
 from patch.enchants import _ENCHANT_DESC  # noqa: E402
+from patch.atomic_write import atomic_open  # noqa: E402
 
 OUT = os.path.join(_ROOT, "data", "rules", "enchant_tables.json")
 _NUM = re.compile(r"^([+\-−]?)(\d+(?:\.\d+)?)(%?)\s+(.+)$")
@@ -207,7 +208,7 @@ def main(version, prev):
         with open(OUT, encoding="utf-8") as f:
             data = json.load(f)
     data[version] = build(version, prev)
-    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+    with atomic_open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
     print(version, len(data[version]), "enchantments ->", os.path.relpath(OUT, _ROOT))

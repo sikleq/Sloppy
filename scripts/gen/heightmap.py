@@ -32,6 +32,10 @@ import struct
 import subprocess
 import sys
 import tempfile
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.append(str(_Path(__file__).resolve().parents[2]))   # repo root: patch.atomic_write
+from patch.atomic_write import atomic_open  # noqa: E402
 
 MAGIC = b"vhcg"
 NONE = -16384.0
@@ -169,7 +173,7 @@ def extract(vpk, out):
         with open(os.path.join(tmp, "maps", "dota.vhcg"), "rb") as f:
             raw = f.read()
     parse(raw)                                        # refuse to save something we can't read
-    with open(out, "wb") as f:
+    with atomic_open(out, "wb") as f:
         f.write(raw)
 
 
