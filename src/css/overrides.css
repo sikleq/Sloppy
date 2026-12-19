@@ -106,7 +106,7 @@ body.patch-page .cat-panel.ec-head-panel .entity-block.ec-head > .entity { paddi
 .ec-curve-lbl { font-family: var(--font-j10); font-size: 13px; fill: var(--text-dimmer); text-anchor: middle; cursor: pointer; }
 .ec-curve-pt:hover .ec-curve-lbl, .ec-curve-pt.is-cur .ec-curve-lbl { fill: var(--gold); }
 .ec-head-panel .entity-icon { display: flex; align-items: center; }
-.ec-head-panel .entity-icon img { display: block; border-radius: var(--r-s); box-shadow: 0 2px 10px var(--shadow-55); }
+.ec-head-panel .entity-icon img { display: block; border-radius: var(--r-s); box-shadow: var(--drop-sm) var(--shadow-55); }
 .ec-head-panel .hero-icon img { width: 128px; height: auto; }
 .ec-head-panel .item-icon img { width: 88px; height: auto; }
 .ec-head-panel .entity-name { font-family: var(--font-j25); font-size: 34px; letter-spacing: 1.2px; text-transform: uppercase; line-height: 1; }
@@ -137,7 +137,7 @@ body.patch-page .cat-panel.ec-head-panel .entity-block.ec-head > .entity { paddi
 .ec-islot.is-empty:hover::before, .ec-islot.is-empty:hover::after { background: var(--amber-1); }
 .ec-islot img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: var(--r-s);
-  box-shadow: 0 1px 2px var(--shadow-55), inset 0 1px 0 var(--white-22);
+  box-shadow: var(--drop-xs) var(--shadow-55), inset 0 1px 0 var(--white-22);
 }
 .ec-islot .hl-slot-clear { top: 1px; right: 1px; width: 13px; height: 13px; font-size: var(--fs-3xs); line-height: 11px; }
 .ec-islot:hover .hl-slot-clear { opacity: 1; }
@@ -149,7 +149,7 @@ body.patch-page .cat-panel.ec-head-panel .entity-block.ec-head > .entity { paddi
     url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" shape-rendering="crispEdges"><g fill="%23e3c46a"><rect x="0" y="0" width="2" height="2"/><rect x="8" y="0" width="2" height="2"/><rect x="2" y="2" width="2" height="2"/><rect x="6" y="2" width="2" height="2"/><rect x="4" y="4" width="2" height="2"/><rect x="2" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="0" y="8" width="2" height="2"/><rect x="8" y="8" width="2" height="2"/></g></svg>'),
     linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
   background-repeat: no-repeat; background-position: center; background-size: 10px 10px, cover;
-  image-rendering: pixelated; box-shadow: inset 0 1px 0 var(--beige-light-10), 0 3px 10px var(--shadow-55);
+  image-rendering: pixelated; box-shadow: inset 0 1px 0 var(--beige-light-10), var(--drop-md) var(--shadow-55);
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 .hl-picker-close:hover { transform: translateY(-2px); filter: brightness(1.18); border-color: var(--gold); }
@@ -261,7 +261,7 @@ h2.section.ec-ver a:hover { text-decoration: underline; text-underline-offset: 4
 /* hover: the icon comes forward a little (same move as the Hero Lab inventory) */
 .ec-card:hover { border-color: var(--gold-line); filter: brightness(1.18);
   transform: translateY(-3px) scale(1.06); position: relative; z-index: 5;
-  box-shadow: 0 4px 10px var(--shadow-60); }
+  box-shadow: var(--drop-md) var(--shadow-60); }
 /* Heroes: Strength | Agility | Intelligence | Universal columns (4/4/4/3 icons per row) */
 .ec-hgrid { display: grid; grid-template-columns: 4fr 4fr 4fr 3fr; gap: 0 var(--sp-20); margin-top: var(--sp-14); }
 .ec-hcol[hidden], .ec-igroup[hidden] { display: none; }
@@ -436,7 +436,7 @@ body.patch-page .cat-panel > .entity-block:last-child > ul.changes:last-child { 
 .creep-ref img:hover {
   z-index: var(--z-float-2);
   transform: scale(2.6);
-  box-shadow: 0 0 0 1px var(--muted-35), 0 4px 14px var(--shadow-55);
+  box-shadow: 0 0 0 1px var(--muted-35), var(--drop-md) var(--shadow-55);
 }
 @media (prefers-reduced-motion: reduce) { .creep-ref img { transition: none; } }
 .creep-ref.camp-kind .camp-kind-name { margin-left: var(--sp-6); font-weight: var(--fw-normal); }

@@ -111,7 +111,7 @@
   border: var(--bw-1) solid rgb(var(--white-rgb) / 0.06);
   background-origin: border-box;
   background-repeat: no-repeat;
-  box-shadow: 0 1px 1px var(--shadow-35);
+  box-shadow: var(--drop-xs) var(--shadow-35);
   margin-right: var(--sp-4);
   box-sizing: border-box;
   /* Nudge up to share horizontal line of tag-badges. row-text inline

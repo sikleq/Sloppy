@@ -180,6 +180,12 @@
      plain: those draw a shape (Hero Lab's uneven Dota frames, a CSS triangle), not a frame. -- */
   --bw-1: 1px;  --bw-2: 2px;  --bw-3: 3px;
 
+  /* -- Drop shadow size, offset down / blur (owner 2026-12-19, variant B). A box-shadow layer that falls below the
+     element is var(--drop-*) plus its colour; a ring or edge (no blur), a glow (no offset) and inset layers stay
+     plain, and Hero Lab / Terrain keep their own numbers. -- */
+  --drop-xs: 0 1px 2px;  --drop-sm: 0 2px 6px;  --drop-md: 0 4px 12px;
+  --drop-lg: 0 5px 16px; --drop-xl: 0 8px 22px; --drop-2xl: 0 12px 44px;
+
   /* -- Spacing: padding / margin / gap (owner 2026-12-18, variant B). 2-39 px are one of these steps; 0, 1px,
      40px and up, negative and fractional numbers stay plain. tests/test_design_tokens.py keeps it so. -- */
   --sp-2:  2px;   --sp-4:  4px;   --sp-6:  6px;   --sp-8:  8px;   --sp-10: 10px;  --sp-12: 12px;

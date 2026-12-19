@@ -37,7 +37,7 @@
   border-bottom: none;
   box-shadow:
     inset 0 -2px 0 var(--gold-85),
-    0 4px 10px var(--shadow-45),
+    var(--drop-md) var(--shadow-45),
     0 -14px 0 0 var(--bg-panel-3);
 }
 .mr-table.hs-table thead tr.cat-row .cat-head + .cat-head {

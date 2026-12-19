@@ -71,7 +71,7 @@
      portrait a "card" dimensionality matching the dark-glass nav. */
   border: var(--bw-1) solid var(--beige-18);
   box-shadow:
-    0 1px 3px var(--shadow-45),
+    var(--drop-xs) var(--shadow-45),
     inset 0 1px 0 var(--white-12);
   /* Scale symmetrically about the exact center so the zoomed portrait
      stays vertically aligned with the unit name beside it. */
@@ -84,7 +84,7 @@
   z-index: var(--z-cell-pop);            /* above sticky header + neighbours */
   background: var(--bg-panel);    /* opaque under the portrait */
   box-shadow:
-    0 3px 8px var(--shadow-60),
+    var(--drop-sm) var(--shadow-60),
     inset 0 1px 0 rgb(var(--white-rgb) / 0.12),
     0 0 0 1px var(--beige-40);
 }
@@ -202,7 +202,7 @@
   background: var(--bg-deep-97);
   border: var(--bw-1) solid var(--beige-35);
   border-radius: var(--r-m);
-  box-shadow: 0 4px 18px var(--shadow-50);
+  box-shadow: var(--drop-lg) var(--shadow-50);
   font-size: var(--fs-xs);
   color: var(--text-main);
   text-align: center;
@@ -310,7 +310,7 @@
   background: rgb(var(--bg-page-rgb) / 0.95);
   border: var(--bw-1) solid var(--beige-35);
   border-radius: var(--r-m);
-  box-shadow: 0 4px 14px var(--shadow-50);
+  box-shadow: var(--drop-md) var(--shadow-50);
   opacity: 0;
   transition: opacity 0.18s ease, transform 0.35s ease;
 }

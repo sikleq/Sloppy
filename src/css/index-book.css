@@ -26,7 +26,7 @@
   box-shadow:
     inset 0 0 0 2px var(--amber-11),
     inset 0 0 40px var(--shadow-45),
-    0 12px 44px var(--shadow-55);
+    var(--drop-2xl) var(--shadow-55);
 }
 .inv-head { text-align: center; }
 /* open category name replaces the book heading (same font / gold) */

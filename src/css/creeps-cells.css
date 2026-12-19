@@ -76,7 +76,7 @@
   font-size: var(--fs-s);
   font-variant-numeric: tabular-nums;
   color: var(--text-bright);
-  box-shadow: 0 8px 22px var(--shadow-55);
+  box-shadow: var(--drop-xl) var(--shadow-55);
   pointer-events: none;
 }
 .lvl-popover.show { display: block; }
@@ -225,7 +225,7 @@
   border-radius: var(--r-m);
   font-size: var(--fs-xs);
   font-weight: var(--fw-normal);
-  box-shadow: 0 4px 12px var(--shadow-45);
+  box-shadow: var(--drop-md) var(--shadow-45);
   white-space: normal;
   text-align: center;
 }
@@ -309,7 +309,7 @@
   z-index: var(--z-cell-pop);            /* above the sticky header (z 5/6) and neighbours */
   background: var(--bg-panel);    /* opaque so underlying text doesn't show through */
   box-shadow:
-    0 3px 8px var(--shadow-60),
+    var(--drop-sm) var(--shadow-60),
     0 0 0 1px var(--beige-40);
 }
 /* Autocast marker — animated golden ring + pulsing glow around the ability
@@ -423,7 +423,7 @@
         --cat-row-h rounds. */
   box-shadow:
     inset 0 -2px 0 var(--gold-85),
-    0 4px 10px var(--shadow-45),
+    var(--drop-md) var(--shadow-45),
     0 -14px 0 0 var(--bg-panel-3);
 }
 .creeps-table thead tr.cat-row .cat-head + .cat-head { border-left: var(--bw-2) solid rgb(var(--text-main-rgb) / 0.25); }

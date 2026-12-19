@@ -55,7 +55,7 @@
 .toolbar-panel > *:not(:first-child)::before { background: var(--px-line); }
 .nav-submenu, .hd-dd-menu, .search-results {
   background-color: var(--px-menu);
-  box-shadow: 0 10px 22px var(--shadow-60);
+  box-shadow: var(--drop-xl) var(--shadow-60);
 }
 .nav-submenu { border-radius: 0; }
 
@@ -329,10 +329,10 @@
 .dyn-lens .dyn-cell {
   width: 28px; height: 28px; transition: none; transform: none;
   background-color: var(--bg-panel-3);
-  box-shadow: 0 2px 4px var(--shadow-60), inset 0 0 0 1px var(--white-12), 0 0 8px var(--white-22);
+  box-shadow: var(--drop-sm) var(--shadow-60), inset 0 0 0 1px var(--white-12), 0 0 8px var(--white-22);
 }
 .dyn-lens.current .dyn-cell {
-  box-shadow: 0 2px 4px var(--shadow-60), inset 0 0 0 1px var(--white-12), 0 0 8px var(--white-22),
+  box-shadow: var(--drop-sm) var(--shadow-60), inset 0 0 0 1px var(--white-12), 0 0 8px var(--white-22),
     0 0 0 1.5px var(--gold-95), 0 0 0 2.5px rgb(var(--black-rgb) / 0.75);
 }
 /* Patch-page toolbar: tags and group chips in ONE row, no "Tags:" / "Group:" labels — a thin
@@ -392,7 +392,7 @@
   width: 42px; height: 42px; box-sizing: border-box; padding: 0;
   appearance: none; -webkit-appearance: none;
   border-radius: var(--r-round); border: var(--bw-2) solid var(--gold);
-  box-shadow: 0 5px 16px var(--shadow-55);
+  box-shadow: var(--drop-lg) var(--shadow-55);
   background: url('icons/ui/gothic/icon_loupe.png') center / 22px 22px no-repeat,
               linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
   image-rendering: pixelated;
@@ -400,7 +400,7 @@
   transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
 .search-fab:hover { transform: translateY(-2px); filter: brightness(1.12); }
-.search-fab[aria-expanded="true"] { box-shadow: 0 0 10px rgb(var(--orange-4-rgb) / 0.5), 0 5px 16px var(--shadow-55); }
+.search-fab[aria-expanded="true"] { box-shadow: 0 0 10px rgb(var(--orange-4-rgb) / 0.5), var(--drop-lg) var(--shadow-55); }
 /* the filters' round button above it, in its look, the pixel sliders in gold (owner 2026-11-07: "иконку фильтров всё
    же вынеси сюда и адаптируй"); the card open: the search's glow; a filter on: a gold ring that glows */
 .filter-fab {
@@ -408,7 +408,7 @@
   width: 42px; height: 42px; box-sizing: border-box; padding: 0;
   appearance: none; -webkit-appearance: none;
   border-radius: var(--r-round); border: var(--bw-2) solid var(--gold);
-  box-shadow: 0 5px 16px var(--shadow-55);
+  box-shadow: var(--drop-lg) var(--shadow-55);
   background: url('icons/ui/gothic/icon_filter.png') center / 22px 22px no-repeat,
               linear-gradient(180deg, var(--bg-warm-dark) 0%, var(--bg-warm-darker) 100%);
   image-rendering: pixelated;
@@ -416,8 +416,8 @@
   transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
 }
 .filter-fab:hover { transform: translateY(-2px); filter: brightness(1.12); }
-.filter-fab[aria-expanded="true"] { box-shadow: 0 0 10px rgb(var(--orange-4-rgb) / 0.5), 0 5px 16px var(--shadow-55); }
-.filter-fab.has-active { box-shadow: 0 0 0 2px var(--orange-4), 0 0 12px rgb(var(--orange-4-rgb) / 0.75), 0 5px 16px var(--shadow-55); }
+.filter-fab[aria-expanded="true"] { box-shadow: 0 0 10px rgb(var(--orange-4-rgb) / 0.5), var(--drop-lg) var(--shadow-55); }
+.filter-fab.has-active { box-shadow: 0 0 0 2px var(--orange-4), 0 0 12px rgb(var(--orange-4-rgb) / 0.75), var(--drop-lg) var(--shadow-55); }
 /* Patch pages: the four corner buttons in one panel in the filters' frame, always in the bottom-right corner, filters
    open or not; square cells, no round rings (owner 2026-11-07, mock "Вариант A": "панель этих кнопок всегда справа
    внизу, даже если открыты фильтры-теги", "круглую рамку может можно и убрать"). Left to right: top, filters,
@@ -428,7 +428,7 @@
   position: fixed; right: 10px; bottom: 14px; z-index: var(--z-float); display: grid; grid-template-columns: repeat(4, 34px);
   gap: var(--sp-4); padding: var(--sp-6);
   background: var(--px-panel); border: var(--bw-2) solid var(--amber-12);
-  box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), 0 6px 16px var(--shadow-55);
+  box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), var(--drop-lg) var(--shadow-55);
 }
 .corner-dock > button {
   position: static; display: block; width: 34px; height: 34px; margin: 0; border: 0; border-radius: 0;
@@ -464,7 +464,7 @@
 .filter-rail {
   display: flex; flex-direction: column; box-sizing: border-box; padding: var(--sp-12) var(--sp-14);
   background: var(--px-panel); border: var(--bw-2) solid var(--amber-12);
-  box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), 0 6px 16px var(--shadow-55);
+  box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), var(--drop-lg) var(--shadow-55);
 }
 .filter-rail .legend-tags, .filter-rail .legend-categories { display: flex; flex-direction: column; gap: var(--sp-2); }
 .filter-rail .legend-categories { border-top: var(--bw-1) dashed var(--px-line); margin-top: var(--sp-8); padding-top: var(--sp-8); }
@@ -508,7 +508,7 @@
   height: 38px; padding: 0 var(--sp-12) 0 var(--sp-32); text-align: left; font-size: 18px;
   background: var(--px-field) url('icons/ui/gothic/icon_loupe.png') 10px center / 16px 16px no-repeat;
   image-rendering: auto;
-  box-shadow: inset 0 -3px 0 var(--px-press), 0 8px 24px var(--shadow-60);
+  box-shadow: inset 0 -3px 0 var(--px-press), var(--drop-xl) var(--shadow-60);
   border-image-source: var(--px-edge-gold);
 }
 .search-pop .search-results { top: auto; bottom: calc(100% + 6px); max-height: min(60vh, 520px); overflow: auto; }

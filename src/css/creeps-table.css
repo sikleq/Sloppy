@@ -152,7 +152,7 @@ body:has(.creeps-scroll) .creeps-page { padding-top: 0; padding-bottom: var(--sp
 }
 .sticky-frame-top {
   border-top: var(--bw-2) solid var(--gold-85);
-  box-shadow: 0 6px 12px -2px rgb(var(--black-rgb) / 0.75);
+  box-shadow: var(--drop-lg) -2px rgb(var(--black-rgb) / 0.75);
 }
 .sticky-frame.visible, .sticky-frame-top.visible { display: block; }
 /* Dedicated icon column — fixed-size portrait, centered. Vertical-align
@@ -363,7 +363,7 @@ nav.top-nav::after { background: rgb(var(--gold-rgb) / 0.5); opacity: 1; }
   /* Above the submenu's own stacking context; the bar is lifted so this paints
      over the table, sticky header and dynamics cells. */
   z-index: var(--z-subnav-menu);
-  box-shadow: 0 10px 22px var(--shadow-55);
+  box-shadow: var(--drop-xl) var(--shadow-55);
   opacity: 0;
   visibility: hidden;
   transform: translateY(5px);

@@ -94,7 +94,7 @@
   pointer-events: none;
   z-index: var(--z-float);
   transition: opacity 0.12s 0.05s;
-  box-shadow: 0 4px 18px var(--shadow-45);
+  box-shadow: var(--drop-lg) var(--shadow-45);
 }
 .ao-icon[data-tooltip]:hover::after {
   opacity: 1;
@@ -156,7 +156,7 @@ h4.subgroup {
   height: 48px;
   border-radius: var(--r-m);
   object-fit: cover;
-  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), 0 2px 6px var(--shadow-40);
+  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), var(--drop-sm) var(--shadow-40);
 }
 /* Several abilities with the same change in one block (owner 2026-10-30, 7.37b Quas/Wex/Exort/Invoke): the icons
    share the usual 48px square (positions inline, patch/ability_group.py) so the rows keep their place; each grows on
@@ -170,7 +170,7 @@ h4.subgroup {
   border-radius: var(--r-s);
   object-fit: cover;
   background: var(--bg-panel);
-  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), 0 1px 4px var(--shadow-40);
+  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), var(--drop-xs) var(--shadow-40);
   transition: transform 0.12s ease;
   transform-origin: center;
 }
@@ -179,7 +179,7 @@ h4.subgroup {
 .ability-icon-stack > .stack-icon:hover > .ability-icon-img,
 .ability-icon-stack > .stack-icon:hover > .stack-facet-tile {
   transform: scale(2);
-  box-shadow: 0 0 0 1px var(--muted-35), 0 4px 14px var(--shadow-55);
+  box-shadow: 0 0 0 1px var(--muted-35), var(--drop-md) var(--shadow-55);
 }
 .ability-icon-stack > .stack-icon[data-tooltip]::after {
   content: attr(data-tooltip);
@@ -198,7 +198,7 @@ h4.subgroup {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.12s 0.05s;
-  box-shadow: 0 4px 18px var(--shadow-45);
+  box-shadow: var(--drop-lg) var(--shadow-45);
   display: none;              /* not visibility: a hidden box near the right edge still widens the page */
 }
 .ability-icon-stack > .stack-icon[data-tooltip]:hover::after { display: block; visibility: visible; opacity: 1; }
@@ -212,7 +212,7 @@ h4.subgroup {
   height: 48px;
   border-radius: var(--r-m);
   background-size: cover;
-  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), 0 2px 6px var(--shadow-40);
+  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), var(--drop-sm) var(--shadow-40);
 }
 .facet-ability-icon > img {
   width: 36px;
@@ -231,7 +231,7 @@ h4.subgroup {
   border-radius: var(--r-m);
   background-size: cover;
   background-repeat: no-repeat;
-  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), 0 2px 6px var(--shadow-40);
+  box-shadow: 0 0 0 1px rgb(var(--purple-2-rgb) / 0.12), var(--drop-sm) var(--shadow-40);
   position: relative;
   display: flex;
   align-items: center;
@@ -279,7 +279,7 @@ h4.subgroup {
   pointer-events: none;
   z-index: var(--z-float);
   transition: opacity 0.12s 0.05s;
-  box-shadow: 0 4px 18px var(--shadow-45);
+  box-shadow: var(--drop-lg) var(--shadow-45);
 }
 .facet-chip[data-tooltip]:hover::after,
 .ability-chip[data-tooltip]:hover::after {
@@ -409,7 +409,7 @@ h4.subgroup {
 /* a facet's chip grows on hover with its name above, as an ability's (owner 2026-10-30) */
 .mech-abils .facet-chip { position: relative; transition: transform 0.12s ease; }
 .mech-abils .facet-chip:hover { z-index: var(--z-float-2); transform: scale(2.6);
-  box-shadow: 0 0 0 1px var(--muted-35), 0 4px 14px var(--shadow-55); }
+  box-shadow: 0 0 0 1px var(--muted-35), var(--drop-md) var(--shadow-55); }
 .mech-abils .facet-chip[data-tooltip]:hover::after { transform: translateX(-50%) scale(0.385); transform-origin: bottom center; }
 @media (prefers-reduced-motion: reduce) { .mech-abils .facet-chip { transition: none; } }
 .mech-hero { display: inline-flex; align-items: center; gap: var(--sp-6); white-space: nowrap; }
@@ -494,7 +494,7 @@ h4.subgroup {
 /* the unit's icon grows on hover, as every icon of a table (.ability-chip:hover, owner 2026-11-20: "при наведении на
    иконку она не поднимается") */
 .mech-abils.pip-table .pip-name img:hover { position: relative; z-index: var(--z-float-2); transform: scale(2.6);
-  box-shadow: 0 0 0 1px var(--muted-35), 0 4px 14px var(--shadow-55); }
+  box-shadow: 0 0 0 1px var(--muted-35), var(--drop-md) var(--shadow-55); }
 .mech-abils.pip-table .pip-cell { flex-wrap: nowrap; white-space: nowrap; }     /* a row's levels on one line */
 .mech-abils.pip-table .pip-unsure .mech-cell { opacity: 0.6; }
 .pip-sticks { display: inline-flex; align-items: center; gap: var(--sp-2); }
@@ -583,7 +583,7 @@ ul.changes li.mech-desc.mech-last + li.mech-desc.mech-first { margin-top: var(--
   position: relative;
   z-index: 1;
   transform: scale(2.6);
-  box-shadow: 0 0 0 1px var(--muted-35), 0 4px 14px var(--shadow-55);
+  box-shadow: 0 0 0 1px var(--muted-35), var(--drop-md) var(--shadow-55);
 }
 /* an icon named with its name in a text grows as well (owner 2026-11-04, 7.38 Open Wounds) */
 /* from its centre, as every icon that grows: it may cover a bit of the text (owner 2026-11-06: "Убрать анимацию
@@ -594,7 +594,7 @@ ul.changes li.mech-desc.mech-last + li.mech-desc.mech-first { margin-top: var(--
   position: relative;
   z-index: 1;
   transform: scale(2.6);
-  box-shadow: 0 0 0 1px var(--muted-35), 0 4px 14px var(--shadow-55);
+  box-shadow: 0 0 0 1px var(--muted-35), var(--drop-md) var(--shadow-55);
 }
 .ability-chip[data-tooltip]::after { bottom: calc(100% + 22px); }
 /* "[Wex] – …" in a card row; several abilities saying one thing stand side by side (owner 2026-10-30) */

@@ -97,5 +97,5 @@ a.ec-name-link:hover { color: var(--gold); text-decoration: underline; text-unde
   /* 1.5× from the left edge → grows 20px right, clearing the 22px gap so it
      stops short of the name; z-index lifts it ABOVE the name text. */
   transform: scale(1.5); position: relative; z-index: var(--z-cell-pop-3);
-  box-shadow: 0 3px 8px var(--shadow-60), 0 0 0 1px var(--beige-40);
+  box-shadow: var(--drop-sm) var(--shadow-60), 0 0 0 1px var(--beige-40);
 }

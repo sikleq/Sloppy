@@ -75,6 +75,32 @@ def test_colour_names_say_their_colour():
         assert b > r + 40, f"{name} is not blue: {value}"
 
 
+DROP_STEPS = {"xs": (1, 2), "sm": (2, 6), "md": (4, 12), "lg": (5, 16), "xl": (8, 22), "2xl": (12, 44)}  # 2026-12-19, B
+SHADOW_PROP = re.compile(r"(?<![\w-])box-shadow\s*:\s*([^;}]+)")
+DROP_LAYER = re.compile(r"^\s*(?:0|-?\d*\.?\d+px) (-?\d*\.?\d+)px (\d*\.?\d+)px\b")
+
+
+def test_drop_shadow_names_are_their_steps():
+    tokens = (ROOT / "src" / "css" / "tokens.css").read_text(encoding="utf-8")
+    named = {n: (int(y), int(b)) for n, y, b in re.findall(r"--drop-(\w+):\s*0 (\d+)px (\d+)px;", tokens)}
+    assert named == DROP_STEPS
+
+
+def test_drop_shadows_are_named():
+    """A box-shadow layer that falls below the element (offset down, blurred) is var(--drop-*) + its colour.
+    Rings and edges (no blur), glows (no offset), inset layers, Hero Lab and Terrain stay plain."""
+    bad = []
+    for p in CSS:
+        if p.name in ("tokens.css", "colorblind.generated.css") or _own_colours(p):
+            continue
+        for m in SHADOW_PROP.finditer(_text(p)):
+            for layer in re.split(r",(?![^(]*\))", m.group(1)):
+                lm = DROP_LAYER.match(layer)
+                if lm and "inset" not in layer and float(lm.group(1)) > 0 and float(lm.group(2)) > 0:
+                    bad.append(f"{p.name}: {layer.strip()}")
+    assert not bad, "a drop shadow must be a --drop-* name from tokens.css: " + ", ".join(bad[:20])
+
+
 SPACE_STEPS = (2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32)     # owner 2026-12-18: «B, мелкая»
 SPACE_PROP = re.compile(r"(?<![\w-])(?:(?:padding|margin)(?:-(?:top|right|bottom|left|inline|block)(?:-(?:start|end))?)?"
                         r"|(?:row-|column-)?gap)\s*:\s*([^;}]+)")

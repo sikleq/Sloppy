@@ -236,7 +236,7 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
   transform-origin: center bottom;
 }
 .aoe-ico-wrap:hover .aoe-ico {
-  box-shadow: 0 3px 8px var(--shadow-60, var(--shadow-60)),
+  box-shadow: var(--drop-sm) var(--shadow-60, var(--shadow-60)),
               0 0 0 1px var(--beige-40);
 }
 /* Upgrade mini-markers: pinned to the bottom-centre of the ability icon, like

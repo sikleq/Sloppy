@@ -43,13 +43,13 @@
 .ability-block.talents-block > .ability-icon-wrap > .ability-icon-img {
   background: rgb(var(--blue-6-rgb) / 0.06);
   padding: var(--sp-6);
-  box-shadow: 0 0 0 1px rgb(var(--blue-6-rgb) / 0.12), 0 2px 6px var(--shadow-40);
+  box-shadow: 0 0 0 1px rgb(var(--blue-6-rgb) / 0.12), var(--drop-sm) var(--shadow-40);
 }
 /* Other-block: neutral grey framing for the inline-SVG sliders icon */
 .ability-block.other-block > .ability-icon-wrap > .ability-icon-img {
   background: var(--muted-04);
   padding: var(--sp-6);
-  box-shadow: 0 0 0 1px var(--line-soft), 0 2px 6px var(--shadow-40);
+  box-shadow: 0 0 0 1px var(--line-soft), var(--drop-sm) var(--shadow-40);
 }
 /* GENERAL with several stats: their icons whole and small in the square (owner 2026-11-06, variant C; patch/page.py
    _stat_mosaic): 2 side by side the full height, 3 two over one in the middle, 4 two by two: symmetric (owner

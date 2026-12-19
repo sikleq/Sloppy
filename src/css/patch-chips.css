@@ -79,7 +79,7 @@
   line-height: var(--lh-normal);
   letter-spacing: 0.1px;
   transition: opacity 0.12s 0.05s;
-  box-shadow: 0 4px 18px var(--shadow-45);
+  box-shadow: var(--drop-lg) var(--shadow-45);
 }
 .enchant-chip[data-tooltip]:hover::after {
   opacity: 1;
@@ -173,7 +173,7 @@
   text-wrap: pretty;
   /* No slide — the popup just appears on hover/focus (no transform anim). */
   transition: none;
-  box-shadow: 0 4px 18px var(--shadow-45);
+  box-shadow: var(--drop-lg) var(--shadow-45);
 }
 /* Hover/focus handled by JS body-level popup — suppress CSS-driven version. Not just hidden: the in-row copy
    (absolute, up to 340px wide) near the right edge widened the page at 1024px (2026-10-30, 7.37b) — the body-level
@@ -206,7 +206,7 @@
   line-height: var(--lh-normal);
   letter-spacing: 0.1px;
   text-wrap: pretty;
-  box-shadow: 0 4px 18px var(--shadow-45);
+  box-shadow: var(--drop-lg) var(--shadow-45);
 }
 .info-pop-body.is-visible { display: block; }
 /* pinned by a click on its "?" (ecPinnableTip in scripts.js): stays up, text selectable */
