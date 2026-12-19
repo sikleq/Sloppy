@@ -8,6 +8,7 @@ import patch.site_common as _site
 
 from .meta import PATCHES, _render_top_nav
 from .page import _ASSET_VERSION
+from .atomic_write import atomic_open
 
 
 def save_index_html():
@@ -39,20 +40,6 @@ def save_index_html():
 
     def _link_tile(key):
         label, href = _INV_LINKS[key]
-        if key == "terrain":
-            # Terrain = a floating earth block: on hover it levitates + bobs and
-            # sheds occasional pixel "dirt" from its underside (CSS particles).
-            return (
-                f'<a class="inv-cell inv-filled inv-cell-terrain" href="{href}">'
-                '<span class="inv-slot">'
-                '<img class="inv-icon" src="icons/ui/gothic/icon_terrain.png" alt="">'
-                '<span class="terrain-dirt" aria-hidden="true">'
-                + '<i class="dirt"></i>' * 5 +
-                '</span>'
-                '</span>'
-                f'<span class="inv-cap">{label}</span>'
-                '</a>'
-            )
         return (
             f'<a class="inv-cell inv-filled inv-cell-{key}" href="{href}">'
             f'<span class="inv-slot">'
@@ -77,6 +64,28 @@ def save_index_html():
             '</a>'
         )
 
+    # Terrain opens its folder (Terrain + Terrain Stats, as in the site menu; owner 2026-12-19) and keeps its
+    # levitate + dirt hover.
+    terrain_tile = (
+        '<a class="inv-cell inv-filled inv-cell-terrain" href="#terrain" data-panel-open="terrain" '
+        'role="button" aria-expanded="false">'
+        '<span class="inv-slot">'
+        '<img class="inv-icon" src="icons/ui/gothic/icon_terrain.png" alt="">'
+        '<span class="terrain-dirt" aria-hidden="true">' + '<i class="dirt"></i>' * 5 + '</span>'
+        '</span>'
+        '<span class="inv-cap">Terrain</span>'
+        '</a>'
+    )
+    # Structures: a plain link with the site menu's "beta" tag (site_common.BETA_TABS)
+    structures_tile = (
+        '<a class="inv-cell inv-filled inv-cell-structures" href="structures.html">'
+        '<span class="inv-slot">'
+        '<img class="inv-icon" src="icons/ui/gothic/icon_structures.png" alt="">'
+        '<span class="support-soon-tag inv-beta-tag">beta</span>'
+        '</span>'
+        '<span class="inv-cap">Structures</span>'
+        '</a>'
+    )
     cells = [
         _link_tile('patch'),
         _link_tile('calendar'),
@@ -86,7 +95,10 @@ def save_index_html():
         # APNG (key → lid opens → gold beam + treasure). See .inv-cell-items CSS.
         _opener_tile('items', 'Items', 'items', 'icon_chest.png'),
         _opener_tile('heroes', 'Heroes', 'heroes', 'icon_helm.png'),
-        _link_tile('terrain'),
+        # Mechanics: the site menu's group (AoE Increase, Item Potency, Dormant Curio), owner 2026-12-19
+        _opener_tile('mechanics', 'Mechanics', 'mechanics', 'icon_mechanics.png'),
+        terrain_tile,
+        structures_tile,
     ]
     # Special "star" tile — the slot emits a faint pixel-gold glow (hinting it's
     # special); on hover the star pulses (grows/shrinks) and throws off a burst
@@ -150,7 +162,8 @@ def save_index_html():
         '<a class="support-btn support-kofi" '
         'href="https://ko-fi.com/sikle" target="_blank" rel="noopener">'
         '<span class="inv-slot">'
-        '<img class="inv-icon" src="icons/ui/gothic/icon_kofi.png" alt="">'
+        # at rest the glinting gold stack its hover animates (owner 2026-12-19; scripts/gen/gen_kofi_static.py)
+        '<img class="inv-icon" src="icons/ui/gothic/icon_kofi_gold.png" alt="">'
         '<span class="support-eng-tag">ENG</span></span>'
         '<span class="inv-cap">Ko-Fi</span></a>'
         '</div>'
@@ -159,7 +172,7 @@ def save_index_html():
     # Sub-panels opened by the Creeps / Heroes / Items tiles (same mechanism as
     # Support). Buttons reuse the .support-btn shell; an .inv-cell-<key> class on
     # a button carries over that tile's hover animation (creeps crawl, dynamics
-    # bars, mana fill). Unwired buttons render as inert "soon" tiles.
+    # bars, mana fill). Every page of the site menu has a button here (tests/test_materials_nav.py).
     def _panel_link_btn(anim_cls, href, icon, label):
         cls = ('support-btn ' + anim_cls).strip()
         return (
@@ -170,23 +183,30 @@ def save_index_html():
             f'<span class="inv-cap">{label}</span></a>'
         )
 
-    def _panel_soon_btn(icon, label):
-        return (
-            '<span class="support-btn support-soon" '
-            'aria-disabled="true" title="Coming soon">'
-            '<span class="inv-slot">'
-            f'<img class="inv-icon" src="icons/ui/gothic/{icon}" alt="">'
-            '<span class="support-soon-tag">soon</span></span>'
-            f'<span class="inv-cap">{label}</span></span>'
-        )
-
     creeps_panel = (
         '<div class="inv-panel creeps-panel" data-panel="creeps" aria-hidden="true">'
         '<div class="support-options">'
         + _panel_link_btn('inv-cell-creeps', 'units_stats.html', 'icon_creeps.png', 'Units')
-        + _panel_soon_btn('icon_summons.png', 'Summons')
-        + _panel_soon_btn('icon_swords.png', 'Lane Creeps')
+        + _panel_link_btn('', 'units_abilities.html', 'icon_unit_abilities.png', 'Abilities')
+        # Unit Stats opens with only that group switched on (src/js/creeps-pinned.js reads the #hash)
+        + _panel_link_btn('', 'units_stats.html#summon', 'icon_summons.png', 'Summons')
+        + _panel_link_btn('', 'units_stats.html#lane', 'icon_swords.png', 'Lane Creeps')
         + _panel_link_btn('', 'unit_changes.html', 'icon_changes_unit.png', 'Changes')
+        + '</div></div>'
+    )
+    mechanics_panel = (
+        '<div class="inv-panel mechanics-panel" data-panel="mechanics" aria-hidden="true">'
+        '<div class="support-options">'
+        + _panel_link_btn('', 'aoe_increase.html', 'icon_aoe.png', 'AoE')
+        + _panel_link_btn('', 'item_potency.html', 'icon_item_potency.png', 'Item Potency')
+        + _panel_link_btn('', 'dormant_curio.html', 'icon_dormant_curio.png', 'Dormant Curio')
+        + '</div></div>'
+    )
+    terrain_panel = (
+        '<div class="inv-panel terrain-panel" data-panel="terrain" aria-hidden="true">'
+        '<div class="support-options">'
+        + _panel_link_btn('', _INV_LINKS['terrain'][1], 'icon_terrain.png', 'Terrain')
+        + _panel_link_btn('', 'terrain_stats.html', 'icon_terrain_stats.png', 'Terrain Stats')
         + '</div></div>'
     )
     heroes_panel = (
@@ -195,7 +215,6 @@ def save_index_html():
         + _panel_link_btn('inv-cell-dynamics-heroes', 'heroes_dyn.html', 'icon_dynamics_heroes.png', 'Dynamics')
         + _panel_link_btn('', 'heroes_stats.html', 'icon_abacus.png', 'Stats')
         + _panel_link_btn('', 'hero_lab.html', 'icon_cauldron.png', 'Hero Lab')
-        + _panel_link_btn('', 'aoe_increase.html', 'icon_aoe.png', 'AoE')
         + _panel_link_btn('', 'hero_changes.html', 'icon_changes_hero.png', 'Changes')
         + '</div></div>'
     )
@@ -230,7 +249,8 @@ def save_index_html():
         # the spans off the book's <name>-open class, so no extra script is needed.
         '<h1 class="inv-title"><span class="inv-title-main">What does a hero truly need?</span>'
         + ''.join(f'<span class="inv-title-cat" data-cat="{k}">{v}</span>'
-                  for k, v in (('creeps', 'Creeps'), ('items', 'Items'), ('heroes', 'Heroes'), ('support', 'Support')))
+                  for k, v in (('creeps', 'Creeps'), ('items', 'Items'), ('heroes', 'Heroes'),
+                               ('mechanics', 'Mechanics'), ('terrain', 'Terrain'), ('support', 'Support')))
         + '</h1>'
         '</div>'
         f'{divider_row}'
@@ -240,6 +260,8 @@ def save_index_html():
         f'{creeps_panel}'
         f'{heroes_panel}'
         f'{items_panel}'
+        f'{mechanics_panel}'
+        f'{terrain_panel}'
         '</div>'
         '</div>'
     )
@@ -363,6 +385,6 @@ def save_index_html():
         '</body>\n</html>\n'
     )
     _os.makedirs(_site.DIST_DIR, exist_ok=True)
-    with open(_os.path.join(_site.DIST_DIR, 'index.html'), 'w', encoding='utf-8') as f:
+    with atomic_open(_os.path.join(_site.DIST_DIR, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(html)
     print(f"  → dist/index.html: {len(html):,} bytes")

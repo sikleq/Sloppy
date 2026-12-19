@@ -312,6 +312,11 @@
         applyLeftOffsets();
       };
       groupInputs.forEach(i => i.addEventListener('change', applyGroups));
+      // units_stats.html#lane / #summon (the home page's Lane Creeps / Summons buttons): only that group shown
+      const wanted = decodeURIComponent(location.hash.slice(1));
+      if (groupInputs.some(i => i.dataset.unitGroup === wanted)) {
+        groupInputs.forEach(i => { i.checked = i.dataset.unitGroup === wanted; });
+      }
       applyGroups();
       // the "Type" dropdown holding them (builders/creeps_common.py GROUP_SWITCHES; Hero Lab's .hd-dd look):
       // the menu goes to <body> so the scroll box does not clip it, "All" ticks every box, the badge counts them

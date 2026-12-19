@@ -26,6 +26,7 @@ import sys
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
 import extract_map_entities as ext  # noqa: E402
+from patch.atomic_write import atomic_open  # noqa: E402
 
 
 def _folders(og, only):
@@ -41,7 +42,7 @@ def publish(store, og, ver, info, grids=True):
     sha = info["map_sha1"]
     vdir = os.path.join(og, "versions", ver)
     md = ext.extract(os.path.join(store, "maps", f"{sha}.vpk"))
-    with open(os.path.join(vdir, "mapdata.json"), "w", encoding="utf-8") as f:
+    with atomic_open(os.path.join(vdir, "mapdata.json"), "w", encoding="utf-8") as f:
         json.dump({"source": f"maps/dota.vpk of patch {ver}: sha1 {sha}, Steam depot 373301 manifest "
                              f"{info['manifest']}", "data": md["data"], "counts": md["counts"]},
                   f, ensure_ascii=False, separators=(",", ":"))

@@ -34,6 +34,8 @@ import numpy as np
 
 import height_check
 import heightmap
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))   # repo root
+from patch.atomic_write import atomic_open  # noqa: E402
 
 EDGE = 64.0
 STEP = 128.0
@@ -238,7 +240,7 @@ def publish(store, og, ver, info):
     _write_gz(os.path.join(vdir, "fow.bin.gz"), fow.tobytes())
     info = {**info, "grid": {"w": grid["w"], "h": grid["h"], "min_x": grid["min_x"], "min_y": grid["min_y"],
                              "edge": int(EDGE), "z_river": z_river}}
-    with open(os.path.join(vdir, "info.json"), "w", encoding="utf-8") as f:
+    with atomic_open(os.path.join(vdir, "info.json"), "w", encoding="utf-8") as f:
         json.dump(info, f, ensure_ascii=False, indent=1)
         f.write("\n")
     return f"{ver}: {grid['w']}x{grid['h']}, z_river {z_river:g}, {int(fow.sum())} blocker cells, " \

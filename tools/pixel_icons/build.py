@@ -434,11 +434,10 @@ def dynamics_variants():
         print(f"  icon_dynamics_{key}: png + gif ({len(frames)} frames)")
 
 
+# Heroes, the three Changes, Summons, Lane Creeps and both Dynamics are drawn by flux_icons.py since 2026-12-19
+# (the owner chose new drawings); their functions above stay only as reference, --install must not bring them back.
 ICONS = {
-    "icon_helm": heroes, "icon_abacus": abacus, "icon_cauldron": cauldron,
-    "icon_aoe": aoe, "icon_changes_hero": changes_hero, "icon_changes_item": changes_item,
-    "icon_changes_unit": changes_unit,
-    "icon_summons": summons, "icon_swords": lane_creeps, "icon_kofi": kofi,
+    "icon_abacus": abacus, "icon_cauldron": cauldron, "icon_aoe": aoe, "icon_kofi": kofi,
 }
 
 
@@ -464,13 +463,9 @@ def main():
     for i, (_, im) in enumerate(tiles):
         one.alpha_composite(im, (8 + i * 40, 8))
     one.resize((one.width * 2, one.height * 2), Image.NEAREST).save(os.path.join(OUT, "preview_1x.png"))
-    dynamics_variants()
     if "--install" in sys.argv:
         for name, _ in tiles:
             shutil.copy(os.path.join(OUT, f"{name}.png"), os.path.join(GOTHIC, f"{name}.png"))
-        for key in ("heroes", "items"):
-            for ext in ("png", "gif"):
-                shutil.copy(os.path.join(OUT, f"icon_dynamics_{key}.{ext}"), os.path.join(GOTHIC, f"icon_dynamics_{key}.{ext}"))
         print("  installed into icons/ui/gothic/")
 
 

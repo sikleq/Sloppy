@@ -13,6 +13,10 @@
   let lastOpener = null;
   const setOpen = (name) => {
     names.forEach(n => book.classList.toggle(n + '-open', n === name));
+    // one rule for every folder (index-tiles.css .panel-open / .is-open): a new folder needs no CSS of its own
+    book.classList.toggle('panel-open', !!name);
+    panels.forEach(p => p.classList.toggle('is-open', p.dataset.panel === name));
+    book.querySelectorAll('.inv-title-cat').forEach(c => c.classList.toggle('is-open', c.dataset.cat === name));
     panels.forEach(p => p.setAttribute('aria-hidden', p.dataset.panel === name ? 'false' : 'true'));
     openers.forEach(o => o.setAttribute('aria-expanded', o.dataset.panelOpen === name ? 'true' : 'false'));
     if (name) {
@@ -111,7 +115,8 @@
   });
 })();
 
-// ---- Ko-Fi gold stack: hover plays the sparkle APNG, reverts on mouse-out.
+// ---- Ko-Fi gold stack: at rest the glinting stack (icon_kofi_gold.png, scripts/gen/gen_kofi_static.py), hover
+//      plays its sparkle APNG, reverts on mouse-out (owner 2026-12-19: the resting picture was a cup).
 //      Skipped under prefers-reduced-motion.
 (function () {
   const btn = document.querySelector('.support-kofi');
@@ -120,7 +125,7 @@
   if (!img) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const PNG      = img.getAttribute('src');
-  const SPARKLE  = 'icons/ui/gothic/gold_stack_sparkle.png';
-  btn.addEventListener('mouseenter', () => { img.src = SPARKLE + '?' + Date.now(); });
+  const ANIM     = 'icons/ui/gothic/gold_stack_sparkle.png';
+  btn.addEventListener('mouseenter', () => { img.src = ANIM + '?' + Date.now(); });
   btn.addEventListener('mouseleave', () => { img.src = PNG; });
 })();

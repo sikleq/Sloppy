@@ -31,12 +31,10 @@
 .inv-head { text-align: center; }
 /* open category name replaces the book heading (same font / gold) */
 .inv-title-cat { display: none; }
-.inv-book.creeps-open .inv-title-main, .inv-book.items-open .inv-title-main,
-.inv-book.heroes-open .inv-title-main, .inv-book.support-open .inv-title-main { display: none; }
-.inv-book.creeps-open .inv-title-cat[data-cat="creeps"],
-.inv-book.items-open .inv-title-cat[data-cat="items"],
-.inv-book.heroes-open .inv-title-cat[data-cat="heroes"],
-.inv-book.support-open .inv-title-cat[data-cat="support"] { display: inline; animation: supportIn 0.28s ease both; }
+/* src/js/index-tiles.js marks the open folder: .panel-open on the book, .is-open on its heading (2026-12-19: one rule
+   for every folder, Mechanics and Terrain joined) */
+.inv-book.panel-open .inv-title-main { display: none; }
+.inv-book.panel-open .inv-title-cat.is-open { display: inline; animation: supportIn 0.28s ease both; }
 .inv-title {
   margin: 0;
   font-family: var(--font-j25);
@@ -238,9 +236,10 @@
 .inv-cell-patch:hover .inv-icon {
   content: url('icons/ui/gothic/icon_patch.gif');
 }
-/* Dynamics: on hover the bar-chart bars grow/shrink in random order (GIF). */
-.inv-cell-dynamics-heroes:hover .inv-icon { content: url('icons/ui/gothic/icon_dynamics_heroes.gif'); }
-.inv-cell-dynamics-items:hover .inv-icon { content: url('icons/ui/gothic/icon_dynamics_items.gif'); }
+/* Dynamics: on hover the three bars grow/shrink out of step, the helm / gem riding the tallest (APNG from
+   tools/pixel_icons/flux_icons.py, the same drawing as the resting icon; 2026-12-19). */
+.inv-cell-dynamics-heroes:hover .inv-icon { content: url('icons/ui/gothic/icon_dynamics_heroes_anim.png'); }
+.inv-cell-dynamics-items:hover .inv-icon { content: url('icons/ui/gothic/icon_dynamics_items_anim.png'); }
 /* Items: closed chest at rest; on hover a chest-open APNG plays once — a key
    flies in, inserts and turns, the lid pops open (chest squashes wider) and a
    gold light beam + treasure spill out. Driven from scripts.js (JS src-swap

@@ -14,6 +14,9 @@ import os
 import json
 import tempfile
 import importlib.util
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # repo root
+from patch.atomic_write import atomic_write_text  # noqa: E402
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FETCH_STATS = os.path.join(HERE, "tools", "fetch_stats.py")
 spec = importlib.util.spec_from_file_location("fetch_stats", FETCH_STATS); fs = importlib.util.module_from_spec(spec); spec.loader.exec_module(fs)
@@ -48,7 +51,7 @@ def build(version, out_dir):
         if not os.path.exists(p): print(f"  skip {name}: no {txt}"); continue
         kv = load_kv(p)
         data = fn(kv)
-        open(os.path.join(out_dir, name), "w", encoding="utf-8").write(json.dumps(data, ensure_ascii=False, indent=2))
+        atomic_write_text(os.path.join(out_dir, name), json.dumps(data, ensure_ascii=False, indent=2))
         done.append(name)
     return done
 if __name__ == "__main__":

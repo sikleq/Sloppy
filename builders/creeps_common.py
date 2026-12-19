@@ -8,6 +8,7 @@ Leaf module — imports nothing from the other creeps modules.
 import os as _os
 
 import patch.site_common as _site
+from patch.atomic_write import atomic_open  # noqa: E402
 
 _HERE = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 _ABIL_ICON_DIR = _os.path.join(_HERE, 'icons', 'abilities')
@@ -258,5 +259,5 @@ def page_shell(title, nav, inner, asset_version):
 def write_dist(name, text):
     """Write `text` to dist/<name> (text mode, UTF-8)."""
     _os.makedirs(_site.DIST_DIR, exist_ok=True)
-    with open(_os.path.join(_site.DIST_DIR, name), 'w', encoding='utf-8') as f:
+    with atomic_open(_os.path.join(_site.DIST_DIR, name), 'w', encoding='utf-8') as f:
         f.write(text)

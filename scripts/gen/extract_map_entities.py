@@ -24,6 +24,8 @@ import struct
 import subprocess
 import sys
 import tempfile
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))   # repo root
+from patch.atomic_write import atomic_open  # noqa: E402
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT_DIR = os.path.join(_ROOT, "data", "map")
@@ -407,7 +409,7 @@ def main():
         md = extract(vpk)
         if in_store:
             write_ents(args.store, shas[code], vpk, refresh=args.refresh_ents)
-        with open(os.path.join(args.out, f"mapdata_{code}.json"), "w", encoding="utf-8") as f:
+        with atomic_open(os.path.join(args.out, f"mapdata_{code}.json"), "w", encoding="utf-8") as f:
             json.dump(md, f, ensure_ascii=False, separators=(",", ":"))
             f.write("\n")
         c = md["counts"]

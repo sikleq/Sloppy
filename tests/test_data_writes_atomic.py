@@ -11,7 +11,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 CODE = sorted(p for d in ("tools", "scripts", "builders", "patch") for p in (ROOT / d).rglob("*.py")
               if p.name != "atomic_write.py")
-DIRECT = re.compile(r"(\S*)\.write_(?:text|bytes)\(|(?<![\w.])open\(([^,)\n]*),\s*['\"][wa]b?['\"]|gzip\.open\([^)\n]*['\"]wb")
+# open(<anything, also os.path.join(a, b)>, "w") — the first version wanted a comma-free path and missed those
+DIRECT = re.compile(r"(\S*)\.write_(?:text|bytes)\(|(?<![\w.])open\((.*?),\s*(?:mode\s*=\s*)?['\"][wa]b?['\"]"
+                    r"|gzip\.open\([^)\n]*['\"]wb")
 TEMPORARY = re.compile(r"tmp|\.part")          # a temporary file, renamed into place by the script
 
 

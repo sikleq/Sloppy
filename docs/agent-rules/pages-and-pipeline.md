@@ -202,7 +202,18 @@ Start-Process python -ArgumentList "-m http.server 8765 --directory dist"
 - Статичные плитки: Heroes, Stats, Hero Lab, AoE, Changes, Summons, Lane Creeps, Ko-Fi. Их иконки рисует скилл Pixel Art Studio из скрипта `tools/pixel_icons/build.py`, он и есть источник правды. Готовые PNG руками не правим, меняем скрипт и запускаем `python tools/pixel_icons/build.py --install` (PNG ляжет в `icons/ui/gothic/`).
 - Стиль как у анимированных: 32×32, крупная масса на весь кадр, объём светлыми и тёмными плоскостями (свет сверху слева), контур `#311e12`, палитра `sloppy_gothic_gold` (карточка стиля в скилле: `references/learned/006-…`).
 - Каждая иконка собрана из слоёв под будущую анимацию при наведении: у шлема качается плюмаж, в котле поднимаются пузыри, бусины счётов (Stats) сдвигаются, кольцо стрелок Changes вращается (внутри шлем у героев и самоцвет у предметов), кольца AoE расходятся, череп поднимается, мечи скрещиваются с бликом, из чашки поднимаются сердечки.
-- Dynamics у героев и у предметов различаются значком в углу (шлем / самоцвет). Скрипт накладывает его на `icon_dynamics.png` и на каждый кадр `icon_dynamics.gif`, это исходники, их не удалять. Результат: `icon_dynamics_{heroes,items}.{png,gif}`.
+- С 2026-12-19 часть значков рисует `tools/pixel_icons/flux_icons.py` (выбор владельца по листам): Mechanics,
+  Structures, Terrain Stats, Unit Abilities, Dormant Curio (из набросков FLUX в `tools/pixel_icons/flux_src/`, навык
+  flux-image), Item Potency (игровая молния `icons/stats/item_potency.png`), а также Heroes, Summons, Lane Creeps и все
+  Changes / Dynamics. Правила владельца: у всех Changes одно кольцо, внутри значок раздела (лапа / шлем / самоцвет);
+  у обеих Dynamics один вид — три столбика и значок над высоким, анимация при наведении — APNG
+  `icon_dynamics_{heroes,items}_anim.png` из того же рисунка; все новые значки вписаны в одну рамку 30 px.
+  `build.py` эти значки больше не ставит. Менять исходник или настройки скрипта, PNG руками не править:
+  `python tools/pixel_icons/flux_icons.py --install`.
+- Кнопки главной повторяют меню сайта (`site_common.MATERIALS_GROUPS`): папки Creeps (Units, Abilities, Summons →
+  `units_stats.html#summon`, Lane Creeps → `#lane`, Changes), Items, Heroes, Mechanics, Terrain (Terrain + Terrain
+  Stats), плитка Structures с «beta». Сторож `tests/test_materials_nav.py`. Ko-Fi в покое — слитки с бликом
+  (`scripts/gen/gen_kofi_static.py`), при наведении их анимация.
 
 
 ## Новый патч → страницы Materials (проверено 2026-09-25)

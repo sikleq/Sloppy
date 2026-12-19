@@ -122,14 +122,8 @@
   opacity: 0;
   pointer-events: none;
 }
-.inv-book.support-open .inv-grid,
-.inv-book.creeps-open .inv-grid,
-.inv-book.heroes-open .inv-grid,
-.inv-book.items-open .inv-grid { visibility: hidden; }
-.inv-book.support-open .support-panel,
-.inv-book.creeps-open .creeps-panel,
-.inv-book.heroes-open .heroes-panel,
-.inv-book.items-open .items-panel {
+.inv-book.panel-open .inv-grid { visibility: hidden; }
+.inv-panel.is-open {
   opacity: 1;
   pointer-events: auto;
   animation: supportIn 0.28s ease both;
@@ -172,6 +166,8 @@
 /* Donation isn't wired up yet — keep it full-colour + alive (the jar animates),
    just non-clickable with a "soon" ribbon. */
 .support-soon { cursor: default; }
+/* the Structures tile's "beta" (the site menu marks the page so, site_common.BETA_TABS) */
+.inv-cell-structures .inv-slot { position: relative; }
 .support-soon-tag {
   position: absolute;
   right: 2px;
@@ -299,10 +295,7 @@
   cursor: pointer;
   line-height: 0;
 }
-.inv-book.support-open .support-back,
-.inv-book.creeps-open .support-back,
-.inv-book.heroes-open .support-back,
-.inv-book.items-open .support-back { display: inline-flex; }
+.inv-book.panel-open .support-back { display: inline-flex; }
 .support-back-orn {
   height: 20px;
   image-rendering: pixelated;
@@ -320,10 +313,7 @@
   filter: drop-shadow(0 0 2px var(--gold));
 }
 @media (prefers-reduced-motion: reduce) {
-  .inv-book.support-open .support-panel,
-  .inv-book.creeps-open .creeps-panel,
-  .inv-book.heroes-open .heroes-panel,
-  .inv-book.items-open .items-panel { animation: none; }
+  .inv-panel.is-open { animation: none; }
   .support-telegram:hover .inv-icon { animation: none; }
   .tg-heart { display: none; }
   .support-donation:hover .don-coin { animation: none; }
