@@ -53,6 +53,8 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))     # repo root: run as a script
 from patch.atomic_write import atomic_write_bytes  # noqa: E402
 
 # Консоль Windows по умолчанию cp1251 — эмодзи в print() роняли скрипт.

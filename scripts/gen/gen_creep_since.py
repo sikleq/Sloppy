@@ -25,6 +25,22 @@ def _git(store, *args):
                           errors="replace", check=True).stdout
 
 
+def first_patch(patches, units_text):
+    """{unit: the first patch (after the first one) whose npc_units.txt defines it}; units_text(patch) gives that
+    file, a patch whose file is missing (CalledProcessError) is passed over."""
+    seen, since = set(), {}
+    for i, patch in enumerate(patches):
+        try:
+            units = set(UNIT_RE.findall(units_text(patch)))
+        except subprocess.CalledProcessError:
+            continue
+        for u in sorted(units - seen):
+            if i > 0:
+                since[u] = patch
+        seen |= units
+    return since
+
+
 def main():
     store = Path(os.environ.get("DOTA_FILES_DIR", ""))
     if not (store / "builds.json").exists():
@@ -34,16 +50,7 @@ def main():
     patches = [p for p in patches if p in tags]
     if len(patches) < 2:
         raise SystemExit("fewer than two patch tags in the store")
-    seen, since = set(), {}
-    for i, patch in enumerate(patches):
-        try:
-            units = set(UNIT_RE.findall(_git(store, "show", f"{patch}:{UNITS}")))
-        except subprocess.CalledProcessError:
-            continue
-        for u in sorted(units - seen):
-            if i > 0:
-                since[u] = patch
-        seen |= units
+    since = first_patch(patches, lambda patch: _git(store, "show", f"{patch}:{UNITS}"))
     if not since:
         raise SystemExit("no neutral creep came after the first patch: the walk found nothing")
     tmp = OUT.with_suffix(".tmp")

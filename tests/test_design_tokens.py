@@ -39,6 +39,18 @@ def test_names_keep_their_chosen_values():
     assert {k: found.get(k, "").strip() for k in CHOSEN} == CHOSEN
 
 
+def test_scripts_write_colours_by_name():
+    """A colour a page script writes into an element is a tokens.css name too (2026-12-19: the home page's stars had
+    theirs as numbers). Hero Lab keeps the game's own colours, as its CSS does."""
+    bad = []
+    for p in sorted((ROOT / "src" / "js").glob("*.js")):
+        if p.name.startswith("hero-lab"):
+            continue
+        # rgb(var(--x-rgb) / a) is a name; rgba(${r}, ${g}, ...) is worked out from named data (Dynamics)
+        bad += [f"{p.name}: {m}" for m in COLOUR.findall(_text(p)) if "var(--" not in m and "${" not in m]
+    assert not bad, "use var(--name) / rgb(var(--name-rgb) / a) in scripts: " + ", ".join(bad)
+
+
 def test_page_level_layers_are_named():
     bad = []
     for p in CSS + CODE:

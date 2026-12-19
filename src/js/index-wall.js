@@ -87,10 +87,10 @@
         // nothing, then brightens to a clear peak).
         if (roll < 0.10) {
           lo = 0.35; hi = 1.0; staticOp = 0.78;
-          star.style.boxShadow = '0 0 4px rgba(236,228,205,0.78)';
+          star.style.boxShadow = '0 0 4px rgb(var(--amber-3-rgb) / 0.75)';   // names as in tokens.css (2026-12-19)
         } else if (roll < 0.32) {
           lo = 0.2; hi = 0.9; staticOp = 0.52;
-          star.style.boxShadow = '0 0 3px rgba(232,224,200,0.5)';
+          star.style.boxShadow = '0 0 3px rgb(var(--amber-3-rgb) / 0.5)';
         } else {
           lo = 0.08; hi = 0.5; staticOp = 0.3;
         }

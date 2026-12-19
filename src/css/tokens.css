@@ -62,6 +62,9 @@
   --white:            #ffffff;
   --black-rgb:        0 0 0;
   --white-rgb:        255 255 255;
+  /* Mana Items heat map (src/js/mana-items.js tints a cell by how good its number is; 2026-12-19: were numbers) */
+  --heat-good:        #96aa46;  --heat-good-rgb:     150 170 70;
+  --heat-bad:         #be5537;  --heat-bad-rgb:      190 85 55;
 
   /* -- Colours with a meaning (owner 2026-12-18, variant B): buff green, nerf red, blue, orange, purple, amber,
      stone grey, dusk dark. A colour of the site outside Hero Lab, Terrain and the tag rules is one of these

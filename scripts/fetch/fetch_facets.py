@@ -12,33 +12,46 @@ from urllib.request import urlopen
 
 ENDPOINT = "https://www.dota2.com/datafeed/patchnotes?version={}&language=english"
 
-if len(sys.argv) < 2:
-    print("Usage: python scripts/fetch/fetch_facets.py <version> [<version> ...]")
-    sys.exit(1)
 
-seen = {}
-for version in sys.argv[1:]:
-    print(f"\n# Fetching {version}...")
-    try:
-        with urlopen(ENDPOINT.format(version), timeout=15) as r:
-            data = json.loads(r.read().decode("utf-8"))
-    except Exception as e:
-        print(f"  X {e}")
-        continue
+def collect(feeds):
+    """feeds: [(version, datafeed dict)] oldest first -> {facet slug: (title, colour, first version)}; a facet keeps
+    the first patch it appears in, its colour defaults to Gray0."""
+    seen = {}
+    for version, data in feeds:
+        for hero in data.get("heroes", []):
+            for sub in hero.get("subsections", []):
+                if sub.get("style") != "hero_facet":
+                    continue
+                slug = sub.get("facet")
+                if not slug or slug in seen:
+                    continue
+                seen[slug] = (sub.get("title"), sub.get("facet_color", "Gray0"), version)
+    return seen
 
-    for hero in data.get("heroes", []):
-        for sub in hero.get("subsections", []):
-            if sub.get("style") != "hero_facet":
-                continue
-            slug = sub.get("facet")
-            title = sub.get("title")
-            color = sub.get("facet_color", "Gray0")
-            if not slug or slug in seen:
-                continue
-            seen[slug] = (title, color, version)
 
-print(f"\n# Found {len(seen)} unique facets across {len(sys.argv) - 1} patch(es).\n")
-print("FACETS = {")
-for slug, (title, color, ver) in sorted(seen.items()):
-    print(f'    "{slug}": ("{title}", "{color}"),  # {ver}')
-print("}")
+def snippet(seen):
+    lines = ["FACETS = {"]
+    lines += [f'    "{slug}": ("{title}", "{color}"),  # {ver}' for slug, (title, color, ver) in sorted(seen.items())]
+    return "\n".join(lines + ["}"])
+
+
+def main(versions):
+    if not versions:
+        print("Usage: python scripts/fetch/fetch_facets.py <version> [<version> ...]")
+        return 1
+    feeds = []
+    for version in versions:
+        print(f"\n# Fetching {version}...")
+        try:
+            with urlopen(ENDPOINT.format(version), timeout=15) as r:
+                feeds.append((version, json.loads(r.read().decode("utf-8"))))
+        except Exception as e:
+            print(f"  X {e}")
+    seen = collect(feeds)
+    print(f"\n# Found {len(seen)} unique facets across {len(versions)} patch(es).\n")
+    print(snippet(seen))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

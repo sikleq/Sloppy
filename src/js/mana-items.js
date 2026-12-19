@@ -167,7 +167,7 @@
         const d = t - 0.5;
         const alpha = (Math.max(0, Math.abs(d) - 0.1) / 0.4 * 0.32).toFixed(3);
         c.td.style.backgroundColor = alpha === '0.000' ? ''
-          : (d > 0 ? `rgba(150, 170, 70, ${alpha})` : `rgba(190, 85, 55, ${alpha})`);
+          : `rgb(var(${d > 0 ? '--heat-good-rgb' : '--heat-bad-rgb'}) / ${alpha})`;
       });
     });
   }
