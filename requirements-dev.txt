@@ -6,5 +6,7 @@ pytest-xdist>=3.8
 # tests/test_pyflakes_clean.py: неиспользуемые переменные/импорты, неопределённые имена
 pyflakes>=3.2
 # build_site.py минифицирует dist/styles.css и dist/src/scripts-<вид страницы>.js; без них сборка идёт, но без сжатия
+# tests/test_site_scripts.py гоняет скрипты сайта в браузере (CI ставит Chromium отдельным шагом; локально хватает Edge)
+playwright>=1.50
 rcssmin>=1.2
 rjsmin>=1.2

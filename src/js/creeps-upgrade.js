@@ -43,7 +43,9 @@
     const parts = td.dataset.base.split('(');
     if (parts.length < 2) return 0;
     const mul = num(td.dataset.selfMul);
-    if (isFinite(mul) && isFinite(v)) return v * (mul - 1);
+    // whole, as the build writes it (builders/creeps.py _aura_total rounds): Alpha Wolf at Upgrade 1 showed "31 (37,2)"
+    // next to the build's "28 (34)" (site-script test 2026-12-19)
+    if (isFinite(mul) && isFinite(v)) return Math.round(v * mul) - v;
     const dl = num(parts[1]) - num(parts[0]);
     return isFinite(dl) ? dl : 0;
   }

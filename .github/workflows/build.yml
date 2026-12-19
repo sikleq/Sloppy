@@ -45,6 +45,10 @@ jobs:
       - name: Install test dependencies
         run: pip install -r requirements-dev.txt
 
+      # tests/test_site_scripts.py runs the site's scripts on the built pages (test audit 2026-12-19)
+      - name: Install the browser for the site-script tests
+        run: python -m playwright install --with-deps chromium
+
       # The test-server builds job keeps its newest list on the data-branch-builds branch (main is protected; owner
       # 2026-11-11): take it in, so a new Experimental/Staging build reaches the site without a commit to main
       - name: Take in the newest test-server builds

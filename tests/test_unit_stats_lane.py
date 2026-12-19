@@ -199,7 +199,8 @@ def test_percent_self_aura_multiplies_the_grown_number():
     out = creeps._with_self_aura({}, type("S", (), {"hp": 1000})(), "granite")
     assert out["_self_mul"]["hp"] > 1
     js = (ROOT / "src" / "js" / "creeps-upgrade.js").read_text(encoding="utf-8")
-    assert "dataset.selfMul" in js and "v * (mul - 1)" in js
+    # rounded whole as the build does (2026-12-19); the numbers themselves: tests/test_site_scripts.py
+    assert "dataset.selfMul" in js and "Math.round(v * mul) - v" in js
     assert "td.textContent !== td.dataset.base" in js        # gold only where the text changed
 
 
