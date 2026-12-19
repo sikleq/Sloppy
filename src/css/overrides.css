@@ -228,7 +228,7 @@ h2.section.ec-ver a:hover { text-decoration: underline; text-underline-offset: 4
 .ec-sub-entity img { width: 20px; height: 20px; border-radius: var(--r-s); }
 .ec-ver .ec-ver-label .entity-new-type, .ec-ver .ec-ver-label .entity-changed-type {
   margin-left: var(--sp-12); font-family: var(--font-ui); font-size: var(--fs-xs); font-weight: var(--fw-semi); letter-spacing: 0.4px;
-  text-transform: uppercase; color: var(--orange-8); opacity: 0.85; vertical-align: middle;
+  text-transform: uppercase; color: var(--amber-10); opacity: 0.85; vertical-align: middle;
 }
 /* index pages: in-game order — a titled block per attribute / shop category, heroes flow
    alphabetically TOP-TO-BOTTOM through CSS columns; no extra info on the tiles */

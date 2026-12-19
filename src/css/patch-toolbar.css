@@ -45,7 +45,7 @@
   display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-10) var(--sp-12);
   background: var(--px-panel); border: var(--bw-2) solid var(--amber-12);
   box-shadow: 0 0 0 2px var(--px-press), inset 0 0 0 1px var(--bg-warm-darker), var(--drop-lg) var(--shadow-55);
-  font-family: var(--font-j10); font-size: 17px; line-height: 1.15; letter-spacing: 0.3px; color: var(--orange-1); }
+  font-family: var(--font-j10); font-size: 17px; line-height: 1.15; letter-spacing: 0.3px; color: var(--stone-1); }
 .pinfo-card[hidden] { display: none; }
 .pinfo-card .pi-row { display: flex; justify-content: space-between; gap: var(--sp-8); }
 .pinfo-card b { color: var(--text-bright); font-weight: var(--fw-normal); }

@@ -499,7 +499,7 @@ h4.subgroup {
 .mech-abils.pip-table .pip-unsure .mech-cell { opacity: 0.6; }
 .pip-sticks { display: inline-flex; align-items: center; gap: var(--sp-2); }
 .pip-sticks > i { display: block; width: 3px; height: 14px; border-radius: var(--r-pill); background: var(--green-3); }
-.pip-sticks.pip-fragile > i { background: var(--orange-3); }
+.pip-sticks.pip-fragile > i { background: var(--amber-6); }
 .pip-sep { margin: 0 var(--sp-8); color: var(--text-dim); font-weight: var(--fw-bold); }
 /* a bar over the table (owner 2026-11-19): the toggles at the table's left edge — a talent's / Aghanim's / Marci's
    extra pips — and what the sticks mean at its right edge, a short word each */

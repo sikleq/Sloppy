@@ -11,7 +11,7 @@ h4.subgroup .subgroup-new-type {
   font-weight: var(--fw-semi);
   letter-spacing: 0.4px;
   text-transform: uppercase;
-  color: var(--orange-8);
+  color: var(--amber-10);
   opacity: 0.85;
   vertical-align: middle;
 }
