@@ -41,7 +41,9 @@ def main() -> int:
     pool = sorted(it["name"] for it in items
                   if it.get("neutral_item_tier", -1) >= 0
                   and not it["name"].startswith("item_recipe_"))
-    OUT.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    sys.path.insert(0, str(ROOT))
+    from patch.atomic_write import atomic_write_text
+    atomic_write_text(OUT, json.dumps(data, ensure_ascii=False))       # all or nothing: the build reads it
     print(f"-> wrote {OUT.relative_to(ROOT)} ({len(items)} item entries)")
     print(f"   current neutral pool: {len(pool)} items (neutral_item_tier >= 0)")
     return 0

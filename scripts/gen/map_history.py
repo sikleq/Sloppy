@@ -173,7 +173,8 @@ def cmd_download(args):
         else:
             print("FAILED", sha[:8], mid, (r.stdout + r.stderr)[-300:], flush=True)
         time.sleep(args.pause)
-    json.dump(maps, open(os.path.join(args.work, "patch_maps.json"), "w", encoding="utf-8"), indent=1)
+    from patch.atomic_write import atomic_write_text
+    atomic_write_text(os.path.join(args.work, "patch_maps.json"), json.dumps(maps, indent=1))
 
 
 def main():

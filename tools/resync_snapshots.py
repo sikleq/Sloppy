@@ -69,8 +69,9 @@ def main(write):
     stale = stale_snapshots(load_fetch_stats())
     for v, slim_name, n, truth in stale:
         if write:
-            with open(os.path.join(HERE, "data", "stats", v, slim_name), "w", encoding="utf-8", newline="\n") as f:
-                f.write(json.dumps(truth, ensure_ascii=False, indent=2))
+            from patch.atomic_write import atomic_write_text
+            atomic_write_text(os.path.join(HERE, "data", "stats", v, slim_name),
+                              json.dumps(truth, ensure_ascii=False, indent=2))
         print(f"  {v} {slim_name}: {n} entries {'rewritten' if write else 'differ'}")
     print(f"{len(stale)} snapshots {'rewritten' if write else 'to rewrite'}")
 

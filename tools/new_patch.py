@@ -294,8 +294,9 @@ def _run(step, version, date):
             return 0
         if not date:
             raise SystemExit(f"  {version} is not in RELEASE_HISTORY: give its release date (dd.mm.yyyy)")
-        with open(META, "w", encoding="utf-8", newline="") as f:
-            f.write(register(text, version, date).replace("\n", eol))
+        from patch.atomic_write import atomic_write_bytes
+        # all or nothing: a cut-off write would leave half of patch/meta.py, and every build reads it
+        atomic_write_bytes(META, register(text, version, date).replace("\n", eol).encode("utf-8"))
         print("  " + entry_line(version, date).strip())
         return 0
     env = step_env(os.environ)

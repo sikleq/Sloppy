@@ -133,6 +133,7 @@ UNIT_FIELDS = {"ArmorPhysical", "AttackDamageMin", "AttackDamageMax",
 # KV ПАРСЕР (Valve KeyValues format)
 # ═══════════════════════════════════════════════════════════
 
+from patch.atomic_write import atomic_write_bytes, atomic_write_text  # noqa: E402
 from patch.kv import parse_kv  # noqa: E402,F401  the project's one KV parser (audit 2026-10-26)
 
 
@@ -408,11 +409,9 @@ def main():
         ]
     else:
         commits = get_all_commits(session)
-        commits_cache.write_text(
+        atomic_write_text(commits_cache, 
             json.dumps([{"sha": c["sha"], "date": c["date"].isoformat(), "message": c["message"]}
-                        for c in commits], indent=2),
-            encoding="utf-8"
-        )
+                        for c in commits], indent=2))
         print(f"   💾 Кэш сохранён в {commits_cache}\n")
 
     # Обрабатываем каждый патч
@@ -458,8 +457,7 @@ def main():
                 text = _decode(raw_heroes)
                 kv = parse_kv(text)
                 heroes_data = extract_heroes(kv)
-                heroes_json.write_text(json.dumps(heroes_data, ensure_ascii=False, indent=2),
-                                       encoding="utf-8")
+                atomic_write_text(heroes_json, json.dumps(heroes_data, ensure_ascii=False, indent=2))
                 print(f"{len(heroes_data)} героев")
             else:
                 print("ОШИБКА")
@@ -472,8 +470,7 @@ def main():
                 text = _decode(raw_items)
                 kv = parse_kv(text)
                 items_data = extract_items(kv)
-                items_json.write_text(json.dumps(items_data, ensure_ascii=False, indent=2),
-                                      encoding="utf-8")
+                atomic_write_text(items_json, json.dumps(items_data, ensure_ascii=False, indent=2))
                 print(f"{len(items_data)} предметов")
             else:
                 print("ОШИБКА")
@@ -485,8 +482,7 @@ def main():
             raw = download_raw(session, commit["sha"], SOURCE_FILES["units"])
             if raw:
                 data = extract_units(parse_kv(_decode(raw)))
-                units_json.write_text(json.dumps(data, ensure_ascii=False, indent=2),
-                                      encoding="utf-8")
+                atomic_write_text(units_json, json.dumps(data, ensure_ascii=False, indent=2))
                 print(f"{len(data)} юнитов")
             else:
                 print("ОШИБКА")
@@ -498,8 +494,7 @@ def main():
             raw = download_raw(session, commit["sha"], SOURCE_FILES["abilities"])
             if raw:
                 data = extract_abilities(parse_kv(_decode(raw)))
-                abilities_json.write_text(json.dumps(data, ensure_ascii=False, indent=2),
-                                          encoding="utf-8")
+                atomic_write_text(abilities_json, json.dumps(data, ensure_ascii=False, indent=2))
                 print(f"{len(data)} способностей")
             else:
                 print("ОШИБКА")
@@ -511,8 +506,7 @@ def main():
             raw = download_raw(session, commit["sha"], SOURCE_FILES["ability_ids"])
             if raw:
                 data = extract_ability_ids(parse_kv(_decode(raw)))
-                ability_ids_json.write_text(json.dumps(data, ensure_ascii=False, indent=2),
-                                            encoding="utf-8")
+                atomic_write_text(ability_ids_json, json.dumps(data, ensure_ascii=False, indent=2))
                 print(f"{len(data)} id")
             else:
                 print("ОШИБКА")
@@ -538,7 +532,7 @@ def main():
                     raw = download_raw(session, commit["sha"],
                                        f"{HEROES_DIR_PATH}/{name}")
                     if raw:
-                        (heroes_dir / name).write_bytes(raw)
+                        atomic_write_bytes(heroes_dir / name, raw)
                         ok += 1
                     time.sleep(0.1)  # быть вежливее к raw.githubusercontent
                 print(f"{ok} hero-файлов")

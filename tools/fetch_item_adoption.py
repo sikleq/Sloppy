@@ -91,10 +91,10 @@ def hero_counts(con, lo, hi, names):
 
 
 def write(path, doc, out):
-    with open(path, "w", encoding="utf-8") as f:
-        f.write("{\n \"_doc\": " + json.dumps(doc) + ",\n \"versions\": {\n")
-        f.write(",\n".join(f"  {json.dumps(v)}: {json.dumps(x, sort_keys=True)}" for v, x in out.items()))
-        f.write("\n }\n}\n")
+    from patch.atomic_write import atomic_write_text
+    atomic_write_text(path, "{\n \"_doc\": " + json.dumps(doc) + ",\n \"versions\": {\n"
+                      + ",\n".join(f"  {json.dumps(v)}: {json.dumps(x, sort_keys=True)}" for v, x in out.items())
+                      + "\n }\n}\n")
 
 
 def main():

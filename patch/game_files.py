@@ -104,7 +104,8 @@ def path(version: str, rel: str) -> str | None:
     if data is None:
         return None
     dst.parent.mkdir(parents=True, exist_ok=True)
-    dst.write_bytes(data)
+    from .atomic_write import atomic_write_bytes
+    atomic_write_bytes(dst, data)            # a half file would be served for good: an existing one is never re-read
     return str(dst)
 
 

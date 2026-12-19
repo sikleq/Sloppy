@@ -304,7 +304,7 @@ def main(argv=None):
         data = merge(data, {app: poll_app(app) for app in APPS}, utc_now())
         if args.state:
             args.state.parent.mkdir(parents=True, exist_ok=True)
-            args.state.write_text(json.dumps(data["checks"], indent=1) + "\n", encoding="utf-8")
+            atomic_write_text(args.state, json.dumps(data["checks"], indent=1) + "\n")
     save(data, DATA)
     print(f"branch_builds.json: {len(data['builds'])} builds: "
           + ", ".join(f"{b} {sum(1 for x in data['builds'] if x['branch'] == b)}" for b in BRANCHES))

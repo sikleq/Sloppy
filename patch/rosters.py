@@ -494,9 +494,7 @@ def build_rosters():
           f"{_n_removed} not current (class source: {latest_stats_ver}/items.txt)")
 
     # Write ability-icon URL list for the validator
-    with open(_os.path.join(_cache, '_ability_icons.txt'), 'w', encoding='utf-8') as _f:
-        for _u in sorted(_State.ability_icons):
-            _f.write(_u + '\n')
+    atomic_write_text(_os.path.join(_cache, '_ability_icons.txt'), ''.join(u + '\n' for u in sorted(_State.ability_icons)))
     print(f"  → .cache/_ability_icons.txt: {len(_State.ability_icons)} unique URLs")
 
     # Write site_meta.json
@@ -510,6 +508,5 @@ def build_rosters():
         "patch_dates": {r["version"]: r["date"] for r in RELEASE_HISTORY},
     }
     _os.makedirs("data", exist_ok=True)
-    with open(_meta_path, "w", encoding="utf-8") as _f:
-        _json2.dump(_site_meta, _f, ensure_ascii=False, indent=2)
+    atomic_write_text(_meta_path, _json2.dumps(_site_meta, ensure_ascii=False, indent=2))   # the later builders read it
     print(f"  -> data/site_meta.json: latest={_site_meta['latest_patch_filename']}")
