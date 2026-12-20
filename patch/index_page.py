@@ -189,8 +189,8 @@ def save_index_html():
         + _panel_link_btn('inv-cell-creeps', 'units_stats.html', 'icon_creeps.png', 'Units')
         + _panel_link_btn('', 'units_abilities.html', 'icon_unit_abilities.png', 'Abilities')
         # Unit Stats opens with only that group switched on (src/js/creeps-pinned.js reads the #hash)
-        + _panel_link_btn('', 'units_stats.html#summon', 'icon_summons.png', 'Summons')
-        + _panel_link_btn('', 'units_stats.html#lane', 'icon_swords.png', 'Lane Creeps')
+        + _panel_link_btn('inv-cell-summons', 'units_stats.html#summon', 'icon_summons.png', 'Summons')
+        + _panel_link_btn('inv-cell-lane', 'units_stats.html#lane', 'icon_swords.png', 'Lane Creeps')
         + _panel_link_btn('', 'unit_changes.html', 'icon_changes_unit.png', 'Changes')
         + '</div></div>'
     )

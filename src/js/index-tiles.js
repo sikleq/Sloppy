@@ -88,6 +88,35 @@
   });
 })();
 
+// ---- Hover = an intro played once, then a loop while hovered, the resting icon on mouse-out (owner 2026-12-19,
+// one icon at a time). APNGs <icon>_intro.png / <icon>_loop.png from tools/pixel_icons/flux_icons.py; introMs =
+// that intro's frames x ms. A new animated icon is one row here.
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ANIMS = [
+    { sel: '.inv-cell-heroes', icon: 'icon_helm', introMs: 1920 },       // red eyes kindle, then breathe
+    { sel: '.inv-cell-summons', icon: 'icon_summons', introMs: 1680 },   // the skull rises out of the circle
+    { sel: '.inv-cell-lane', icon: 'icon_swords', introMs: 1080 },       // a glint down the sword, the boss flashes
+  ];
+  ANIMS.forEach(({ sel, icon, introMs }) => {
+    document.querySelectorAll(sel).forEach((tile) => {
+      const img = tile.querySelector('.inv-icon');
+      if (!img) return;
+      const PNG = img.getAttribute('src');
+      const INTRO = 'icons/ui/gothic/' + icon + '_intro.png';
+      const LOOP = 'icons/ui/gothic/' + icon + '_loop.png';
+      [INTRO, LOOP].forEach(s => { const p = new Image(); p.src = s; });
+      let timer = null;
+      tile.addEventListener('mouseenter', () => {
+        clearTimeout(timer);
+        img.src = ''; img.src = INTRO;
+        timer = setTimeout(() => { img.src = ''; img.src = LOOP; }, introMs);
+      });
+      tile.addEventListener('mouseleave', () => { clearTimeout(timer); img.src = PNG; });
+    });
+  });
+})();
+
 // ---- MANA ITEMS tile: hover plays a one-shot FILL (empty→half), then loops the
 // wave at that level. Two GIFs swapped via JS — a single GIF can't play an intro
 // once and then loop only its tail. Reverts to the static bottle on mouse-out.

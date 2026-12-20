@@ -56,7 +56,10 @@ def set_palette(n=10):
     return [rgb for rgb, _ in c.most_common(n)]
 
 
-PAL = set_palette()
+# The set's palette, frozen (2026-12-19): set_palette() reads icons this script itself redraws (helm, summons,
+# swords), so a palette read anew each run could drift; tests/test_index_anims.py checks it still matches the set.
+PAL = [(49, 30, 18), (214, 194, 134), (194, 176, 72), (130, 105, 36), (164, 148, 56), (214, 196, 110),
+       (153, 124, 44), (103, 73, 25), (125, 91, 35), (179, 162, 64)]       # most used first, as set_palette() gives
 OUTLINE = min(PAL, key=sum)
 RAMP = sorted((c for c in PAL if c != OUTLINE), key=lambda c: 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2])
 
@@ -198,6 +201,154 @@ def dynamics_anim(symbol_src, frames=12, ms=110):
     return out, ms
 
 
+def _glint(im, k, rows, width=2):
+    """A diagonal light band (x + y in [k, k + width)) over the opaque, non-outline pixels of the given rows."""
+    out = im.copy()
+    light = RAMP[-1]
+    for y in rows:
+        for x in range(im.width):
+            p = im.getpixel((x, y))
+            if p[3] and p[:3] != OUTLINE and k <= x + y < k + width:
+                out.putpixel((x, y), light + (255,))
+    return out
+
+
+EYES = [(12, 18), (19, 18)]           # one pixel in each eye hole, mirror-symmetric (31 - 12 = 19)
+EYE_HOT, EYE_RED, EYE_RADIUS = (255, 150, 110), (225, 34, 24), 2.0
+
+
+def _eyes(icon, b):
+    """Red eyes in the helm at brightness b (0..1): a hot pixel in each eye hole, a round glow (radius 2 px) tinting
+    slit and metal alike, so it reads as a glow, not a red bar."""
+    import math
+    im = icon.copy()
+    px = im.load()
+    for y in range(14, 23):
+        for x in range(8, 24):
+            p = px[x, y]
+            if not p[3]:
+                continue
+            d = min(math.hypot(x - ex, y - ey) for ex, ey in EYES)
+            if d > EYE_RADIUS:
+                continue
+            a = b * (1.0 if d == 0 else max(0.0, 1 - d / EYE_RADIUS) ** 1.4 * 0.85)
+            target = EYE_HOT if d == 0 else EYE_RED
+            px[x, y] = tuple(round(c + (t - c) * a) for c, t in zip(p[:3], target)) + (255,)
+    return im
+
+
+def helm_anim(icon, ms=60):
+    """Heroes on hover (owner 2026-12-19, after four rounds: no plume sway, "просто красное свечение глаза", slower,
+    even shades, not too close, not sudden): the eyes kindle from dark over ~1.9 s (intro, plays once), then breathe
+    between 0.7 and 1.0 (loop, seamless, starts where the intro ends). src/js/index-tiles.js plays intro then loop."""
+    import math
+    intro = [_eyes(icon, 0.85 * (0.5 - 0.5 * math.cos(math.pi * f / 31)) ** 1.3) for f in range(32)]
+    loop = [_eyes(icon, 0.85 + 0.15 * math.sin(2 * math.pi * f / 40)) for f in range(40)]
+    return {"intro": intro, "loop": loop}, ms
+
+
+def _lit_circle(im, rows, centre, radii, strength, angle=None):
+    """A glowing summoning circle: its non-outline pixels move toward the light colour by `strength`; with `angle`,
+    a bright arc (about 50 degrees) runs at that angle round the rim."""
+    import math
+    (cx, cy), (rx, ry) = centre, radii
+    out = im.copy()
+    px = out.load()
+    light = RAMP[-1]
+    for y in rows:
+        for x in range(out.width):
+            p = px[x, y]
+            if not p[3] or p[:3] == OUTLINE:
+                continue
+            a = strength
+            if angle is not None:
+                th = math.atan2((y - cy) / ry, (x - cx) / rx)
+                diff = abs((th - angle + math.pi) % (2 * math.pi) - math.pi)
+                a = max(0.0, 1 - diff / 0.45) * 0.8 + strength
+            if a > 0:
+                px[x, y] = tuple(round(c + (t - c) * min(1, a)) for c, t in zip(p[:3], light)) + (255,)
+    return out
+
+
+def summons_anim(icon, ms=70):
+    """Summons on hover (owner 2026-12-19, "отлично" after the jaw fix): the skull rises out of the summoning circle,
+    sinking behind its near rim while low, the circle kindling (intro); then it floats a pixel while a light runs
+    round the circle (loop). The jaw's last row sits on the circle's rim row and moves with the skull."""
+    import math
+    skull_end, front, chin_row, chin_x = 19, 23, 19, range(10, 22)
+    rows = range(skull_end, 32)
+    skull = Image.new("RGBA", (32, skull_end + 1), (0, 0, 0, 0))
+    skull.alpha_composite(icon.crop((0, 0, 32, skull_end)))
+    for x in chin_x:
+        skull.putpixel((x, chin_row), icon.getpixel((x, chin_row)))
+    circle = Image.new("RGBA", icon.size, (0, 0, 0, 0))
+    circle.alpha_composite(icon.crop((0, skull_end, 32, 32)), (0, skull_end))
+    for x in chin_x:                                   # behind the chin: the portal's dark depth
+        circle.putpixel((x, chin_row), OUTLINE + (255,))
+    near = Image.new("RGBA", icon.size, (0, 0, 0, 0))
+    near.alpha_composite(icon.crop((0, front, 32, 32)), (0, front))
+    geo = ((15.5, 24.5), (15.0, 5.0))
+
+    def frame(dy, glow, angle=None):
+        im = _lit_circle(circle, rows, *geo, glow, angle)
+        s = Image.new("RGBA", icon.size, (0, 0, 0, 0))
+        s.alpha_composite(skull, (0, dy))
+        for y in range(front, 32):                     # what sank below the rim stays inside the circle
+            for x in range(32):
+                s.putpixel((x, y), (0, 0, 0, 0))
+        im.alpha_composite(s)
+        im.alpha_composite(_lit_circle(near, rows, *geo, glow, angle))
+        return im
+
+    intro = []
+    for f in range(24):
+        t = f / 23
+        intro.append(frame(round(12 * (1 - t) ** 3), 0.35 * (0.5 - 0.5 * math.cos(math.pi * t))))
+    loop = [frame(-round(0.5 - 0.5 * math.cos(2 * math.pi * f / 32)), 0.2, angle=2 * math.pi * f / 32 - math.pi)
+            for f in range(32)]
+    return {"intro": intro, "loop": loop}, ms
+
+
+def lane_anim(icon, ms=60):
+    """Lane Creeps on hover (owner 2026-12-19): a glint runs down the sword from the hilt to the tip, then the
+    shield's boss flashes (intro); in the loop the glint passes once per cycle and the boss gleams softly. The sword
+    is what lies outside the shield's circle."""
+    import math
+    hilt, tip = (28.0, 1.0), (1.0, 30.0)
+    shield, shield_r, boss_r = (14.5, 16.5), 11.0, 3.6
+    hot = (255, 248, 220)
+    vx, vy = tip[0] - hilt[0], tip[1] - hilt[1]
+
+    def frame(glint_at=None, boss=0.0):
+        im = icon.copy()
+        px = im.load()
+        for y in range(32):
+            for x in range(32):
+                p = px[x, y]
+                if not p[3] or p[:3] == OUTLINE:
+                    continue
+                a = 0.0
+                if glint_at is not None and math.hypot(x - shield[0], y - shield[1]) > shield_r:
+                    t = ((x - hilt[0]) * vx + (y - hilt[1]) * vy) / (vx * vx + vy * vy)
+                    a = max(0.0, 1 - abs(t - glint_at) / 0.07)
+                db = math.hypot(x - shield[0], y - shield[1])
+                if boss and db <= boss_r:
+                    a = max(a, boss * (1 - db / boss_r * 0.6))
+                if a > 0:
+                    target = hot if a > 0.85 else RAMP[-1]
+                    px[x, y] = tuple(round(c + (t - c) * min(1, a)) for c, t in zip(p[:3], target)) + (255,)
+        return im
+
+    intro = [frame(glint_at=-0.1 + 1.2 * f / 11) for f in range(12)]
+    intro += [frame(boss=b) for b in (0.4, 0.8, 1.0, 0.8, 0.5, 0.25)]
+    loop = [frame(glint_at=-0.1 + 1.2 * (f - 18) / 11 if 18 <= f < 30 else None,
+                  boss=0.12 + 0.12 * math.sin(2 * math.pi * f / 36)) for f in range(36)]
+    return {"intro": intro, "loop": loop}, ms
+
+
+ANIMS = {"icon_helm": helm_anim, "icon_summons": summons_anim, "icon_swords": lane_anim}
+
+
 def build(name):
     src, kind, mirror = ICONS[name]
     if kind == "changes":
@@ -217,13 +368,17 @@ def main(argv):
         build(name).save(path)
         if "--install" in argv:
             shutil.copyfile(path, os.path.join(GOTHIC, name + ".png"))
-        if ICONS[name][1] == "dynamics":
-            frames, ms = dynamics_anim(ICONS[name][0])
-            anim = os.path.join(OUT, name + "_anim.png")
-            frames[0].save(anim, format="PNG", save_all=True, append_images=frames[1:], duration=ms, loop=0,
-                           disposal=1)
-            if "--install" in argv:
-                shutil.copyfile(anim, os.path.join(GOTHIC, name + "_anim.png"))
+        anim_of = ANIMS.get(name)
+        if anim_of or ICONS[name][1] == "dynamics":
+            parts, ms = anim_of(Image.open(path).convert("RGBA")) if anim_of else dynamics_anim(ICONS[name][0])
+            if not isinstance(parts, dict):
+                parts = {"anim": parts}
+            for part, frames in parts.items():
+                anim = os.path.join(OUT, f"{name}_{part}.png")
+                frames[0].save(anim, format="PNG", save_all=True, append_images=frames[1:], duration=ms, loop=0,
+                               disposal=1)
+                if "--install" in argv:
+                    shutil.copyfile(anim, os.path.join(GOTHIC, f"{name}_{part}.png"))
         print(name)
     return 0
 

@@ -212,7 +212,13 @@ Start-Process python -ArgumentList "-m http.server 8765 --directory dist"
   `python tools/pixel_icons/flux_icons.py --install`.
 - Кнопки главной повторяют меню сайта (`site_common.MATERIALS_GROUPS`): папки Creeps (Units, Abilities, Summons →
   `units_stats.html#summon`, Lane Creeps → `#lane`, Changes), Items, Heroes, Mechanics, Terrain (Terrain + Terrain
-  Stats), плитка Structures с «beta». Сторож `tests/test_materials_nav.py`. Ko-Fi в покое — слитки с бликом
+  Stats), плитка Structures с «beta». Сторож `tests/test_materials_nav.py`.
+- Анимации наведения делаются по одной, каждая с «да» владельца (2026-12-19): вступление один раз, потом повтор,
+  пока мышь на плитке (`<icon>_intro.png` / `<icon>_loop.png` из `flux_icons.py` `ANIMS`; список `ANIMS` в
+  `src/js/index-tiles.js`, сторож `tests/test_index_anims.py`). Готовы: Heroes — красные глаза в шлеме (не качание
+  плюмажа: «хвостом виляет»; глаза — точка и круглое свечение, не полоса, не близко, разгораются ~2 с), Summons —
+  череп встаёт из круга (челюсть едет с черепом), Lane Creeps — блик по мечу и вспышка щита. Дальше: Changes, Stats,
+  Hero Lab, AoE и новые значки. Ko-Fi в покое — слитки с бликом
   (`scripts/gen/gen_kofi_static.py`), при наведении их анимация.
 
 
