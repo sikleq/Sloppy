@@ -19,8 +19,9 @@ USAGE (manual, for now):
     set TG_CHANNEL=@your_channel         # @username, t.me link, or numeric id
     # Private group/supergroup: use the -100 form, e.g.  set TG_CHANNEL=-1002279897249
     python scripts/fetch/fetch_signatures.py
-    # First run asks for your phone + login code (saved to .tg_signatures.session,
-    # which is gitignored). Later runs are non-interactive.
+    # The login lives in ~/.sloppy/.tg_signatures.session.dpapi, encrypted for this
+    # Windows user (scripts/fetch/tg_session.py). A fresh login: set TG_NEW_LOGIN=1,
+    # the run asks for your phone + code once. Later runs are non-interactive.
 
 OUTPUT (data/signatures.json):
     {
@@ -154,6 +155,7 @@ def main() -> None:
     try:
         from telethon.sync import TelegramClient
         from telethon.tl.types import User
+        from tg_session import open_session  # this folder: the login is kept DPAPI-encrypted (2026-12-21)
     except ImportError:
         _die("telethon is not installed — run:  pip install telethon")
 
@@ -165,7 +167,12 @@ def main() -> None:
     # an int, otherwise Telethon treats the string as a username and fails.
     target = int(channel) if channel.lstrip("-").isdigit() else channel
 
-    with TelegramClient(SESSION_NAME, api_id, api_hash) as client:
+    # TG_NEW_LOGIN=1 only for a fresh login (asks for the phone); otherwise a missing login fails instead of waiting
+    try:
+        session = open_session(SESSION_NAME, allow_new=os.environ.get("TG_NEW_LOGIN") == "1")
+    except RuntimeError as exc:
+        _die(f"Telegram login: {exc}")
+    with TelegramClient(session, api_id, api_hash) as client:
         try:
             entity = client.get_entity(target)
         except Exception:  # noqa: BLE001
