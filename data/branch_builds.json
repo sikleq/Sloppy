@@ -7,15 +7,15 @@
  "checks": {
   "247040": {
    "version": 7531,
-   "checked": "2026-12-22T07:33:07Z"
+   "checked": "2026-12-23T01:10:53Z"
   },
   "2305270": {
    "version": 3414,
-   "checked": "2026-12-22T07:33:07Z"
+   "checked": "2026-12-23T01:10:53Z"
   },
   "570": {
-   "version": 7046,
-   "checked": "2026-12-22T07:33:07Z"
+   "version": 7047,
+   "checked": "2026-12-23T01:10:53Z"
   }
  },
  "builds": [
@@ -2694,6 +2694,7 @@
   {"branch": "public", "from": 7041, "version": 7043, "time": "2026-12-18T23:26:12Z", "after": "2026-12-18T15:21:27Z", "source": "valve-api", "timed": false},
   {"branch": "public", "from": 7043, "version": 7044, "time": "2026-12-19T00:41:35Z", "source": "muk-as/DOTA2_WEB", "timed": true},
   {"branch": "public", "from": 7044, "version": 7045, "time": "2026-12-19T05:04:12Z", "source": "muk-as/DOTA2_WEB", "timed": true},
-  {"branch": "public", "from": 7045, "version": 7046, "time": "2026-12-22T07:33:07Z", "after": "2026-12-22T01:01:04Z", "source": "valve-api", "timed": false}
+  {"branch": "public", "from": 7045, "version": 7046, "time": "2026-12-22T07:33:07Z", "after": "2026-12-22T01:01:04Z", "source": "valve-api", "timed": false},
+  {"branch": "public", "from": 7046, "version": 7047, "time": "2026-12-23T01:10:53Z", "after": "2026-12-22T20:58:17Z", "source": "valve-api", "timed": false}
  ]
 }
