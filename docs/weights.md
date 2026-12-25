@@ -585,6 +585,12 @@ one-off pull) are dropped too: `talent_picks.json` keeps only the match database
 `talent_tiers.json` has 194 measured shifts. No annotated row used the old ones (the pages before 7.37 are 7.08
 only), so the built pages did not move; a future page of 7.09–7.36 weighs talent swaps by level moves alone.
 
+**2026-12-25: a hero's kit is its own slots only** (found by NuraliSahatow, PR 23). Doom's file lists the creep
+abilities Devour can take, and the match database logs the devoured one as a level-up, so
+`satyr_soulstealer_mana_burn` and the empty slot `doom_bringer_empty2` counted as his basic abilities in 11 patch
+tables (7.35d–7.41f): Infernal Blade ×0.80–0.89 instead of ×0.70–0.71. `fetch_skill_priority.kit_abilities` reads
+only the "AbilityN" keys of the hero block itself, without empty slots. Only Doom moved.
+
 **2026-12-12: Valve's own build suggestions are not a patch signal.** Replays of the match database carry Valve's
 in-game suggestions for Dota Plus players (which ability to skill, with weights). Pilot, 7.37–7.42, up to 400
 matches a side of each 21-day window: Valve's share of an ability (mean weight over the decision points before

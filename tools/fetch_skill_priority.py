@@ -73,14 +73,33 @@ def table(rows, hero_slug, kit, ults):
     return dict(sorted(out.items()))
 
 
+_SLOT_RE = re.compile(r'"Ability(\d+)"\s+"([a-z_0-9]+)"')
+
+_EMPTY_RE = re.compile(r"_empty\d*$")
+
+
+def kit_abilities(kv_text):
+    """The hero's own ability slots: the "AbilityN" keys of the hero block itself. Slots nested deeper are not its
+    kit: Doom's file lists the creep abilities Devour can take, and the match database logs the one he took as a
+    level-up (7.41f: satyr_soulstealer_mana_burn counted as a 4th Doom ability). Found by NuraliSahatow, PR 23.
+    An empty slot is no ability either (doom_bringer_empty2, where the devoured one goes: 7.35d-7.39c)."""
+    depth, by_depth = 0, {}
+    for line in kv_text.splitlines():
+        code = line.split("//")[0]
+        for _, a in _SLOT_RE.findall(code):
+            if not a.startswith("special_bonus") and not _EMPTY_RE.search(a):
+                by_depth.setdefault(depth, set()).add(a)
+        depth += code.count("{") - code.count("}")
+    return by_depth[min(by_depth)] if by_depth else set()
+
+
 def hero_kits():
     """hero npc name -> every basic ability it had in ANY patch snapshot (an old patch's table needs the
     abilities of that time, not only today's)."""
     kit = collections.defaultdict(set)
     for f in glob.glob(os.path.join(HERE, "data", "stats", "*", "heroes", "npc_dota_hero_*.txt")):
         t = open(f, encoding="utf-8", errors="replace").read()
-        kit[os.path.basename(f)[:-4]] |= {a for _, a in re.findall(r'"Ability(\d+)"\s+"([a-z_0-9]+)"', t)
-                                          if not a.startswith("special_bonus")}
+        kit[os.path.basename(f)[:-4]] |= kit_abilities(t)
     return kit
 
 

@@ -182,7 +182,7 @@ python tools/refresh_weights_data.py --fast   # skip that pass (enough when no t
 
 | File | What | Source |
 |---|---|---|
-| `data/rules/ability_priority.json` | share of the first 10 skill points per ability → 0.7–1.3 multiplier | **match database** (path in `MATCH_DB` / `.sloppy/match_db.txt`, table `ability_builds`, last 365 days); OpenDota only for heroes it has no builds for (30 of 127 on 2026-09-18) |
+| `data/rules/ability_priority.json` | share of the first 10 skill points per ability → 0.7–1.3 multiplier | **match database** (path in `MATCH_DB` / `.sloppy/match_db.txt`, table `ability_builds`, last 365 days and 21 days before each patch); a hero under 200 skill points stays at 1.0 |
 | `data/rules/talent_shift.json`, `talent_tiers.json` | talent replacements: pick-share shift + level moves | research folder `outputs/valve-revealed-weights-20260915` (KV of each patch from the store, `common.game_file`); new patch windows from **the match database**, history cached from OpenDota |
 
 Run it after a patch has been out for 2–3 weeks (there are no picks on day one) and monthly otherwise; a
