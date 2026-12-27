@@ -127,6 +127,7 @@ def test_a_stat_given_twice_keeps_both_rows():
 
 
 def test_the_infographic_reads_todays_icons():
+    pytest.importorskip("PIL")            # not in CI
     from tools import patch_infographic as pi
     with pytest.raises(ValueError):
         pi.parse_page("<html></html>")
@@ -137,6 +138,8 @@ def test_the_infographic_reads_todays_icons():
 def test_a_table_is_not_rebuilt_without_the_game_files(monkeypatch, name):
     import importlib
     from patch import game_files
+    if name != "build_talent_slots":
+        pytest.importorskip("scipy")      # not in CI
     mod = importlib.import_module(f"tools.{name}")
     monkeypatch.setattr(game_files, "available", lambda: False)
     with pytest.raises(SystemExit) as e:
