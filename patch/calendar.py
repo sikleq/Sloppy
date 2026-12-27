@@ -66,11 +66,14 @@ def save_calendar_html():
     def year_summary(year_patches):
         if not year_patches:
             return None
-        ranked = sorted(year_patches, key=lambda p: spans.get(p['version'], 0))
+        # the newest patch still runs: on its first day it was "Shortest: 0 days" (audit 2026-12-27)
+        running = sorted_by_date[-1]['version']
+        done = [p for p in year_patches if p['version'] != running] or year_patches
+        ranked = sorted(done, key=lambda p: spans.get(p['version'], 0))
         min_days = spans.get(ranked[0]['version'], 0)
-        max_days = spans.get(ranked[-1]['version'], 0)
+        max_days = max(spans.get(p['version'], 0) for p in year_patches)     # it may already be the longest
         shortest_vers = [p['version'] for p in ranked if spans.get(p['version'], 0) == min_days]
-        longest_vers  = [p['version'] for p in ranked if spans.get(p['version'], 0) == max_days]
+        longest_vers  = [p['version'] for p in year_patches if spans.get(p['version'], 0) == max_days]
         return {
             'total': len(year_patches),
             'shortest': (shortest_vers, min_days),

@@ -68,6 +68,8 @@ def main(argv):
     with open(OUT, encoding="utf-8") as f:
         current = json.load(f)
     new = build(os.path.join(ROOT, "data", "stats", ver), load_loc())
+    if not new["result"]["data"]["heroes"]:
+        raise ValueError(f"data/stats/{ver}: no hero found (raw files not laid out?), herolist.json kept as is")
     diff = changes(current, new)
     for name, old, fresh in diff:
         print(f"  {name}: {old} -> {fresh}")

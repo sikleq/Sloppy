@@ -284,7 +284,7 @@ Tools → Source Filmmaker, `tools/sfm.dll`) renders the clean look:
   brightness, a soft shadow under the map's edge. Tried before: mirroring the edge (duplicated cliffs), a blurred
   fade (murky), six big source windows (on Radiant's lawns every big window has bushes or paving: bushes and paving
   got copied, then the few clean patches ran out). The owner rejected that too ("terrible"), so since 2026-10-02
-  the site's pictures use `--void-black`: the corners stay as the game draws them (near-black, nothing lit out
+  `stitch_sfm.py` by default (`--void-black`; the old fill is `--fill-void`) leaves them black: the corners stay as the game draws them (near-black, nothing lit out
   there) and only SFM's grey rim is painted black. Why they're dark: the game lights nothing beyond the playable
   edge — on the current engine and on the 7.40c engine alike, for 7.38-7.41f maps alike; none of mat_fullbright,
   sc_disable_baked_lighting, r_indirectlighting, r_dota_shadow_ambient_light, r_deferred_height_fog,

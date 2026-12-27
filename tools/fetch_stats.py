@@ -114,7 +114,7 @@ DEEP_ITEM_FIELDS = {
     "bonus_mana", "max_mana",
     # Passive mana regen (Valve's inconsistent spellings)
     "bonus_mana_regen", "mana_regen", "bonus_mp_regen", "mp_regen",
-    "aura_mana_regen",
+    "aura_mana_regen", "mana_regen_aura",
     # Mana-regen multiplier (Kaya family, Meteor Hammer)
     "mana_regen_multiplier",
     # Active mana grants (amortised as regen by build_mana_items)
@@ -401,7 +401,8 @@ def main():
 
     # Кэшируем список коммитов локально
     commits_cache = OUT_DIR / "_commits.json"
-    if commits_cache.exists():
+    # a day at most: an older list lacks the newest patch's commits, and that patch got the previous one's files
+    if commits_cache.exists() and time.time() - commits_cache.stat().st_mtime < 86400:
         print("📦 Использую кэшированный список коммитов (_commits.json)")
         raw = json.loads(commits_cache.read_text(encoding="utf-8"))
         commits = [

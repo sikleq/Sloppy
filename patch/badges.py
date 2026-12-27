@@ -188,8 +188,11 @@ def b(old, new, l=False, slash=False, force_overall=None):
     # five badges in a row drown the line and the item card's hints (owner 2026-10-16, Dagon 7.41). The tag still
     # weighs every level (above).
     elif len(parts) >= RANGE_FROM_LEVELS and not slash:
+        # the hidden levels go along for the row's weight (patch/weights.py _row_pcts, audit 2026-12-27: it saw only the
+        # last level, and 15/20/25/30/35 against a flat 35 weighed nothing)
+        mid = " ".join(f"{re.match('[a-z]+', c).group(0)}:{d}" for c, d in keys[1:-1])
         parts = [re.sub(r'class="(badge[^"]*)"', r'class="\1 rng-start"', parts[0], count=1),
-                 '<span class="badge-range" aria-hidden="true">…</span>', parts[-1]]
+                 f'<span class="badge-range" data-mid="{mid}" aria-hidden="true">…</span>', parts[-1]]
 
     overall_attr = f' data-overall="{overall}"' if overall else ""
     grp_cls = "badge-group slash-sep" if slash else "badge-group"

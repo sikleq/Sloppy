@@ -4,7 +4,7 @@ every page must pick up the new values by itself").
     python tools/new_patch.py 7.42 21.10.2026                    # the local game (default source)
     python tools/new_patch.py 7.42 21.10.2026 --source gametracking [--ref <sha>]
     python tools/new_patch.py 7.42 --dry-run                     # the plan only, nothing runs or changes
-    python tools/new_patch.py 7.42 --from enchant                # resume at a step (after proofreading, a failure)
+    python tools/new_patch.py 7.42 --from enchant_values         # resume at a step (after proofreading, a failure)
 
 Runs, in the order of docs/workflow.md (each step says what it does; the first failure stops everything and says how
 to resume):
@@ -19,16 +19,21 @@ to resume):
   npc_units … itemlist   the store / datafeed top-ups (npc_units.json, heroes_raw.json, npc_abilities.json, itemlist.json)
   shops         scripts/fetch/extract_shops.py -> data/shops.txt (local game only)
   abilities_slim, herolist   the shared tables rebuilt from the new snapshot
-  item_stat_lines, talent_slots   only where the store is on this PC (old tooltips: patch/loc_history.py, also the store)
+  item_stat_lines, item_prices, talent_slots   only where the store is on this PC (old tooltips: patch/loc_history.py, also the store)
+  creep_since, neutral_tiers, ability_registry   reference tables read from every patch of the store (audit 2026-12-27:
+                they were rebuilt by hand and could be forgotten; patch_check now says when one is behind)
   draft         tools/generate_patch_code_v2.py <v> -> _generated_p_<v>_v2.py + data/normalized/patches/<v>.json, only while
                 content/p<code>.py does not exist (a proofread page is never regenerated)
   enchant       scripts/gen/enchant_values.py + enchant_table.py <v>, when content/p<code>.py changes an enchantment
   thumbs        tools/make_thumbs.py: the pages' small WebP icons for any new or changed icon (audit 2026-10-26)
   build         python build_site.py (every page)
-  check         tools/patch_check.py <v> (OK / MISSING / WARN; its exit code is this command's)
+  notes         tools/notes_refresh.py --latest 4: did Valve edit the notes of the newest patches after release
+  check         tools/patch_check.py <v> (OK / MISSING / WARN)
+
+`notes` and `check` only report: they do not stop the run, but this command's exit code is 1 when either fails.
 
 What stays human is printed at the end: proofreading the draft into content/p<code>.py (then rerun with
---from enchant), and the map / Terrain / Oldgrowth steps when the map file changed — those need the owner's PC (SFM
+--from enchant_values), and the map / Terrain / Oldgrowth steps when the map file changed — those need the owner's PC (SFM
 render, Source2Viewer, Steam depots). The map file counts as changed when the SHA-1 of the game's maps/dota.vpk
 differs from the previous patch's row in data/map/patch_maps.json (local game), or when patch_maps.json already has
 the patch with another SHA-1 than the patch before it.
@@ -49,6 +54,9 @@ DOTA_PATH = os.environ.get("DOTA_PATH", r"C:\Program Files (x86)\Steam\steamapps
 # our store of the game files of every patch (private repo, the owner's PC; patch/game_files.py): the top-ups,
 # build_item_stat_lines.py and build_talent_slots.py read the patches from it
 STORE = os.environ.get("DOTA_FILES_DIR", os.path.join(os.path.expanduser("~"), "dota-patch-files"))
+# the Liquipedia cache build_ability_registry.py tells "old" abilities by (tools/liquipedia_cache.py)
+LIQUIPEDIA = os.path.join(ROOT, "outputs", "liquipedia", "wikitext")
+REPORT_STEPS = ("notes", "check")            # a non-zero exit is their answer, not a broken run
 PY = sys.executable
 _VERSION = re.compile(r"^\d+\.\d+[a-z]?$")
 _ENTRY = re.compile(r'^\s*\{"version":\s*"([^"]+)",\s*"date":\s*"(\d\d\.\d\d\.\d{4})"')
@@ -218,8 +226,18 @@ def plan(version, date, source="game", ref=None, dota_path=DOTA_PATH):
              [PY, "tools/build_innate_history.py"]),
         Step("item_stat_lines", "data/rules/item_stat_lines.json", [PY, "tools/build_item_stat_lines.py"],
              skip=None if history else no_hist),
+        Step("item_prices", "data/rules/item_stat_prices.json (gold per point of a stat: the weights of item rows)",
+             [PY, "tools/fit_item_prices.py"], skip=None if history else no_hist),
         Step("talent_slots", "data/rules/talent_slots.json", [PY, "tools/build_talent_slots.py"],
              skip=None if history else no_hist),
+        Step("creep_since", "data/rules/creep_since.json (the first patch of each neutral creep)",
+             [PY, "scripts/gen/gen_creep_since.py"], skip=None if history else no_hist),
+        Step("neutral_tiers", "data/rules/neutral_tier_times.json (when each neutral tier opens)",
+             [PY, "tools/build_neutral_tier_times.py"], skip=None if history else no_hist),
+        Step("ability_registry", "data/rules/abilities_not_in_game.json (~2.5 min: reads every patch)",
+             [PY, "tools/build_ability_registry.py"],
+             skip=no_hist if not history else None if os.path.isdir(LIQUIPEDIA) else
+             f"no Liquipedia cache ({LIQUIPEDIA}): run tools/liquipedia_cache.py, then tools/build_ability_registry.py"),
         Step("creep_abilities", "data/creep_abilities.json (which ability each creep has: the generator's ability blocks)",
              [PY, "scripts/gen/build_creep_abilities.py", version]),
         Step("draft", f"generator draft _generated_p_{version}_v2.py + data/normalized/patches/{version}.json",
@@ -233,6 +251,8 @@ def plan(version, date, source="game", ref=None, dota_path=DOTA_PATH):
              skip=None if has_enchant_blocks(version) else "no enchantment changes in the content file"),
         Step("thumbs", "small WebP copies of new icons (icons/_t/)", [PY, "tools/make_thumbs.py"]),
         Step("build", "the whole site", [PY, "build_site.py"]),
+        Step("notes", "Valve's notes today against the stored ones, four newest patches",
+             [PY, "tools/notes_refresh.py", "--latest", "4"]),
         Step("check", f"tools/patch_check.py {version}", [PY, "tools/patch_check.py", version]),
     ]
 
@@ -330,7 +350,7 @@ def main(argv=None):
         ap.error(f"--from: one of {', '.join(names)}")
     first = names.index(args.start) if args.start else 0
     print(f"New patch {args.version} ({args.source}){' — DRY RUN, nothing runs' if args.dry_run else ''}")
-    last = 0
+    failed = []
     for n, step in enumerate(steps, 1):
         label = f"[{n:2}/{len(steps)}] {step.name:15} {step.what}"
         if n - 1 < first:
@@ -344,21 +364,25 @@ def main(argv=None):
         if args.dry_run:
             continue
         code_ = _run(step, args.version, args.date)
-        if code_ and step.name != "check":
+        if code_ and step.name in REPORT_STEPS:
+            failed.append(step.name)
+        elif code_:
             print(f"\nFAILED at step '{step.name}' (exit {code_}). Fix it, then resume:\n"
                   f"  python tools/new_patch.py {args.version}{' ' + args.date if args.date else ''} "
                   f"--source {args.source}{' --ref ' + args.ref if args.ref else ''} --from {step.name}")
             return 1
-        last = code_
     state = map_status(args.version, args.source)
     print("\nStill human (this command cannot do it):")
     # a dry run touches nothing, git included: its new creeps show on the real run
     creeps = [] if args.dry_run else new_creep_steps(args.version)
     for line in remaining(args.version, args.source, state) + creeps:
         print(f"  - {line}")
-    if last:
+    if "notes" in failed:
+        print("\nValve's notes differ from ours, or could not be read (step 'notes' above): update the page's rows, then "
+              "python tools/notes_refresh.py <v> --write")
+    if "check" in failed:
         print("\npatch_check reports MISSING steps (above) — the human steps listed here close them.")
-    return 0 if args.dry_run else last
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

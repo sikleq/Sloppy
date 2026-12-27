@@ -558,6 +558,8 @@ def build():
         new=["Active: Disarm. Prevents a target from attacking for 3 seconds on melee targets, and 4 seconds on ranged targets. Cast Range: 650. Mana Cost: 25. Cooldown: 18s",
              "Passive: Damage Block. Grants a 60% chance to block 60 damage from incoming attacks on melee heroes, and 30 damage on ranged."]))
     W(ul_open())
+    # not in Valve's notes: ItemCost of both patches (the generator took "Mana Cost" for a price row, 2026-12-27)
+    W(li("Total cost decreased from 3500 to 2600", b(3500, 2600, l=True)))
     W(li("Disarm can now be dispelled", t("NERF")))
     W(li("Disarm Mana Cost decreased from 75 to 25", b(75, 25, l=True)))
     W(li("Disarm Duration on Ranged heroes decreased from 5s to 4s", b(5, 4)))

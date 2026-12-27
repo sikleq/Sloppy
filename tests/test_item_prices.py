@@ -46,9 +46,14 @@ EVERY_ITEM_STAT = ["strength", "agility", "intelligence", "all_stats", "damage",
 
 
 def test_every_item_stat_has_a_price_in_the_latest_patch():
-    latest = PRICES["versions"]["7.41f"]
+    # the newest patch, not a named one: with "7.41f" here 7.42 and 7.42a were weighed at 7.41f's prices unseen
+    from patch.meta import RELEASE_HISTORY
+    ver = RELEASE_HISTORY[0]["version"]
+    assert ver in PRICES["versions"], f"python tools/fit_item_prices.py ({ver} has no item prices)"
+    latest = PRICES["versions"][ver]
     assert [s for s in EVERY_ITEM_STAT if s not in latest] == []
-    assert all(PRICES["confidence"]["7.41f"][s] in ("anchor", "fit", "single") or PRICES["confidence"]["7.41f"][s].startswith("pooled")
+    conf = PRICES["confidence"][ver]
+    assert all(conf[s] in ("anchor", "fit", "single") or conf[s].startswith("pooled")
                for s in latest)       # no "prior" left: pooling splits the Sange family (2026-09-26)
 
 

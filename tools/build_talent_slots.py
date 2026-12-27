@@ -132,6 +132,8 @@ def _kv_texts(v):
 
 
 def main():
+    if not game_files.available():          # the old patches live only there: without it they would leave the table
+        sys.exit("the game-files store is not available (DOTA_FILES_DIR)")
     versions = sorted(v for v in os.listdir(STATS) if os.path.isdir(os.path.join(STATS, v)))
     per_version = {}
     for v in versions:

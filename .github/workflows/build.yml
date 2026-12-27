@@ -13,7 +13,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # a pull request's run must not push a waiting main deploy out of the queue
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
   cancel-in-progress: false
 
 jobs:
@@ -55,7 +56,11 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: |
-          if git fetch --depth=1 origin data-branch-builds; then
+          # no such branch (exit 2) is fine, a network error is not: main's older list would go live
+          code=0; git ls-remote --exit-code origin refs/heads/data-branch-builds > /dev/null || code=$?
+          if [ "$code" != 0 ] && [ "$code" != 2 ]; then echo "::error::data-branch-builds not read"; exit 1; fi
+          if [ "$code" = 0 ]; then
+            git fetch --depth=1 origin data-branch-builds
             git show FETCH_HEAD:data/branch_builds.json > "$RUNNER_TEMP/branch_builds.json"
             python scripts/fetch/fetch_branch_builds.py --offline --merge-from "$RUNNER_TEMP/branch_builds.json"
           else
@@ -297,6 +302,7 @@ jobs:
           Slugs absent from slim AND not in KNOWN_NON_DATAFEED_ABILITIES or other
           exception lists must be registered before the live audit catches them."""
           import re, sys, json, pathlib
+          import ast
 
           ROOT = pathlib.Path('.')
           sys.path.insert(0, str(ROOT))
@@ -314,11 +320,15 @@ jobs:
               | KNOWN_SYNTHETIC_SUBBLOCKS
           )
 
-          SLUG_RE = re.compile(r'ability\([^)]*slug\s*=\s*"([^"]+)"')
+          # by the syntax tree: a pattern stopped at the ")" of a title like "Whirling Axes (Ranged)"
+          def slugs(text):
+              for n in ast.walk(ast.parse(text)):
+                  if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id.endswith('ability'):
+                      yield from (k.value.value for k in n.keywords
+                                  if k.arg == 'slug' and isinstance(k.value, ast.Constant) and k.value.value)
           issues = []
           for p in sorted(pathlib.Path('content').glob('*.py')):
-              for m in SLUG_RE.finditer(p.read_text(encoding='utf-8')):
-                  slug = m.group(1)
+              for slug in slugs(p.read_text(encoding='utf-8')):
                   if slug not in slim and slug not in exempt_slugs:
                       issues.append(f'{p.name}: slug "{slug}" not in abilities_slim.json and not in KNOWN_NON_DATAFEED_ABILITIES')
 

@@ -57,15 +57,6 @@
   .nav-caret-side { display: none; }
 
   /* ---- Patch toolbar: one row of filter chips that scrolls inside itself ---- */
-  .toolbar-inner {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    gap: var(--sp-8);
-    padding: var(--sp-6) var(--sp-10);
-  }
-  .toolbar-inner::-webkit-scrollbar { display: none; }
-  .toolbar-inner > .legend-stack { flex: 0 0 auto; }
   .legend-tags .badge.filter-btn,
   .cat-filter-btn,
   .ec-scope-btn,
@@ -144,12 +135,10 @@
      while tapped, and then open as a strip above the corner buttons, inside the screen */
   .enchant-chip[data-tooltip]::after,
   .ao-icon[data-tooltip]::after,
-  .ec-ab-icon[data-tooltip]::after,
-  .ec-aghs-btn[data-tooltip]::after { display: none; }
+  .ec-ab-icon[data-tooltip]::after { display: none; }
   .enchant-chip[data-tooltip]:hover::after,
   .ao-icon[data-tooltip]:hover::after,
-  .ec-ab-icon[data-tooltip]:hover::after,
-  .ec-aghs-btn[data-tooltip]:hover::after {
+  .ec-ab-icon[data-tooltip]:hover::after {
     display: block;
     position: fixed;
     left: 10px;

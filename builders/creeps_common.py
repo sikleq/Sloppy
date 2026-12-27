@@ -227,7 +227,7 @@ def page_shell(title, nav, inner, asset_version):
     scroll box: sub-tab bar, toolbar and the <table>…</table>."""
     return (
         '<!DOCTYPE html>\n'
-        '<html lang="ru">\n'
+        '<html lang="en">\n'
         '<head>\n'
         '<meta charset="UTF-8">\n'
         f'<title>s/kle - {title}</title>\n'

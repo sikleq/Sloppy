@@ -45,12 +45,26 @@ def table(cls: str, head: str, rows: list[str], attrs: str = "") -> str:
     return f'<table class="mr-table hs-table {cls}"{attrs}>{head}<tbody>{"".join(rows)}</tbody></table>'
 
 
+_ICONS = Path(__file__).resolve().parent.parent / "icons"
+_BIG_ICON = re.compile(r"^((?:\.\./)?icons)/(heroes|items|abilities)/([^/?]+)\.png$")
+
+
+def thumb(src: str) -> str:
+    """The small WebP copy of a hero / item / ability icon (icons/_t/, tools/make_thumbs.py: twice the shown size), or
+    `src` itself when there is none. A table shows them at 30-72 px, the originals are 256x144 and 128x128: AoE Increase
+    loaded 11 MB of them on opening (audit 2026-12-27)."""
+    m = _BIG_ICON.match(src)
+    if m and (_ICONS / "_t" / m[2] / f"{m[3]}.webp").exists():
+        return f"{m[1]}/_t/{m[2]}/{m[3]}.webp"
+    return src
+
+
 def icon(src: str | None, *, width: int, height: int, cls: str = "") -> str:
     """The name cell's picture; no file, no picture — a broken image showed its file name (design review 2026-11-19)."""
     if not src:
         return '<span class="mr-ico mr-ico-blank"></span>'
     extra = f" {cls}" if cls else ""
-    return f'<img class="mr-ico{extra}" src="{src}" alt="" loading="lazy" width="{width}" height="{height}">'
+    return f'<img class="mr-ico{extra}" src="{thumb(src)}" alt="" loading="lazy" width="{width}" height="{height}">'
 
 
 def slugify(name: str) -> str:

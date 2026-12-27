@@ -18,12 +18,9 @@ from .row_scores import (_TOTAL_UNCHANGED_RE, _cost_panel_covered, _dyn_record_l
                          _score_folded_damage)
 from .terrain_notes import terrain_button, terrain_note, terrain_num_chip
 
-try:
-    with open(_os.path.join(_os.path.dirname(__file__), '..', 'data', 'abilities_slim.json'),
-              encoding='utf-8') as _f:
-        _SLIM_CACHE = _json.loads(_f.read())
-except Exception:
-    _SLIM_CACHE = {}
+# no try: without it every page would silently lose its ability names (audit 2026-12-27)
+with open(_os.path.join(_os.path.dirname(__file__), '..', 'data', 'abilities_slim.json'), encoding='utf-8') as _f:
+    _SLIM_CACHE = _json.loads(_f.read())
 
 # ---- Icon / placeholder URLs ----
 TALENT_ICON_URL  = "../icons/misc/talents.svg"

@@ -27,6 +27,7 @@ import os as _os
 import re as _re
 
 import patch.site_common as _site
+from builders import mr_table as _mt
 from patch.atomic_write import atomic_open  # noqa: E402
 
 # builders/dyn_matrix_common.py lives one directory below the project root.
@@ -263,7 +264,7 @@ def save_dyn_matrix(*, kind, roster_key, out_file, page_title, subtab, noun,
         removed = h.get("removed")
         a_idx = ver_index.get(added, 0) if added else 0
         r_idx = ver_index.get(removed) if removed else None
-        img = (f'<img src="{_esc(icon_dir)}/{_esc(h["icon"])}.png" '
+        img = (f'<img src="{_esc(_mt.thumb(f"{icon_dir}/{h["icon"]}.png"))}" '
                f'alt="{_esc(h["name"])}" loading="lazy">')
         alias = _search_alias(h["name"], h["icon"], kind)
         alias_attr = f' data-alias="{_esc(alias)}"' if alias else ''

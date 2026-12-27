@@ -98,17 +98,6 @@ REFS = {
 RUNE_ORDER = ["amplify_damage", "arcane", "haste", "illusion",
               "invisibility", "regeneration", "shield"]
 
-# Fallback glyphs for layers without a game icon yet ('#' fill, 'o' shade).
-# Wisdom Shrine has no game minimap icon → drawn custom (see wisdom_icon).
-FALLBACK = {}
-
-
-def _shades(rgb):
-    base = rgb + (255,)
-    dark = tuple(int(c * 0.5) for c in rgb) + (255,)
-    return {"#": base, "o": dark, "*": base}
-
-
 def _outline(im):
     w, h = im.size
     src = im.load()
@@ -192,18 +181,6 @@ def from_ref(fname, color, tint=True):
     ol = Image.new("RGBA", out.size, (20, 17, 14, 255))
     ol.putalpha(dil)
     return Image.alpha_composite(ol, out)
-
-
-def from_glyph(rows, color):
-    """Hand-drawn fallback glyph (16px), upscaled 2x so it shares ICON_RES."""
-    im = Image.new("RGBA", (N, N), (0, 0, 0, 0))
-    pal = _shades(color)
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            c = pal.get(ch)
-            if c:
-                im.putpixel((x, y), c)
-    return _outline(im).resize((ICON_RES, ICON_RES), Image.NEAREST)
 
 
 def wisdom_icon(color):
@@ -461,10 +438,8 @@ def main(only=()):
             continue                     # tc_power: generated from the rune set below
         if name == "tc_wisdom":
             im = wisdom_icon(color)      # custom (no game icon)
-        elif name in REFS:
-            im = from_ref(REFS[name], color, tint=(name not in NATURAL))
         else:
-            im = from_glyph(FALLBACK[name], color)
+            im = from_ref(REFS[name], color, tint=(name not in NATURAL))
         im.save(os.path.join(_OUT, f"{name}.png"))
         cells.append((name, im))
         print("wrote", name)

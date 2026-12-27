@@ -246,7 +246,7 @@ html.cb-mode .pop-pct-nerf { color: var(--orange-4); }
    2026-11-20, 7.42 Elder Titan's "+3.5% Astral Spirit Bonus Move Speed per Hero" in six lines) */
 .tal-moves > .tm-n { white-space: normal; min-width: 150px; max-width: 260px; }
 .tal-moves > .tm-c:last-child, .tal-moves > .tm-c:nth-child(3n) { white-space: normal; max-width: 260px; }
-.tal-moves .tm-pct, .tal-moves .tm-same { color: var(--text-dim); font-size: var(--fs-s); }
+.tal-moves .tm-same { color: var(--text-dim); font-size: var(--fs-s); }
 /* one "?" holding several notes of a row (patch/elements.py merge_tips): a thin line between them */
 .pop-part { display: block; }
 .pop-part + .pop-part { margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: var(--bw-1) solid rgb(var(--gold-rgb) / 0.12); }

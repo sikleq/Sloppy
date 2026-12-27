@@ -238,6 +238,9 @@ def review(version):
                 words.append((ent["name"], slug, r, {} if is_new else open_fields, flag))
             if unstated and not is_new and not any(r not in numeric for r in rows):
                 hidden.append((ent["name"], slug, unstated))
+    if not (ROOT / "dist" / "patches" / f"{version}.html").exists():
+        # part 1 reads the built page: without it the report said "0 — нет" for a check that never ran
+        raise FileNotFoundError(f"dist/patches/{version}.html is not built: python build_site.py patch, then again")
     wrong = []
     try:
         import importlib.util

@@ -421,7 +421,8 @@
     }
   },
   "item_vladmir": {
-    "ItemCost": 1925
+    "ItemCost": 1925,
+    "mana_regen_aura": 1.75
   },
   "item_recipe_buckler": {
     "ItemCost": 200,

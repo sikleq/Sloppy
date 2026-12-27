@@ -28,8 +28,10 @@
     const aghsSel = aghs.map(a => `li.aghanim-${a}, .ability-change-row.aghanim-${a}`).join(', ');
     document.querySelectorAll('.ec-aghs-hide').forEach(x => x.classList.remove('ec-aghs-hide'));
     document.querySelectorAll('.ec-scope').forEach(sc => {
-      let any = false;
-      sc.querySelectorAll('.ability-block').forEach(blk => {
+      const blocks = sc.querySelectorAll('.ability-block');
+      // a section of plain rows (a creep's General Updates) has no ability of its own: with no filter it is shown again
+      let any = !blocks.length && !abilities.size && (!scopes.size || realScopes.has(sc.dataset.scope));
+      blocks.forEach(blk => {
         const innate = blk.classList.contains('is-innate');
         const baseOk = !scopes.size || realScopes.has(sc.dataset.scope) || (wantInnate && innate);
         const aghsRows = aghs.length ? [...blk.querySelectorAll(aghsSel)] : [];
@@ -65,12 +67,19 @@
       });
       sc.classList.toggle('ec-scope-hide', !any);
     });
+    // the Spirit Bear's own heading goes with his block
+    document.querySelectorAll('.ec-sub-entity').forEach(h => {
+      const parts = [...(h.nextElementSibling?.querySelectorAll('.ec-scope') || [])];
+      h.classList.toggle('ec-scope-hide', parts.length > 0 && parts.every(x => x.classList.contains('ec-scope-hide')));
+    });
     // a patch with nothing left to show collapses entirely
     document.querySelectorAll('section.ec-patch').forEach(sec => {
       const parts = sec.querySelectorAll('.ec-scope');
       sec.classList.toggle('ec-scope-hide',
         (scopes.size > 0 || abilities.size > 0) && parts.length > 0 && [...parts].every(x => x.classList.contains('ec-scope-hide')));
     });
+    // the dashed lines of an ability tree (Brewmaster) are drawn over the page: again where the rows are now
+    if (window.sloppyDrawConnectors) window.sloppyDrawConnectors();
   };
   const wire = (btns, set, key) => btns.forEach(b => b.addEventListener('click', () => {
     const k = b.dataset[key];

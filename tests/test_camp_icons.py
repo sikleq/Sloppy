@@ -6,16 +6,23 @@ from pathlib import Path
 
 import pytest
 
-Image = pytest.importorskip("PIL.Image")    # CI has no Pillow: the icon checks run on the owner's PC only
-
 from patch.camps import camp_faces, camp_kind, camp_ref, camp_table  # noqa: E402
 from patch.mech_abilities import mech_table  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "gen"))
-import gen_camp_icons as gen  # noqa: E402
 
-def test_generated_glyphs_are_crisp_and_the_dropped_faces_are_gone():
+
+@pytest.fixture
+def pil():
+    """(PIL.Image, the glyph generator). CI has no Pillow: only the tests that open a picture are skipped there."""
+    image = pytest.importorskip("PIL.Image")
+    import gen_camp_icons
+    return image, gen_camp_icons
+
+
+def test_generated_glyphs_are_crisp_and_the_dropped_faces_are_gone(pil):
+    Image, gen = pil
     for t in gen.TYPES:
         im = Image.open(ROOT / "icons" / "camps" / f"creepcamp_{t}_22.png")
         assert im.size == (22, 22)
@@ -25,9 +32,10 @@ def test_generated_glyphs_are_crisp_and_the_dropped_faces_are_gone():
     assert not (ROOT / "icons" / "camps" / "faces").exists() and not list((ROOT / "icons" / "camps").glob("count_*"))
 
 
-def test_small_camp_glyphs_use_the_crisp_file_of_their_size():
+def test_small_camp_glyphs_use_the_crisp_file_of_their_size(pil):
     """a 32 px creepcamp_*.png squeezed to 16-22 px blurs (owner 2026-11-19): every place that shows the glyph at a
     fixed small size takes creepcamp_<type>_<size>.png; only the Terrain map markers (they zoom) keep the 32 px file"""
+    Image, gen = pil
     plain = re.compile(r'creepcamp_(?:small|mid|big|ancient)(?:\.png|"|\')')
     for rel in ("builders/creeps.py", "builders/entity_changes.py", "builders/terrain_stats.py", "patch/camps.py"):
         assert not plain.search((ROOT / rel).read_text(encoding="utf-8")), rel

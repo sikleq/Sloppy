@@ -2,7 +2,7 @@
    Ability chips = the ability's own icon, the same 19px box as the tag badges, so the filter row keeps
    its height; a removed ability stays visible, greyed and half transparent. Shard / Scepter chips sit
    after Innate in the Aghanim blue. The name is a tooltip below the chip. */
-.ec-ab-btn.ec-ab-icon, .ec-scope-btn.ec-aghs-btn {
+.ec-ab-btn.ec-ab-icon {
   position: relative; box-sizing: border-box; width: 19px; min-width: 0; height: 17px; padding: 0;
   display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
 }
@@ -16,6 +16,11 @@
 /* under the site's header rather than mid-height: a long ability grid (Invoker) reached the corner buttons and the
    card started put away */
 .filter-pop.ec-rail { top: 130px; right: 6px; transform: none; }   /* 6px: at 1440 wide it clears the 1080 column */
+/* a phone: Brewmaster's last chips were under the screen's edge. The card scrolls inside, above the corner buttons
+   (not on a wide screen: scrolling would cut off the names to the left of the icons) */
+@media (max-width: 700px) {
+  .ec-rail .filter-rail { max-height: calc(100vh - 250px); overflow-y: auto; overscroll-behavior: contain; }
+}
 .ec-rail .filter-rail .ec-scope-btn.active { background: none; border: 0; }
 .ec-ab-grid { display: grid; grid-template-columns: repeat(5, 24px); gap: var(--sp-4); justify-content: space-between;
   border-top: var(--bw-1) dashed var(--px-line); margin-top: var(--sp-8); padding-top: var(--sp-10); }
@@ -31,19 +36,14 @@
 /* picked items on a hero page can be hidden without removing them (owner 2026-11-24) */
 body.ec-items-off .ec-item-inject, body.ec-items-off section.ec-item-only, .ec-items-btn[hidden] { display: none; }
 /* Shard / Scepter chips: the Aghanim blue (owner 2026-09-26 — tried gold, asked for the blue back) */
-.ec-scope-btn.ec-aghs-btn {
-  color: var(--blue); background: rgb(var(--blue-9-rgb) / 0.12); border-color: rgb(var(--blue-7-rgb) / 0.5);
-}
-.ec-scope-btn.ec-aghs-btn:hover { background: rgb(var(--blue-9-rgb) / 0.25); border-color: rgb(var(--blue-6-rgb) / 0.75); }
-.ec-scope-btn.ec-aghs-btn img { width: 13px; height: 13px; object-fit: contain; display: block; }
-.ec-ab-icon[data-tooltip]::after, .ec-aghs-btn[data-tooltip]::after {
+.ec-ab-icon[data-tooltip]::after {
   content: attr(data-tooltip); position: absolute; top: calc(100% + 6px); left: 50%;
   transform: translateX(-50%); white-space: nowrap; pointer-events: none; opacity: 0; z-index: var(--z-float);
   background: var(--bg-deep-97); color: var(--text-main); border: var(--bw-1) solid var(--muted-35);
   font: 400 12px/1.3 "Segoe UI", Arial, sans-serif; letter-spacing: 0.1px; text-shadow: none; text-transform: none;
   padding: var(--sp-4) var(--sp-8); box-shadow: var(--drop-lg) var(--shadow-45); transition: opacity 0.12s 0.05s;
 }
-.ec-ab-icon[data-tooltip]:hover::after, .ec-aghs-btn[data-tooltip]:hover::after { opacity: 1; }
+.ec-ab-icon[data-tooltip]:hover::after { opacity: 1; }
 .ec-aghs-hide { display: none !important; }
 /* Talent tree: the changed twigs (patch/talent_tree.py) glow a little, like the lit branch in game */
 .ability-block.talents-block svg.ttree.ttree-lit .ttree-base { opacity: .42; }   /* unlit twigs recede */

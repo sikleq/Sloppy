@@ -16,16 +16,6 @@
   top: var(--site-nav-h, 44px);
   z-index: var(--z-toolbar);
 }
-.toolbar-inner {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-16);
-  row-gap: var(--sp-8);
-  /* Wrap (instead of overlapping) when zoomed in / narrow: the search box
-     shrinks first, then the columns drop to a second line. */
-  flex-wrap: wrap;
-  padding: var(--sp-8) var(--sp-28);
-}
 /* Search sits in the MIDDLE column of the toolbar — always expanded (no
    collapse/expand), a fixed-width pill centred between the legend (left)
    and the patch info (right). The two side columns flex:1 so the middle

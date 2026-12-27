@@ -282,7 +282,7 @@
     for (let i = 0; i < sigs.length; i++) {
       if (pos[i] && !sigs[i].classList.contains('is-lit')) pool.push(i);
     }
-    if (!pool.length) { clearInterval(beamInterval); return; }
+    if (!pool.length) return;      // the timer stays: a name clicked into dust is lit again later
     // Usually one beam, but sometimes a volley: 20% chance of 2 beams at once,
     // 10% chance of 3 (each lights a different name).
     const roll = Math.random();

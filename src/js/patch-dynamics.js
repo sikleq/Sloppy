@@ -716,6 +716,8 @@
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
+      // Weights draws a row's wave only while the row is visible: a row that came back was empty
+      if (table.classList.contains('w-mode')) dynDrawRowLines(table);
     };
     if (search) search.addEventListener('input', applyRowFilters);
     if (page) initHdDropdowns(page, applyRowFilters);

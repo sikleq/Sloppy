@@ -95,11 +95,6 @@ STALE_RADIUS_ROWS: set[tuple[str, str]] = {
     # Oracle False Promise: radius=400 is a leftover from unreleased changes;
     # the ability is single-target and has no AoE in-game.
     ("oracle_false_promise", "radius"),
-    # Abaddon Borrowed Time: redirect_range_scepter was changed in 7.38b from a
-    # flat 900 to "Mist Coil cast range × 1" (dynamic, not a true AoE radius).
-    ("abaddon_borrowed_time", "redirect_range_scepter"),
-    # Spirit Breaker Greater Bash: projectile_body_vision is a leftover; removed.
-    ("spirit_breaker_greater_bash", "projectile_body_vision"),
 }
 
 # Sub-abilities folded into their parent that DON'T share a slug prefix.
@@ -133,8 +128,6 @@ COMPUTED_UPGRADE: dict[tuple[str, str], tuple[str, float, str | None, bool]] = {
     # Centaur Return (Retaliate): aura is only enabled by talent centaur_1.
     # Without the talent the aura does not exist; base shows 0.
     ("centaur_return", "aura_radius"):               ("talent_set",  1200.0, None, True),
-    # Medusa Gorgon's Grasp: talent "+20%" means 150 × 1.20 = 180.
-    ("medusa_gorgon_grasp", "radius"):               ("talent_set",  180.0,  None, False),
 }
 
 MANUAL_CANON = {
@@ -157,20 +150,15 @@ AOE_BONUS_KEYS = {"aoe_bonus": "flat", "bonus_aoe": "flat", "aoe_pct": "pct"}
 
 def _neutral_pool() -> set[str]:
     """Game slugs in the current neutral drop pool (itemlist.json neutral_item_tier >= 0)."""
-    try:
-        data = _json.loads((_HERE / "data" / "itemlist.json").read_text(encoding="utf-8"))
-        return {it["name"] for it in data["result"]["data"]["itemabilities"]
-                if it.get("neutral_item_tier", -1) >= 0}
-    except (OSError, KeyError, ValueError):
-        return set()
+    # no try: without the pool every neutral AoE item would silently leave the filters (audit 2026-12-27)
+    data = _json.loads((_HERE / "data" / "itemlist.json").read_text(encoding="utf-8"))
+    return {it["name"] for it in data["result"]["data"]["itemabilities"]
+            if it.get("neutral_item_tier", -1) >= 0}
 
 
 def _item_names() -> dict[str, str]:
-    try:
-        data = _json.loads((_HERE / "data" / "itemlist.json").read_text(encoding="utf-8"))
-        return {it["name"]: it.get("name_english_loc") or "" for it in data["result"]["data"]["itemabilities"]}
-    except (OSError, KeyError, ValueError):
-        return {}
+    data = _json.loads((_HERE / "data" / "itemlist.json").read_text(encoding="utf-8"))
+    return {it["name"]: it.get("name_english_loc") or "" for it in data["result"]["data"]["itemabilities"]}
 
 
 def _resolve_items(version: str) -> list[tuple]:
@@ -600,7 +588,7 @@ def _slot_layout(version: str, hero_slug: str) -> tuple[list[str], str | None]:
     basics, ult = [], None
     for a in slots:
         if a.startswith("special_bonus") or "hidden" in a or a.endswith(("_empty", "_empty1", "_empty2")) \
-                or kind_of(a):
+                or kind_of(a, version):
             continue
         b = block(a)
         if '"Innate"' in b and _re.search(r'"Innate"\s+"1"', b):
@@ -768,7 +756,7 @@ def render_html() -> str:
             #   3. Otherwise -> hard fail the build. A missing PNG that
             #      isn't allowlisted is a real bug, not something to mask.
             if has_own_icon:
-                ab_src = f'icons/abilities/{ab["slug"]}.png'
+                ab_src = _mt.thumb(f'icons/abilities/{ab["slug"]}.png')
                 onerr_attr = f' onerror="{innate_fallback}"'
             elif ab["slug"] in KNOWN_INNATE_NO_CDN_ICON:
                 ab_src = 'icons/misc/innate_icon.png'
@@ -822,12 +810,7 @@ def render_html() -> str:
             # Strip the ability's own slug words from a radius-key label
             # ("mana_void_aoe_radius" on Mana Void → "Aoe radius") and drop
             # filler words so the label is just the distinguishing part.
-            ab_short = ab["slug"]
-            if hero.startswith("npc_dota_hero_"):
-                # ability slugs are "hero_*"; strip the hero prefix so we keep
-                # the ability noun for stripping (e.g. "mana_void").
-                pass
-            slug_words = set(ab_short.split("_"))
+            slug_words = set(ab["slug"].split("_"))
             slug_words.discard("")
 
             def _clean_label(key: str) -> str:

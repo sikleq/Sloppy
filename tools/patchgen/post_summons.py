@@ -115,7 +115,9 @@ def _postprocess_reworked_ability_cards(lines, version):
             i += 1
             continue
         ind, name, slug, innate = m.group(1), m.group(2), m.group(3), bool(m.group(4))
-        rows = out[i + 2:end]
+        # "# [patchnotes: …]" is no row: cut as one it broke the draft's syntax; it stays above the card
+        remarks = [r for r in out[i + 2:end] if r.lstrip().startswith("#")]
+        rows = [r for r in out[i + 2:end] if r not in remarks]
         # a row stays when its note says what the card can't: what stopped or stayed ("No longer applies Ethereal…",
         # "Martyrdom is unchanged"); a note of values the card lists anyway goes with its row
         says_more = lambda r: "extra=" in r and re.search(r"\bno longer\b|\bunchanged\b|\bstill\b", r, re.I)
@@ -147,8 +149,8 @@ def _postprocess_reworked_ability_cards(lines, version):
                 f'{ind}    rows_first=lambda: [{", ".join(hidden)}]))']
         tail = ([f"{ind}W(ul_open())"] + [re.sub(r't\("MISC"\)', 't("REWORK")', r) for r in kept]
                 + [f"{ind}W(ul_close())"]) if kept else []
-        out[i:end + 1] = card + tail
-        i += len(card) + len(tail)
+        out[i:end + 1] = remarks + card + tail
+        i += len(remarks) + len(card) + len(tail)
     return out
 
 

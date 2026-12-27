@@ -144,6 +144,7 @@
       const first = panel.querySelector('.entity-block:not(.f-hide):not(.cat-hide)');
       if (first) first.classList.add('first-visible');
     });
+    drawAbilityChangeConnectors();      // a hidden row moves the card its line runs to
     drawBrewlingConnectors();
   }
   function applyFilter() {
@@ -743,12 +744,11 @@
     svg.appendChild(path);
     document.body.appendChild(svg);
   }
-  drawBrewlingConnectors();
   // a phone's address bar hiding on scroll is a height-only resize; each redrew every line (155 ms here, seconds on a
-  // phone: owner 2026-11-20 "фриз на 3 секунды"). Only a new width moves the cards: redraw once it settles.
-  let lastW = window.innerWidth, redraw = 0;
-  window.addEventListener('resize', () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth;
-    clearTimeout(redraw); redraw = setTimeout(window.sloppyDrawConnectors, 150); }, { passive: true });
+  // phone: owner 2026-11-20 "фриз на 3 секунды"). So the page's own box is watched, not the window: a new width, a late
+  // font or chart (Brewmaster's tree stood 42px above its icons on a phone).
+  let redraw = 0;
+  new ResizeObserver(() => { clearTimeout(redraw); redraw = setTimeout(window.sloppyDrawConnectors, 150); }).observe(document.body);
   window.addEventListener('load', drawBrewlingConnectors);
   // a card's folded text (.acr-fold, patch/cards_item_abilities._fold_named_parts): its chevron button opens and
   // closes it, a click on the faded text opens it; the card's connectors and the dashed tree below follow the card's

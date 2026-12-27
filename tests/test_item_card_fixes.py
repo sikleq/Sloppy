@@ -19,7 +19,7 @@ from patch import cards_item_stats  # noqa: E402
 def test_five_levels_show_first_and_last_only():
     out = b([700, 750, 800, 850, 900], 640)
     assert out.count('class="badge ') == 2 and "badge-range" in out
-    assert "-9%" in out and "-29%" in out and "-20%" not in out
+    assert "-9%</span>" in out and "-29%</span>" in out and "-20%</span>" not in out
     assert 'data-overall="nerf"' in out
     four = b([10, 20, 30, 40], [12, 22, 32, 42])                      # 4 levels (heroes): every level stays
     assert four.count('class="badge ') == 4 and RANGE_FROM_LEVELS == 5

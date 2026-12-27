@@ -10,6 +10,15 @@ from pathlib import Path
 import pytest
 
 
+def _skip_without_files():
+    """The old patches' texts and values come from the game-files store: without it these tests skip; with it an empty
+    answer is a failure (a plain `return` here passed either way, audit 2026-12-27)."""
+    from patch import game_files
+    if game_files.available():
+        pytest.fail("the game files are here, but the card got no values from them")
+    pytest.skip("no game-files store")
+
+
 @pytest.fixture
 def no_names(monkeypatch):
     """The naming rules and the game's names on their own: the dictionary (data/rules/value_names.json) names a card's
@@ -305,7 +314,7 @@ def test_values_card_lists_the_abilitys_own_values_the_text_says(no_names):
     """7.39e Entangling Claws: the game's description has no placeholder, its values have names — each one the text
     says gets a row."""
     if not deck_extra._game_values("lone_druid_spirit_bear_entangle", "7.39e"):
-        return                                   # no game files for that patch here
+        _skip_without_files()
     body = ('<div class="iab-head pane-head"><span class="iab-title"></span><span class="iab-meta"></span></div>'
             '<div class="ability-change-body"><div class="ability-change-row">Attacks have a '
             '<b class="iab-num">20%</b> chance (<b class="iab-num">30%</b> in True Form) to root the target for '
@@ -373,7 +382,7 @@ def test_an_upgrades_part_lists_the_values_the_upgrade_sets():
     """7.37 Blink's Scepter: only "5s" and "20%" had rows — its cooldown with the upgrade and its debuff's duration,
     which the text leaves bare ("(6)"), have theirs."""
     if not deck_extra._upgrade_values("antimage_blink", "7.37", "scepter"):
-        return                                   # no game files for that patch here
+        _skip_without_files()
     num = lambda v: f'<b class="iab-num">{v}</b>'
     body = ('<div class="iab-head pane-head"><span class="iab-title"></span><span class="iab-meta"></span></div>'
             '<div class="ability-change-body"><div class="ability-change-row aghanim-scepter"><span class="ac-sub">'
@@ -418,7 +427,7 @@ def test_a_facet_cards_numbers_are_the_values_the_facet_sets(no_names):
     """A facet card (7.38 Starsurge on Starbreaker, Glacial Guard on Crystal Nova) had no values card: its numbers are
     its ability's values with the facet's own key, which the game names otherwise ("dawnbreaker_blaze")."""
     if not deck_extra._upgrade_values("crystal_maiden_crystal_nova", "7.38", "facet:crystal_maiden_glacial_guard"):
-        return                                   # no game files for that patch here
+        _skip_without_files()
     num = lambda v: f'<b class="iab-num">{v}</b>'
     body = ('<div class="iab-head pane-head"><span class="iab-title"><b class="iab-kind">Active:</b> '
             '<span class="iab-name">Crystal Nova</span></span><span class="iab-meta"></span></div>'

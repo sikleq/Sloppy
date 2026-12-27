@@ -22,7 +22,7 @@ def _load_diff(patch):
     try:
         with open(path, encoding="utf-8") as f:
             return _json.load(f)
-    except Exception:
+    except FileNotFoundError:
         return None
 
 

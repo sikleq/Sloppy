@@ -149,7 +149,9 @@ def from_vpk(name, out):
     if internal not in _VPK["entries"]:
         return "not-in-vpk", 0
     try:
-        vpk.decode(vpk.read_file(vpk.DEFAULT_VPK, internal, _VPK["entries"], _VPK["base"])).save(out)
+        tmp = out.with_suffix(".tmp")
+        vpk.decode(vpk.read_file(vpk.DEFAULT_VPK, internal, _VPK["entries"], _VPK["base"])).save(tmp, "PNG")
+        tmp.replace(out)                    # whole or not at all: a cut-off PNG would never be fetched again
     except ValueError as e:                 # a texture format the decoder doesn't know yet: say so, don't stop
         return f"vpk-decode: {e}", 0
     return "OK", out.stat().st_size

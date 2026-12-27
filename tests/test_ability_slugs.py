@@ -5,9 +5,9 @@ Every ability(slug="X") in content/*.py must resolve to either abilities_slim.js
 only in CI before, so a bad slug (e.g. a generator-invented one) passed locally and
 failed the build. Running it as a test catches it before push.
 """
+import ast
 import json
 import os
-import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,7 +19,18 @@ from patch.known_exceptions import (  # noqa: E402
     KNOWN_SYNTHETIC_SUBBLOCKS,
 )
 
-_SLUG_RE = re.compile(r'ability\([^)]*slug\s*=\s*"([^"]+)"')
+def _slugs(text):
+    """slug="…" of every …ability(…) call. By the syntax tree: a pattern stopped at the ")" of a title like
+    "Whirling Axes (Ranged)" and never saw its slug (audit 2026-12-27)."""
+    for node in ast.walk(ast.parse(text)):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id.endswith("ability"):
+            for k in node.keywords:
+                if k.arg == "slug" and isinstance(k.value, ast.Constant) and k.value.value:
+                    yield k.value.value
+
+
+def test_a_title_with_brackets_is_read_too():
+    assert list(_slugs('W(ability("Whirling Axes (Ranged)", slug="troll_x"))')) == ["troll_x"]
 
 
 def _exempt_slugs():
@@ -40,8 +51,7 @@ def test_all_ability_slugs_registered():
         if not fn.endswith(".py"):
             continue
         text = open(os.path.join(content_dir, fn), encoding="utf-8").read()
-        for m in _SLUG_RE.finditer(text):
-            slug = m.group(1)
+        for slug in _slugs(text):
             if slug not in slim and slug not in exempt:
                 issues.append(f'{fn}: slug "{slug}" not in abilities_slim.json '
                               f'and not in KNOWN_NON_DATAFEED_ABILITIES')

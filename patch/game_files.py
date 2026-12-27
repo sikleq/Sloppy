@@ -52,10 +52,15 @@ def read_bytes(version: str, rel: str) -> bytes | None:
             p = _batch()
             p.stdin.write(spec.encode("utf-8") + b"\n")
             p.stdin.flush()
-            head = p.stdout.readline().split()
+            line = p.stdout.readline()
+            if not line:                                    # the process died: not "no such file"
+                raise OSError("git cat-file ended")
+            head = line.split()
             if len(head) != 3 or head[1] != b"blob":       # "<spec> missing" / a tree / an ambiguous name
                 return None
             data = p.stdout.read(int(head[2]))
+            if len(data) != int(head[2]):
+                raise OSError("git cat-file: cut-off file")
             p.stdout.read(1)                                # the newline after the content
             return data
         except (OSError, ValueError):                       # the process died: one plain call, as before

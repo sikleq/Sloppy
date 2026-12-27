@@ -187,7 +187,6 @@ body.patch-page .cat-panel.ec-head-panel .entity-block.ec-head > .entity { paddi
 section.ec-patch .entity-block.ec-item-inject { margin-top: var(--sp-14); padding-top: var(--sp-12); border-top: var(--bw-1) solid rgb(var(--gold-rgb) / 0.12); }
 /* one filter row: Tags | Show | Ability */
 .legend-tags.ec-filters { flex-wrap: wrap; row-gap: var(--sp-4); }
-.ec-vsep { width: 1px; height: 16px; flex: 0 0 auto; }
 /* ability chips: gold, so they do not blend with the blue Show filters */
 .ec-ab-btn {
   cursor: pointer; user-select: none; padding: var(--sp-2) var(--sp-8); border-radius: var(--r-s);

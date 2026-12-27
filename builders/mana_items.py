@@ -216,10 +216,11 @@ def _patches_with_items() -> list[tuple[str, str]]:
     ]
 
 
-def _flat_metric(d: dict, kind: str, slug: str = "", patch: str | None = None) -> float:
+def _flat_metric(d: dict, kind: str, slug: str = "", patch: str | None = None, active: bool = True) -> float:
     """Compute a single Mana-Items column metric from a FLAT items.json item
     dict (the slim per-patch JSON has one flat level per slug after the
-    DEEP_ITEM_FIELDS flattening in fetch_stats.py). Mirrors load_items()."""
+    DEEP_ITEM_FIELDS flattening in fetch_stats.py). Mirrors load_items().
+    active=False: without the mana the item restores on use (the base row of an item shown in two rows)."""
     def g(*keys: str) -> float:
         return sum(_to_float(str(d.get(k, 0))) for k in keys)
     intel = g(*INT_FIELDS) + g(*ALL_STATS_FIELDS)
@@ -235,12 +236,12 @@ def _flat_metric(d: dict, kind: str, slug: str = "", patch: str | None = None) -
             default=0.0,
         )
         cd = _to_float(str(d.get("AbilityCooldown", 0)))
-        active = active_mana / cd if (active_mana > 0 and cd > 0) else 0.0
+        restored = active_mana / cd if (active and active_mana > 0 and cd > 0) else 0.0
         mult = 1.0 + g(MULTIPLIER_FIELD) / 100.0
-        return (passive + active) * mult
+        return (passive + restored) * mult
     # Computed columns — derived from regen + cost, matching load_items().
     if kind in ("cost_per_regen", "regen_per_gold", "mana_per_60s"):
-        regen = _flat_metric(d, "regen", slug, patch)
+        regen = _flat_metric(d, "regen", slug, patch, active)
         cost = _to_float(str(d.get("ItemCost", 0)))
         if kind == "mana_per_60s":
             return regen * 60
@@ -267,7 +268,8 @@ _MANUAL_METRIC_HISTORY: dict[tuple[str, str], list] = {}
 def load_metric_history(kind: str) -> dict[str, list[tuple[str, str, float, float]]]:
     """Per-slug change history for a derived column (intel / mana / regen),
     computed across every patch's items.json. Returns
-    {slug: [(patch, date, old, new), ...]} oldest-first. Empty until the
+    {row slug: [(patch, date, old, new), ...]} oldest-first; the row "<slug>__active" counts the mana restored on
+    use, the row "<slug>" does not (audit 2026-12-27: Arcane Boots' 1.25 had a history ending at 4.25). Empty until the
     DEEP_ITEM_FIELDS backfill (fetch_stats.py REFRESH_ITEMS_ONLY) lands —
     older items.json only carry ItemCost so every metric reads 0 there and
     no spurious history is emitted (0 == 0)."""
@@ -296,16 +298,18 @@ def load_metric_history(kind: str) -> dict[str, list[tuple[str, str, float, floa
         for slug, fields in data.items():
             if not isinstance(fields, dict):
                 continue
-            val = _flat_metric(fields, kind, slug, patch)
-            prev = last.get(slug)
-            if prev is not None and round(prev, 3) != round(val, 3):
-                # ('V', ...) shape so _encode_hist treats it like a value change.
-                hist.setdefault(slug, []).append(("V", patch, date, prev, val))
-            last[slug] = val
+            for row, active in ((slug, False), (slug + "__active", True)):
+                val = _flat_metric(fields, kind, slug, patch, active)
+                prev = last.get(row)
+                if prev is not None and round(prev, 3) != round(val, 3):
+                    # ('V', ...) shape so _encode_hist treats it like a value change.
+                    hist.setdefault(row, []).append(("V", patch, date, prev, val))
+                last[row] = val
     # Merge manual pre-7.33 entries (prepend — they're older than the auto data).
     for (slug, k), entries in _MANUAL_METRIC_HISTORY.items():
         if k == kind:
-            hist[slug] = list(entries) + hist.get(slug, [])
+            for row in (slug, slug + "__active"):
+                hist[row] = list(entries) + hist.get(row, [])
     return hist
 
 
@@ -756,8 +760,7 @@ def _metric_cell(r: dict, col_key: str, value: float, display: str,
     the raw values (kind="C")."""
     sort_val = value if sort_val is None else sort_val
     cls = f' class="{css}"' if css else ''
-    slug = r["slug"].replace("__active", "")
-    hist = metric_hist.get(slug, [])
+    hist = metric_hist.get(r["slug"], [])
     if not hist:
         return f'<td{cls} data-sort="{sort_val}">{display}</td>'
     if computed:
@@ -926,11 +929,15 @@ def render_html(rows: list[dict], cost_hist: dict[str, list] | None = None,
 _latest_href = _site.latest_patch_href
 
 
+MIN_ROWS = 20          # the page has about 80; fewer is a broken items.txt, not a patch
+
+
 def main() -> int:
     if not ITEMS_TXT.exists():
-        print(f"  ! {ITEMS_TXT} missing — skipping mana_regen.html")
-        return 0
+        raise FileNotFoundError(f"{ITEMS_TXT}: no items to build dist/mana_items.html from")
     rows = load_items()
+    if len(rows) < MIN_ROWS:
+        raise ValueError(f"{ITEMS_TXT}: only {len(rows)} items with mana, the file did not parse")
     cost_hist = load_cost_history()
     intel_hist = load_metric_history("intel")
     mana_hist = load_metric_history("mana")

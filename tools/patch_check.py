@@ -118,6 +118,9 @@ def check_map(ver):
     yield ("Map", f"terrain_diff_{ver}.json", ("OK", "") if os.path.exists(_p("data", "terrain", f"terrain_diff_{ver}.json"))
            else ("MISSING", "build_terrain_diff.py"))
     pics = _json(_p("data", "map", "renders.json")).get("pictures", {})
+    from patch.versions import version_key
+    if version_key(ver) < version_key(min(pics, key=version_key)):
+        return                          # older than the first Terrain page: no picture is meant to be here
     yield ("Map", "own picture (renders.json + icons/maps)",
            ("OK", pics[ver]) if ver in pics and os.path.exists(_p("icons", "maps", f"map_{ver}.webp")) else ("MISSING", "render + map_<ver>.webp"))
     folder = os.path.join(OLDGROWTH, "versions", ver)
@@ -130,23 +133,70 @@ def check_map(ver):
            ("MISSING", ", ".join(lost) + " — oldgrowth_mapdata.py") if lost else ("OK", ""))
 
 
+def _new_neutrals(ver):
+    """Neutral creeps in npc_units.json of `ver` that the patch before it does not have; None without both files."""
+    from patch.meta import RELEASE_HISTORY
+    order = [e["version"] for e in RELEASE_HISTORY]
+    if ver not in order or ver == order[-1]:
+        return None
+    found = []
+    for v in (ver, order[order.index(ver) + 1]):
+        path = _p("data", "stats", v, "npc_units.json")
+        if not os.path.exists(path):
+            return None
+        found.append({u for u in _json(path) if u.startswith("npc_dota_neutral_")})
+    return found[0] - found[1]
+
+
+def check_reference(ver):
+    """The tables read from every patch of the store: nothing on a page shows that one stopped at an older patch
+    (audit 2026-12-27)."""
+    from patch.game_constants import _vkey
+    if _vkey(ver) >= _vkey("7.38"):
+        have = ver in _json(_p("data", "rules", "neutral_tier_times.json"))["versions"]
+        yield ("Reference", "neutral tier times", ("OK", "") if have else ("MISSING", "tools/build_neutral_tier_times.py"))
+    rows = _json(_p("data", "rules", "abilities_not_in_game.json"))["abilities"].values()
+    last = max((r["last"] for r in rows), key=_vkey)
+    yield ("Reference", "abilities not in the game", ("OK", f"through {last}") if _vkey(last) >= _vkey(ver)
+           else ("MISSING", f"stops at {last}: tools/build_ability_registry.py"))
+    new = _new_neutrals(ver)
+    if new is not None:
+        lost = sorted(new - set(_json(_p("data", "rules", "creep_since.json"))))
+        yield ("Reference", "first patch of each neutral creep",
+               ("MISSING", f"{', '.join(lost[:4])}: scripts/gen/gen_creep_since.py") if lost else ("OK", f"{len(new)} new"))
+
+
+def weights_status(ver, day, today, priority, adoption, neutral):
+    """(status, note) of the match data behind the weights: the pros' matches after a patch are only there two weeks
+    later. Judged by the tables' own dates, never the file's: a hand fix or a fresh clone makes any file look new
+    (audit 2026-12-27: "updated 25.12" for data fetched 12.12)."""
+    fetched = datetime.date.fromisoformat(priority["fetched"])
+    due = day + datetime.timedelta(days=14)
+    if today < due:
+        return "OK", f"fetched {fetched}, next refresh from {due}"
+    behind = [] if fetched >= due else [f"skill builds fetched {fetched}, due since {due}"]
+    if ver not in adoption["versions"]:
+        behind.append("no item purchases of this patch")
+    base = re.match(r"\d+\.\d+", ver).group(0)
+    if base not in neutral["versions"]:
+        behind.append(f"no neutral item picks of {base} (tools/build_neutral_share.py, needs an export)")
+    return ("WARN", "; ".join(behind)) if behind else ("OK", f"fetched {fetched}")
+
+
 def check_release(ver):
     from patch.meta import RELEASE_HISTORY
     entry = next((e for e in RELEASE_HISTORY if e["version"] == ver), None)
     if not entry:
         return
     day = datetime.datetime.strptime(entry["date"], "%d.%m.%Y").date()
-    rules = _p("data", "rules", "ability_priority.json")
-    if os.path.exists(rules):
-        updated = datetime.date.fromtimestamp(os.path.getmtime(rules))
-        due = day + datetime.timedelta(days=14)
-        if updated < day and datetime.date.today() >= due:
-            yield ("Release", "weights data (refresh_weights_data.py)", ("WARN", f"last refresh {updated}, due since {due}"))
-        else:
-            yield ("Release", "weights data (refresh_weights_data.py)", ("OK", f"updated {updated}"))
+    if ver != _latest():
+        return                                  # the tables follow the newest patch
+    tables = [_json(_p("data", "rules", f)) for f in ("ability_priority.json", "item_adoption.json",
+                                                      "neutral_pick_share.json")]
+    yield ("Release", "weights data (refresh_weights_data.py)", weights_status(ver, day, datetime.date.today(), *tables))
 
 
-CHECKS = (check_meta, check_stats, check_globals, check_content, check_map, check_release)
+CHECKS = (check_meta, check_stats, check_globals, check_content, check_reference, check_map, check_release)
 
 
 def run(ver):

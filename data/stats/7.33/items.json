@@ -605,7 +605,8 @@
     }
   },
   "item_vladmir": {
-    "ItemCost": 2450
+    "ItemCost": 2450,
+    "mana_regen_aura": 1.75
   },
   "item_recipe_wraith_pact": {
     "ItemCost": 400,
@@ -620,7 +621,8 @@
     "AbilityDuration": 25,
     "AbilityManaCost": 100,
     "ItemCost": 4050,
-    "bonus_mana": 250
+    "bonus_mana": 250,
+    "mana_regen_aura": 2.0
   },
   "item_recipe_buckler": {
     "ItemCost": 250,
@@ -1499,7 +1501,8 @@
   "item_helm_of_the_overlord": {
     "AbilityCooldown": 45,
     "AbilityManaCost": 0,
-    "ItemCost": 6400
+    "ItemCost": 6400,
+    "mana_regen_aura": 2
   },
   "item_recipe_maelstrom": {
     "ItemCost": 0,

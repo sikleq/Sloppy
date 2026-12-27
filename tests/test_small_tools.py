@@ -108,4 +108,5 @@ def test_refresh_runs_every_step_and_fails_if_one_fails(monkeypatch, tmp_path):
                    "b_talent_pairs.py", "k_talent_tiers.py"]                        # --fast: no feature pass
     ran.clear()
     monkeypatch.setattr(rw, "MODEL", str(tmp_path / "absent"))
-    assert rw.main() == 0 and ran == ["tools/fetch_skill_priority.py", "tools/fetch_item_adoption.py"]
+    # no model folder: the talent tables stay old, so the command must not report success (audit 2026-12-27)
+    assert rw.main() == 1 and ran == ["tools/fetch_skill_priority.py", "tools/fetch_item_adoption.py"]

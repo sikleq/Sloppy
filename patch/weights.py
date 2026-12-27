@@ -93,7 +93,9 @@ _TAGS_RE = _re.compile(r"<[^>]+>")
 _QUAL_RE = _re.compile(r"\s+(?:on|when|while|against|per|for|to|in|with|during|after|vs\.?)\s+", _re.I)
 _VERB_RE = _re.compile(r"\b(increased|decreased|reduced|improved|rescaled|changed|lowered|raised|"
                        r"replaced|now|no longer|removed|added)\b", _re.I)
-_PCT_CLS_RE = _re.compile(r'class="badge (buff|nerf|neutral)\d*">([+\-−]?\d+(?:\.\d+)?)%<')
+_PCT_CLS_RE = _re.compile(r'class="badge (buff|nerf|neutral)\d*(?: rng-start)?">([+\-−]?\d+(?:\.\d+)?)%<')
+_MID_RE = _re.compile(r'data-mid="([^"]*)"')          # the levels badges.b() folds into "…"
+_MID_PCT_RE = _re.compile(r"(buff|nerf|neutral):([+\-−]?\d+(?:\.\d+)?)%")
 _OVERALL_RE = _re.compile(r'data-overall="(buff|nerf)"')
 
 
@@ -103,7 +105,14 @@ def _row_pcts(text, badge_html):
     direction agrees with the row's overall tag; when b() flipped the tag by the average
     (front-/back-loaded, early-game cut, flatten) use all levels. Recipe+total -> total;
     recipe with the total unchanged -> recipe."""
-    found = [(c, abs(float(v.replace("−", "-")))) for c, v in _PCT_CLS_RE.findall(badge_html or "")]
+    html = badge_html or ""
+    mid = _MID_RE.search(html)
+    if mid:                                  # by its place: a first or last level may have no % ("+5" from 0)
+        shown = (_PCT_CLS_RE.findall(html[:mid.start()]) + _MID_PCT_RE.findall(mid.group(1))
+                 + _PCT_CLS_RE.findall(html[mid.end():]))
+    else:
+        shown = _PCT_CLS_RE.findall(html)
+    found = [(c, abs(float(v.replace("−", "-")))) for c, v in shown]
     if not found:
         return []
     if len(found) >= 2 and _re.search(r"total cost", _plain(text), _re.I):
@@ -808,10 +817,10 @@ def _talent_rows():
         _TROWS = {}
         folder = _os.path.join(_HERE, "content")
         for f in sorted(_os.listdir(folder)):
-            m = _re.match(r"p7(\d\d)([a-z]?)\.py$", f)
+            m = _re.match(r"p(\d)(\d\d)([a-z]?)\.py$", f)
             if not m:
                 continue
-            ver = f"7.{m.group(1)}{m.group(2)}"
+            ver = f"{m.group(1)}.{m.group(2)}{m.group(3)}"
             hero = None
             for line in open(_os.path.join(folder, f), encoding="utf-8"):
                 h = _T_HERO_RE.search(line)

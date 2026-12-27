@@ -24,22 +24,6 @@ _AGHS_REWORK_RE = re.compile(r"^\s*Aghanim's (Scepter|Shard)(?: upgrade)?(?: sli
 _AGHS_WORD_RE = re.compile(r"\S+")
 
 
-_AGHS_VALUE_RE = re.compile(r"([^:.]+):\s*([^.]+(?:\.\d+[^.]*)?)\.")
-
-
-def _aghs_values_html(old, new):
-    """The numbers line of both sides, compared by label: same value plain, another value rework, a label only the
-    old side has del, only the new side new."""
-    o = {m.group(1).strip(): m.group(2).strip().lstrip("=") for m in _AGHS_VALUE_RE.finditer(old or "")}
-    n = {m.group(1).strip(): m.group(2).strip().lstrip("=") for m in _AGHS_VALUE_RE.finditer(new or "")}
-    esc = lambda s: _html.escape(s, quote=False)
-    side = lambda own, other, gone: " ".join(
-        f"{esc(k)}: {esc(v)}." if other.get(k) == v
-        else (f"{esc(k)}: {hl(esc(v), 'rework')}." if k in other else f"{hl(esc(k) + ': ' + esc(v), gone)}.")
-        for k, v in own.items())
-    return side(o, n, "del"), side(n, o, "new")
-
-
 _AGHS_LABEL_SKIP = {"bonus", "max", "the", "of", "per", "a"}
 
 

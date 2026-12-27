@@ -33,10 +33,12 @@ function ecShopMarkup(panels) {
 
   const getCatalog = () => catalog || (catalog = fetch('../items/picker.json')
     .then(r => { if (!r.ok) throw new Error('picker.json ' + r.status); return r.json(); })
-    .then(d => { const by = {}; d.panels.forEach(p => p.groups.forEach(g => g.items.forEach(it => { by[it[0]] = it; }))); return { panels: d.panels, by }; }));
+    .then(d => { const by = {}; d.panels.forEach(p => p.groups.forEach(g => g.items.forEach(it => { by[it[0]] = it; }))); return { panels: d.panels, by }; })
+    .catch(err => { catalog = null; throw err; }));             // not remembered: the next click tries again
   const getPage = slug => pages[slug] || (pages[slug] = fetch('../items/' + encodeURIComponent(slug) + '.html')
     .then(r => { if (!r.ok) throw new Error(slug + ' ' + r.status); return r.text(); })
-    .then(t => new DOMParser().parseFromString(t, 'text/html')));
+    .then(t => new DOMParser().parseFromString(t, 'text/html'))
+    .catch(err => { delete pages[slug]; console.error('item changes:', err); throw err; }));
 
   // "7.41f" -> comparable [7, 41, 6]; newer patches sort first on the page
   const verKey = v => { const m = /^(\d+)\.(\d+)([a-z]?)$/.exec(v) || []; return [+m[1] || 0, +m[2] || 0, m[3] ? m[3].charCodeAt(0) - 96 : 0]; };
@@ -163,7 +165,7 @@ function ecShopMarkup(panels) {
       picks[activeSlot] = slug;
       save(picks);
       close();
-      apply();
+      apply().catch(err => console.error('item changes:', err));
       return;
     }
     if (e.target === overlay || e.target.closest('[data-ec-iclose]')) close();
@@ -173,7 +175,7 @@ function ecShopMarkup(panels) {
     if (e.target.closest('[data-ec-iclear]')) {
       picks[i] = null;
       save(picks);
-      apply();
+      apply().catch(err => console.error('item changes:', err));
       return;
     }
     openPicker(i).catch(err => console.error('item picker:', err));

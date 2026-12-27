@@ -207,7 +207,31 @@ def _scope_key(title: str) -> str:
     return k if k in ("general", "abilities", "talents", "facets") else "other"
 
 
+_DIV_RE = _re.compile(r"<div\b|</div>")
+
+
+def _top_blocks(body: str) -> list[str]:
+    """The body cut after each top-level <div>…</div>: a hero's patch may hold two blocks (Lone Druid and his Spirit
+    Bear). Text between blocks goes with the next one."""
+    out, start, depth = [], 0, 0
+    for m in _DIV_RE.finditer(body):
+        depth += 1 if m.group(0) != "</div>" else -1
+        if depth == 0:
+            out.append(body[start:m.end()])
+            start = m.end()
+    if body[start:]:
+        out.append(body[start:])
+    return out
+
+
 def _wrap_scopes(body: str):
+    """_wrap_block for every top-level block of a patch's body: one wrapper across two blocks left the second nested in
+    the first and cut off, and no filter could hide it (audit 2026-12-27)."""
+    parts = [_wrap_block(b) for b in _top_blocks(body)] or [_wrap_block(body)]
+    return ("".join(p[0] for p in parts), *([x for p in parts for x in p[i]] for i in (1, 2, 3)))
+
+
+def _wrap_block(body: str):
     """Wrap every subgroup of a hero block (GENERAL / Abilities / Talents / Facets / …) in
     <div class="ec-scope" data-scope="…"> so the page can filter by it.
     Returns (html, scopes, ability_titles, facet_titles). Facet titles are kept

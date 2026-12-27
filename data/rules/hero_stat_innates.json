@@ -446,7 +446,7 @@
           "target": "ehp",
           "formula": "mana_shield_ehp",
           "absorb_pct": 0.98,
-          "note": "98% of incoming damage is absorbed by mana at a cost of damage per mana = dpm_base + dpm_per_level * level (dpm_ranks: leveled ability, rank = floor((level + 1) / 2)). KV absorption_pct=98, damage_per_mana=2 + hero_levelup=+0.1 (since 7.41a), followed for newer patches via kv. Handled in JS manaShieldEhp() and medusaDpm(); already added to ehpPhys in calc().",
+          "note": "98% of incoming damage is absorbed by mana at a cost of damage per mana = dpm_base + dpm_per_level * level (dpm_ranks: leveled ability, rank = floor((level + 1) / 2)). KV absorption_pct=98, damage_per_mana=2 + hero_levelup=+0.1 (since 7.41), followed for newer patches via kv. Handled in JS manaShieldEhp() and medusaDpm(); already added to ehpPhys in calc().",
           "kv": {
             "dpm_base": [
               "damage_per_mana",
@@ -495,7 +495,7 @@
               "dpm_base": 2.0
             },
             {
-              "since": "7.41a",
+              "since": "7.41",
               "dpm_base": 2,
               "dpm_per_level": 0.1,
               "absorb_pct": 0.98
@@ -561,7 +561,7 @@
           "note": "KV cast_range_per_str (flat cast range /100). Introduced 7.41a.",
           "history": [
             {
-              "since": "7.41a",
+              "since": "7.41",
               "until": "7.41c",
               "factor": 0.2
             },
@@ -585,7 +585,7 @@
           "note": "KV slow_resist_per_str (percent /100). Introduced 7.41a.",
           "history": [
             {
-              "since": "7.41a",
+              "since": "7.41",
               "until": "7.41c",
               "factor": 0.2
             },
@@ -1179,7 +1179,7 @@
         {
           "target": "hpr",
           "formula": "regen_amp_pct",
-          "since": "7.41a",
+          "since": "7.41",
           "factor": 20,
           "kv": {
             "factor": [
@@ -1193,7 +1193,7 @@
         {
           "target": "mpr",
           "formula": "regen_amp_pct",
-          "since": "7.41a",
+          "since": "7.41",
           "factor": 20,
           "kv": {
             "factor": [
@@ -1213,7 +1213,7 @@
         {
           "target": "slowRes",
           "formula": "base_plus_level",
-          "since": "7.41a",
+          "since": "7.41",
           "base": 24,
           "per_level": 1,
           "kv": {
@@ -1254,7 +1254,7 @@
           "note": "KV vampiric_aura value + hero_levelup. Before 7.41 it levelled with Reincarnation rank — not modelled. Hero Lab only.",
           "history": [
             {
-              "since": "7.41a",
+              "since": "7.41",
               "until": "7.41c",
               "base": 14,
               "per_level": 1
@@ -1275,7 +1275,7 @@
         {
           "target": "slowRes",
           "formula": "hp_threshold",
-          "since": "7.41a",
+          "since": "7.41",
           "base": 10,
           "per_threshold": 0.75,
           "threshold": 100,
@@ -1299,7 +1299,7 @@
           "note": "KV base_slow_resist=10, slow_resistance_per_threshold=0.75 (7.42a; 1 before), hp_per_threshold=100 (per 100 Max Health). Pre-7.41 Colossal only gave building damage. Hero Lab only.",
           "history": [
             {
-              "since": "7.41a",
+              "since": "7.41",
               "until": "7.42",
               "base": 10,
               "per_threshold": 1,

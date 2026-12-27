@@ -115,6 +115,8 @@ def main():
         ha, pa = hero_counts(con, t, hi, names)
         out_h[v] = {"games": [hb, ha], "days": out[v]["days"],
                     "heroes": {h: [pb.get(h, 0), pa.get(h, 0)] for h in sorted(set(pb) | set(pa))}}
+    if not out:
+        raise RuntimeError(f"{MATCH_DB}: no patch window with {MIN_GAMES} games, item_adoption.json kept as is")
     doc = __doc__.strip().split("\n\n")[0] + (" items: slug -> [player-games that bought it before, after]; "
                                                 "games: all player-games in the two windows.")
     write(OUT, doc, out)

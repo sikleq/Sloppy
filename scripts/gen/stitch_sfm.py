@@ -431,6 +431,7 @@ def main():
     ap.add_argument("--upp", type=float, default=2.0, help="game units per pixel of the full picture")
     ap.add_argument("--mapdata", help="the version's mapdata json (extract_map_entities.py): its objects must fit")
     ap.add_argument("--no-fill", action="store_true", help="leave the empty corners beyond the map's edge as rendered")
+    ap.add_argument("--fill-void", action="store_true", help="quilt ground into the corners (the owner rejected it)")
     ap.add_argument("--void-black", action="store_true",
                     help="the corners beyond the map's edge as the game draws them (near-black), SFM's grey rim black")
     args = ap.parse_args()
@@ -456,10 +457,10 @@ def main():
     if problems:
         raise SystemExit("this render does not fit: " + "; ".join(problems))
     full = stitch(files, prints, args.upp, world_rect())
-    if args.void_black:
-        full = black_void(full)
-    elif not args.no_fill:
+    if args.fill_void:
         full = fill_void(full)
+    elif not args.no_fill:
+        full = black_void(full)         # the site's pictures (owner 2026-10-02)
     full.save(os.path.join(args.work, f"map_{args.version}_sfm_full.png"))
     full.resize((SITE_PX, SITE_PX), Image.LANCZOS).save(
         os.path.join(args.work, f"map_{args.version}_sfm.webp"), "WEBP", quality=88, method=6)

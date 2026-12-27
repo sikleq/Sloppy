@@ -995,7 +995,7 @@ def _controls_html(layers=True, changes=("", ""), heights=False, lane_zones=Fals
         # what the colours mean is in docs/terrain.md, not on the button
         layer_parts.append(layer_btn("lanes", "Lane Creep Paths", "tc_lanes"))
         layer_parts.append(layer_btn("currents", "River Currents", "tc_currents"))
-        if lane_zones:   # 7.42+: the lane creeps' own paths in the map file (DEMOS 2026-11-21, "учитываем все")
+        if lane_zones:   # 7.42+: the lane creeps' own paths in the map file (2026-11-21, "учитываем все")
             layer_parts.append(layer_btn("lanezones", "Lane Creep Zones", "tc_lanezones"))
         layer_parts.append(layer_btn("shops", "Shops", "tc_shops"))
         layer_parts.append(layer_btn("spawns", "Spawn Points", "tc_spawns"))

@@ -179,16 +179,6 @@ ul.changes li.li-formula { container-type: inline-size; }
   background-clip: padding-box !important;
 }
 
-/* Tags row + Categories row stacked vertically inside the toolbar; both rows
-   share the same horizontal-button rhythm so labels align under each other. */
-.legend-stack {
-  display: flex;
-  /* Symmetric with .toolbar-patch-info (both flex:1 1 0) so the search box in
-     the middle stays optically centred. NO min-width:0 → the implicit
-     min-width:auto floors the column at its badges' width, so the tag rows can
-     never be shrunk/overlapped by the search box when space gets tight. */
-  flex: 1 1 0;
-}
 .legend-categories {
   display: flex;
   align-items: center;

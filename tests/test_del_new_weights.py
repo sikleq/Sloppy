@@ -34,7 +34,8 @@ def test_hero_del_is_doubled_but_a_lost_niche_target_is_halved():
     part, _ = w.row_scores("No longer has lifesteal", {"del"}, ctx=HERO)
     creeps, _ = w.row_scores("No longer deals bonus damage to creeps", {"del"}, ctx=HERO)
     assert part == -round(w.weight_of(w.classify("No longer has lifesteal")) * w.DELNEW_HERO_W, 3)
-    assert abs(creeps) < abs(part) * 1.01
+    full = w.weight_of(w.classify("No longer deals bonus damage to creeps")) * w.DELNEW_HERO_W
+    assert w.NICHE_W < 1 and creeps == -round(full * w.NICHE_W, 3)
 
 
 def test_an_item_leaving_the_game_is_not_a_nerf_and_lost_effects_weigh_in_full():

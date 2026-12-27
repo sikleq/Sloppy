@@ -7,10 +7,10 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
-def test_connectors_redraw_only_on_a_new_width_and_once_it_settles():
+def test_connectors_redraw_only_when_the_page_itself_changes_size_and_once_it_settles():
     js = (ROOT / "src" / "js" / "patch-page.js").read_text(encoding="utf-8")
     assert not re.search(r"addEventListener\('resize',\s*draw(?:AbilityChange|Brewling)Connectors\)", js)
-    assert "window.innerWidth === lastW" in js and "setTimeout(window.sloppyDrawConnectors" in js
+    assert "addEventListener('resize'" not in js and ".observe(document.body)" in js and "setTimeout(window.sloppyDrawConnectors" in js
 
 
 def test_a_moved_talent_with_another_case_is_the_same_talent():

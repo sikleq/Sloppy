@@ -35,10 +35,6 @@
   text-align: center;
   color: var(--gold);                     /* "sikle" gold */
 }
-/* Placeholder slots — filled for the inventory look but not links. */
-.inv-ph { cursor: default; }
-.inv-ph .inv-icon { filter: brightness(0.95) saturate(0.9); opacity: 0.7; }
-.inv-ph .inv-cap { color: var(--amber-10); }
 /* Filled cells are clickable; lift + brighten on hover. */
 .inv-filled .inv-slot,
 .inv-filled .inv-icon,
@@ -163,9 +159,6 @@
 .support-btn:hover .inv-cap { color: var(--amber-3); }
 .support-btn:focus-visible { outline: none; }
 .support-btn:focus-visible .inv-slot { outline: var(--bw-2) solid var(--amber-2); outline-offset: 3px; }
-/* Donation isn't wired up yet — keep it full-colour + alive (the jar animates),
-   just non-clickable with a "soon" ribbon. */
-.support-soon { cursor: default; }
 /* the Structures tile's "beta" (the site menu marks the page so, site_common.BETA_TABS) */
 .inv-cell-structures .inv-slot { position: relative; }
 .support-soon-tag {

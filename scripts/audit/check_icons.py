@@ -66,7 +66,7 @@ if fallback_gap:
 if real_missing:
     print("\nMissing local icon files NOT on KNOWN_INNATE_NO_CDN_ICON allowlist:")
     print("(either restore the file under icons/abilities/, or add the slug to")
-    print(" KNOWN_INNATE_NO_CDN_ICON in check_icons.py + audit_abilities.py")
+    print(" KNOWN_INNATE_NO_CDN_ICON in patch/known_exceptions.py")
     print(" after confirming it's a real innate Valve doesn't host CDN art for.)")
     for fname in real_missing:
         print(f"  MISSING  {fname}")

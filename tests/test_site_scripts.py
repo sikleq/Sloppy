@@ -189,3 +189,19 @@ def _is_num(v):
         return True
     except ValueError:
         return False
+
+
+def test_hero_stats_page_is_built_with_the_scripts_own_numbers(page):
+    """The table as built (its history ends at these numbers) against the script at level 1: the innates of Luna,
+    Sven, Ursa, Rubick, Drow and Medusa's Mana Shield were missing from it (2026-12-27)."""
+    page.goto_site("heroes_stats.html")
+    count, diff = page.evaluate("""async () => {
+      const raw = new DOMParser().parseFromString(await (await fetch('heroes_stats.html')).text(), 'text/html');
+      const read = d => { const o = {}; d.querySelectorAll('tr[data-hs-stats]').forEach(tr => {
+        const s = JSON.parse(tr.dataset.hsStats).slug;
+        tr.querySelectorAll('td[data-col]').forEach(td => { o[s + ' ' + td.dataset.col] = td.textContent.trim(); }); });
+        return o; };
+      const a = read(raw), b = read(document), keys = Object.keys(a);
+      return [keys.length, keys.filter(k => a[k] !== b[k]).map(k => `${k}: built ${a[k]}, script ${b[k]}`)];
+    }""")
+    assert count > 3000 and not diff, diff[:20]

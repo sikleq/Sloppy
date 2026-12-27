@@ -40,14 +40,6 @@ def test_a_decrease_never_says_minus():
     assert at._DECREASE_RE.sub(r"\1", "Deals -2 armor.") == "Deals -2 armor."
 
 
-def test_numbers_line_is_compared_by_label():
-    vo, vn = cards_aghs._aghs_values_html("Bonus speed: +3%. Passive radius: 1200.", "Bonus speed: +3%. Radius: +200.")
-    assert vo == "Bonus speed: +3%. " + el.hl("Passive radius: 1200", "del") + "."
-    assert vn == "Bonus speed: +3%. " + el.hl("Radius: +200", "new") + "."
-    vo, vn = cards_aghs._aghs_values_html("Duration: 5.", "Duration: 6.")
-    assert vn == "Duration: " + el.hl("6", "rework") + "."
-
-
 def test_row_becomes_a_hidden_card(monkeypatch):
     texts = {"7.40c": "Gives 100 bonus radius when cast during Duel.\nRadius bonus in duel: 100.",
              "7.41": "Overwhelming Odds has larger radius.\nRadius: +100."}

@@ -44,6 +44,11 @@ numbers can be valued from the KV), and `ref_cost` — the median cost of purcha
 active, used for mana-cost rows of items without a price (neutral items).
 
 Usage:  python tools/fit_item_prices.py          # needs numpy + scipy (offline tool, not the build)
+        python tools/fit_item_prices.py --all    # price every patch anew: moves the weights of old patches
+
+Patches already in the file keep their prices: read with a later patch's tooltips an old item loses the stats its
+tooltip no longer names (2026-12-27: 7.42's texts took attack_speed_pct from every patch since 7.35). For the same
+reason each patch is read with its own tooltips.
 """
 import collections
 import json
@@ -118,10 +123,12 @@ def vkey(v):
     return [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", v)]
 
 
-def load_loc():
+def load_loc(version=None):
+    """{key: text} of the patch's own tooltips from the store; today's when it has none there."""
+    own = game_files.read(version, "resource/localization/abilities_english.txt") if version else None
     rx = re.compile(r'^\s*"([^"]+)"\s+"((?:[^"\\]|\\.)*)"', re.M)
     out = {}
-    for m in rx.finditer(open(LOC, encoding="utf-8").read()):
+    for m in rx.finditer(own or open(LOC, encoding="utf-8").read()):
         out.setdefault(m.group(1).lower(), m.group(2))
     return out
 
@@ -383,7 +390,9 @@ def write_json(data):
         f.write("{\n" + ",\n".join(parts) + "\n}\n")
 
 
-def main():
+def main(argv=()):
+    if not game_files.available():          # the old patches live only there: without it they would leave the table
+        sys.exit("the game-files store is not available (DOTA_FILES_DIR)")
     loc = load_loc()
     versions = sorted({r["version"] for r in RELEASE_HISTORY if kv_path(r["version"])}, key=vkey)
     names = set()
@@ -391,17 +400,31 @@ def main():
         names |= set(re.findall(r'^\t"(item_[a-z0-9_]+)"', open(kv_path(v), encoding="utf-8",
                                                                   errors="replace").read(), re.M))
     fmap = learn_field_map(loc, names)
-    out_v, out_c, out_meta, out_block, out_ref, out_nfs = {}, {}, {}, {}, {}, {}
-    last_nfs = None
-    history = []
-    for v in versions:
-        items = parse_version(v, loc, fmap)
+    old = {}
+    if os.path.exists(OUT) and "--all" not in argv:
+        with open(OUT, encoding="utf-8") as f:
+            old = json.load(f)
+    out_v, out_c, out_ref, out_block, out_nfs, n_pure = (
+        dict(old.get(k) or {}) for k in ("versions", "confidence", "ref_cost", "damage_block", "not_for_sale", "n_pure"))
+    new = [v for v in versions if v not in out_v]
+    if not new:
+        print(f"{len(versions)} versions, all priced already (--all prices them anew)")
+        return
+    if out_v and vkey(new[0]) < vkey(max(out_v, key=vkey)):
+        sys.exit(f"{new[0]} is older than patches already priced: run with --all and compare the weights")
+    last_nfs = out_nfs[max(out_nfs, key=vkey)] if out_nfs else None
+    history, meta = [], {}
+    for v in versions[max(0, versions.index(new[0]) - max(POOL_WINDOWS)):]:
+        items = parse_version(v, load_loc(v), fmap)
+        if v not in new:
+            history.insert(0, items)          # read only to be pooled into the new patches
+            continue
         nfs = sorted(n[5:] for n, it in items.items() if it["cost"] > 0 and not it["purchasable"])
         if nfs != last_nfs:                  # stored at change points only
             out_nfs[v] = last_nfs = nfs
         prices, conf, meta = fit_version(items, history)
         history.insert(0, items)
-        out_v[v], out_c[v], out_meta[v] = prices, conf, meta
+        out_v[v], out_c[v], n_pure[v] = prices, conf, meta["n_pure"]
         out_ref[v] = ref_cost(items)
         out_block[v] = {n[5:]: it["stats"]["damage_block"] for n, it in sorted(items.items())
                         if "damage_block" in it["stats"]}
@@ -416,14 +439,14 @@ def main():
            "versions where the list changes (valid until the next entry).")
     data = {"_doc": doc, "versions": out_v, "confidence": out_c, "ref_cost": out_ref,
             "damage_block": out_block, "not_for_sale": out_nfs,
-            "n_pure": {v: m["n_pure"] for v, m in out_meta.items()}}
+            "n_pure": n_pure}
     write_json(data)
     last = versions[-1]
-    print(f"{len(versions)} versions, {last}: {out_meta[last]['n_pure']} pure items")
+    print(f"{len(versions)} versions, {last}: {n_pure[last]} pure items")
     print(f"{'stat':22s} {'price':>8s} {'conf':7s} {'anchor':>8s}")
     for s in sorted(out_v[last]):
-        print(f"{s:22s} {out_v[last][s]:8.2f} {out_c[last][s]:7s} {out_meta[last]['anchors'].get(s, ''):>8}")
+        print(f"{s:22s} {out_v[last][s]:8.2f} {out_c[last][s]:7s} {meta['anchors'].get(s, ''):>8}")
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

@@ -337,9 +337,7 @@
 }
 /* Patch-page toolbar: tags and group chips in ONE row, no "Tags:" / "Group:" labels — a thin
    vertical line parts them, like the hero / item / unit pages. */
-.legend-stack { flex-direction: row; align-items: center; gap: var(--sp-6); }
 .legend-categories:empty { display: none; }
-.ec-vsep { background: var(--gold-line-soft); margin: 0 var(--sp-6); }
 /* Tag colours: NEW and REWORK were too dim, DEL was nearly NERF's colour. NEW = warm gold,
    REWORK = clear violet, DEL = wine (rose-red, apart from NERF's orange-red). */
 .badge.new    { color: #d4ae55; background: rgba(220, 175, 95, 0.10);  border-color: rgba(220, 175, 95, 0.38); }
@@ -365,11 +363,6 @@
               inset 0 0 6px color-mix(in srgb, currentColor 22%, transparent);
   text-shadow: 0 0 2px currentColor, 0 0 8px color-mix(in srgb, currentColor 75%, transparent);
 }
-/* The one-row tags + groups are wider: on narrower screens the patch facts give way first
-   (then only "Released" stays) so the search box never covers them. */
-@media (max-width: 1760px) { .toolbar-patch-info .ti-after { display: none; } }
-@media (max-width: 1560px) { .toolbar-patch-info .ti-live { display: none; } }
-@media (max-width: 1400px) { .toolbar-patch-info { display: none; } }
 /* Patch-page search: the same height as the tag / group chips beside it (19px) so the toolbar
    reads as one row of equal pieces (it was a 35px field towering over the chips). */
 .toolbar .search-box input {

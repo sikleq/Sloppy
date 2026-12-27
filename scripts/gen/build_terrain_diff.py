@@ -235,14 +235,14 @@ def zone_outlines(polys):
 
 
 STRONG, MODERATE = 150, 100     # max bonus movement speed of a strong / moderate current (7.38)
-ALL_STRONG_FROM = 41            # 7.41: "All sections of currents now give a max movement speed bonus of 150"
+ALL_STRONG_FROM = 741           # 7.41: "All sections of currents now give a max movement speed bonus of 150"
 
 
 def current_max_bonus(cur, code):
     """A current's max bonus movement speed. The map files mark each node strong (2) or moderate (1) — every current of
     7.38-7.41f is one strength end to end (tests/test_map_layers.py) — and still do since 7.41, where the notes made
     them all 150."""
-    if code.startswith("7") and int(code[1:3]) >= ALL_STRONG_FROM:          # "741f" -> 41; 6.83 maps had none
+    if int(code[:3]) >= ALL_STRONG_FROM:          # "741f" -> 741, "800" too; 6.83 maps had none
         return STRONG
     return STRONG if 2 in (cur.get("types") or []) else MODERATE
 

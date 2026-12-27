@@ -27,3 +27,10 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: python scripts/audit/audit_all.py
+
+      # Valve edits the notes after a release; the page must follow (audit 2026-12-27)
+      - name: Notes — did Valve change the newest patches' text
+        if: always()
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python tools/notes_refresh.py --latest 4

@@ -223,6 +223,9 @@
     });
   }
 
+  // "Only Auras" hides rows: the unit's picture and level go to its first VISIBLE row, also after a sort
+  const shownRows = rows => (table.classList.contains('filter-auras') ? rows.filter(tr => tr.matches('.ua-row-aura')) : rows);
+
   function applySort(col, dir) {
     unmergeAbilityRuns();             // restore full cells before index-based sort
     const idx = colIndex[col];
@@ -239,7 +242,7 @@
     const snap = snapAnims(rows);
     rows.forEach(tr => tbody.appendChild(tr));
     restoreAnims(snap);
-    groupRows(rows);
+    groupRows(shownRows(rows));
   }
 
   headers.forEach(th => {
@@ -256,7 +259,7 @@
         const snap0 = snapAnims(originalOrder);
         originalOrder.forEach(tr => tbody.appendChild(tr));
         restoreAnims(snap0);
-        groupRows(originalOrder);
+        groupRows(shownRows(originalOrder));
         mergeAbilityRuns(originalOrder);   // re-merge in default order
       } else {
         const dir = sortState === 1 ? -1 : 1;

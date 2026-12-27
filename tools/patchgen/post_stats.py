@@ -367,9 +367,13 @@ def _shared_props_first(old_rows, new_rows):
     new_keys = [_prop_key(r[1]) for r in new_rows]
     shared = [k for k in old_keys if k in new_keys]
     def order(rows, keys):
-        first = [rows[keys.index(k)] for k in shared]
-        rest = [r for r, k in zip(rows, keys) if k not in shared]
-        return first + rest
+        left = list(zip(keys, rows))                    # each row once, also when a side has a stat twice
+        first = []
+        for k in shared:
+            i = next((i for i, (key, _r) in enumerate(left) if key == k), None)
+            if i is not None:
+                first.append(left.pop(i)[1])
+        return first + [r for _k, r in left]
     return order(old_rows, old_keys), order(new_rows, new_keys)
 
 

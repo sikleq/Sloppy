@@ -2,6 +2,7 @@
 The owner 2026-10-05: "decode dota.vhcg and make a height layer" — from our own files only."""
 from patch.css_bundle import read_css
 from patch.js_bundle import read_js
+import json
 import os
 import struct
 import sys
@@ -75,6 +76,9 @@ def test_every_terrain_map_file_has_its_heights():
     Since 2026-10-05 the heights are separate pictures, so the page can switch them one by one."""
     codes = [n[len("gridnav_"):-len(".gnv.gz")] for n in os.listdir(os.path.join(_ROOT, "data", "map"))
              if n.startswith("gridnav_")]
+    with open(os.path.join(_ROOT, "data", "map", "renders.json"), encoding="utf-8") as f:
+        shown = set(json.load(f)["pictures"])          # 7.36, 7.37c, 7.37d have the grid only: no Terrain page
+    codes = [c for c in codes if f"{c[0]}.{c[1:]}" in shown]
     assert codes
     for code in codes:
         ver = f"{code[0]}.{code[1:]}"

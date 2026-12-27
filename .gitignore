@@ -46,6 +46,10 @@ dist/
 # Also force-added (2026-10-21): 7.31, 7.38, 7.41, 7.41a-d, 7.41f — the versions tests/test_generator.py generates.
 # Without them CI fetched dota2.com live and failed whenever Valve answered with an empty body.
 data/*_datafeed.json
+# ...and every patch from 7.40 on: the daily check (audit-live.yml) compares them with Valve's notes of today, so a
+# new patch's snapshot must reach git by itself (audit 2026-12-27: 7.42a had been left out)
+!data/7.[4-9][0-9]*_datafeed.json
+!data/[89].*_datafeed.json
 
 # Abandoned logo experiment — kept locally, not committed
 icons/Pixel Logo.gif

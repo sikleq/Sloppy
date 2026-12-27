@@ -177,7 +177,7 @@ def build():
     # General changes: Valve's own rows of the label (the 7.42 draft dropped them; generator _render_neutral_creep)
     W(plain_header("General changes", dynamics=False))
     W(ul_open())
-    W(li("Now gold bounty upgrade alternates between +1 min gold bounty and +1 max bounty every minute", t("NEW")))
+    W(li("Now gold bounty upgrade alternates between +1 min gold bounty and +1 max bounty every cycle", t("NEW")))
     W(li("XP bounty upgrade decreased from 5 to 4 per cycle", b(5, 4)))
     W(li("Gold bounty no longer increases by 1 per cycle", t("DEL")))
     W(li("Neutral creeps can now walk through both Radiant and Dire defender's gates", t("REWORK")))

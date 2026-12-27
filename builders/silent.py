@@ -141,8 +141,8 @@ def load_hero_abilities(version: str) -> dict[str, dict[str, dict]]:
             text = _decode_bytes(p.read_bytes())
             kv = parse_kv(text)
         except Exception as e:
-            print(f"  ⚠ parse failed: {p.name}: {e}", file=sys.stderr)
-            continue
+            # skipped, the hero's every ability would show as removed on the page (audit 2026-12-27)
+            raise ValueError(f"{version}/heroes/{p.name}: not readable ({e})") from e
         hero_slug = p.stem
         root = hero_ability_blocks(kv)       # DOTAAbilities, or 7.41f+ AbilityDefinitions
         if not isinstance(root, dict):

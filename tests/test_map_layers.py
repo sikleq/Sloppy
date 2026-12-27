@@ -81,7 +81,7 @@ def test_every_current_is_one_strength_end_to_end():
 
 
 # 7.42 added one movespeed path a lane, base to base, for lane creeps only (pathnodenpctype 1; server.dll 6989):
-# not river currents. DEMOS 2026-11-21: the Terrain page drew them as 3 extra "+150" streams.
+# not river currents. 2026-11-21: the Terrain page drew them as 3 extra "+150" streams.
 _CREEP_PATH_STARTS = {(-5888, -6016), (5568, 5760), (6048, 5344)}     # bot, top, mid
 
 

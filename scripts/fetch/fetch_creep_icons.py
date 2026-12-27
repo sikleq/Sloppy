@@ -35,7 +35,7 @@ def fetch(slug):
     out = UNITS_DIR / f"{slug}.png"
     try:
         r = requests.get(url, timeout=15)
-        if r.status_code == 200 and r.content:
+        if r.status_code == 200 and r.content[:8] == b"\x89PNG\r\n\x1a\n":      # an error page may come with 200
             atomic_write_bytes(out, r.content)
             return slug, "OK", len(r.content)
         return slug, str(r.status_code), 0

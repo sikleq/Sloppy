@@ -136,9 +136,9 @@
   const iconHtml = (src, name, cls) => `<img class="${cls}" src="${src}" alt="${name}" loading="lazy">`;
   const quickFmt = v => Number(v || 0).toFixed(2).replace(/\.00$/, '');
   const patchKey = v => {
-    const m = String(v || '').match(/^7\.(\d+)([a-z]?)/);
+    const m = String(v || '').match(/^(\d+)\.(\d+)([a-z]?)/);
     if (!m) return [0, 0];
-    return [parseInt(m[1], 10), m[2] ? m[2].charCodeAt(0) - 96 : 0];
+    return [parseInt(m[1], 10) * 1000 + parseInt(m[2], 10), m[3] ? m[3].charCodeAt(0) - 96 : 0];
   };
   const patchGe = (a, b) => {
     const [x1, y1] = patchKey(a), [x2, y2] = patchKey(b);
@@ -424,11 +424,7 @@
     const enchantItem = panel.dataset.enchantItem || '';
     if (enchantItem) itemEntries.push({ id: enchantItem, mode: itemModes.enchant || null, slot: 'enchant' });
     const baubleLevel = Math.max(0, Math.min(100, parseInt(panel.querySelector('[data-field="bauble-level"]')?.value || '0', 10) || 0));
-    const custom = { hp: null, mp: null, hpr: null, mpr: null, armor: null, mr: null, evasion: null };
-    panel.querySelectorAll('[data-custom]').forEach(inp => {
-      custom[inp.dataset.custom] = inp.value === '' ? null : (Number(inp.value) || 0);
-    });
-    return { hero: byHero.get(heroId) || heroes[0], level, itemEntries, baubleLevel, custom };
+    return { hero: byHero.get(heroId) || heroes[0], level, itemEntries, baubleLevel };
   }
 
   function slotAcceptsItem(slot, item) {
@@ -750,13 +746,6 @@
     let hpr = ((Number(s.hpr) || 0) + str * C.hprStr + heroLabInnate('hpr', s, a, lvl, hp, includeInnates) + itemsTotal.hpr - itemsTotal.hpRegenReduce) * (1 + (itemsTotal.healthRestoration + heroLabInnatePct('hpr', s, lvl, includeInnates)) / 100)
       + hp * (itemsTotal.hprPct + itemsTotal.maxHpRegen) / 100;
     let mpr = isHuskar ? 0 : ((Number(s.mpr) || 0) + mprFromAttr + heroLabInnate('mpr', s, a, lvl, hp, includeInnates) + itemsTotal.mpr) * (1 + (itemsTotal.mprAmp + heroLabInnatePct('mpr', s, lvl, includeInnates)) / 100);
-    if (st.custom.hp !== null) hp = Math.round(st.custom.hp);
-    if (st.custom.mp !== null && !isHuskar) mp = Math.round(st.custom.mp);
-    if (st.custom.hpr !== null) hpr = st.custom.hpr;
-    if (st.custom.mpr !== null && !isHuskar) mpr = st.custom.mpr;
-    if (st.custom.armor !== null) armor = st.custom.armor;
-    if (st.custom.mr !== null) mr = st.custom.mr;
-    if (st.custom.evasion !== null) evasion = st.custom.evasion;
     const primary = primaryDmg(s, { str, agi, int }, includeInnates);
     const dmgInnate = heroLabInnate('dmg', s, { str, agi, int }, lvl, hp, includeInnates);
     const whiteDmin = (Number(s.dmin) || 0) + primary + dmgInnate;
@@ -786,8 +775,7 @@
     const dvision = Math.round(((Number(s.dvision) || 0) + itemsTotal.dvision) * (1 - itemsTotal.visionReduce / 100));
     const nvision = Math.round(((Number(s.nvision) || 0) + itemsTotal.nvision + heroLabInnate('nvision', s, a, lvl, hp, includeInnates)) * (1 - itemsTotal.visionReduce / 100));
     // Elder Titan Momentum: armor from bonus MS — added after ms is known.
-    // Skip when armor was explicitly overridden (custom value is authoritative).
-    if (st.custom.armor === null) armor += elderTitanMomentumArmor(s, ms, lvl, includeInnates);
+    armor += elderTitanMomentumArmor(s, ms, lvl, includeInnates);
     const armorPct = armorFactor(armor) * 100;
     const manaShield = manaShieldEhp(s, mp, lvl, includeInnates);
     const ehpPhys = hp / Math.max(0.01, 1 - armorFactor(armor)) + manaShield;
@@ -1060,7 +1048,7 @@
     const plus2 = plus2At(st.level);
     const strRow = attrRow('str', base.str - plus2, vals.str, strGain, primaryDmgStr, strDetail, attr === 'str');
     const agiRow = attrRow('agi', base.agi - plus2, vals.agi, agiGain, primaryDmgAgi, agiDetail, attr === 'agi');
-    const intRow = attrRow('int', base.int - plus2, vals.int, intGain, primaryDmgInt, intDetail, attr === 'int');
+    const intRow = attrRow('int', Math.max(0, base.int - plus2), vals.int, intGain, primaryDmgInt, intDetail, attr === 'int');
     let uniRow = '';
     if (attr === 'uni') {
       const uniBase = base.str + base.agi + base.int;
@@ -1397,7 +1385,6 @@
       }
       return;
     }
-    if (e.target.matches('[data-custom]')) update();
   });
   document.addEventListener('change', (e) => {
     if (e.target.matches('[data-innates-toggle], [data-hl-merge-positive-toggle], [data-hl-diff-percent-toggle]')) {

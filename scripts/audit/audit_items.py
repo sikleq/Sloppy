@@ -45,6 +45,7 @@ for slug, name in valve.items():
 # ITEM_SLUG lives in the patch/ package; item_header() calls live in content/.
 sys.path.insert(0, str(ROOT))
 from patch.images import ITEM_SLUG as item_slug_map
+from patch.known_exceptions import KNOWN_NON_DATAFEED_ITEMS
 
 content_src = "\n".join(p.read_text(encoding="utf-8")
                         for p in sorted((ROOT / "content").glob("*.py")))
@@ -68,6 +69,8 @@ for display in calls:
     valve_display = valve.get(resolved_slug)
     icon_present = (icons_dir / f"{resolved_slug}.png").exists()
 
+    if valve_display is None and resolved_slug in KNOWN_NON_DATAFEED_ITEMS and icon_present:
+        continue
     if valve_display is None:
         # Slug doesn't exist in Valve data at all
         problems.append((display, resolved_slug, valve_display, icon_present, "slug NOT in Valve data"))
@@ -89,3 +92,4 @@ for display, slug, valve_d, icon, note in problems:
     print(f"    valve live name           : {valve_d}")
     print(f"    icon present              : {icon}")
     print()
+sys.exit(1)          # audit_all.py reads only this: printed and passed, a problem went unseen (audit 2026-12-27)

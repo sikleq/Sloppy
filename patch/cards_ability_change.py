@@ -306,10 +306,6 @@ def _ability_change(old, new, summary, tag, sub, rows_first):
 
     if unified:
         _State.next_ul_is_hero_stats = False
-        if not sub and (_State.current_hero or _State.current_unit) and not _State.seen_abilities_subgroup:
-            out = ''
-            out += '<h4 class="subgroup">Abilities</h4>'
-            _State.seen_abilities_subgroup = True
         unified_icon = _new_icon
         is_innate = bool(new.get("innate"))
         old_is_innate = (not single_new) and bool(old.get("innate"))

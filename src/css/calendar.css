@@ -41,10 +41,6 @@
      table's scroll width), so sticky-left keeps them filling the viewport. */
   box-sizing: border-box;
 }
-.creeps-scroll > .mr-blurb.inbox-bar {
-  margin: 0;
-  padding: var(--sp-20) var(--sp-28) 0;
-}
 .creeps-scroll > .cal-toggle-bar.inbox-bar {
   height: auto;
   margin: 0;

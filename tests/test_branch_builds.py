@@ -143,7 +143,7 @@ def test_validate_rejects_the_same_change_twice():
 def test_the_job_never_commits_fewer_builds_than_it_had():
     """A broken poll or merge that loses builds must stop the job, not overwrite the data branch (test audit 12-19)."""
     wf = (ROOT / ".github" / "workflows" / "branch-builds.yml").read_text(encoding="utf-8")
-    guard, same = wf.index('if [ "$after" -lt "$before" ]'), wf.index('if [ "$before" = "$after" ]; then exit 0; fi')
+    guard, same = wf.index('if [ "$after" -lt "$before" ]'), wf.index("sys.exit(a != b)")
     assert guard < same and "exit 1" in wf[guard:same]
 
 

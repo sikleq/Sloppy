@@ -46,7 +46,10 @@ jobs:
       - name: Take in the data branch's copy
         id: data
         run: |
-          if git fetch origin data-branch-builds; then
+          code=0; git ls-remote --exit-code origin refs/heads/data-branch-builds > /dev/null || code=$?
+          if [ "$code" != 0 ] && [ "$code" != 2 ]; then echo "::error::data-branch-builds not read"; exit 1; fi
+          if [ "$code" = 0 ]; then
+            git fetch origin data-branch-builds
             git show FETCH_HEAD:data/branch_builds.json > "$RUNNER_TEMP/branch_builds.json"
             echo "copy=$RUNNER_TEMP/branch_builds.json" >> "$GITHUB_OUTPUT"
           fi
@@ -63,12 +66,6 @@ jobs:
           if [ -n "$COPY" ]; then extra="$extra --merge-from $COPY"; fi
           python scripts/fetch/fetch_branch_builds.py --state .cache/branch_builds_state.json $extra
 
-      - name: Save the last checks
-        uses: actions/cache/save@v6
-        with:
-          path: .cache/branch_builds_state.json
-          key: branch-builds-state-${{ github.run_id }}
-
       - name: Commit new builds to the data branch
         id: commit
         env:
@@ -78,7 +75,9 @@ jobs:
           if [ -n "$COPY" ]; then before=$(count "$COPY"); else before=$(git show HEAD:data/branch_builds.json > "$RUNNER_TEMP/main.json" && count "$RUNNER_TEMP/main.json"); fi
           after=$(count data/branch_builds.json)
           if [ "$after" -lt "$before" ]; then echo "::error::builds went from $before to $after, not committed"; exit 1; fi
-          if [ "$before" = "$after" ]; then exit 0; fi
+          # the same number of builds may still hold a corrected time
+          old="$COPY"; [ -n "$old" ] || old="$RUNNER_TEMP/main.json"
+          if python -c "import json,sys; a,b=(json.load(open(p))['builds'] for p in sys.argv[1:]); sys.exit(a != b)" "$old" data/branch_builds.json; then exit 0; fi
           cp data/branch_builds.json "$RUNNER_TEMP/new.json"
           git checkout -- data/branch_builds.json
           if [ -n "$COPY" ]; then git checkout -B data-branch-builds FETCH_HEAD; else git checkout -B data-branch-builds; fi
@@ -89,6 +88,13 @@ jobs:
           git commit -m "data: test-server builds ($after version changes)"
           git push origin data-branch-builds
           echo "new=true" >> "$GITHUB_OUTPUT"
+
+      # after the commit: saved before it, a failed push lost the build (the next poll saw nothing new)
+      - name: Save the last checks
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/branch_builds_state.json
+          key: branch-builds-state-${{ github.run_id }}
 
       - name: Deploy the site with the new builds
         if: steps.commit.outputs.new == 'true'

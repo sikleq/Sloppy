@@ -122,8 +122,9 @@ def _load_abil_by_patch(patches):
         try:
             raw_ab = _json.loads(open(ap_path, encoding="utf-8").read())
             abil_by_patch[v] = {s: _norm_abil_fields(f) for s, f in raw_ab.items()}
-        except Exception:
-            abil_by_patch[v] = {}
+        except (OSError, ValueError) as e:
+            # the patch is left out, not kept as "no abilities": an empty one hid the next patch's changes too
+            print(f"  [WARN] creeps history: {v}/npc_abilities.json not read, the patch is left out ({e})")
     return abil_by_patch
 
 

@@ -4,23 +4,6 @@
 
 /* Notes section below the creeps table — long prose cells the spreadsheet
 /* ───────────────────────── MANA REGEN TABLE ───────────────────────────── */
-.mr-blurb {
-  /* Spans the full page width on every table page (Neutral Creeps /
-     Neutral Abilities / Mana Items) — no max-width clamp. The toolbar's
-     padding-top below handles the gap to the View / Price controls. */
-  margin: var(--sp-4) 0 0;
-  font-size: var(--fs-s);
-  line-height: var(--lh-normal);
-  color: var(--text-dim);
-}
-.mr-blurb strong { color: var(--text-main); font-weight: var(--fw-semi); }
-.mr-blurb code {
-  background: rgb(var(--text-dimmer-rgb) / 0.12);
-  padding: 1px var(--sp-4);
-  border-radius: var(--r-s);
-  font-size: var(--fs-s);
-  color: var(--text-main);
-}
 .mr-table {
   width: 100%;
   border-collapse: collapse;

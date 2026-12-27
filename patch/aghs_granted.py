@@ -95,7 +95,11 @@ def granted(version="*") -> dict:
         d = _data(version)
         return d[0] if d else {}
     if not _ANY:
-        for v in _versions():
+        from .meta import RELEASE_HISTORY
+        rank = {r["version"]: i for i, r in enumerate(RELEASE_HISTORY)}        # newest first
+        # the newest patch's answer wins (Meepo's Petrify: Shard once, Scepter later); a set's own order changed
+        # from run to run (audit 2026-12-27)
+        for v in sorted(_versions(), key=lambda x: (rank.get(x, len(rank)), x)):
             for slug, kind in (_data(v) or ({}, set()))[0].items():
                 _ANY.setdefault(slug, kind)
         _ANY.setdefault("", "")                      # computed, even when empty

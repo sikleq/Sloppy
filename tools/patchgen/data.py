@@ -23,6 +23,7 @@ def _load_patchnotes_loc(version):
     ver_key = version.replace('.', '_')
     prefix = f'DOTA_Patch_{ver_key}_'
     result = {}  # hero_slug -> {text_norm -> ability_slug or None}
+    heroes = sorted((slug for _name, slug in _load_herolist().values() if slug), key=len, reverse=True)
     # Regex to parse KV lines: "KEY"\t\t"VALUE"
     _KV = re.compile(r'^"([^"]+)"\s+"([^"]*)"')
     with open(p, encoding='utf-8') as f:
@@ -34,39 +35,14 @@ def _load_patchnotes_loc(version):
             if not key.startswith(prefix):
                 continue
             rest = key[len(prefix):]  # e.g. "kez_kez_kazurai_katana_4" or "kez_3"
-            # Split to identify hero slug (first token) vs ability slug
-            parts = rest.split('_')
-            if not parts:
-                continue
-            hero_slug = parts[0]
-            # The ability slug follows the hero slug. Hero slugs can be
-            # multi-word (e.g. "ancient_apparition"), so we match greedily:
-            # look for the longest prefix of parts that is a known hero slug,
-            # then the next segment(s) before a trailing _N or _info form the
-            # ability slug.  We approximate: if parts[1] == hero_slug_part[0]
-            # (i.e. the ability slug also starts with the hero slug), then the
-            # ability slug starts at parts[0] and extends until we hit a
-            # pure-numeric suffix or "_info".
-            # Simpler heuristic: strip trailing _N and _info suffixes, then
-            # if what remains has more tokens than the hero part, the extras
-            # are the ability slug.
-            tail = parts[1:]  # everything after hero_slug
-            # Strip trailing _info
-            if tail and tail[-1] == 'info':
-                tail = tail[:-1]
-            # Strip trailing pure-numeric token
-            if tail and tail[-1].isdigit():
-                tail = tail[:-1]
-            # Remaining tail: if non-empty AND starts with hero_slug (ability
-            # slugs typically start with hero slug, e.g. kez_kazurai_katana),
-            # reconstruct ability slug as hero_slug + _ + '_'.join(tail).
-            if tail and tail[0] == hero_slug:
-                ability_slug = '_'.join([hero_slug] + tail[1:]) if len(tail) > 1 else None
-            elif tail:
-                # ability slug doesn't share hero prefix (rare) — use as-is
-                ability_slug = '_'.join([hero_slug] + tail)
-            else:
-                ability_slug = None  # hero-level note
+            # the longest hero slug the key starts with ("crystal_maiden", not "crystal": before 2026-12-27 no hero of two
+            # words had its notes here); not a hero (items, general) = the first word, as before
+            hero_slug = next((h for h in heroes if rest == h or rest.startswith(h + '_')), rest.split('_')[0])
+            tail = rest[len(hero_slug):].strip('_')
+            tail = re.sub(r'(?:^|_)info$', '', tail)
+            tail = re.sub(r'(?:^|_)\d+$', '', tail)
+            # an ability's own slug as the game writes it ("kez_kazurai_katana"); none = a note of the hero
+            ability_slug = (tail if tail.startswith(hero_slug + '_') else f'{hero_slug}_{tail}') if tail else None
             text_norm = re.sub(r'\s+', ' ', text).lower().strip()
             # a set: the same text can belong to two abilities (7.37d Omniknight: Purification and Repel both "Mana
             # Cost increased from 80/95/110/125 to 90/105/120/135") — the last key won and the first row read as misplaced

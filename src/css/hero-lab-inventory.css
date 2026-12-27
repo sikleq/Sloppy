@@ -448,20 +448,6 @@
 .hl-bar-mp .hl-bar-regen {
   color: #a9d2ff;
 }
-.hl-custom {
-  border-top: var(--bw-1) solid rgba(190, 177, 134, 0.16);
-  border-bottom: var(--bw-1) solid rgba(190, 177, 134, 0.16);
-  padding: var(--sp-10) 0;
-  margin-bottom: var(--sp-10);
-}
-.hl-custom summary {
-  cursor: pointer;
-  color: #d7c276;
-  font-weight: var(--fw-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: var(--fs-xs);
-}
 .hl-diff-list {
   display: grid;
   gap: 1px;
@@ -483,13 +469,6 @@
 .hl-diff-row strong {
   color: var(--text-bright);
   font-variant-numeric: tabular-nums;
-}
-.hl-cost strong,
-.hl-kicker {
-  display: grid;
-  gap: var(--sp-4);
-  margin-bottom: var(--sp-14);
-  text-align: center;
 }
 .hl-diff-head {
   margin: 0 0 var(--sp-4);

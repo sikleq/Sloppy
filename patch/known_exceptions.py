@@ -208,3 +208,6 @@ KNOWN_UNSLOTTED_REAL = {
     "brewmaster_primal_split_storm_brewling": "Primal Split's tooltip sub-ability: the Storm Brewling's stats (7.42)",
     "brewmaster_primal_split_fire_brewling": "Primal Split's tooltip sub-ability: the Fire Brewling's stats (7.42)",
 }
+
+# Items of old patch pages that Valve's item list no longer has (scripts/audit/audit_items.py)
+KNOWN_NON_DATAFEED_ITEMS = {"desolator_2"}          # Stygian Desolator

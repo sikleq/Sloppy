@@ -569,7 +569,7 @@ def _abil_damage(g):
     dmg = next((g(k) for k in _DAMAGE_KEYS if g(k)), '')     # more keys than av_damage (7.42 Seal Flop, Big Boulder)
     dmg_creeps = g('av_damage_creeps')
     if dmg and dmg_creeps:
-        return f'{_prog(dmg)} (герои) / {_prog(dmg_creeps)} (крипы)'
+        return f'{_prog(dmg)} (heroes) / {_prog(dmg_creeps)} (creeps)'
     if dmg:
         return _prog(dmg)
     if g('av_damage_per_second'):
@@ -594,9 +594,9 @@ def _abil_duration(g):
     hd, nd = g('av_hero_duration'), g('av_non_hero_duration')
     hsd, nsd = g('av_hero_stun_duration'), g('av_non_hero_stun_duration')
     if hd and nd:
-        return f'{_prog(hd)} (герои) / {_prog(nd)} (крипы)'
+        return f'{_prog(hd)} (heroes) / {_prog(nd)} (creeps)'
     if hsd and nsd:
-        return f'{_prog(hsd)} (герои) / {_prog(nsd)} (крипы)'
+        return f'{_prog(hsd)} (heroes) / {_prog(nsd)} (creeps)'
     from builders.creeps_auto_props import _DURATION_KEYS
     return _prog(next((g(k) for k in _DURATION_KEYS if g(k)), '') or hd or hsd)   # 7.42 Blight's armor duration
 
@@ -606,7 +606,7 @@ def _abil_cast_range(g):
     cr = _prog(g('AbilityCastRange'))
     jr = g('av_jump_range') or g('av_bounce_range')
     if cr and jr:
-        return f'{cr} ({_prog(jr)} у прыжков)'
+        return f'{cr} ({_prog(jr)} bounce)'
     return cr
 
 

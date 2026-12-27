@@ -51,6 +51,9 @@ def fetch_datafeed(version):
     # Valve wraps in {"success": true, "result": {...}} — unwrap if needed
     if 'result' in d and 'patch_notes' in d.get('result', {}):
         d = d['result']['patch_notes']
+    if not any(d.get(k) for k in ('general_notes', 'items', 'neutral_items', 'neutral_creeps', 'heroes')):
+        # not cached: an empty answer would stay the patch's notes for good and give an empty draft
+        raise RuntimeError(f'{url} returned no patch notes (keys: {sorted(d)[:6]}); is {version} out yet?')
     os.makedirs(os.path.join(_HERE, 'data'), exist_ok=True)
     with atomic_open(p, 'w', encoding='utf-8') as f:
         json.dump(d, f, ensure_ascii=False, indent=2)

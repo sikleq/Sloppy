@@ -2,6 +2,8 @@
 hidden below 3 changed patches."""
 import json
 
+import pytest
+
 from builders import entity_changes as ec
 
 DYN = {"patches": [{"version": "7.42"}, {"version": "7.41"}, {"version": "7.40"}, {"version": "7.39"}]}
@@ -23,7 +25,7 @@ def test_martyrdom_is_a_current_chen_ability():
     # owner 2026-11-24: the Zealot gets Martyrdom from the game's code, it is not removed
     from patch.meta import latest_stats_version
     if not (ec._HERE / "data" / "stats" / latest_stats_version() / "heroes" / "npc_dota_hero_chen.txt").exists():
-        return
+        pytest.skip("raw game files not laid out")
     assert "Martyrdom" in ec._hero_kit("chen")
 
 

@@ -493,7 +493,8 @@
     }
   },
   "item_vladmir": {
-    "ItemCost": 2700
+    "ItemCost": 2700,
+    "mana_regen_aura": 1.75
   },
   "item_recipe_buckler": {
     "ItemCost": 250,
@@ -1375,7 +1376,8 @@
   "item_helm_of_the_overlord": {
     "AbilityCooldown": 45,
     "AbilityManaCost": 0,
-    "ItemCost": 6300
+    "ItemCost": 6300,
+    "mana_regen_aura": 1.75
   },
   "item_recipe_maelstrom": {
     "ItemCost": 0,

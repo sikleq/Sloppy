@@ -36,7 +36,6 @@ def save_index_html():
     }
     # Arcana (Neutral Abilities) lives under the Materials sub-nav, so it has no
     # hub tile of its own.
-    _INV_PLACEHOLDERS = []
 
     def _link_tile(key):
         label, href = _INV_LINKS[key]
@@ -120,15 +119,6 @@ def save_index_html():
         '</span>'
         '<span class="inv-cap">Support</span>'
         '</a>'
-    )
-    empties = ''.join(
-        f'<span class="inv-cell inv-ph" title="placeholder">'
-        f'<span class="inv-slot">'
-        f'<img class="inv-icon" src="icons/ui/gothic/icon_{key}.png" alt="">'
-        f'</span>'
-        f'<span class="inv-cap">{label}</span>'
-        f'</span>'
-        for key, label in _INV_PLACEHOLDERS
     )
     # Support sub-panel — hidden until the Support tile is clicked, then it
     # replaces the grid (the book heading + divider stay). Two ways to support:
@@ -255,7 +245,7 @@ def save_index_html():
         '</div>'
         f'{divider_row}'
         '<div class="inv-stage">'
-        f'<div class="inv-grid">{"".join(cells)}{empties}</div>'
+        f'<div class="inv-grid">{"".join(cells)}</div>'
         f'{support_panel}'
         f'{creeps_panel}'
         f'{heroes_panel}'
@@ -284,7 +274,7 @@ def save_index_html():
             _sig_data = _json.load(_f)
         _names = [str(u).strip() for u in _sig_data.get('names', []) if str(u).strip()]
         _hidden = int(_sig_data.get('hidden', 0) or 0)
-    except (FileNotFoundError, ValueError, OSError):
+    except FileNotFoundError:           # a broken file stops the build: made-up names must not replace the real ones
         _names = []
 
     if not _names:

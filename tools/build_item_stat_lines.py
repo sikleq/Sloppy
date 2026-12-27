@@ -25,6 +25,8 @@ OUT = os.path.join(fp.HERE, "data", "rules", "item_stat_lines.json")
 
 
 def main():
+    if not fp.game_files.available():       # the old patches live only there: without it they would leave the table
+        sys.exit("the game-files store is not available (DOTA_FILES_DIR)")
     loc = fp.load_loc()
     versions = sorted({r["version"] for r in fp.RELEASE_HISTORY if fp.kv_path(r["version"])}, key=fp.vkey)
     names = set()

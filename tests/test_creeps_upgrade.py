@@ -17,7 +17,8 @@ def test_the_toolbar_has_the_upgrade_box():
 
 def test_the_steps_match_the_games_values():
     js = (ROOT / "src" / "js" / "creeps-upgrade.js").read_text(encoding="utf-8")
-    kv = (ROOT / "data" / "stats" / "7.42" / "npc_abilities.txt")
+    from patch.meta import latest_stats_version
+    kv = ROOT / "data" / "stats" / latest_stats_version() / "npc_abilities.txt"
     if kv.exists():
         block = kv.read_text(encoding="utf-8").split('"neutral_upgrade"')[1].split('"AbilityCastAnimation"')[0]
         vals = dict(re.findall(r'"(\w+)"\s+"([\d.]+)"', block))

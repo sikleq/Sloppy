@@ -266,13 +266,13 @@ def test_tables_list_only_items_that_are_in_the_game():
     import dormant_curio
     import item_potency as ip
     from patch.rosters import items_in_game, items_removed
+    was = items_in_game("7.42")            # that patch by name: under "if newest == 7.42" 7.42a switched the checks off
+    assert {"item_nothl_sigil", "item_helm_of_the_undying", "item_javelin"}.isdisjoint(was)
+    assert {"item_dormant_curio", "item_blink", "item_skadi"} <= was
+    assert {"item_helm_of_the_undying", "item_javelin"} <= items_removed("7.42")         # behind "Removed"
+    assert "item_nothl_sigil" not in items_removed("7.42")                               # never in the game
     v = ip._versions()[-1]
     live = items_in_game(v)
-    if v == "7.42":
-        assert {"item_nothl_sigil", "item_helm_of_the_undying", "item_javelin"}.isdisjoint(live)
-        assert {"item_dormant_curio", "item_blink", "item_skadi"} <= live
-        assert {"item_helm_of_the_undying", "item_javelin"} <= items_removed(v)          # behind "Removed"
-        assert "item_nothl_sigil" not in items_removed(v)                                # never in the game
     for flag in ("apply_curio_bonus", "apply_effectiveness"):
         assert all(key in live for _n, key, _s, _rows in ip._scaled_values(v, flag)), flag
     html = dormant_curio.render_html()

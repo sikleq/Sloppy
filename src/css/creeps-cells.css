@@ -114,12 +114,6 @@
 .unit-abilities-table.filter-auras td[data-col="effect2"],
 .unit-abilities-table.filter-auras th[data-col="effect3"],
 .unit-abilities-table.filter-auras td[data-col="effect3"] { min-width: 180px; }
-/* Flag glyphs (Stackable / Dispellable) — colours scoped to .ua-flag so the
-   column headers (th.ua-dispel etc.) stay default-coloured. */
-.unit-abilities-table .ua-flag { font-size: var(--fs-l); font-weight: var(--fw-bold); line-height: var(--lh-none); display: inline-block; }
-.unit-abilities-table .ua-flag.ua-yes  { color: var(--green-5); }            /* green check */
-.unit-abilities-table .ua-flag.ua-no   { color: var(--red-7); }            /* red x */
-.unit-abilities-table .ua-flag.ua-dispel        { color: var(--amber-5); text-shadow: 0 0 4px rgb(var(--amber-5-rgb) / 0.5); }  /* yellow star */
 /* Cell dashes — half size. */
 .unit-abilities-table .ua-dash,
 .creeps-table .ua-dash,
@@ -133,9 +127,6 @@
 .unit-abilities-table .ua-yn-yes    { color: var(--green-9); }   /* muted green */
 .unit-abilities-table .ua-yn-no     { color: var(--red-5); }   /* muted red */
 .unit-abilities-table .ua-yn-strong { color: var(--gold-dim); }   /* muted yellow (strong dispel) */
-/* Continuation rows of a multi-ability unit: no top border so the Lvl + Unit
-   cells read as one merged cell (icon shown only on the first row). */
-.unit-abilities-table td.ua-merge { border-top: none; }
 /* Raise the hovered sticky identity cell so its zoomed icon sits above
    neighbouring rows. Stays BELOW the pinned header (z 50/51/52) so a hovered
    row near the top can't paint over the header. */

@@ -693,7 +693,6 @@ def _series_numbers(value) -> list[float]:
         except (TypeError, ValueError):
             continue
     return out
-    return out
 
 
 def _resolve_pct(desc: str, fields: dict) -> str:
@@ -1133,7 +1132,6 @@ def _load_items(version: str) -> list[dict]:
             levels = []
             mode_map = {"default": "lvl1"}
             rec["bonus"] = {key: 0 for key in rec["bonus"].keys()}
-            rec["cost"] = 3000
             for idx, level_item in enumerate(level_items, start=1):
                 level_data = kv_items.get(level_item, {}) if idx > 1 else data
                 level_fields = dict(level_data) if isinstance(level_data, dict) else {}

@@ -8,7 +8,7 @@
   2. data/rules/talent_shift.json      - talent replacements: shift of the pro pick share
      data/rules/talent_tiers.json      - + level moves                       (model folder, signal K)
      Needs the research folder outputs/valve-revealed-weights-20260915 (KV history lives there);
-     skipped with a note when it is absent. New patch windows are read from the match database; history is cached.
+     without it the command FAILS (the talent tables would stay old). New patch windows are read from the match database; history is cached.
 
 Usage:  python tools/refresh_weights_data.py            # everything
         python tools/refresh_weights_data.py --fast     # skip the slow talent feature pass (~15 min)
@@ -29,8 +29,9 @@ def main():
     ok = run(["tools/fetch_skill_priority.py"], HERE)
     ok = run(["tools/fetch_item_adoption.py"], HERE) and ok
     if not os.path.isdir(MODEL):
-        print("model folder not found - talent tables not refreshed:", MODEL)
-        return 0 if ok else 1
+        # not a success: the talent tables stay old (audit 2026-12-27)
+        print("FAILED: model folder not found - talent tables NOT refreshed:", MODEL)
+        return 1
     steps = ["k_talent_picks_fetch.py", "b_talent_pairs.py"]
     if "--fast" not in sys.argv:
         steps.append("k_talent_features.py")

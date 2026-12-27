@@ -27,19 +27,26 @@ python tools/new_patch.py 7.42 --from enchant_values              # resume (afte
 | 1 | register | `RELEASE_HISTORY` row in `patch/meta.py` (version, date, filename; a new cycle gets its comment) | yes |
 | 2 | fetch | `scripts/fetch/extract_patchnotes.py <v> --local` or `fetch_gametracking.py <v> [--ref]` | yes (pick the patch's build: `tests/test_innate_history.py` fails on a snapshot taken before its patch) |
 | 3 | slim | `tools/slim_from_kv.py <v>` | yes |
-| 4 | meta | `build_site.py patch` (site_meta.json — before the top-ups, they map by date) | yes |
+| 4 | meta | `builders/build_patches.py` (site_meta.json — before the top-ups, they map by date) | yes |
 | 5 | store | `<store>/tools/build_store.py add <v> [--local]` — the patch's game files into our store (`--local`: from the installed game; with `--source gametracking`: from the archives) | only where the store is on this PC (`DOTA_FILES_DIR`) |
-| 5a | publish | `<store>/tools/publish.py` — checks (tags = builds.json, tests), saves the remote to `.cache/backups/`, pushes main and the tags (overwrites them after a rebuild); Claude may run it without asking | same |
-| 6–9 | top-ups | `fetch_npc_history`, `fetch_hero_history`, `fetch_ability_history` (read the store), `fetch_itemlist` (Valve's datafeed) | yes |
-| 10 | shops | `scripts/fetch/extract_shops.py` | local game only |
-| 11–12 | shared tables | `tools/build_abilities_slim.py`, `tools/build_herolist.py` | yes |
-| 13 | innate_history | `tools/build_innate_history.py` (which ability is each hero's innate, per patch) | yes |
-| 14–15 | history | `tools/build_item_stat_lines.py`, `tools/build_talent_slots.py` | only where the store is on this PC |
-| 16 | draft | `tools/generate_patch_code_v2.py <v>` | only while `content/p<code>.py` does not exist |
-| 17–18 | enchant | `scripts/gen/enchant_values.py`, `enchant_table.py <v>` | when the content file changes an enchantment (tiers from the game's `neutral_items.txt`) |
-| 19 | build | `build_site.py` | yes |
-| 20 | check | `tools/patch_check.py <v>` (its exit code is the command's) | yes |
+| 6 | client_version | `tools/build_patch_client_versions.py <v>` — the patch's live build, its exact release time | same |
+| 7 | publish | `<store>/tools/publish.py` — checks (tags = builds.json, tests), saves the remote to `.cache/backups/`, pushes main and the tags (overwrites them after a rebuild); Claude may run it without asking | same |
+| 8–11 | npc_units, heroes_raw, npc_abilities, itemlist | `fetch_npc_history`, `fetch_hero_history`, `fetch_ability_history` (read the store), `fetch_itemlist` (Valve's datafeed) | yes |
+| 12 | shops | `scripts/fetch/extract_shops.py` | local game only |
+| 13 | camp_table | `scripts/gen/camp_table.py <v>` — which creeps a camp may roll, from server.dll | local game only |
+| 14–15 | abilities_slim, herolist | `tools/build_abilities_slim.py`, `tools/build_herolist.py` | yes |
+| 16 | innate_history | `tools/build_innate_history.py` (which ability is each hero's innate, per patch) | yes |
+| 17–19 | item_stat_lines, item_prices, talent_slots | `tools/build_item_stat_lines.py`, `tools/fit_item_prices.py` (gold per point of a stat, for the weights), `tools/build_talent_slots.py` | only where the store is on this PC (`DOTA_FILES_DIR`) |
+| 20–22 | creep_since, neutral_tiers, ability_registry | `scripts/gen/gen_creep_since.py`, `tools/build_neutral_tier_times.py`, `tools/build_ability_registry.py` (~2.5 min, needs the Liquipedia cache `outputs/liquipedia/wikitext`) | only where the store is on this PC (`DOTA_FILES_DIR`) |
+| 23 | creep_abilities | `scripts/gen/build_creep_abilities.py <v>` | yes |
+| 24 | draft | `tools/generate_patch_code_v2.py <v>` | only while `content/p<code>.py` does not exist |
+| 25–26 | enchant_values, enchant_table | `scripts/gen/enchant_values.py`, `enchant_table.py <v>` | when the content file changes an enchantment (tiers from the game's `neutral_items.txt`) |
+| 27 | thumbs | `tools/make_thumbs.py` — small WebP copies of new icons | yes |
+| 28 | build | `build_site.py` | yes |
+| 29 | notes | `tools/notes_refresh.py --latest 4` — did Valve edit the notes of the newest patches; GitHub also checks it every day (`audit-live.yml`) | reports, does not stop the run |
+| 30 | check | `tools/patch_check.py <v>` | reports, does not stop the run |
 
+The command's exit code is 1 when a step failed, or when `notes` or `check` found something.
 Each step prints what it does; the first failure stops the run and prints the `--from` line to resume.
 The store (2026-10-24) is our private git repo of the game's plain-text files, one commit per patch, tag = version
 (local clone `~/dota-patch-files`, env `DOTA_FILES_DIR`); what it holds and how each patch's build is

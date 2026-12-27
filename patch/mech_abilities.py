@@ -882,7 +882,7 @@ def _possessive_as_colon(line, heroes):
             if norm.startswith(hero + mark):
                 return f"{hero}: {norm[len(hero) + len(mark):]}"
     return line
-TWO_PAIRS_FROM = 12           # a list this long reads in two pairs of columns (hero | ability, hero | ability)
+LONG_LIST_FROM = 12           # a list this long keeps its details behind a "?", without a column for them
 
 
 _re_tags = re.compile(r"<[^>]+>")
@@ -963,11 +963,9 @@ def hero_ability_rows(raw, least=1, row_text="", possessive=False):
     # item active effects …: Book of Shadows, Force Boots"); elsewhere such lists keep their own form (7.41)
     if not ("Hero" in kinds or (kinds and _State.new_mech_one_box)) or len(pairs) < least:
         return None
-    two = len(pairs) >= TWO_PAIRS_FROM
     # a short list with its words on how (7.37 "Partially Disabled by Break", the blocking lists): those words in a
-    # column of their own; a long one in two pairs keeps them behind a "?" (owner 2026-10-30)
-    with_details = not two and any(d for _h, abils in pairs for _n, _a, d in abils)
-    width = 4 if two else 2
+    # column of their own; a long one keeps them behind a "?" (owner 2026-10-30)
+    with_details = len(pairs) < LONG_LIST_FROM and any(d for _h, abils in pairs for _n, _a, d in abils)
     line = lambda inner, cls="": (f'<span class="mech-abil-row"><span class="mech-cell mech-abil-line {cls}">'
                                   f'{inner}</span></span>')
     html = ""
@@ -997,30 +995,17 @@ def hero_ability_rows(raw, least=1, row_text="", possessive=False):
             html += line(note, "mech-table-note")
         lead = " mech-captioned" if row_text else ""
         return f'<span class="mech-abils mech-cols-flat mech-cols-flat{per}{lead}">{html}</span>', []
-    if with_details:
-        pairs = [(hero, f'<span class="mech-abil-set">{"".join(tipped(a, "") for _n, a, _d in abils)}</span>', said(abils))
-                 for hero, abils in pairs]
-    else:
-        pairs = [(hero, f'<span class="mech-abil-set">{"".join(tipped(a, d) for _n, a, d in abils)}</span>')
-                 for hero, abils in pairs]
-    if pairs:
-        first = "Hero or item" if kinds == {"Hero", "Item"} else next(iter(kinds))
-        head = [first, "Ability", "Details"] if with_details else [first, "Ability"] * (width // 2)
-        html += f'<span class="mech-abil-row mech-head">{cells(head)}</span>'
-    if two:
-        half = (len(pairs) + 1) // 2
-        left, right = pairs[:half], pairs[half:] + [("", "")] * (half - len(pairs[half:]))
-        for a, b in zip(left, right):
-            html += f'<span class="mech-abil-row">{cells([*a, *b])}</span>'
-    else:
-        for a in pairs:
-            html += f'<span class="mech-abil-row">{cells(a)}</span>'
+    pairs = [(hero, f'<span class="mech-abil-set">{"".join(tipped(a, "") for _n, a, _d in abils)}</span>', said(abils))
+             for hero, abils in pairs]
+    first = "Hero or item" if kinds == {"Hero", "Item"} else next(iter(kinds))
+    html += f'<span class="mech-abil-row mech-head">{cells([first, "Ability", "Details"])}</span>'
+    for a in pairs:
+        html += f'<span class="mech-abil-row">{cells(a)}</span>'
     # the block's sentences about this list: lines of the table, across it (owner 2026-10-30, 7.37 Breakability)
     for note in notes:
         html += line(note, "mech-table-note")
-    cols = "mech-cols-hero4" if two else "mech-cols-hero3" if with_details else "mech-cols-hero2"
     lead = " mech-captioned" if row_text else ""
-    return f'<span class="mech-abils mech-cols-hero {cols}{lead}">{html}</span>', []
+    return f'<span class="mech-abils mech-cols-hero mech-cols-hero3{lead}">{html}</span>', []
 
 
 def mech_list(tip):

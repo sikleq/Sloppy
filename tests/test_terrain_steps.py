@@ -26,11 +26,11 @@ def test_a_step_needs_both_pictures():
     assert mv.steps({"7.37e": "x", "7.38": "y"}, {"7.38"}) == []
 
 
-def test_the_site_has_every_map_file_from_737c_to_741f():
-    # 7.37e: the 7.37d picture came from Oldgrowth (2026-10-28); 7.37d: the 7.37c picture; 7.37c: the 7.36 one — 7.37
-    # and 7.37b ran 7.36's map file (2026-10-29)
+def test_the_site_has_every_map_file_from_738_on():
+    # 7.37e's picture is 7.38's old side. The pictures of 7.36, 7.37c and 7.37d were removed on 2026-12-27 (15 MB): those
+    # patches moved nothing on the map and have no page; the pictures are in git before that day and in Oldgrowth's store
     got = [s.patch for s in mv.steps()]
-    assert got == ["7.37c", "7.37d", "7.37e", "7.38", "7.38b", "7.38c", "7.39", "7.39b", "7.39c", "7.39d", "7.39e", "7.40", "7.40c",
+    assert got == ["7.38", "7.38b", "7.38c", "7.39", "7.39b", "7.39c", "7.39d", "7.39e", "7.40", "7.40c",
                    "7.41", "7.41a", "7.41c", "7.41d", "7.41e", "7.41f", "7.42", "7.42-v2", "7.42-v3", "7.42a-v2", "7.42a-v3"]
     same = mv.same_file_as()
     assert same["7.40b"] == "7.40" and same["7.41b"] == "7.41a"
@@ -158,7 +158,7 @@ def test_a_patch_that_changed_nothing_gets_no_page_but_the_newest_does():
     the newest patch keeps its page all the same, "or one could think the patch doesn't exist" (7.41f)."""
     steps, notes, quiet = _quiet_set()
     # 7.41c-e changed where wards can stand; 7.41f changed nothing and lost its page once 7.42 became the newest
-    assert quiet == {"7.37c", "7.37d", "7.37e", "7.39e", "7.40c", "7.41f"}
+    assert quiet == {"7.39e", "7.40c", "7.41f"}
     pages = terrain_index._pages([p for p in steps if p not in quiet], notes)
     assert pages == ["7.42a-v3", "7.42a-v2", "7.42-v3", "7.42-v2", "7.42", "7.41e", "7.41d", "7.41c", "7.41a", "7.41", "7.40", "7.39d",
                      "7.39c", "7.39b", "7.39", "7.38c", "7.38b", "7.38"]

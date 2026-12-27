@@ -29,8 +29,8 @@ INK = (34, 30, 26)
 MUTED = (112, 104, 92)
 LINE = (200, 191, 174)
 TAG = {"buff": (40, 148, 74), "nerf": (196, 62, 54), "rework": (208, 130, 24), "swap": (208, 130, 24),
-       "new": (52, 120, 200), "del": (105, 105, 105), "misc": (150, 145, 135), "qol": (95, 150, 170)}
-TAG_LABEL = {"buff": "BUFF", "nerf": "NERF", "rework": "REWORK", "new": "NEW", "del": "REMOVED",
+       "teaser": (150, 145, 135), "new": (52, 120, 200), "del": (105, 105, 105), "misc": (150, 145, 135), "qol": (95, 150, 170)}
+TAG_LABEL = {"buff": "BUFF", "nerf": "NERF", "rework": "REWORK", "swap": "SWAP", "teaser": "TEASER", "new": "NEW", "del": "REMOVED",
              "misc": "MISC", "qol": "QoL"}
 
 W = 1600
@@ -62,7 +62,7 @@ F_NUM = font("reaver-bold.otf", 18)
 
 # ---- data ---------------------------------------------------------------------------------
 _ENTITY_RE = re.compile(r'<div class="entity (hero|item)-entity" id="dyn-(hero|item)-([a-z0-9-]+)">.*?'
-                        r'src="\.\./icons/(?:heroes|items)/([a-z0-9_]+)\.png" alt="([^"]*)"', re.S)
+                        r'src="\.\./icons/(?:_t/)?(?:heroes|items)/([a-z0-9_]+)\.(?:png|webp)" alt="([^"]*)"', re.S)
 _ROW_RE = re.compile(r'<li data-tag="([a-z]+)"(.*?)</li>', re.S)
 _PCT_RE = re.compile(r'<span class="badge (?:buff|nerf)\d+">([+\-\u2212]?\d+(?:\.\d+)?)%</span>')
 
@@ -86,6 +86,8 @@ def parse_page(html):
         out.append({"id": m.group(4), "name": m.group(5), "type": m.group(1), "tags": tags,
                     "net": tags.get("buff", 0) - tags.get("nerf", 0),
                     "mag": (sum(deltas) / len(deltas)) if deltas else 0.0})
+    if not out:
+        raise ValueError("no hero or item found on the page: its markup changed")
     return out
 
 
@@ -284,7 +286,7 @@ def render(version, out):
     by0 = 118
     total = max(1, sum(tag_counts.values()))
     x = PAD
-    for t in ("buff", "nerf", "rework", "new", "del", "misc", "qol"):
+    for t in ("buff", "nerf", "rework", "swap", "new", "del", "misc", "qol"):
         n = tag_counts.get(t, 0)
         if not n:
             continue

@@ -60,8 +60,8 @@ _ABIL_RULES = None
 
 
 def _version_key(v):
-    m = re.match(r"7\.(\d+)([a-z]?)", v or "")
-    return (int(m.group(1)), m.group(2)) if m else (0, "")
+    from .game_constants import _vkey
+    return _vkey(v or "")
 
 
 def ability_marks(slug, version):

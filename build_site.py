@@ -143,7 +143,8 @@ def main() -> int:
     if latest and not filter_keys:
         filter_keys = {"patch"}
     # Expand filter_keys with any dependents that must rebuild when a dep changes.
-    if filter_keys:
+    # (not for --latest: it writes one patch page, not the data the dependents are built from)
+    if filter_keys and not latest:
         extra = set()
         for key in filter_keys:
             extra.update(DEPENDENTS.get(key, []))

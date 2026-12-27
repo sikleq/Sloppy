@@ -311,7 +311,11 @@ def main() -> int:
     print(f"Fetching herodata for {len(unique_heroes)} heroes...")
     valve_abilities = fetch_valve_abilities(unique_heroes, hero_id_for_loc)
     print()
-    return report(find_problems(calls, valve_abilities))
+    code = report(find_problems(calls, valve_abilities))
+    not_read = sorted(set(unique_heroes) - set(valve_abilities))
+    if not_read:
+        print(f"[X] not checked, Valve's data did not load: {', '.join(not_read)}")
+    return 1 if code or unknown_heroes or not_read else 0
 
 
 if __name__ == "__main__":

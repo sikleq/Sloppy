@@ -378,8 +378,14 @@ def _g1(v: float) -> str:
     return s if s else "0"
 
 
+def _half_up(v: float, digits: int = 0) -> float:
+    """Rounded as the page's script rounds (56.5 -> 57, 27.25 -> 27.3); Python's round() goes to the even digit."""
+    k = 10 ** digits
+    return _math.floor(v * k + 0.5 + 1e-9) / k
+
+
 def _g0(v: float) -> str:
-    return f"{round(v)}"
+    return f"{_half_up(v):.0f}"
 
 
 def _gpct(v: float) -> str:
@@ -475,7 +481,6 @@ def _innate_bonus(col_key: str, s: dict, h: str, r: dict | None = None) -> float
       • Techies        — mana_pool_pct_per_level (needs MP total from caller)
       • Ogre Magi      — attr_substitution (rewires MP/MPR derivation in caller)
       • Void Spirit dmg — dmg_universal_bonus_pct (applied inside _primary_dmg)
-      • Luna / Sven dmg — flat/attr bonuses exist only in Heroes Stats JS
     """
     slug = h.replace("npc_dota_hero_", "")
     ver  = _CTX_VERSION[0]
@@ -513,12 +518,11 @@ def _innate_bonus(col_key: str, s: dict, h: str, r: dict | None = None) -> float
             total += attr_val * (entry["base_pct"] + entry["per_level_pct"] * 1)
 
         elif formula == "attr_pct_per_level":
-            attr_val = _field(s, h, _ATTR_FIELD[eff["source"]])
+            attr_val = _whole_start_attr(s, h, r, eff["source"])
             total += attr_val * (entry["base_pct"] + entry["per_level_pct"] * 1)
 
         elif formula == "hp_pct":
-            # Uses StatusHealth (base HP before str scaling) — caller adds str HP
-            total += _field(s, h, "StatusHealth") * entry["factor"] / 100.0
+            total += _hp_l1(s, h, r) * entry["factor"] / 100.0
 
         elif formula == "armor_factor":
             armor = (_field(s, h, "ArmorPhysical")
@@ -684,12 +688,17 @@ def _dmg_avg_base(s, h, r):
     return (_field(s, h, "AttackDamageMin") + _field(s, h, "AttackDamageMax")) / 2
 
 
+def _dmg_bonus_l1(s, h, r):
+    """Attributes and the innate: Luna, Rubick (flat), Sven (Strength), Ursa (health)."""
+    return _primary_dmg(s, h) + _innate_bonus("dmg", s, h, r)
+
+
 def _dmg_min_start(s, h, r):
-    return _dmg_min_base(s, h, r) + _primary_dmg(s, h)
+    return _dmg_min_base(s, h, r) + _dmg_bonus_l1(s, h, r)
 
 
 def _dmg_max_start(s, h, r):
-    return _dmg_max_base(s, h, r) + _primary_dmg(s, h)
+    return _dmg_max_base(s, h, r) + _dmg_bonus_l1(s, h, r)
 
 
 def _dmg_per_level(s, h, r):
@@ -705,11 +714,11 @@ def _dmg_per_level(s, h, r):
     entry = _innate_entry(h.replace("npc_dota_hero_", ""), "dmg", "dmg_universal_bonus_pct")
     if entry is not None:
         mult *= 1 + entry["factor"]
-    return round(mult * sum(_field(s, h, f) for f in gains.values()), 2)
+    return round(mult * sum(_field(s, h, f) for f in gains.values()), 4)
 
 
 def _dmg_avg_start(s, h, r):
-    return _dmg_avg_base(s, h, r) + _primary_dmg(s, h)
+    return _dmg_avg_base(s, h, r) + _dmg_bonus_l1(s, h, r)
 
 
 # HP / MP / regens -----------------------------------------------------------
@@ -788,22 +797,31 @@ def _armor_base(s, h, r):
     return _field(s, h, "ArmorPhysical")
 
 
+def _armor_exact_l1(s, h, r):
+    """Not rounded: EHP and Armor % are counted from it."""
+    return (_field(s, h, "ArmorPhysical")
+            + _pp(_gc.AGI_ARMOR_HIST, s, h, "agi") * _start_attr(s, h, r, "agi")
+            + _innate_bonus("armor", s, h, r))
+
+
 def _armor_l1(s, h, r):
-    return round(_field(s, h, "ArmorPhysical")
-                 + _pp(_gc.AGI_ARMOR_HIST, s, h, "agi") * _field(s, h, "AttributeBaseAgility")
-                 + _innate_bonus("armor", s, h, r), 1)
+    return _half_up(_armor_exact_l1(s, h, r), 1)
 
 
 def _mr_base(s, h, r):
     return _field(s, h, "MagicalResistance")
 
 
-def _mr_l1(s, h, r):
+def _mr_exact_l1(s, h, r):
     # Intelligence gives it from 7.33 (and gave 0.15% before 7.13), Strength gave 0.08% in 7.13–7.25
-    return round(_field(s, h, "MagicalResistance")
-                 + _pp(_gc.INT_MR_HIST, s, h, "int") * _field(s, h, "AttributeBaseIntelligence")
-                 + _pp(_gc.STR_MR_HIST, s, h, "str") * _field(s, h, "AttributeBaseStrength")
-                 + _innate_bonus("mr", s, h, r), 1)
+    return (_field(s, h, "MagicalResistance")
+            + _pp(_gc.INT_MR_HIST, s, h, "int") * _field(s, h, "AttributeBaseIntelligence")
+            + _pp(_gc.STR_MR_HIST, s, h, "str") * _field(s, h, "AttributeBaseStrength")
+            + _innate_bonus("mr", s, h, r))
+
+
+def _mr_l1(s, h, r):
+    return _half_up(_mr_exact_l1(s, h, r), 1)
 
 
 def _aspd_base(s, h, r):
@@ -815,7 +833,7 @@ def _aspd_l1(s, h, r):
     per_agi = AS_PER_AGI * (_gc.at(_gc.PRIMARY_ATTRIBUTE_BONUS_HIST, _CTX_VERSION[0])
                             if a is not None and a[0] == "agi" else 1.0)
     return (_raw_num(r, h, "BaseAttackSpeed")
-            + per_agi * _field(s, h, "AttributeBaseAgility")
+            + per_agi * _start_attr(s, h, r, "agi")
             + _innate_bonus("aspd", s, h, r))
 
 
@@ -851,6 +869,19 @@ def _armor_factor(a):
     return _gc.armor_reduction(a, _CTX_VERSION[0])          # 7.20–7.26 had another formula
 
 
+def _mana_shield_ehp_l1(s, h, r):
+    """Medusa: the share of damage her mana takes, before armor and resistance (hero-stats.js manaShieldEhp)."""
+    slug = h.replace("npc_dota_hero_", "")
+    eff = next((e for e in _INNATE_RULES.get(slug, {}).get("effects", []) if e.get("formula") == "mana_shield_ehp"), None)
+    entry = _active_entry(eff, _CTX_VERSION[0]) if eff else None
+    if entry is None:
+        return 0.0
+    entry = {**eff, **entry}
+    ranks = entry.get("dpm_ranks")                  # rank floor((level + 1) / 2) of the levelled ability
+    dpm = ranks[1] if ranks else entry.get("dpm_base", 0) + entry.get("dpm_per_level", 0)
+    return _mp_l1(s, h, r) * entry["absorb_pct"] * dpm
+
+
 def _ehp_phys_base(s, h, r):
     hp = _field(s, h, "StatusHealth")
     return round(hp / max(0.01, 1 - _armor_factor(_armor_base(s, h, r)))) if hp else 0
@@ -858,7 +889,8 @@ def _ehp_phys_base(s, h, r):
 
 def _ehp_phys_l1(s, h, r):
     hp = _hp_l1(s, h, r)
-    return round(hp / max(0.01, 1 - _armor_factor(_armor_l1(s, h, r)))) if hp else 0
+    own = round(hp / max(0.01, 1 - _armor_factor(_armor_exact_l1(s, h, r)))) if hp else 0
+    return own + _mana_shield_ehp_l1(s, h, r)
 
 
 def _ehp_mag_base(s, h, r):
@@ -868,7 +900,8 @@ def _ehp_mag_base(s, h, r):
 
 def _ehp_mag_l1(s, h, r):
     hp = _hp_l1(s, h, r)
-    return round(hp / max(0.01, 1 - _mr_l1(s, h, r) / 100)) if hp else 0
+    own = round(hp / max(0.01, 1 - _mr_exact_l1(s, h, r) / 100)) if hp else 0
+    return own + _mana_shield_ehp_l1(s, h, r)
 
 
 def _armor_pct_base(s, h, r):
@@ -876,7 +909,7 @@ def _armor_pct_base(s, h, r):
 
 
 def _armor_pct_l1(s, h, r):
-    return round(_armor_factor(_armor_l1(s, h, r)) * 100)
+    return round(_armor_factor(_armor_exact_l1(s, h, r)) * 100)
 
 
 def _t_per_attack_base(s, h, r):
@@ -969,7 +1002,8 @@ COLUMNS = [
     _col("dvision", "Day Vision", fmt=_g0,
          fn_base=lambda s, h, r: _raw_num(r, h, "VisionDaytimeRange"), raw=True),
     _col("nvision", "Night Vision", fmt=_g0,
-         fn_base=lambda s, h, r: _raw_num(r, h, "VisionNighttimeRange"), raw=True),
+         fn_base=lambda s, h, r: _raw_num(r, h, "VisionNighttimeRange"),
+         fn_starting=lambda s, h, r: _raw_num(r, h, "VisionNighttimeRange") + _innate_bonus("nvision", s, h, r), raw=True),
 
     _col("range", "Attack Range", fmt=_g0, fn_base=_range_base, fn_starting=_range_l1),
 
@@ -1291,6 +1325,12 @@ def _history_for(snaps, versions, dates, hero, col, raws, *, mode: str) -> str:
             return []
         return versions[max(0, idx - n): idx]
 
+    def field_moved(field: str, ver: str) -> bool:
+        """The hero's own KV field differs between `ver` and the patch before it. A value all heroes take from the
+        base template is in no hero's block, so a global change (7.42: 120 -> 200 health) never counts."""
+        before = _adjacent_prior_patches(ver, 1)
+        return bool(before) and (snaps[before[0]].get(hero, {}).get(field) != snaps[ver].get(hero, {}).get(field))
+
     def shifted_patch(kv_ver: str, previous_ver: str) -> str:
         """If any of this column's fields has an unused patch-note event
         in the patch immediately before `kv_ver` (within LOOKBACK_PATCHES),
@@ -1316,10 +1356,14 @@ def _history_for(snaps, versions, dates, hero, col, raws, *, mode: str) -> str:
         # with how Valve typically lags KV updates by 1 patch.
         candidates: list[tuple[str, str]] = []   # (patch, field)
         for f in fields:
+            # only a field that moved now, for a note whose own patch did not move it: Huskar's 7.41f Strength note
+            # took 7.42's health, Bristleback's 7.20e and 7.21 gains became one row (audit 2026-12-27)
+            if not field_moved(f, kv_ver):
+                continue
             events = _patchnote_events().get((slug, f), [])
             used = used_per_field[f]
             for p in reversed(events):
-                if p in window and p not in used:
+                if p in window and p not in used and not field_moved(f, p):
                     candidates.append((p, f))
                     break
         if not candidates:
@@ -1355,7 +1399,8 @@ def _history_for(snaps, versions, dates, hero, col, raws, *, mode: str) -> str:
             continue
         v = value_fn(snap, hero, rw)
         d = display_fn(snap, hero, rw) if display_fn else None
-        if abs(v - prev_val) > 1e-9 or (d is not None and d != prev_disp):
+        # a change the shown numbers do not have is no row (Ursa 7.42: "56 -> 56")
+        if (d != prev_disp) if display_fn else (abs(v - prev_val) > 1e-9 and fmt(v) != fmt(prev_val)):
             shifted = shifted_patch(ver, previous_ver)
             shifted_date = dates.get(shifted, "")
             if display_fn:

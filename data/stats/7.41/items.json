@@ -575,7 +575,8 @@
   },
   "item_vladmir": {
     "ItemCost": 2200,
-    "mana_regen": 0.75
+    "mana_regen": 0.75,
+    "mana_regen_aura": 1
   },
   "item_recipe_wraith_pact": {
     "ItemCost": 400,
@@ -590,7 +591,8 @@
     "AbilityDuration": 25,
     "AbilityManaCost": 100,
     "ItemCost": 3800,
-    "bonus_mana": 250
+    "bonus_mana": 250,
+    "mana_regen_aura": 2.0
   },
   "item_recipe_buckler": {
     "ItemCost": 250,

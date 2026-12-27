@@ -86,6 +86,10 @@ Owner's request: find the gold price of every stat items have, value everything 
 cost, decide how to count mana costs, and count a stat that is replaced by a passive (Heaven's Halberd 7.38 lost
 +25 % Evasion and got Passive: Damage Block).
 
+**A new patch only adds its own prices** (2026-12-27; a step of `tools/new_patch.py`): priced patches keep theirs, and each
+patch is read with its own tooltips. Read with a later patch's tooltips old items lose stats: 7.42's texts took the
+attack speed % out of every patch since 7.35 and moved their weights. `--all` prices everything anew: compare the weights.
+
 **Method** (`tools/fit_item_prices.py`, needs numpy + scipy; reads `data/stats/<v>/items.txt`, else the patch's own
 build from the game-files store (`patch/game_files.py`); 118 versions 7.08 → 7.41f, ~11 s):
 1. *Which KV values are stats* — Valve's own tooltips: `DOTA_Tooltip_ability_<item>_<field>` = "+$armor",
@@ -646,7 +650,7 @@ quiet neighbour's centre or meets a changed neighbour half way; quiet stretches 
 fill. **Linear per-row scale over the VISIBLE columns only** (row max |w|, at least 1.5, = half cell): 2.0 is
 exactly twice as high as 1.0. Redrawn after every layout pass ("Hide old", resize). History of rejected
 variants: bars v1, sqrt line, cumulative line (twice, last 2026-11-24), bars v2 with a volume band, step line
-(broke at every quiet patch). Mock-ups: `docs/research/dyn_variants/`.
+(broke at every quiet patch).
 
 ## Open / next
 1. ~~Items in gold~~ done; every stat priced 2026-09-25 (section "Item prices").

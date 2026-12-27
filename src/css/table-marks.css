@@ -431,10 +431,5 @@
   letter-spacing: 1px;
   white-space: normal;
 }
-/* Per-tier row tint — lighter for top picks, darker for fallback. */
-.creeps-table tr.tier-1 td:first-child { color: var(--green-5); }   /* best pick — green */
-.creeps-table tr.tier-2 td:first-child { color: var(--amber-8); }   /* situational — amber */
-.creeps-table tr.tier-3 td:first-child { color: var(--orange-6); }   /* rare/early — orange */
-.creeps-table tr.tier-4 td:first-child { color: var(--red-7); }   /* worst — red */
 /* Tier legend footer rows (no data, just label in column 3). */
 

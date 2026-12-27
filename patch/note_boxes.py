@@ -73,7 +73,7 @@ def _format_age(days):
     if days < 365:
         return f"{days} days ago"
     years = days // 365
-    months = (days % 365) // 30
+    months = min((days % 365) // 30, 11)       # days 360-364 are not "12 months"
     yr = f"{years} year{'s' if years != 1 else ''}"
     if months == 0:
         return f"{yr} ago"

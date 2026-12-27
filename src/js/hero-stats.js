@@ -215,9 +215,9 @@ function innateDpm(entry, level) {
   // Python side).
   const hsTablePatch = table.dataset.patch || '';   // the builder stamps the latest stats patch
   const patchKey = v => {
-    const m = String(v || '').match(/^7\.(\d+)([a-z]?)/);
+    const m = String(v || '').match(/^(\d+)\.(\d+)([a-z]?)/);
     if (!m) return [0, 0];
-    return [parseInt(m[1], 10), m[2] ? m[2].charCodeAt(0) - 96 : 0];
+    return [parseInt(m[1], 10) * 1000 + parseInt(m[2], 10), m[3] ? m[3].charCodeAt(0) - 96 : 0];
   };
   const patchGe = (a, b) => {
     const [x1, y1] = patchKey(a), [x2, y2] = patchKey(b);

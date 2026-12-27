@@ -271,7 +271,7 @@ def _layers(by, zones, bounds, polys=None):
                              "first": re.sub(r"^\[PR#\]", "", str(e.get("npcfirstwaypoint") or ""))})
     out["npc_dota_spawner"] = sorted(spawners, key=lambda s: (s["team"], s["lane"]))
     # river currents only; the lane creeps' paths of 7.42 (same class, pathnodenpctype 1) are a layer of their own —
-    # drawn as currents they put 3 fake "+150" streams across the 7.42 map (found by DEMOS 2026-11-21)
+    # drawn as currents they put 3 fake "+150" streams across the 7.42 map (found 2026-11-21)
     paths = [_current(e) for e in by.get("dota_movespeed_modifier_path", [])]
     out["dota_movespeed_modifier_path"] = [p for p in paths if not p["npc"]]
     out["lane_creep_movespeed_path"] = [p for p in paths if p["npc"]]
@@ -388,7 +388,11 @@ def main():
     ap.add_argument("--refresh-ents", action="store_true",
                     help="rewrite the store's ents/<sha8>.json.gz even where it exists (by default only missing ones)")
     args = ap.parse_args()
-    codes = args.codes or list(MAPS)
+    # dota.vpk is the live map, today's patch: read as "741" it would overwrite 7.41's file with 7.42's entities
+    codes = args.codes or [c for c in MAPS if args.store or MAPS[c] != "dota.vpk"]
+    live = [c for c in codes if MAPS.get(c) == "dota.vpk"]
+    if live and not (args.store or args.vpk):
+        ap.error(f"{', '.join(live)}: the game's dota.vpk is the newest patch's map now; give --store or --vpk")
     os.makedirs(args.out, exist_ok=True)
     shas = {}
     if args.store:

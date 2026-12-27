@@ -207,7 +207,8 @@ def _kv_item_cost(name, version):
 
 _ENTITY_HEAD_RE = re.compile(r'^\s*W\((?:item_header|hero_header|unit_header|plain_header|section)\(')
 _AUTO_COMP_RE = re.compile(r'^(\s*)W\(auto_components_change\("([^"]+)",\s*"([^"]+)"\)\)')
-_COST_ROW_RE = re.compile(r'W\(li\("[^"]*\bcost\b[^"]*\d', re.I)
+# the price only: "Disarm Mana Cost decreased from 75 to 25" kept 7.38 Heaven's Halberd's 3500 -> 2600 off the page
+_COST_ROW_RE = re.compile(r'W\(li\("(?:[^"]*\b(?:total|recipe|item|gold) cost\b|[^"]*\bgold recipe\b|cost\b)[^"]*\d', re.I)
 
 
 def _prev_version(version):

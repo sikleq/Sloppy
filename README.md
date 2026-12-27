@@ -63,7 +63,7 @@ dist/                build output, served by GitHub Pages (not committed)
 
 1. `python tools/new_patch.py 7.42 21.10.2026` — registers the version, reads the installed game, builds the
    snapshots, drafts the page, builds the site and checks it.
-2. Proofread the draft into `content/p742.py`, then `python tools/new_patch.py 7.42 --from enchant`.
+2. Proofread the draft into `content/p742.py`, then `python tools/new_patch.py 7.42 --from enchant_values`.
 3. Run the gates: `python -m pytest tests -q` and `python tools/ci_local.py`.
 
 Full guide: [docs/workflow.md](docs/workflow.md).
