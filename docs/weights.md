@@ -905,3 +905,36 @@ Share of row pairs that the weights order the same way as the blind judges (pair
 
 The new sample was used to choose the fixes, so its gain is partly fitted. The old sample was not, and it gained
 4.8 points.
+
+## Hero rows by Valve's own steps (2026-12-27)
+
+Owner: weigh the changes by their numbers and words over all patches, not by how pros play. A hero's buff / nerf / new /
+removed row (`patch/hero_row_size.py`) no longer uses signal J, the type weight, the ultimate x1.3 or the skill priority:
+
+`size = 0.68 x (type x place x (0.62 + 0.76 x share)) ^ 1.5`
+
+- **share**: the part of all Valve's steps of that type and place since 7.08 that were smaller
+  (`data/rules/step_history.json`, 120 datafeeds, `tools/build_step_history.py`). "By N" base stats use the absolute step.
+- **type** 0.75 (mana cost) to 1.25 (charges); **place**: ability 1.1, innate 1.05, facet 1, base stat 0.95, shard 0.9,
+  scepter 0.85, talent 0.55. Set from the two blind judges' mean grades of 3 752 numbered rows.
+- **a row without a number** is an ordinary row (1.0): looks and tooltips 0.1, controls 0.5, niche targets 0.7. All 2 526
+  distinct notes of this kind (7.06d-7.41e) were read to write the groups.
+
+Why no weights per era: the usual step per type barely moved in nine years (damage 13-17 %, cooldown 12-15 %, mana cost
+11-14 %).
+
+**Check**: the shift of the pros' pick + ban share after 92 patches, 2 657 hero cells. The sizes are not fitted on it, but this
+variant was chosen on it out of about ten.
+
+| sizes | Spearman rho | explained |
+|---|---|---|
+| before | 0.271 | 6.1 % |
+| **now** | **0.290** (gain 95 % +0.007 ... +0.030) | 7.2 % |
+| the same with power 1 instead of 1.5 (flatter) | 0.295 | 7.6 % |
+| numberless rows x1.3-2.5, as the judges grade them | 0.287 | 6.9 % |
+| buffs minus nerfs, no sizes | 0.290 | 7.4 % |
+
+Better in each of the four eras (7.08-7.22, 7.23-7.29, 7.30-7.35, 7.36-7.42). Limits: a plain count predicts the pros as well, so
+the sizes are for reading a patch, not a measurement to the second decimal. Items keep the gold scale, units the old formula;
+swaps and reworks keep signals K and R. R was refitted for heroes: slope 0.19 -> 0.235; its drift stays 0.022
+(the fit gives 0.05, 95 % by patch -0.04 ... +0.12: no different).

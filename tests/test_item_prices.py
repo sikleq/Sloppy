@@ -165,10 +165,10 @@ def test_item_mana_cost_is_the_mana_in_gold_not_its_percent():
     # neutral items have no price: the reference cost of an item with an active
     ref = W._item_gold("Ribbit mana cost decreased from 40 to 0", {"buff"}, _ctx("pollywog_charm", "7.38c"))
     assert ref[1] == PRICES["ref_cost"]["7.38c"] and ref[0] > 0
-    # hero spells keep signal J
+    # a hero's spell is sized by Valve's steps, not in gold
     hero = W.row_scores("Mana Cost decreased from 75 to 25", {"buff"}, b(75, 25, l=True),
                         {"kind": "hero", "version": "7.38"})[0]
-    assert hero > 1.0 and hero > 3 * net        # x MANA_COST_F 0.35 since 2026-11-11: 1.46
+    assert hero > 2 * net
 
 
 def test_mana_cost_reduction_stat_is_not_a_mana_cost_row():
@@ -268,10 +268,10 @@ def test_unpriced_item_row_is_scaled_to_the_gold_scale():
     """An item active's number (Disarm duration 5s -> 4s) has no gold price: it is scored like a hero
     spell row, times ITEM_ABILITY_F, so it does not drown the item's gold-priced stat rows."""
     text = "Disarm Duration on Ranged heroes decreased from 5s to 4s"
-    hero = W.row_scores(text, {"nerf"}, "", {"kind": "hero", "version": "7.38"})
+    hero = W.row_scores(text, {"nerf"}, "", {"kind": "unit", "version": "7.38"})     # heroes: hero_row_size.py
     item = W.row_scores(text, {"nerf"}, "", _ctx("heavens_halberd", "7.38"))
     assert item[0] == pytest.approx(hero[0] * W.ITEM_ABILITY_F / W.context_multiplier(
-        {"kind": "hero", "version": "7.38"}) * W.context_multiplier({"kind": "item"}), abs=2e-3)
+        {"kind": "unit", "version": "7.38"}) * W.context_multiplier({"kind": "item"}), abs=2e-3)
 
 
 def test_rework_row_takes_the_adoption_shift_the_other_rows_do_not_explain(monkeypatch):
@@ -319,5 +319,8 @@ def test_base_damage_next_to_effective_damage_rows_is_scored_once(v738, monkeypa
     ul_close()
     hero_header("Dark Willow")                                # ends the block
     cell = _cell("hero|dark-seer", "7.38")
-    assert cell["w"] == pytest.approx(1.00 - 1.80, abs=0.05)       # L1 +1.00, L30 -1.80 (was -0.85 with all four)
+    from patch.hero_row_size import row_size
+    size = lambda text: row_size(text, "base_damage", {"kind": "hero", "base_stat": True}, [])
+    l1 = W.row_scores("Damage at level 1 increased by 5 (from 49-55 to 54-60)", {"buff"}, b(52, 57), {"kind": "hero", "base_stat": True})[0]
+    assert cell["w"] == pytest.approx(l1 - size("Damage at level 30 decreased by 75"), abs=0.02) and cell["w"] < 0
     assert cell["buff"] == 2 and cell["nerf"] == 2                 # the rows are still shown and tallied

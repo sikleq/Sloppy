@@ -283,7 +283,7 @@ def test_a_talent_number_change_weighs_less_than_the_same_change_of_a_spell():
     text = "Level 20 Talent: Crippling Fear DPS increased from +20 to +40"
     talent = W.row_scores(text, {"buff"}, badge, {"kind": "hero", "talent": 20})[0]
     spell = W.row_scores("Crippling Fear DPS increased from 20 to 40", {"buff"}, badge, {"kind": "hero"})[0]
-    assert talent == pytest.approx(spell * W.context_multiplier({"talent": 20}) * W.TALENT_VALUE_F, abs=0.01)
+    assert 0 < talent < 0.5 * spell
 
 
 def test_signal_r_fit_is_a_robust_line_through_non_rework_cells():

@@ -3,6 +3,9 @@
   w  (net balance)  = Σ weight(type) × direction × magnitude     signed
   v  (volume)       = Σ weight(type) × magnitude                 unsigned, reworks included
 
+  heroes     — since 2026-12-27 a hero's buff / nerf / new / del row is sized by patch/hero_row_size.py: how unusual
+               the step is among all Valve's steps of that type. J, weight, magnitude, context and priority below
+               size the rows of units and items, and the volume of reworks.
   type       — characteristic class of the row (ordered regex table, first match wins).
                Matched against the PARAMETRIC part of the row (text before the first verb
                increased/decreased/rescaled/…), then against the whole row as a fallback —
@@ -50,6 +53,8 @@ import json as _json
 import math as _math
 import os as _os
 import re as _re
+
+from .hero_row_size import row_size as _hero_row_size
 
 _HERE = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 _WJ = _json.load(open(_os.path.join(_HERE, "data", "rules", "valve_weights.json"), encoding="utf-8"))
@@ -588,7 +593,7 @@ _ADOPT = {"item": _load_adopt("item_adoption.json", "items"), "hero": _load_adop
 # Heroes 2026-11-11 (later): share of drafts that PICKED OR BANNED the hero, not picks alone (a feared hero is
 # banned, not picked): n 597 -> 730 cells, rho 0.27 -> 0.30.
 ADOPT_FIT = {"item": {"slope": 0.211, "drift": 0.022, "noise": 0.21, "min_n": 30},
-             "hero": {"slope": 0.19, "drift": 0.022, "noise": 0.41, "min_n": 20}}
+             "hero": {"slope": 0.235, "drift": 0.022, "noise": 0.41, "min_n": 20}}  # slope 2026-12-27; drift kept
 ADOPT_SHRINK_N = 50          # n / (n + 50), n = harmonic mean of the before / after counts: the SMALLER
                              # side decides how much of the shift is trusted (7.38 had ~100 matches after)
 ITEM_REWORK_CAP = 3.0        # cap of signal R for one entity per patch (items and heroes)
@@ -970,7 +975,10 @@ def _row_scores(text, tags, badge_html="", ctx=None):
         if item_row is not None:
             return item_row
         d = _DIR["buff"] if "buff" in tags else _DIR["nerf"]
-        val = _row_value(text, badge_html, kind, ctx) * cm
+        if (ctx or {}).get("kind") == "hero":                # by Valve's own steps (owner 2026-12-27)
+            val = _hero_row_size(_plain(text), kind, ctx, _row_pcts(text, badge_html))
+        else:
+            val = _row_value(text, badge_html, kind, ctx) * cm
         return round(d * val, 3), round(val, 3)
     if "rework" in tags or "swap" in tags:                 # SWAP = a talent replaced (was REWORK)
         if item_row is not None and item_row[0]:           # "Now provides X instead of Y"
@@ -1076,6 +1084,9 @@ def _sole_new_del(text, tags, ctx, w, cm):
         if _re.search(r"\bfacets?\b", t, _re.I):              # same context as the new facet's card
             cm = context_multiplier(dict(ctx or {}, facet=True, base_stat=False, talent=None))
         v = weight_of("other") * WHOLE_W * cm
+        return round(sign * v, 3), round(v, 3)
+    if ek == "hero":
+        v = _hero_row_size(t, classify(text), ctx, [])
         return round(sign * v, 3), round(v, 3)
     v = w * DELNEW_HERO_W * (NICHE_W if _NICHE_TARGET_RE.search(t) else 1.0)
     return round(sign * v, 3), round(v, 3)
