@@ -222,6 +222,7 @@ Item Potency, Dormant Curio, AoE Increase, Terrain Stats) и таблицы ме
   `--px-edge-gold`), шрифт поля свой. Новое поле — так же; сторож `tests/test_ui_inputs.py`. Выпадающие Type /
   Category в Items Dynamics остаются без рамки, как соседние переключатели панели. Заодно выяснилось: «серая рамка»
   кнопок Terrain в описи — только значение `border-color`, на экране её закрывает пиксельная `border-image`.
+- Имена карточек и пунктов списка-меню — шрифтом вкладок (`--font-j10`, `--fs-xl`), числа, формулы и текст — обычным шрифтом сайта (владелец 2026-12-29: «почему мы не берём шрифт, как в заголовках вкладок?», «и в др. страницах тоже»; Runes, Formulas, Item Potency, Dormant Curio, календарь; сторож `tests/test_ui_inputs.py`).
 - Плитки «On the map» на Terrain (2026-12-04): на телефоне «power runes» и «wisdom shrines» налезали на соседнюю плитку
   из-за `white-space: nowrap`. Подпись плитки переносится на вторую строку, число с «+2» не рвётся
   (`terrain-controls.css` `.tf-name`).

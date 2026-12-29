@@ -15,6 +15,7 @@ CSS_PARTS = (
     "pixel-skin", "pixel-skin-filters",
     "patch-tag-marks",          # tags as tiles in the row and on the line, over the tags' own look (trial, 2026-11-06)
     "runes",                    # the Runes page; after the tag tiles, whose look its tables repeat
+    "formulas",                 # the Formulas page; after the skin and the input frame it uses
     "colorblind.generated",     # written by scripts/gen/gen_colorblind_css.py, not by hand
     "phones",                   # last: every rule for phones wins over the rest
 )

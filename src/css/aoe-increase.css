@@ -301,13 +301,16 @@ table.mr-table.ipot-table td.ipot-name .mr-name-body { vertical-align: middle; }
    meaning — rules as cards, a row per scaled value, potency as green / red chips */
 .ipot-page { padding: var(--sp-4) var(--sp-14) var(--sp-28); text-align: left; }
 .ipot-sec { margin-top: var(--sp-20); }
-.ipot-title { font-family: var(--font-ui); color: var(--gold); font-size: var(--fs-m); letter-spacing: .4px;
+/* names in the font of the tabs (owner 2026-12-29); numbers and formulas keep the site's own */
+.ipot-title, .ipot-rule-h { font-family: var(--font-j10); font-size: var(--fs-xl); font-weight: var(--fw-normal); letter-spacing: 0.3px; line-height: var(--lh-tight); }
+.ipot-title { color: var(--gold);
   text-transform: uppercase; margin: 0 0 var(--sp-8); text-align: left; }
 /* compact (design review 2026-11-21: the five cards pushed the table down): narrower, tighter; on a phone one row that
    scrolls sideways instead of five tall cards one under another */
 .ipot-rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--sp-8); }
+@media (min-width: 1500px) { .ipot-rules { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); } }   /* the names in one line */
 .ipot-rule { padding: var(--sp-6) var(--sp-10); }                 /* its frame and panel: pixel-skin.css, as the filter card's */
-.ipot-rule-h { color: var(--text-main); font-weight: var(--fw-semi); font-size: var(--fs-s); margin-bottom: var(--sp-4); }
+.ipot-rule-h { color: var(--text-main); margin-bottom: var(--sp-4); }
 .ipot-rule .formula-expr { display: block; font-size: var(--fs-s); margin-bottom: var(--sp-4); }
 .ipot-rule-ex { font-size: var(--fs-xs); color: var(--text-dim); }
 .ipot-ex-old { color: var(--text-dim); }

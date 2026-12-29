@@ -28,7 +28,7 @@
 }
 .cal-ig-panel + .cal-ig-panel { border-left: var(--bw-1) solid var(--bg-panel-4); }
 .cal-ig-lead { flex: 0 0 auto; gap: 1px; }
-.cal-ig-title { font-size: var(--fs-l); font-weight: var(--fw-bold); color: var(--text-bright); letter-spacing: 0.3px; }
+.cal-ig-title { font-family: var(--font-j10); font-size: var(--fs-xl); font-weight: var(--fw-normal); letter-spacing: 0.3px; color: var(--text-bright); }
 .cal-ig-sub {
   font-size: var(--fs-2xs); color: var(--text-dimmer); text-transform: uppercase;
   letter-spacing: 0.5px; margin-bottom: var(--sp-8);

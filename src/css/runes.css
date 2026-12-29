@@ -1,5 +1,9 @@
 /* RUNES page (builders/runes.py, Materials → Mechanics; mockup approved by the owner 2026-12-29). The cards' frame is Item
-   Potency's rule card (.ipot-rule, pixel-skin.css), the text the site's own font, sizes by the names of tokens.css. */
+   Potency's rule card (.ipot-rule, pixel-skin.css), names in the font of the tabs, the numbers and texts in the site's own, sizes by
+   the names of tokens.css. */
+/* names: the font of the tabs (owner 2026-12-29: "а почему мы не берём шрифт, как в заголовках вкладок?") */
+.rn-lane-name b, .rn-card h4 { font-family: var(--font-j10); font-size: var(--fs-xl); font-weight: var(--fw-normal); letter-spacing: 0.3px;
+  line-height: var(--lh-tight); }
 .rn-ico { max-width: none; object-fit: contain; vertical-align: middle; }
 .rn-to { margin: 0 var(--sp-4); color: var(--text-dim); }
 .rn-page a.rn-ver { color: var(--gold); font-weight: var(--fw-semi); }
@@ -26,7 +30,7 @@ span.rn-ver { color: var(--text-dim); font-weight: var(--fw-semi); }
 
 .rn-lane { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: var(--sp-16); align-items: start; padding: var(--sp-12) 0; }
 .rn-lane + .rn-lane { border-top: var(--bw-1) solid var(--tbl-row-line); }
-.rn-lane-name b { display: block; color: var(--text-bright); font-size: var(--fs-l); font-weight: var(--fw-semi); }
+.rn-lane-name b { display: block; color: var(--text-bright); }
 .rn-lane-name span { display: block; color: var(--text-dim); font-size: var(--fs-s); line-height: var(--lh-normal); }
 .rn-track { --rn-edge: var(--sp-24); position: relative; height: 66px; margin: 0 var(--rn-edge); }
 .rn-low .rn-track { height: 50px; }
@@ -75,8 +79,7 @@ span.rn-ver { color: var(--text-dim); font-weight: var(--fw-semi); }
 .rn-wisdom { --rn: var(--purple-3); }
 .rn-wide { grid-column: span 3; }
 .rn-card header { display: flex; align-items: center; gap: var(--sp-12); }
-.rn-card h4 { margin: 0; color: var(--text-bright); font-family: var(--font-ui); font-size: var(--fs-xl); font-weight: var(--fw-semi);
-  line-height: var(--lh-tight); }
+.rn-card h4 { margin: 0; color: var(--text-bright); }
 .rn-sec, .rn-at { margin-left: auto; white-space: nowrap; }
 .rn-sec { color: var(--rn); font-size: var(--fs-xl); font-weight: var(--fw-semi); }
 .rn-at { color: var(--text-dim); font-size: var(--fs-s); }
@@ -110,6 +113,8 @@ span.rn-ver { color: var(--text-dim); font-weight: var(--fw-semi); }
   .rn-grid, .rn-pane, .rn-two { grid-template-columns: minmax(0, 1fr); }
   .rn-pick { position: static; margin-bottom: var(--sp-10); }
   .rn-pane { gap: var(--sp-8); }
+  .rn-low .rn-band ~ .rn-ev:nth-child(odd) time { visibility: hidden; }        /* an hour label at every other dot, or they touch */
+  .rn-low .rn-ev-ico em { right: 50%; transform: translateX(50%); }        /* the next icon stood over it */
   .rn-side { padding-top: 0; }
   .rn-wide header { flex-wrap: wrap; }
   .rn-card header .rn-nums { flex: 1 0 100%; order: 1; }

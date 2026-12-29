@@ -1,0 +1,88 @@
+/* FORMULAS page (builders/formulas.py, src/js/formulas.js; Materials → Mechanics; mockup approved by the owner 2026-12-29): the list on
+   the left, a group's formulas one under another as wide as the page. A card's table is the axis of its line. The frame is Item
+   Potency's rule card (.ipot-rule, pixel-skin.css). */
+.fm-page { display: grid; grid-template-columns: 204px minmax(0, 1fr); gap: var(--sp-12); align-items: start; margin-top: var(--sp-8); }
+
+/* names: the font of the tabs (owner 2026-12-29); numbers and formulas keep the site's own */
+.fm-list button, .fm-head h3 { font-family: var(--font-j10); font-size: var(--fs-xl); font-weight: var(--fw-normal); letter-spacing: 0.3px; line-height: var(--lh-none); }
+
+/* ---- the list ---- */
+.fm-list { position: sticky; top: var(--sp-12); max-height: calc(100vh - 120px); overflow: auto; padding: var(--sp-4) 0; }
+.fm-list button { display: block; width: 100%; padding: var(--sp-4) var(--sp-12); border: 0; background: none; color: var(--text-dim); text-align: left; cursor: pointer; }
+.fm-list button:hover { color: var(--text-bright); }
+.fm-list .fm-gname { padding: var(--sp-8) var(--sp-12); }
+.fm-group + .fm-group { border-top: var(--bw-1) solid var(--tbl-row-line); }
+.fm-items { display: none; padding-bottom: var(--sp-6); }
+.fm-items button { padding-left: var(--sp-24); }
+.open > .fm-gname { color: var(--gold); }
+.open > .fm-items { display: block; }
+.fm-list button.on { color: var(--text-bright); background: rgb(var(--gold-rgb) / 0.06); }
+.fm-select { display: none; }
+
+/* ---- a card: the formula and its line ---- */
+.fm-cards { display: grid; gap: var(--sp-12); min-width: 0; }
+.fm-card { --fm-patch: 76px; --fm-expr: clamp(300px, 25vw, 440px); min-width: 0; padding: 0; scroll-margin-top: var(--sp-12); }
+.fm-top { display: grid; grid-template-columns: calc(var(--fm-patch) + var(--fm-expr)) minmax(0, 1fr); min-height: 112px; }
+.fm-one .fm-top { min-height: 84px; }
+.fm-head { align-self: center; padding: var(--sp-8) var(--sp-16); }
+.fm-head h3 { margin: 0 0 var(--sp-6); color: var(--gold); text-transform: none; }
+.fm-head p { margin: 0; color: var(--text-dim); font-size: var(--fs-m); line-height: 28px; font-variant-numeric: tabular-nums; }
+.fm-head p b { color: var(--text-bright); font-weight: var(--fw-normal); }
+.fm-head .fm-result b { color: var(--gold); font-size: var(--fs-xl); font-weight: var(--fw-semi); }
+.fm-var { color: var(--text-main); }
+.fm-var, .fm-field, .fm-result { white-space: nowrap; }
+.fm-field .formula-input { box-sizing: content-box; field-sizing: content; width: auto; min-width: 2ch; height: 18px; padding: 0 var(--sp-6); font: inherit;
+  line-height: 18px; color: var(--gold); text-align: center; }
+.fm-line { position: relative; border-left: var(--bw-1) solid var(--tbl-col-line); }
+.fm-line svg { position: absolute; inset: 0; }
+.fm-rule { stroke: var(--tbl-col-line); shape-rendering: crispEdges; }
+.fm-now, .fm-was { fill: none; stroke-width: 1.5; stroke-linejoin: round; }
+.fm-now { stroke: var(--gold); }
+.fm-was { stroke: var(--text-dimmer); }
+.fm-dot { fill: var(--gold); stroke: var(--bg-panel); stroke-width: 2; }
+
+/* ---- its table: a row a patch, a column a value ---- */
+.fm-table { width: 100%; border-collapse: collapse; table-layout: fixed; color: var(--text-main); font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
+.fm-table th, .fm-table td { height: 27px; padding: 0 var(--sp-4); border: 0 solid var(--tbl-row-line); border-top-width: var(--bw-1);
+  border-left: var(--bw-1) solid var(--tbl-col-line); text-align: center; vertical-align: middle; line-height: var(--lh-tight); }
+.fm-table tr > :first-child { width: var(--fm-patch); border-left: 0; white-space: nowrap; }
+.fm-table tr > :nth-child(2) { width: var(--fm-expr); }
+.fm-table th { color: var(--text-dim); font-weight: var(--fw-normal); }
+.fm-table [data-x] { cursor: pointer; }
+.fm-table th.on { color: var(--gold); }
+.fm-table .fm-expr { padding: var(--sp-4) var(--sp-8); color: var(--text-dimmer); font-size: var(--fs-xs); }
+.fm-expr b, .fm-expr .fm-var { color: var(--text-dim); font-weight: var(--fw-normal); }
+.fm-newest .fm-expr b, .fm-newest .fm-expr .fm-var { color: var(--text-main); }
+.fm-newest td[data-x] { font-weight: var(--fw-semi); }
+.fm-table tbody tr:not(.fm-newest):not(.fm-compared) td[data-x] { opacity: 0.75; }
+.fm-compared td { background: rgb(var(--text-main-rgb) / 0.06); }
+.fm-up { color: var(--green-6); }
+.fm-down { color: var(--red-6); }
+html.cb-mode .fm-up { color: var(--blue-5); }
+html.cb-mode .fm-down { color: var(--orange-2); }
+.fm-ver { color: var(--text-dim); }
+a.fm-ver { color: var(--gold); text-decoration: none; }
+a.fm-ver:hover { text-decoration: underline; }
+
+@media (max-width: 1100px) { .fm-card { --fm-expr: 250px; } }
+/* a tablet and a phone: the list as a drop-down */
+@media (max-width: 900px) {
+  .fm-page { grid-template-columns: minmax(0, 1fr); }
+  .fm-list { display: none; }
+  .fm-select { display: block; width: 100%; height: 32px; }
+}
+/* a phone: the line under the formula, a patch's row in two storeys, the numbers and under them the formula */
+@media (max-width: 700px) {
+  .fm-card { --fm-patch: 46px; }
+  .fm-top, .fm-one .fm-top { display: block; min-height: 0; }
+  .fm-head { padding: var(--sp-10) var(--sp-12); }
+  .fm-line { height: 96px; margin-left: var(--fm-patch); }
+  .fm-table, .fm-table thead, .fm-table tbody { display: block; }
+  .fm-table tr { display: grid; grid-template-columns: var(--fm-patch) repeat(var(--fm-n), minmax(0, 1fr)); border-top: var(--bw-1) solid var(--tbl-row-line); }
+  .fm-table th, .fm-table td { display: flex; align-items: center; justify-content: center; height: 24px; padding: 0; border-top: 0; font-size: var(--fs-2xs); }
+  .fm-table tr > :first-child, .fm-table tr > :nth-child(2) { width: auto; }
+  .fm-table tr > :first-child { white-space: normal; line-height: var(--lh-none); }
+  .fm-table th:nth-child(2) { display: none; }
+  .fm-table .fm-expr { display: block; grid-row: 2; grid-column: 1 / -1; height: auto; padding: 0 var(--sp-8) var(--sp-4); border-left: 0; }
+  .fm-table .fm-expr[colspan] { grid-row: 1; grid-column: 2 / -1; padding: var(--sp-4) var(--sp-8); }
+}

@@ -39,3 +39,12 @@ def test_no_field_rule_brings_back_a_rounded_or_underline_box():
         body = m.group(2)
         assert not re.search(r"border-radius:\s*[1-9]", body), sels.strip()
         assert not re.search(r"border(?:-bottom)?:\s*1px", body), sels.strip()
+
+
+def test_card_names_are_in_the_font_of_the_tabs():
+    """Owner 2026-12-29: "а почему мы не берём шрифт, как в заголовках вкладок?", then "и в др. страницах тоже"."""
+    css = re.sub(r"/\*.*?\*/", "", read_css(), flags=re.S)
+    for name in (".ipot-title", ".ipot-rule-h", ".rn-card h4", ".rn-lane-name b", ".fm-head h3", ".fm-list button", ".cal-ig-title"):
+        rules = [body for heads, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css) if name in [h.strip() for h in heads.split(",")]]
+        fonts = [f for body in rules for f in re.findall(r"font-family:\s*([^;]+)", body)]
+        assert fonts == ["var(--font-j10)"], (name, fonts)

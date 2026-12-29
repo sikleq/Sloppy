@@ -114,6 +114,7 @@ MATERIALS_GROUPS = [
         ("item_potency", "Item Potency",  "item_potency.html"),
         ("dormant_curio", "Dormant Curio", "dormant_curio.html"),     # its own page (owner 2026-11-21)
         ("runes",         "Runes",         "runes.html"),              # owner 2026-10-28, 2026-11-22
+        ("formulas",      "Formulas",      "formulas.html"),           # owner 2026-10-27, 2026-12-29
     ]),
     # Buildings / map objectives — towers, barracks, tormentors.
     ("structures", "Structures", "structures.html", None),

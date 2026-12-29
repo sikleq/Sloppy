@@ -78,6 +78,7 @@ STEPS = [
     ("ipot",    "builders/item_potency.py", "Item Potency table"),
     ("curio",   "builders/dormant_curio.py", "Dormant Curio table"),
     ("runes",   "builders/runes.py",        "Runes page"),
+    ("formulas", "builders/formulas.py",    "Formulas page"),
     ("lab",     "builders/hero_lab.py",     "Hero Lab calculator"),
     ("hdyn",    "builders/heroes_dyn.py",   "Hero Dynamics matrix"),
     ("idyn",    "builders/items_dyn.py",    "Item Dynamics matrix"),

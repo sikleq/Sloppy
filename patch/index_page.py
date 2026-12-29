@@ -192,6 +192,7 @@ def save_index_html():
         + _panel_link_btn('', 'item_potency.html', 'icon_item_potency.png', 'Item Potency')
         + _panel_link_btn('', 'dormant_curio.html', 'icon_dormant_curio.png', 'Dormant Curio')
         + _panel_link_btn('', 'runes.html', 'runes/power.png', 'Runes')
+        + _panel_link_btn('', 'formulas.html', 'icon_abacus.png', 'Formulas')
         + '</div></div>'
     )
     terrain_panel = (
