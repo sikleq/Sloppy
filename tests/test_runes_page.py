@@ -47,13 +47,12 @@ def _general(o):
 
 
 def test_every_patch_note_about_runes_was_read():
+    """Only the patches whose notes are here: git holds a few of the files (the newest patches' among them), the owner's disk all."""
     now = {}
     for path in ROOT.glob("data/7.*_datafeed.json"):
-        notes = rune_notes(_general(json.loads(path.read_text(encoding="utf-8"))))
-        if notes:
-            now[path.name.split("_")[0]] = notes
-    assert len(now) >= 20, "the notes were not read"
-    changed = {v: now.get(v, []) for v in set(now) | set(RULES["seen"]) if len(now.get(v, [])) != RULES["seen"].get(v, 0)}
+        now[path.name.split("_")[0]] = rune_notes(_general(json.loads(path.read_text(encoding="utf-8"))))
+    assert sum(map(bool, now.values())) >= 3, "the notes were not read"
+    changed = {v: notes for v, notes in now.items() if len(notes) != RULES["seen"].get(v, 0)}
     assert not changed, ("read these notes, bring data/rules/runes.json up to date (numbers, history, a new period if the clock or the "
                          f"spots changed), then write their number into its \"seen\": {json.dumps(changed, ensure_ascii=False, indent=1)}")
 
