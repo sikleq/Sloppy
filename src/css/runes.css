@@ -1,0 +1,119 @@
+/* RUNES page (builders/runes.py, Materials → Mechanics; mockup approved by the owner 2026-12-29). The cards' frame is Item
+   Potency's rule card (.ipot-rule, pixel-skin.css), the text the site's own font, sizes by the names of tokens.css. */
+.rn-ico { max-width: none; object-fit: contain; vertical-align: middle; }
+.rn-to { margin: 0 var(--sp-4); color: var(--text-dim); }
+.rn-page a.rn-ver { color: var(--gold); font-weight: var(--fw-semi); }
+span.rn-ver { color: var(--text-dim); font-weight: var(--fw-semi); }
+
+/* ---- when and where: the map on the left, the title with the list and the clock on the right ---- */
+.rn-when { --rn-map: 280px; position: relative; padding: var(--sp-14) var(--sp-16); }
+.rn-pick { position: absolute; top: var(--sp-14); left: calc(var(--rn-map) + var(--sp-16) + var(--sp-24));
+  display: flex; align-items: center; gap: var(--sp-14); }
+.rn-pick .ipot-title { margin: 0; }
+.rn-pick select { min-width: 150px; }
+.rn-pane { display: grid; grid-template-columns: var(--rn-map) minmax(0, 1fr); gap: var(--sp-24); align-items: start; }
+.rn-pane[hidden] { display: none; }
+.rn-side { padding-top: var(--sp-32); }
+
+.rn-map { position: relative; overflow: hidden; aspect-ratio: 1; background: var(--black); }
+.rn-map > img { display: block; max-width: none; }
+.rn-spot, .rn-was { position: absolute; transform: translate(-50%, -50%); }
+/* as wide as its icon also at the map's edge, where the room to its right is smaller (7.23's lane spot) */
+.rn-spot { display: flex; width: max-content; filter: drop-shadow(0 0 3px var(--black)) drop-shadow(0 0 2px var(--black)); }
+/* as every map picture of the site: green where it is now, red dashed where it was */
+.rn-moved::before { content: ""; position: absolute; inset: -3px; border: var(--bw-2) solid var(--green-5); border-radius: var(--r-round); }
+.rn-was { z-index: 1; width: 18px; height: 18px; border: var(--bw-2) dashed var(--red-7); border-radius: var(--r-round); }
+
+.rn-lane { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: var(--sp-16); align-items: start; padding: var(--sp-12) 0; }
+.rn-lane + .rn-lane { border-top: var(--bw-1) solid var(--tbl-row-line); }
+.rn-lane-name b { display: block; color: var(--text-bright); font-size: var(--fs-l); font-weight: var(--fw-semi); }
+.rn-lane-name span { display: block; color: var(--text-dim); font-size: var(--fs-s); line-height: var(--lh-normal); }
+.rn-track { --rn-edge: var(--sp-24); position: relative; height: 66px; margin: 0 var(--rn-edge); }
+.rn-low .rn-track { height: 50px; }
+.rn-track::before { content: ""; position: absolute; top: 14px; left: 0; right: 0; border-top: var(--bw-1) solid var(--tbl-row-line); }
+.rn-ev { position: absolute; z-index: 1; left: calc(var(--m) / 20 * 100%); transform: translateX(-50%); display: flex;
+  flex-direction: column; align-items: center; font-size: var(--fs-s); line-height: var(--lh-tight); }
+.rn-ev-ico { position: relative; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+  margin-bottom: var(--sp-4); }
+.rn-ev-ico em { position: absolute; right: -9px; bottom: -3px; color: var(--white); font-size: var(--fs-xs); font-style: normal;
+  font-weight: var(--fw-bold); text-shadow: 0 0 3px var(--black), 0 0 3px var(--black); }
+.rn-ev-ico i { width: 6px; height: 6px; background: var(--gold); }
+.rn-big { flex: none; }
+.rn-ev time { color: var(--text-dim); }
+.rn-ev b { color: var(--gold); font-weight: var(--fw-semi); }
+.rn-band { position: absolute; top: 4px; left: calc(var(--m) / 20 * 100%); right: calc(-1 * var(--rn-edge)); height: 22px;
+  background: linear-gradient(90deg, rgb(var(--gold-rgb) / 0.25), rgb(var(--gold-rgb) / 0.06)); }
+
+/* ---- a table of changes: the same narrow column on both sides, the words in the middle (owner 2026-12-29) ---- */
+.rn-changes { width: 100%; margin-top: var(--sp-12); border-collapse: collapse; table-layout: fixed; color: var(--text-main);
+  font-size: var(--fs-s); line-height: var(--lh-normal); }
+.rn-changes td { padding: var(--sp-4) var(--sp-8); border: var(--bw-1) solid var(--tbl-col-line); text-align: center;
+  vertical-align: middle; text-wrap: balance; }
+.rn-changes .rn-c-ver, .rn-changes .rn-c-tag { width: 52px; padding: var(--sp-4); }
+.rn-side > .rn-changes { margin-top: var(--sp-4); }
+.rn-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-16); align-items: start; }
+/* the tag's tile, as in a patch's rows (patch-tag-marks.css) */
+.tag-marks .rn-changes .badge[data-tag] { position: static; display: flex; align-items: center; justify-content: center;
+  width: 22px; min-width: 0; height: 18px; margin: 0 auto; padding: 0; border: 0; border-radius: var(--r-s); font-size: 0;
+  line-height: 0; letter-spacing: 0; background: color-mix(in srgb, currentColor 94%, var(--black)); }
+.tag-marks .rn-changes .badge[data-tag]::before { content: ""; flex: none; width: 12px; height: 12px; background: var(--bg-panel);
+  -webkit-mask: var(--tm) center / contain no-repeat; mask: var(--tm) center / contain no-repeat; }
+
+/* ---- a rune's card, in the rune's own colour ---- */
+.rn-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-12); }
+.rn-card { padding: var(--sp-14) var(--sp-16);
+  background-image: radial-gradient(circle at 44px 40px, color-mix(in srgb, var(--rn) 24%, transparent), transparent 130px); }
+.rn-bounty { --rn: var(--orange-2); }
+.rn-water { --rn: var(--blue-3); }
+.rn-doubledamage { --rn: var(--blue-11); }
+.rn-arcane { --rn: var(--purple-4); }
+.rn-haste { --rn: var(--red-8); }
+.rn-illusion { --rn: var(--amber-4); }
+.rn-invisibility { --rn: var(--purple-7); }
+.rn-regeneration { --rn: var(--green-5); }
+.rn-shield { --rn: var(--blue-5); }
+.rn-wisdom { --rn: var(--purple-3); }
+.rn-wide { grid-column: span 3; }
+.rn-card header { display: flex; align-items: center; gap: var(--sp-12); }
+.rn-card h4 { margin: 0; color: var(--text-bright); font-family: var(--font-ui); font-size: var(--fs-xl); font-weight: var(--fw-semi);
+  line-height: var(--lh-tight); }
+.rn-sec, .rn-at { margin-left: auto; white-space: nowrap; }
+.rn-sec { color: var(--rn); font-size: var(--fs-xl); font-weight: var(--fw-semi); }
+.rn-at { color: var(--text-dim); font-size: var(--fs-s); }
+.rn-bar { height: 4px; margin-top: var(--sp-10); background: rgb(var(--text-main-rgb) / 0.12); }
+.rn-bar i { display: block; height: 100%; background: var(--rn); }
+.rn-nums { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-8); margin-top: var(--sp-12);
+  text-align: center; }
+.rn-nums div { display: flex; flex-direction: column; }
+.rn-nums b { white-space: nowrap; color: var(--text-bright); font-size: var(--fs-xl); font-weight: var(--fw-semi); line-height: var(--lh-tight); }
+.rn-nums span { color: var(--text-dim); font-size: var(--fs-s); text-wrap: balance; }
+.rn-card header .rn-nums { flex: 1; margin: 0; }
+.rn-card p { margin: var(--sp-10) 0 0; color: var(--text-main); font-size: var(--fs-s); line-height: var(--lh-normal);
+  text-align: center; text-wrap: balance; }
+.rn-gone header { opacity: 0.6; }
+
+@media (max-width: 1200px) {
+  .rn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rn-wide { grid-column: span 2; }
+}
+/* a tablet: a line's name over it */
+@media (max-width: 900px) {
+  .rn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rn-wide, .rn-water { grid-column: 1 / -1; }
+  .rn-lane { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); }
+  .rn-track { --rn-edge: var(--sp-20); }
+  .rn-track .rn-ico { width: 22px; height: 22px; }
+  .rn-track .rn-big { width: 28px; height: 28px; }
+  .rn-ev { font-size: var(--fs-2xs); }
+}
+@media (max-width: 760px) {
+  .rn-grid, .rn-pane, .rn-two { grid-template-columns: minmax(0, 1fr); }
+  .rn-pick { position: static; margin-bottom: var(--sp-10); }
+  .rn-pane { gap: var(--sp-8); }
+  .rn-side { padding-top: 0; }
+  .rn-wide header { flex-wrap: wrap; }
+  .rn-card header .rn-nums { flex: 1 0 100%; order: 1; }
+  .rn-two { gap: 0; }
+  .rn-two .rn-changes + .rn-changes { margin-top: 0; }
+  .rn-two .rn-changes + .rn-changes tr:first-child td { border-top: 0; }
+}

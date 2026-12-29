@@ -41,6 +41,9 @@
     "Illusion Rune": "icons/runes/illusion.png",
     "Any other illusion": "icons/facets/illusion.png"
   },
+  "other_links": {
+    "Illusion Rune": "runes.html"
+  },
   "groups": {
     "own": [
       "pangolier_swashbuckle",

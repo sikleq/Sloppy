@@ -20,6 +20,7 @@ JS_PARTS = (
     "hero-lab", "hero-stats-divider", "mana-items-heatmap", "index-wall", "index-tiles", "formula-calculator", "terrain",
     "terrain-lightbox", "info-pop-placement", "aoe-increase", "dyn-offscreen", "creeps-scroll-guard", "search-layout",
     "search-fab", "filter-fab", "colorblind", "calendar-builds",
+    "runes",
 )
 
 # What only some pages use, by the words its guard needs in the page's HTML (a regular expression).
@@ -46,6 +47,7 @@ PART_MARKERS = {
     "index-tiles": r"inv-book|inv-cell-",
     "hero-lab": r"hero-lab-data",
     "calendar-builds": r"tb-panel",
+    "runes": r"runes-patch",
 }
 
 # The kinds of page and their parts beyond the common ones. hero-lab reads innateDpm of hero-stats and ecShopMarkup of changes-item-slots.
@@ -54,7 +56,8 @@ JS_PAGES = {
     "entity": ("changes-filters", "changes-item-slots", "entity-curve"),
     "changes": ("changes-filters", "changes-item-slots", "changes-index", "index-wall"),
     "table": ("creeps-table", "creeps-changelog", "creeps-pinned", "creeps-upgrade", "unit-abilities-upgrades", "dyn-lens", "dyn-offscreen", "mana-items",
-              "mana-items-filters", "mana-items-heatmap", "hero-stats", "hero-stats-divider", "terrain-stats-rows", "aoe-increase"),
+              "mana-items-filters", "mana-items-heatmap", "hero-stats", "hero-stats-divider", "terrain-stats-rows", "aoe-increase",
+              "runes"),
     "lab": ("hero-stats", "changes-item-slots", "hero-lab"),
     "home": ("index-wall", "index-tiles"),
     "calendar": ("calendar-builds",),

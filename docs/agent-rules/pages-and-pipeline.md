@@ -209,6 +209,7 @@ Start-Process python -ArgumentList "-m http.server 8765 --directory dist"
   `icon_dynamics_{heroes,items}_anim.png` из того же рисунка; все новые значки вписаны в одну рамку 30 px.
   `build.py` эти значки больше не ставит. Менять исходник или настройки скрипта, PNG руками не править:
   `python tools/pixel_icons/flux_icons.py --install`.
+- Кнопка Runes берёт игровой значок `icons/runes/power.png`: `_panel_link_btn` принимает и путь от `icons/` (2026-12-29).
 - Кнопки главной повторяют меню сайта (`site_common.MATERIALS_GROUPS`): папки Creeps (Units, Abilities, Summons →
   `units_stats.html#summon`, Lane Creeps → `#lane`, Changes), Items, Heroes, Mechanics, Terrain (Terrain + Terrain
   Stats), плитка Structures с «beta». Сторож `tests/test_materials_nav.py`.

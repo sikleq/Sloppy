@@ -300,7 +300,7 @@ def _sources_rows(version, rules, names, group):
             icon = icons.get(title, "")
             if not icon or not (_HERE / icon).exists():
                 raise RuntimeError(f"item_potency.html: no icon for the Illusions row {title!r} (other_icons)")
-            rows.append(f'<tr>{_name_cell(title, icon, wide=False)}<td class="ipot-text">{_esc(what if val else "")}</td>'
+            rows.append(f'<tr>{_name_cell(title, icon, wide=False, href=rules.get('other_links', {}).get(title))}<td class="ipot-text">{_esc(what if val else "")}</td>'
                         f'<td class="ipot-v">{_chip(val or what)}</td></tr>')
     return rows
 

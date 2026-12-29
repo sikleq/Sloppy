@@ -16,7 +16,7 @@ content/p<version>.py               (reviewed def build(); auto-discovered)
 build_site.py                       (single entrypoint, runs all steps)
    └─ builders/build_patches.py     (auto-discovers content/p*.py)
    └─ builders/{creeps,mana_items,heroes_stats,heroes_dyn,
-               items_dyn,hero_lab,aoe_increase,terrain,silent}.py
+               items_dyn,hero_lab,aoe_increase,runes,terrain,silent}.py
         ↓
 dist/                               (final site, served by GitHub Pages)
 ```

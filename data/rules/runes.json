@@ -1,0 +1,260 @@
+{
+ "_doc": "The Runes page (builders/runes.py, owner 2026-12-29). periods: from which patch a clock and a set of spots hold (the last one is now); bounty gold at minute m = first at 0:00, else base + add * floor(m / per). map: the map file whose picture and spots it shows (scripts/gen/rune_maps.py). Texts and numbers of now: the verified mechanics base, build 7052. History: Valve's notes; from the wiki's changelog, no note of Valve's: 7.23c gold in steps, 7.29 two Bottle charges. Spots moved in 7.23, 7.33, 7.38: the map files. seen: how many rune notes each patch's General section has; tests/test_runes_page.py fails when a patch has another number - read those notes, change this file, then write the number.",
+ "seen": {"7.08": 2, "7.09": 1, "7.10": 2, "7.15": 6, "7.16": 1, "7.24": 1, "7.25": 3, "7.27": 1, "7.29": 6, "7.29c": 1, "7.30": 1, "7.31": 1, "7.32": 1, "7.33": 3, "7.33c": 1, "7.35": 5, "7.36": 1, "7.37": 1, "7.38": 3, "7.39": 2, "7.40": 4, "7.41": 1, "7.42": 2},
+ "periods": [
+  {
+   "from": "7.08",
+   "map": "7.08",
+   "bounty": {"every": 2, "first": 100, "base": 50, "add": 4, "per": 1, "to": "taker"},
+   "power": {"first": 2, "note": "both after 40:00"},
+   "water": false,
+   "wisdom": false,
+   "changes": [["BUFF", "Bounty gold growth 2 -> 4 per minute"]]
+  },
+  {
+   "from": "7.09",
+   "map": "7.08",
+   "bounty": {"every": 2, "first": 40, "base": 50, "add": 4, "per": 1, "to": "taker"},
+   "power": {"first": 2, "note": "both after 40:00"},
+   "water": false,
+   "wisdom": false,
+   "changes": [["REWORK", "First bounty runes: 100 gold to the taker -> 40 to every ally"]]
+  },
+  {
+   "from": "7.10",
+   "map": "7.08",
+   "bounty": {"every": 2, "first": 40, "base": 60, "add": 4, "per": 1, "to": "taker"},
+   "power": {"first": 2, "note": "both after 40:00"},
+   "water": false,
+   "wisdom": false,
+   "changes": [["BUFF", "Bounty base gold 50 -> 60"]]
+  },
+  {
+   "from": "7.15",
+   "map": "7.15",
+   "bounty": {"every": 5, "first": 40, "base": 40, "add": 3, "per": 1, "to": "ally"},
+   "power": {"first": 2, "note": "both after 40:00"},
+   "water": false,
+   "wisdom": false,
+   "changes": [
+    ["REWORK", "Bounty runes every 2 -> 5 minutes, gold to every ally"],
+    ["REWORK", "Power spots and the bottom Dire bounty spot moved slightly"]
+   ]
+  },
+  {
+   "from": "7.16",
+   "map": "7.15",
+   "bounty": {"every": 5, "first": 40, "base": 40, "add": 2, "per": 1, "to": "ally"},
+   "power": {"first": 2, "note": "both after 40:00"},
+   "water": false,
+   "wisdom": false,
+   "changes": [["NERF", "Bounty gold growth 3 -> 2 per minute"]]
+  },
+  {
+   "from": "7.23",
+   "map": "7.23",
+   "bounty": {"every": 5, "first": 40, "base": 40, "add": 2, "per": 1, "to": "ally"},
+   "power": {"first": 2, "note": "both after 40:00"},
+   "water": false,
+   "wisdom": false,
+   "changes": [["REWORK", "Bounty spots moved from the jungles to the river and the side lanes"], ["REWORK", "Power spots moved"]]
+  },
+  {
+   "from": "7.24",
+   "map": "7.24",
+   "bounty": {"every": 5, "first": 40, "base": 40, "add": 10, "per": 5, "to": "ally"},
+   "power": {"first": 2, "note": "both after 40:00"},
+   "water": false,
+   "wisdom": false,
+   "changes": [["REWORK", "Lane bounty spots moved to the secondary jungles"]]
+  },
+  {
+   "from": "7.25",
+   "map": "7.24",
+   "bounty": {"every": 5, "first": 40, "base": 40, "add": 10, "per": 5, "to": "ally"},
+   "power": {"first": 4, "note": ""},
+   "water": false,
+   "wisdom": false,
+   "changes": [["REWORK", "First power rune at 2:00 -> 4:00"], ["REWORK", "Power runes no longer at both spots after 40:00"]]
+  },
+  {
+   "from": "7.29",
+   "map": "7.29",
+   "bounty": {"every": 3, "first": 40, "base": 36, "add": 9, "per": 5, "to": "ally"},
+   "power": {"first": 6, "note": ""},
+   "water": true,
+   "wisdom": false,
+   "changes": [
+    ["REWORK", "Bounty runes every 5 -> 3 minutes, in the jungles only; at the river just at 0:00"],
+    ["NEW", "Water runes at 2:00 and 4:00"],
+    ["REWORK", "First power rune at 4:00 -> 6:00"]
+   ]
+  },
+  {
+   "from": "7.31",
+   "map": "7.31",
+   "bounty": {"every": 3, "first": 40, "base": 36, "add": 9, "per": 5, "to": "ally"},
+   "power": {"first": 6, "note": ""},
+   "water": true,
+   "wisdom": false,
+   "changes": [["REWORK", "Bounty spots moved from the triangle to the main jungle"]]
+  },
+  {
+   "from": "7.32",
+   "map": "7.32",
+   "bounty": {"every": 3, "first": 40, "base": 36, "add": 9, "per": 5, "to": "ally"},
+   "power": {"first": 6, "note": ""},
+   "water": true,
+   "wisdom": false,
+   "changes": [["REWORK", "Dire bounty spot moved away from the river"]]
+  },
+  {
+   "from": "7.33",
+   "map": "7.33",
+   "bounty": {"every": 3, "first": 40, "base": 36, "add": 9, "per": 5, "to": "ally"},
+   "power": {"first": 6, "note": "all seven before a repeat"},
+   "water": true,
+   "wisdom": true,
+   "changes": [
+    ["REWORK", "Power runes do not repeat until all seven have appeared"],
+    ["NEW", "Wisdom runes every 7 minutes"],
+    ["REWORK", "Bounty spots moved"]
+   ]
+  },
+  {
+   "from": "7.38",
+   "map": "7.38",
+   "bounty": {"every": 4, "first": 40, "base": 40, "add": 6, "per": 4, "to": "ally"},
+   "power": {"first": 6, "note": "all seven before a repeat"},
+   "water": true,
+   "wisdom": false,
+   "changes": [["NERF", "Bounty runes every 3 -> 4 minutes"], ["REWORK", "Bounty spots moved"], ["DEL", "Wisdom runes removed"]]
+  },
+  {
+   "from": "7.39",
+   "map": "7.42a-v3",
+   "bounty": {"every": 4, "first": 40, "base": 40, "add": 6, "per": 4, "to": "ally"},
+   "power": {"first": 6, "note": "all seven before a repeat"},
+   "water": true,
+   "wisdom": false,
+   "changes": [["REWORK", "Dire bounty spot moved slightly east"]]
+  }
+ ],
+ "runes": [
+  {
+   "key": "bounty",
+   "name": "Bounty",
+   "group": "bounty",
+   "when": "Every 4 minutes",
+   "numbers": [["40", "gold to every ally at 0:00"], ["+6", "for every 4 minutes"]],
+   "history": [
+    ["7.40", "REWORK", "Gold is based on when the rune was created, not when it was activated"],
+    ["7.38", "REWORK", "Gold 36 + 9 per 5 minutes -> 40 + 6 per 4 minutes"],
+    ["7.29", "BUFF", "No longer disappears when the next one appears"],
+    ["7.29", "NERF", "Gold after the first set reduced by 10%"],
+    ["7.29", "REWORK", "River bounty gold is now part of passive gold"],
+    ["7.29", "NERF", "Fills Bottle to 2 charges, not 3"],
+    ["7.27", "BUFF", "Reliable gold"],
+    ["7.23c", "REWORK", "Gold grows by 10 every 5 minutes instead of 2 every minute"],
+    ["7.16", "NERF", "Team gold 40 + 3 per minute -> 40 + 2 per minute"],
+    ["7.15", "BUFF", "Fully fills Bottle"],
+    ["7.15", "REWORK", "Gold 60 + 4 per minute to the taker -> 40 + 3 per minute to every ally"],
+    ["7.10", "NERF", "No longer gives experience"],
+    ["7.10", "BUFF", "Base gold 50 -> 60"],
+    ["7.09", "REWORK", "The first one gives 40 gold to every ally instead of 100 to the taker"],
+    ["7.08", "NERF", "Base experience 25 -> 0"],
+    ["7.08", "BUFF", "Gold growth 2 -> 4 per minute"]
+   ]
+  },
+  {
+   "key": "water",
+   "name": "Water",
+   "group": "bounty",
+   "when": "2:00 and 4:00",
+   "numbers": [["40", "health"], ["80", "mana"]],
+   "history": [
+    ["7.30", "NERF", "Health 80 -> 40"],
+    ["7.29c", "NERF", "Health 100 -> 80"],
+    ["7.29", "NEW", "Added: 100 health and 80 mana at 2:00 and 4:00"]
+   ]
+  },
+  {
+   "key": "doubledamage",
+   "name": "Amplify Damage",
+   "group": "power",
+   "seconds": 45,
+   "numbers": [["+80%", "base damage"], ["+15%", "spell amplification"]],
+   "note": "Illusions get neither.",
+   "history": [["7.35", "REWORK", "Double Damage renamed. Base damage 100% -> 80%, +15% spell amplification"]]
+  },
+  {
+   "key": "arcane",
+   "name": "Arcane",
+   "group": "power",
+   "seconds": 50,
+   "numbers": [["−25%", "cooldowns"], ["−30%", "mana costs"]],
+   "history": [["7.35", "NERF", "Cooldown reduction 30% -> 25%"]]
+  },
+  {
+   "key": "haste",
+   "name": "Haste",
+   "group": "power",
+   "seconds": 22,
+   "numbers": [["550", "minimum movement speed"]],
+   "history": [["7.40", "DEL", "Duration no longer grows by 3s per rune cycle"], ["7.35", "BUFF", "Duration grows by 3s per rune cycle"]]
+  },
+  {
+   "key": "illusion",
+   "name": "Illusion",
+   "group": "power",
+   "seconds": 75,
+   "numbers": [["2", "illusions"], ["35%", "damage they deal"], ["200 / 300%", "damage they take, melee / ranged"]],
+   "note": "Dispels and dodges projectiles, as Manta Style.",
+   "history": [["7.42", "NEW", "Illusions have 40% Item Potency"], ["7.25", "BUFF", "Shuffles, dispels and dodges like Manta Style"]]
+  },
+  {
+   "key": "invisibility",
+   "name": "Invisibility",
+   "group": "power",
+   "seconds": 45,
+   "numbers": [["2s", "to fade"], ["1025", "range at which an enemy hero or tower ends Disguise"]],
+   "note": "Disguise starts after the fade if no enemy hero is near. Sentry Wards, Gem and Dust do not reveal the hero until it ends.",
+   "history": [
+    ["7.42", "NEW", "Disguise: hidden from True Sight away from enemy heroes and buildings"],
+    ["7.40", "DEL", "No longer reduces incoming damage"],
+    ["7.35", "BUFF", "25% less incoming damage while invisible, +5% for each rune cycle"]
+   ]
+  },
+  {
+   "key": "regeneration",
+   "name": "Regeneration",
+   "group": "power",
+   "seconds": 30,
+   "numbers": [["6%", "health and mana per second"], ["1%", "for 3s after damage"]],
+   "note": "Slowed by damage from heroes, their units, bosses or the fountain. Ends when both are full.",
+   "history": [["7.35", "BUFF", "Damage slows it to 1% per second instead of ending it"]]
+  },
+  {
+   "key": "shield",
+   "name": "Shield",
+   "group": "power",
+   "seconds": 75,
+   "numbers": [["50%", "of max health, a barrier"]],
+   "note": "Absorbs every damage type, but not HP removal.",
+   "history": [["7.33", "NEW", "Added"]]
+  },
+  {
+   "key": "wisdom",
+   "name": "Wisdom",
+   "group": "power",
+   "when": "Removed in 7.38",
+   "removed": true,
+   "numbers": [],
+   "history": [
+    ["7.38", "DEL", "Replaced with Shrines of Wisdom"],
+    ["7.33c", "BUFF", "Also gives experience to the lowest-level ally"],
+    ["7.33", "NEW", "Added: every 7 minutes at the map's edges, 280 experience for each 7 minutes passed"]
+   ]
+  }
+ ]
+}

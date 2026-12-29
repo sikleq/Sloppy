@@ -165,10 +165,11 @@ def save_index_html():
     # bars, mana fill). Every page of the site menu has a button here (tests/test_materials_nav.py).
     def _panel_link_btn(anim_cls, href, icon, label):
         cls = ('support-btn ' + anim_cls).strip()
+        src = f'icons/{icon}' if '/' in icon else f'icons/ui/gothic/{icon}'      # a game icon by its folder
         return (
             f'<a class="{cls}" href="{href}">'
             '<span class="inv-slot">'
-            f'<img class="inv-icon" src="icons/ui/gothic/{icon}" alt="">'
+            f'<img class="inv-icon" src="{src}" alt="">'
             '</span>'
             f'<span class="inv-cap">{label}</span></a>'
         )
@@ -190,6 +191,7 @@ def save_index_html():
         + _panel_link_btn('', 'aoe_increase.html', 'icon_aoe.png', 'AoE')
         + _panel_link_btn('', 'item_potency.html', 'icon_item_potency.png', 'Item Potency')
         + _panel_link_btn('', 'dormant_curio.html', 'icon_dormant_curio.png', 'Dormant Curio')
+        + _panel_link_btn('', 'runes.html', 'runes/power.png', 'Runes')
         + '</div></div>'
     )
     terrain_panel = (
