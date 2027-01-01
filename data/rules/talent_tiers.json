@@ -8122,17 +8122,17 @@
    "changed": 2,
    "moves": [
     {
-     "slug": "special_bonus_unique_spirit_breaker_3",
-     "from": 20,
-     "to": 25,
-     "type": "stun",
-     "steps": -1
-    },
-    {
      "slug": "special_bonus_unique_spirit_breaker_4",
      "from": 20,
      "to": 25,
      "type": "move_speed",
+     "steps": -1
+    },
+    {
+     "slug": "special_bonus_unique_spirit_breaker_3",
+     "from": 20,
+     "to": 25,
+     "type": "stun",
      "steps": -1
     }
    ]
@@ -9776,14 +9776,14 @@
    "changed": 2,
    "moves": [
     {
-     "slug": "special_bonus_unique_earth_spirit",
+     "slug": "special_bonus_unique_earth_spirit_8",
      "from": 15,
      "to": 20,
      "type": "damage",
      "steps": -1
     },
     {
-     "slug": "special_bonus_unique_earth_spirit_8",
+     "slug": "special_bonus_unique_earth_spirit",
      "from": 15,
      "to": 20,
      "type": "damage",
@@ -12153,26 +12153,26 @@
   },
   "7.41f|earth_spirit|20": {
    "changed": 1,
-   "share_delta": 0.03,
+   "share_delta": 0.027,
    "n": [
     262,
-    154
+    157
    ]
   },
   "7.41f|earth_spirit|25": {
    "changed": 1,
-   "share_delta": -0.032,
+   "share_delta": -0.034,
    "n": [
     126,
-    70
+    72
    ]
   },
   "7.41f|life_stealer|10": {
    "changed": 1,
-   "share_delta": 0.098,
+   "share_delta": 0.103,
    "n": [
     197,
-    107
+    112
    ]
   },
   "7.42|abaddon|15": {
@@ -12243,10 +12243,10 @@
   },
   "7.42|antimage|15": {
    "changed": 1,
-   "share_delta": -0.301,
+   "share_delta": -0.28,
    "n": [
     107,
-    32
+    48
    ]
   },
   "7.42|arc_warden|20": {
@@ -12305,10 +12305,10 @@
   },
   "7.42|dark_seer|10": {
    "changed": 1,
-   "share_delta": -0.429,
+   "share_delta": -0.425,
    "n": [
     366,
-    31
+    46
    ]
   },
   "7.42|dazzle|10": {
@@ -12325,10 +12325,10 @@
   },
   "7.42|dazzle|15": {
    "changed": 1,
-   "share_delta": 0.143,
+   "share_delta": 0.102,
    "n": [
     151,
-    58
+    81
    ],
    "moves": [
     {
@@ -12342,10 +12342,10 @@
   },
   "7.42|dazzle|20": {
    "changed": 1,
-   "share_delta": 0.389,
+   "share_delta": 0.332,
    "n": [
     64,
-    31
+    38
    ]
   },
   "7.42|dazzle|25": {
@@ -12390,10 +12390,10 @@
   },
   "7.42|dragon_knight|10": {
    "changed": 1,
-   "share_delta": 0.121,
+   "share_delta": 0.162,
    "n": [
     366,
-    93
+    135
    ]
   },
   "7.42|elder_titan|10": {
@@ -12465,21 +12465,26 @@
   },
   "7.42|hoodwink|10": {
    "changed": 1,
-   "share_delta": 0.196,
+   "share_delta": 0.172,
    "n": [
     924,
-    31
+    59
    ]
   },
   "7.42|hoodwink|15": {
-   "changed": 1
+   "changed": 1,
+   "share_delta": 0.248,
+   "n": [
+    734,
+    48
+   ]
   },
   "7.42|invoker|20": {
    "changed": 1,
-   "share_delta": -0.088,
+   "share_delta": -0.086,
    "n": [
     228,
-    35
+    53
    ],
    "moves": [
     {
@@ -12556,10 +12561,10 @@
   },
   "7.42|mars|10": {
    "changed": 1,
-   "share_delta": -0.547,
+   "share_delta": -0.582,
    "n": [
     62,
-    36
+    50
    ]
   },
   "7.42|medusa|10": {
@@ -12706,10 +12711,10 @@
   },
   "7.42|queenofpain|15": {
    "changed": 1,
-   "share_delta": 0.118,
+   "share_delta": 0.087,
    "n": [
     67,
-    31
+    45
    ]
   },
   "7.42|rattletrap|10": {
@@ -12753,10 +12758,10 @@
   },
   "7.42|storm_spirit|10": {
    "changed": 1,
-   "share_delta": 0.143,
+   "share_delta": 0.153,
    "n": [
     344,
-    53
+    87
    ]
   },
   "7.42|storm_spirit|15": {
@@ -12764,7 +12769,7 @@
    "share_delta": -0.263,
    "n": [
     311,
-    47
+    75
    ],
    "moves": [
     {
@@ -12796,10 +12801,10 @@
   },
   "7.42|warlock|10": {
    "changed": 1,
-   "share_delta": 0.234,
+   "share_delta": 0.133,
    "n": [
     50,
-    83
+    120
    ],
    "moves": [
     {
@@ -12813,10 +12818,10 @@
   },
   "7.42|warlock|15": {
    "changed": 1,
-   "share_delta": 0.17,
+   "share_delta": 0.132,
    "n": [
     33,
-    53
+    76
    ]
   },
   "7.42|weaver|10": {
@@ -12824,10 +12829,10 @@
   },
   "7.42|witch_doctor|10": {
    "changed": 1,
-   "share_delta": 0.109,
+   "share_delta": 0.116,
    "n": [
     320,
-    115
+    179
    ]
   },
   "7.42a|centaur|10": {

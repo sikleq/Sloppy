@@ -1776,170 +1776,180 @@
    "new": "special_bonus_unique_earth_spirit_5",
    "sibling": "special_bonus_unique_earth_spirit_8",
    "share_old": 0.126,
-   "share_new": 0.156,
-   "delta": 0.03,
+   "share_new": 0.153,
+   "delta": 0.027,
    "n_before": 262,
-   "n_after": 154
+   "n_after": 157
   },
   "7.41f|earth_spirit|25": {
    "old": "special_bonus_unique_earth_spirit_5",
    "new": "special_bonus_unique_earth_spirit",
    "sibling": "special_bonus_unique_earth_spirit_2",
    "share_old": 0.103,
-   "share_new": 0.071,
-   "delta": -0.032,
+   "share_new": 0.069,
+   "delta": -0.034,
    "n_before": 126,
-   "n_after": 70
+   "n_after": 72
   },
   "7.41f|life_stealer|10": {
    "old": "special_bonus_movement_speed_20",
    "new": "special_bonus_movement_speed_15",
    "sibling": "special_bonus_all_stats_4",
    "share_old": 0.594,
-   "share_new": 0.692,
-   "delta": 0.098,
+   "share_new": 0.696,
+   "delta": 0.103,
    "n_before": 197,
-   "n_after": 107
+   "n_after": 112
   },
   "7.42|antimage|15": {
    "old": "special_bonus_unique_antimage_6",
    "new": "special_bonus_unique_antimage_4",
    "sibling": "special_bonus_unique_antimage_5",
    "share_old": 0.738,
-   "share_new": 0.438,
-   "delta": -0.301,
+   "share_new": 0.458,
+   "delta": -0.28,
    "n_before": 107,
-   "n_after": 32
+   "n_after": 48
   },
   "7.42|dark_seer|10": {
    "old": "special_bonus_unique_dark_seer_5",
    "new": "special_bonus_armor_4",
    "sibling": "special_bonus_unique_dark_seer_7",
    "share_old": 0.751,
-   "share_new": 0.323,
-   "delta": -0.429,
+   "share_new": 0.326,
+   "delta": -0.425,
    "n_before": 366,
-   "n_after": 31
+   "n_after": 46
   },
   "7.42|dazzle|15": {
    "old": "special_bonus_unique_dazzle_nothl_projection_duration",
    "new": "special_bonus_unique_dazzle_3",
    "sibling": "special_bonus_unique_dazzle_2",
    "share_old": 0.132,
-   "share_new": 0.276,
-   "delta": 0.143,
+   "share_new": 0.235,
+   "delta": 0.102,
    "n_before": 151,
-   "n_after": 58
+   "n_after": 81
   },
   "7.42|dazzle|20": {
    "old": "special_bonus_unique_dazzle_3",
    "new": "special_bonus_unique_dazzle_nothl_projection_cooldown",
    "sibling": "special_bonus_unique_dazzle_shallow_grave_cooldown",
    "share_old": 0.062,
-   "share_new": 0.452,
-   "delta": 0.389,
+   "share_new": 0.395,
+   "delta": 0.332,
    "n_before": 64,
-   "n_after": 31
+   "n_after": 38
   },
   "7.42|dragon_knight|10": {
    "old": "special_bonus_attack_damage_15",
    "new": "special_bonus_attack_damage_12",
    "sibling": "special_bonus_unique_dragon_knight_3",
    "share_old": 0.342,
-   "share_new": 0.462,
-   "delta": 0.121,
+   "share_new": 0.504,
+   "delta": 0.162,
    "n_before": 366,
-   "n_after": 93
+   "n_after": 135
   },
   "7.42|hoodwink|10": {
    "old": "special_bonus_hp_175",
    "new": "special_bonus_hp_200",
    "sibling": "special_bonus_unique_hoodwink_bushwhack_damage",
    "share_old": 0.675,
-   "share_new": 0.871,
-   "delta": 0.196,
+   "share_new": 0.847,
+   "delta": 0.172,
    "n_before": 924,
-   "n_after": 31
+   "n_after": 59
+  },
+  "7.42|hoodwink|15": {
+   "old": "special_bonus_agility_10",
+   "new": "special_bonus_agility_15",
+   "sibling": "special_bonus_unique_hoodwink_scurry_charges",
+   "share_old": 0.106,
+   "share_new": 0.354,
+   "delta": 0.248,
+   "n_before": 734,
+   "n_after": 48
   },
   "7.42|invoker|20": {
    "old": "special_bonus_unique_invoker_additional_chaos_meteors",
    "new": "special_bonus_unique_invoker_13",
    "sibling": "special_bonus_unique_invoker_forged_spirit_armor_reduction",
    "share_old": 0.917,
-   "share_new": 0.829,
-   "delta": -0.088,
+   "share_new": 0.83,
+   "delta": -0.086,
    "n_before": 228,
-   "n_after": 35
+   "n_after": 53
   },
   "7.42|mars|10": {
    "old": "special_bonus_unique_mars_rebuke_radius",
    "new": "special_bonus_unique_mars_bulwark_damage_reduction",
    "sibling": "special_bonus_mp_regen_150",
    "share_old": 0.742,
-   "share_new": 0.194,
-   "delta": -0.547,
+   "share_new": 0.16,
+   "delta": -0.582,
    "n_before": 62,
-   "n_after": 36
+   "n_after": 50
   },
   "7.42|queenofpain|15": {
    "old": "special_bonus_attack_damage_30",
    "new": "special_bonus_attack_damage_35",
    "sibling": "special_bonus_unique_queen_of_pain_4",
    "share_old": 0.269,
-   "share_new": 0.387,
-   "delta": 0.118,
+   "share_new": 0.356,
+   "delta": 0.087,
    "n_before": 67,
-   "n_after": 31
+   "n_after": 45
   },
   "7.42|storm_spirit|10": {
    "old": "special_bonus_unique_storm_spirit_overload_aspd",
    "new": "special_bonus_hp_175",
    "sibling": "special_bonus_mp_regen_150",
    "share_old": 0.215,
-   "share_new": 0.358,
-   "delta": 0.143,
+   "share_new": 0.368,
+   "delta": 0.153,
    "n_before": 344,
-   "n_after": 53
+   "n_after": 87
   },
   "7.42|storm_spirit|15": {
    "old": "special_bonus_hp_250",
    "new": "special_bonus_unique_storm_spirit_overload_aspd",
    "sibling": "special_bonus_unique_storm_spirit_5",
    "share_old": 0.37,
-   "share_new": 0.106,
+   "share_new": 0.107,
    "delta": -0.263,
    "n_before": 311,
-   "n_after": 47
+   "n_after": 75
   },
   "7.42|warlock|10": {
    "old": "special_bonus_unique_warlock_upheaval_aoe",
    "new": "special_bonus_unique_warlock_7",
    "sibling": "special_bonus_unique_warlock_5",
    "share_old": 0.2,
-   "share_new": 0.434,
-   "delta": 0.234,
+   "share_new": 0.333,
+   "delta": 0.133,
    "n_before": 50,
-   "n_after": 83
+   "n_after": 120
   },
   "7.42|warlock|15": {
    "old": "special_bonus_unique_warlock_7",
    "new": "special_bonus_unique_warlock_shadow_word_damage",
    "sibling": "special_bonus_unique_warlock_10",
    "share_old": 0.0,
-   "share_new": 0.17,
-   "delta": 0.17,
+   "share_new": 0.132,
+   "delta": 0.132,
    "n_before": 33,
-   "n_after": 53
+   "n_after": 76
   },
   "7.42|witch_doctor|10": {
    "old": "special_bonus_hp_200",
    "new": "special_bonus_hp_175",
    "sibling": "special_bonus_unique_witch_doctor_4",
    "share_old": 0.856,
-   "share_new": 0.965,
-   "delta": 0.109,
+   "share_new": 0.972,
+   "delta": 0.116,
    "n_before": 320,
-   "n_after": 115
+   "n_after": 179
   }
  }
 }
